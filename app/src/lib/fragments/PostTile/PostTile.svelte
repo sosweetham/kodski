@@ -1,53 +1,41 @@
 <script lang="ts">
-	import type { Categories, Post } from "$lib/types";
-  import type { ReadTimeResults } from "reading-time";
+	import type { Post } from '$lib/types';
 
-  // eslint-disable-next-line @typescript-eslint/no-empty-interface
-	interface $$Props extends Post {}
-
-  export let title = ''
-  export let description = ''
-  export let slug = ''
-  export let date = ''
-  export let categories: Categories[] = []
-  export let published = true
-  export let readingTime = ''
-
+	let {
+		title = '',
+		description = '',
+		slug = '',
+		date = '',
+		categories = [],
+		published = true,
+		readingTime = ''
+	}: Post = $props();
 </script>
 
-<a href={`blog/${slug}`}>
-  <div
-    class="rounded-md bg-opacity-0 w-80 h-52 p-4 post-tile card"
-    data-slug={slug}
-  >
-    {#if published}
-    <header>
-      <div class="flex gap-4">
-        <h1>
-          {title}
-        </h1>
-        <div class="flex gap-1">
-          {#each categories as category} 
-            <span class="badge variant-filled">{'#' + category}</span>
-          {/each}
-        </div>
-      </div>
-      <hr class="my-2" />
-    </header>
-    <main class="h-24">
-      {description}
-    </main>
-    <hr class="my-2" />
-    <footer class="flex justify-between">
-      {(new Date(date)).toLocaleDateString()}
-      <span class="badge variant-ringed-surface">{readingTime}</span>
-    </footer>
-    {/if}
-  </div>
+<a href="/blog/{slug}" class="block h-full">
+	<div class="post-tile flex h-full flex-col p-4" data-slug={slug}>
+		{#if published}
+			<header>
+				<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+					<h2 class="font-bold">{title}</h2>
+					<div class="flex gap-1">
+						{#each categories as category (category)}
+							<span class="bg-foreground text-background rounded-full px-2 py-0.5 text-xs font-bold"
+								>#{category}</span
+							>
+						{/each}
+					</div>
+				</div>
+				<hr class="my-2" />
+			</header>
+			<p class="flex-1">{description}</p>
+			<hr class="my-2" />
+			<footer class="flex items-center justify-between">
+				{new Date(date).toLocaleDateString()}
+				<span class="border-foreground/40 rounded-full border px-2 py-0.5 text-xs font-bold"
+					>{readingTime}</span
+				>
+			</footer>
+		{/if}
+	</div>
 </a>
-
-<style lang="postcss">
-  .card {
-    box-shadow: none;
-  }
-</style>

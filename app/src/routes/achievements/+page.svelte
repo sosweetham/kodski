@@ -1,5 +1,7 @@
 <script lang="ts">
-	export let data;
+	import Crumbs from '$lib/components/Crumbs.svelte';
+
+	let { data } = $props();
 
 	const kindLabels: Record<string, string> = {
 		employment: 'Employment',
@@ -40,13 +42,9 @@
 	}
 </script>
 
-<ol class="breadcrumb mb-2">
-	<li class="crumb"><a class="anchor" href="/">Home</a></li>
-	<li class="crumb-separator" aria-hidden>&rsaquo;</li>
-	<li>Achievements</li>
-</ol>
+<Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Achievements' }]} />
 
-<h1 class="text-7xl mb-4">Achievements</h1>
+<h1 class="mb-4 text-5xl font-bold break-words sm:text-7xl">Achievements</h1>
 
 <p class="prose text-inherit mb-8">
 	Professional activities from
@@ -55,23 +53,23 @@
 
 {#if data.activities?.length > 0}
 	<ul class="list-none p-0 space-y-6">
-		{#each data.activities as item}
-			<li class="card variant-soft-surface p-4">
+		{#each data.activities as item, i (i)}
+			<li class="bg-card text-card-foreground rounded-xl border p-4">
 				<div class="flex flex-wrap gap-2 items-center mb-2">
-					<span class="badge variant-filled-primary text-xs">
+					<span class="bg-primary text-primary-foreground rounded-full px-2.5 py-0.5 text-xs font-bold">
 						{kindLabels[item.kind] ?? item.kind}
 					</span>
 					{#if item.startYear || item.endYear}
-						<span class="text-sm opacity-80">{formatDateRange(item)}</span>
+						<span class="text-muted-foreground text-sm">{formatDateRange(item)}</span>
 					{/if}
 				</div>
 				<h2 class="h4 mb-1">{item.roleTitle}</h2>
 				{#if item.department}
-					<p class="text-sm opacity-90 mb-1">{item.department}</p>
+					<p class="text-muted-foreground mb-1 text-sm">{item.department}</p>
 				{/if}
 				<p class="font-medium">{item.organization}</p>
 				{#if formatLocation(item)}
-					<p class="text-sm opacity-80">{formatLocation(item)}</p>
+					<p class="text-muted-foreground text-sm">{formatLocation(item)}</p>
 				{/if}
 				{#if item.url}
 					<p class="mt-2">

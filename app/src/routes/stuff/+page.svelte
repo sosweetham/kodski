@@ -1,13 +1,11 @@
 <script lang="ts">
-  export let data
+	import Crumbs from '$lib/components/Crumbs.svelte';
+
+	let { data } = $props();
 </script>
 
-<ol class="breadcrumb mb-2">
-	<li class="crumb"><a class="anchor" href="/">Home</a></li>
-	<li class="crumb-separator" aria-hidden>&rsaquo;</li>
-	<li>Stuff</li>
-</ol>
+<Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Stuff' }]} />
 
 <main class="prose text-inherit mb-2">
-  <svelte:component this={data.content} />
+	<data.content />
 </main>

@@ -1,17 +1,12 @@
 <script lang="ts">
-  import {fade} from 'svelte/transition';
+	import type { Snippet } from 'svelte';
+	import { fade } from 'svelte/transition';
 
-  export let url = ''
+	let { url = '', children }: { url?: string; children: Snippet } = $props();
 </script>
 
 {#key url}
-  <div class="transition" in:fade|global>
-    <slot />
-  </div>
+	<div class="h-full" in:fade|global>
+		{@render children()}
+	</div>
 {/key}
-
-<style lang="postcss">
-  .transition {
-    height: 100%;
-  }
-</style>

@@ -1,208 +1,132 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	const doges = ['akita', 'black', 'brown', 'red', 'white'];
+	let { class: className = '', ...rest }: HTMLAttributes<HTMLDivElement> = $props();
 
+	type ActiveAnimation = 'idle' | 'lie' | 'run' | 'swipe' | 'walk' | 'walkFast';
+	type TransitionProbability = Record<ActiveAnimation, number>;
+
+	const doges = ['akita', 'black', 'brown', 'red', 'white'];
 	// take random doge
 	const doge = doges[Math.floor(Math.random() * doges.length)];
 
 	// get anim urls
-	const animationMap = new Map<string, string>();
-	animationMap.set('idle', `/images/pets/dog/${doge}_idle_8fps.gif`);
-	animationMap.set('lie', `/images/pets/dog/${doge}_lie_8fps.gif`);
-	animationMap.set('run', `/images/pets/dog/${doge}_run_8fps.gif`);
-	animationMap.set('swipe', `/images/pets/dog/${doge}_swipe_8fps.gif`);
-	animationMap.set('walk', `/images/pets/dog/${doge}_walk_8fps.gif`);
-	animationMap.set('walkFast', `/images/pets/dog/${doge}_walk_fast_8fps.gif`);
+	const animationMap = new Map<ActiveAnimation, string>([
+		['idle', `/images/pets/dog/${doge}_idle_8fps.gif`],
+		['lie', `/images/pets/dog/${doge}_lie_8fps.gif`],
+		['run', `/images/pets/dog/${doge}_run_8fps.gif`],
+		['swipe', `/images/pets/dog/${doge}_swipe_8fps.gif`],
+		['walk', `/images/pets/dog/${doge}_walk_8fps.gif`],
+		['walkFast', `/images/pets/dog/${doge}_walk_fast_8fps.gif`]
+	]);
 
-	let playSpace: HTMLDivElement;
-  let dogePos: HTMLDivElement;
+	const transitionMap = new Map<ActiveAnimation, TransitionProbability>([
+		['idle', { idle: 0.2, lie: 0.3, swipe: 0.3, walk: 0.1, walkFast: 0.05, run: 0.05 }],
+		['lie', { idle: 0.2, lie: 0.3, swipe: 0.02, walk: 0.1, walkFast: 0.05, run: 0.05 }],
+		['swipe', { idle: 0.2, lie: 0.15, swipe: 0.3, walk: 0.2, walkFast: 0.1, run: 0.05 }],
+		['walk', { idle: 0.3, lie: 0.1, swipe: 0.1, walk: 0.3, walkFast: 0.15, run: 0.05 }],
+		['walkFast', { idle: 0.075, lie: 0.015, swipe: 0.01, walk: 0.2, walkFast: 0.5, run: 0.2 }],
+		['run', { idle: 0.05, lie: 0.02, swipe: 0.03, walk: 0.05, walkFast: 0.25, run: 0.5 }]
+	]);
 
-  type ActiveAnimation = 'idle' | 'lie' | 'run' | 'swipe' | 'walk' | 'walkFast';
+	const stationaryAnimations: ActiveAnimation[] = ['idle', 'lie', 'swipe'];
+	const randomStationary = () =>
+		stationaryAnimations[Math.floor(Math.random() * stationaryAnimations.length)];
 
-	let activeAnimation: ActiveAnimation = 'walk';
+	let playSpace = $state<HTMLDivElement>();
+	let activeAnimation = $state<ActiveAnimation>('walk');
+	let flip = $state(false);
+	/** x offset of the doge inside the play space, in px */
+	let offset = $state(0);
 
-  type TransitionProbability = {
-    idle: number
-    lie: number
-    run: number
-    swipe: number
-    walk: number
-    walkFast: number
-  }
+	const doFlip = () => {
+		flip = !flip;
+	};
 
-  let transitionMap = new Map<ActiveAnimation, TransitionProbability>()
-  transitionMap.set('idle', {
-    idle: 0.2,
-    lie: 0.3,
-    swipe: 0.3,
-    walk: 0.1,
-    walkFast: 0.05,
-    run: 0.05,
-  })
-  transitionMap.set('lie', {
-    idle: 0.2,
-    lie: 0.3,
-    swipe: 0.02,
-    walk: 0.1,
-    walkFast: 0.05,
-    run: 0.05,
-  })
-  transitionMap.set('swipe', {
-    idle: 0.2,
-    lie: 0.15,
-    swipe: 0.3,
-    walk: 0.2,
-    walkFast: 0.1,
-    run: 0.05,
-  })
-  transitionMap.set('walk', {
-    idle: 0.3,
-    lie: 0.1,
-    swipe: 0.1,
-    walk: 0.3,
-    walkFast: 0.15,
-    run: 0.05,
-  })
-  transitionMap.set('walkFast', {
-    idle: 0.075,
-    lie: 0.015,
-    swipe: 0.01,
-    walk: 0.2,
-    walkFast: 0.5,
-    run: 0.2,
-  })
-  transitionMap.set('run', {
-    idle: 0.05,
-    lie: 0.02,
-    swipe: 0.03,
-    walk: 0.05,
-    walkFast: 0.25,
-    run: 0.5,
-  })
+	const handleResize = () => {
+		if (!playSpace) return;
+		const percent = (offset / (playSpace.offsetWidth - 16)) * 100;
+		if (!(percent < 0 || percent > 100)) return;
+		if (stationaryAnimations.includes(activeAnimation)) return;
+		activeAnimation = randomStationary();
+		offset = percent < 0 ? 0 : playSpace.offsetWidth - 32;
+	};
 
-	let animationFrame;
-
-	let flip = false;
-
-  const doFlip = () => {
-    flip = !flip;
-  }
-
-  const handleResize = async() => {
-    const posUnit = 'px'
-    const dogeImgXPos = Number(dogePos.style.getPropertyValue('--doge-offset').slice(0, -posUnit.length));  // remove 'px' from end
-    const dogeImgXPosPercent = (dogeImgXPos/(playSpace?.offsetWidth - 16))*100;
-    if (!(dogeImgXPosPercent < 0 || dogeImgXPosPercent > 100)) {
-      return
-    }
-    const stationaryAnimations = ['idle', 'lie', 'swipe'] as Array<Partial<ActiveAnimation>>;
-    if (stationaryAnimations.includes(activeAnimation)) {
-      return
-    }
-    activeAnimation = stationaryAnimations[Math.floor(Math.random() * stationaryAnimations.length)] as ActiveAnimation;
-    if (dogeImgXPosPercent < 0) {
-      dogePos.style.setProperty('--doge-offset', `0px`);
-    } else {
-      dogePos.style.setProperty('--doge-offset', `${playSpace.offsetWidth - 32}px`);
-    }
-  }
-
-  async function updatePosition() {
-    const RUN_SPEED = 0.5;
-    const WALK_SPEED = 0.25;
-    const WALK_FAST_SPEED = 0.40;
-    const posUnit = 'px'
-    const dogeImgXPos = Number(dogePos.style.getPropertyValue('--doge-offset').slice(0, -posUnit.length));  // remove 'px' from end
-    const dogeImgXPosPercent = (dogeImgXPos/(playSpace?.offsetWidth - 16))*100;
-    if (dogeImgXPosPercent < 0 || dogeImgXPosPercent > 100) {
-      doFlip();
-    }
-    if (activeAnimation === "run" ) {
-      dogePos.style.setProperty('--doge-offset', `${dogeImgXPos + (flip ? -RUN_SPEED : RUN_SPEED)}px`);
-      return
-    }
-    if (activeAnimation === "walk" ) {
-      dogePos.style.setProperty('--doge-offset', `${dogeImgXPos + (flip ? -WALK_SPEED : WALK_SPEED)}px`);
-      return
-    } 
-    if (activeAnimation === "walkFast" ) {
-      dogePos.style.setProperty('--doge-offset', `${dogeImgXPos + (flip ? -WALK_FAST_SPEED : WALK_FAST_SPEED)}px`);
-      return
-    }
-    dogePos.style.setProperty('--doge-offset', `${dogeImgXPos}px`);
-  }
-
-  async function updateState() {
-    const CHANGE_DIRECTION_PROBAB = 0.9987;
-    const CHANGE_DIRECTION_RIGHT_NOW = Math.random() > CHANGE_DIRECTION_PROBAB;
-    // if change direction right now, then flip
-    if (CHANGE_DIRECTION_RIGHT_NOW) {
-      doFlip();
-    }
-    if (playSpace?.offsetWidth <= 33) {
-      dogePos.style.setProperty('--doge-offset', `0px`);
-      const stationaryAnimations = ['idle', 'lie', 'swipe'] as Array<Partial<ActiveAnimation>>;
-      if (stationaryAnimations.includes(activeAnimation)) {
-        return
-      }
-      activeAnimation = stationaryAnimations[Math.floor(Math.random() * stationaryAnimations.length)] as ActiveAnimation;
-      return
-    }
-    const CHANGE_STATE_PROBAB = 0.99875;
-    const CHANGE_STATE_RIGHT_NOW = Math.random() > CHANGE_STATE_PROBAB;
-    // if change state right now, then perform state transition logic
-    if (CHANGE_STATE_RIGHT_NOW) {
-      const transitionProbabilities = transitionMap.get(activeAnimation);
-      if (!transitionProbabilities) {
-        throw new Error(`transitionProbabilities not found for activeAnimation: ${activeAnimation}`)
-      }
-      const randomVal = Math.random();
-      let cumulativeProbab = 0;
-      for (const nextState of Object.keys(transitionProbabilities)) {
-        cumulativeProbab += transitionProbabilities[nextState as ActiveAnimation];
-        if (randomVal < cumulativeProbab) {
-          activeAnimation = nextState as ActiveAnimation;
-          break;
-        }
-      }
-    }
-    await updatePosition();
-  }
-
-	async function animate() {
-		animationFrame = requestAnimationFrame(animate);
-    await updateState();
+	function updatePosition() {
+		if (!playSpace) return;
+		const RUN_SPEED = 0.5;
+		const WALK_SPEED = 0.25;
+		const WALK_FAST_SPEED = 0.4;
+		const percent = (offset / (playSpace.offsetWidth - 16)) * 100;
+		if (percent < 0 || percent > 100) {
+			doFlip();
+		}
+		const speed =
+			activeAnimation === 'run'
+				? RUN_SPEED
+				: activeAnimation === 'walk'
+					? WALK_SPEED
+					: activeAnimation === 'walkFast'
+						? WALK_FAST_SPEED
+						: 0;
+		offset += flip ? -speed : speed;
 	}
 
-	onMount(() => {
-    animationFrame = requestAnimationFrame(animate);
-	});
+	function updateState() {
+		const CHANGE_DIRECTION_PROBAB = 0.9987;
+		// if change direction right now, then flip
+		if (Math.random() > CHANGE_DIRECTION_PROBAB) {
+			doFlip();
+		}
+		if ((playSpace?.offsetWidth ?? 0) <= 33) {
+			offset = 0;
+			if (stationaryAnimations.includes(activeAnimation)) return;
+			activeAnimation = randomStationary();
+			return;
+		}
+		const CHANGE_STATE_PROBAB = 0.99875;
+		// if change state right now, then perform state transition logic
+		if (Math.random() > CHANGE_STATE_PROBAB) {
+			const transitionProbabilities = transitionMap.get(activeAnimation);
+			if (!transitionProbabilities) {
+				throw new Error(`transitionProbabilities not found for activeAnimation: ${activeAnimation}`);
+			}
+			const randomVal = Math.random();
+			let cumulativeProbab = 0;
+			for (const nextState of Object.keys(transitionProbabilities) as ActiveAnimation[]) {
+				cumulativeProbab += transitionProbabilities[nextState];
+				if (randomVal < cumulativeProbab) {
+					activeAnimation = nextState;
+					break;
+				}
+			}
+		}
+		updatePosition();
+	}
 
-	interface $$Props extends HTMLAttributes<HTMLDivElement> {}
+	$effect(() => {
+		let frame = requestAnimationFrame(function animate() {
+			frame = requestAnimationFrame(animate);
+			updateState();
+		});
+		return () => cancelAnimationFrame(frame);
+	});
 </script>
 
-<div {...$$restProps} class={`pet-doge ${$$restProps.class}`} bind:this={playSpace}>
-	<div class="pet-pos" bind:this={dogePos}>
-    {#key activeAnimation}
-      <img
-        class="doge"
-        src={animationMap.get(activeAnimation)}
-        alt="doge"
-        width="34px"
-        class:flip={flip}
-      />
-    {/key}
-  </div>
+<div {...rest} class="pet-doge {className}" bind:this={playSpace}>
+	<div class="pet-pos" style:--doge-offset="{offset}px">
+		{#key activeAnimation}
+			<img class="doge" src={animationMap.get(activeAnimation)} alt="doge" width="34" class:flip />
+		{/key}
+	</div>
 </div>
-<svelte:window on:resize={handleResize} />
+<svelte:window onresize={handleResize} />
 
-<style lang="postcss">
+<style>
 	.pet-pos {
 		transform: translateX(var(--doge-offset, 1));
 	}
-  .flip {
-    transform: scaleX(-1);
-  }
+	.flip {
+		transform: scaleX(-1);
+	}
 </style>

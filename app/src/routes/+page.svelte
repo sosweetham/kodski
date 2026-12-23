@@ -1,108 +1,112 @@
 <script lang="ts">
-	export let data;
 	import Stylish from '$lib/components/Stylish.svelte';
 	import Tech from '$lib/components/ThreeD/Tech/Tech.svelte';
-	import { modeCurrent } from '@skeletonlabs/skeleton';
-	import { memeBanners, technologyBanners, hiBanners, cannonBanners } from './data';
-	import { storeFooterVisible } from '$lib/stores/stores';
-	import anime from 'animejs';
-	import { onMount, onDestroy, tick } from 'svelte';
 	import GhSkyLine from '$lib/components/ThreeD/GHSkyLine/GHSkyLine.svelte';
-	$: otherStuff = [
-		`AlpineJS-${$modeCurrent ? 'Light' : 'Dark'}`,
+	import { memeBanners, technologyBanners, hiBanners, cannonBanners } from './data';
+	import { footer } from '$lib/stores/footer.svelte';
+	import { mode } from 'mode-watcher';
+	import anime from 'animejs';
+	import { onMount, tick } from 'svelte';
+
+	let { data } = $props();
+
+	/** icon variant suffix: the old site used the "-Light" icons in light mode */
+	const v = $derived(mode.current === 'dark' ? 'Dark' : 'Light');
+	const otherStuff = $derived([
+		`AlpineJS-${v}`,
 		`Arduino`,
 		`Astro`,
-		`AutoCAD-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`AWS-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Azure-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`AutoCAD-${v}`,
+		`AWS-${v}`,
+		`Azure-${v}`,
 		`Babel`,
-		`Bash-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Blender-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`Bash-${v}`,
+		`Blender-${v}`,
 		`Bootstrap`,
 		`C`,
-		`Cloudflare-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`CMake-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`CodePen-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`Cloudflare-${v}`,
+		`CMake-${v}`,
+		`CodePen-${v}`,
 		`CS`,
 		`CSS`,
-		`D3-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`D3-${v}`,
 		`Discord`,
 		`DiscordBots`,
 		`Django`,
 		`Docker`,
 		`Electron`,
-		`ExpressJS-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`ExpressJS-${v}`,
 		`FastAPI`,
-		`Fediverse-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Figma-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Flask-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`Fediverse-${v}`,
+		`Figma-${v}`,
+		`Flask-${v}`,
 		`Git`,
-		`Github-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`GithubActions-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`GitLab-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Godot-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Grafana-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`GraphQL-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`Github-${v}`,
+		`GithubActions-${v}`,
+		`GitLab-${v}`,
+		`Godot-${v}`,
+		`Grafana-${v}`,
+		`GraphQL-${v}`,
 		`Heroku`,
 		`HTML`,
 		`Illustrator`,
 		`JavaScript`,
 		`Kafka`,
 		`Kubernetes`,
-		`LaTeX-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Linux-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Lua-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Markdown-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`MaterialUI-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Matlab-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`LaTeX-${v}`,
+		`Linux-${v}`,
+		`Lua-${v}`,
+		`Markdown-${v}`,
+		`MaterialUI-${v}`,
+		`Matlab-${v}`,
 		`MongoDB`,
-		`MySQL-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`NeoVim-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Netlify-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`NextJS-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`MySQL-${v}`,
+		`NeoVim-${v}`,
+		`Netlify-${v}`,
+		`NextJS-${v}`,
 		`Nginx`,
-		`NodeJS-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`NodeJS-${v}`,
 		`Photoshop`,
-		`PostgreSQL-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`PostgreSQL-${v}`,
 		`Postman`,
-		`Powershell-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`Powershell-${v}`,
 		`Premiere`,
 		`Prisma`,
 		`Prometheus`,
-		`Python-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`RabbitMQ-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`RaspberryPi-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`React-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Redis-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`Python-${v}`,
+		`RabbitMQ-${v}`,
+		`RaspberryPi-${v}`,
+		`React-${v}`,
+		`Redis-${v}`,
 		`Redux`,
-		`Remix-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Replit-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`Remix-${v}`,
+		`Replit-${v}`,
 		`Sass`,
-		`Sequelize-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`Sequelize-${v}`,
 		`SQLite`,
 		`StyledComponents`,
-		`Supabase-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`Supabase-${v}`,
 		`Svelte`,
-		`SVG-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`TailwindCSS-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`ThreeJS-${$modeCurrent ? 'Light' : 'Dark'}`,
+		`SVG-${v}`,
+		`TailwindCSS-${v}`,
+		`ThreeJS-${v}`,
 		`TypeScript`,
-		`Vercel-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`VIM-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Vite-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`VSCode-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`VueJS-${$modeCurrent ? 'Light' : 'Dark'}`,
-		`Webpack-${$modeCurrent ? 'Light' : 'Dark'}`
-	];
+		`Vercel-${v}`,
+		`VIM-${v}`,
+		`Vite-${v}`,
+		`VSCode-${v}`,
+		`VueJS-${v}`,
+		`Webpack-${v}`
+	]);
 	const randomHi = () => hiBanners[Math.floor(Math.random() * hiBanners.length)];
 	const randomBanner = () => cannonBanners[Math.floor(Math.random() * cannonBanners.length)];
 	const randomMemeBanner = () => memeBanners[Math.floor(Math.random() * memeBanners.length)];
 	const randomTechnologyBanner = () =>
 		technologyBanners[Math.floor(Math.random() * technologyBanners.length)];
 
-	let iconsContainer: HTMLDivElement;
-	let scrollContainer: HTMLDivElement;
-	let showScrollIndicator = true;
+	let iconsContainer = $state<HTMLDivElement>();
+	let scrollContainer = $state<HTMLDivElement>();
+	let showScrollIndicator = $state(true);
 
 	let handleResize = () => {};
 	let lastScrollTop = 0;
@@ -116,11 +120,7 @@
 		const nearBottom = scrollTop + clientHeight >= scrollHeight - 150;
 		const scrollingUp = scrollTop < lastScrollTop;
 		lastScrollTop = scrollTop;
-		if (scrollingUp || !nearBottom) {
-			storeFooterVisible.set(false);
-		} else {
-			storeFooterVisible.set(true);
-		}
+		footer.visible = !(scrollingUp || !nearBottom);
 	};
 	let createGrid = () => {};
 	let handleTileClick = (index: number, tile: HTMLDivElement) => {};
@@ -134,16 +134,20 @@
 		return tile;
 	};
 
-	$: $modeCurrent, createGrid();
+	// rebuild the icon grid when light/dark changes (icons have -Light / -Dark variants)
+	$effect(() => {
+		void otherStuff;
+		createGrid();
+	});
 
 	const createTiles = (quantity: number) => {
 		Array.from(Array(quantity)).map((_, index) => {
-			iconsContainer.appendChild(createTile(index));
+			iconsContainer?.appendChild(createTile(index));
 		});
 	};
 
-	onMount(async () => {
-		storeFooterVisible.set(false);
+	onMount(() => {
+		footer.visible = false;
 		let columns = 0;
 		let rows = 0;
 		let count = -1;
@@ -189,18 +193,16 @@
 			createGrid();
 		};
 		createGrid();
-		await tick();
-		handleScroll();
-	});
-
-	onDestroy(() => {
-		storeFooterVisible.set(true);
+		tick().then(handleScroll);
+		return () => {
+			footer.visible = true;
+		};
 	});
 </script>
 
 <div
 	bind:this={scrollContainer}
-	on:scroll={handleScroll}
+	onscroll={handleScroll}
 	class="container mx-auto snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar scroll-smooth"
 	style="height: calc(100dvh - 6rem)"
 >
@@ -235,7 +237,7 @@
 					>
 				</div>
 				<div class="prose text-inherit mb-20">
-					<svelte:component this={data.content} />
+					<data.content />
 				</div>
 			</div>
 			<div class="lg:w-1/2 h-full hidden lg:flex justify-center flex-col gap-4">
@@ -299,14 +301,14 @@
 				</Stylish>
 				<span class="gotham-ultra text-5xl"> I have used... </span>
 			</div>
-			<div class="flex relative w-full mt-8 mb-12 px-4 custom-stagger" bind:this={iconsContainer} />
+			<div class="flex relative w-full mt-8 mb-12 px-4 custom-stagger" bind:this={iconsContainer}></div>
 		</div>
 	</section>
 </div>
 
 {#if showScrollIndicator}
 	<div
-		class="fixed bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-surface-500-600 dark:text-surface-400-500 animate-bounce pointer-events-none z-50"
+		class="fixed bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-muted-foreground animate-bounce pointer-events-none z-50"
 		aria-hidden="true"
 	>
 		<span class="text-xs font-medium">Scroll for more</span>
@@ -316,9 +318,9 @@
 	</div>
 {/if}
 
-<svelte:window on:resize={handleResize} />
+<svelte:window onresize={() => handleResize()} />
 
-<style lang="postcss">
+<style>
 	.custom-stagger {
 		display: grid;
 		grid-template-columns: repeat(var(--columns), 1fr);

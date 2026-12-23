@@ -1,34 +1,17 @@
 import type { Handle } from '@sveltejs/kit';
+import { defaultTheme, isTheme } from '$lib/config';
 
 export const handle: Handle = async ({ event, resolve }) => {
-	let theme = '';
-
 	const cookieTheme = event.cookies.get('theme');
-	if (
-		cookieTheme &&
-		cookieTheme != '' &&
-		[
-			'skeleton',
-			'wintry',
-			'modern',
-			'rocket',
-			'seafoam',
-			'vintage',
-			'sahara',
-			'hamlindigo',
-			'gold-nouveau',
-			'crimson'
-		].includes(cookieTheme)
-	) {
+	let theme = defaultTheme;
+	if (isTheme(cookieTheme)) {
 		theme = cookieTheme;
 	} else {
-		event.cookies.set('theme', 'skeleton', {
-			path: '/'
-		});
-		theme = 'skeleton';
+		event.cookies.set('theme', defaultTheme, { path: '/' });
 	}
+	event.locals.theme = theme;
 
-	return await resolve(event, {
+	return resolve(event, {
 		transformPageChunk: ({ html }) => html.replace('data-theme=""', `data-theme="${theme}"`)
 	});
 };

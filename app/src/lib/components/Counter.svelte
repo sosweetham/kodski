@@ -1,10 +1,7 @@
-<script>
-  let count = 0;
-  const increment = () => {
-    count += 1;
-  };
+<script lang="ts">
+	let count = $state(0);
 </script>
 
-<button on:click={increment}>
-  Count: {count}
+<button onclick={() => (count += 1)}>
+	Count: {count}
 </button>

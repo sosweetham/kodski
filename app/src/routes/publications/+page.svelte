@@ -1,5 +1,7 @@
 <script lang="ts">
-	export let data;
+	import Crumbs from '$lib/components/Crumbs.svelte';
+
+	let { data } = $props();
 
 	function toStr(val: unknown): string {
 		if (val == null) return '';
@@ -12,13 +14,9 @@
 	}
 </script>
 
-<ol class="breadcrumb mb-2">
-	<li class="crumb"><a class="anchor" href="/">Home</a></li>
-	<li class="crumb-separator" aria-hidden>&rsaquo;</li>
-	<li>Publications</li>
-</ol>
+<Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Publications' }]} />
 
-<h1 class="text-7xl mb-4">Publications</h1>
+<h1 class="mb-4 text-5xl font-bold break-words sm:text-7xl">Publications</h1>
 
 <p class="prose text-inherit mb-8">
 	Research and academic publications. Full record at
@@ -27,13 +25,13 @@
 
 {#if data.works?.length > 0}
 	<ul class="list-none p-0 space-y-6">
-		{#each data.works as work}
+		{#each data.works as work, i (i)}
 			{@const workType = toStr(work.type)}
 			{@const workJournal = toStr(work.journal)}
 			{@const workYear = toStr(work.year)}
-			<li class="card variant-soft-surface p-4">
+			<li class="bg-card text-card-foreground rounded-xl border p-4">
 				<h2 class="h4 mb-2">{toStr(work.title)}</h2>
-				<div class="text-sm opacity-80 space-y-1">
+				<div class="text-muted-foreground space-y-1 text-sm">
 					{#if workType}
 						<p class="capitalize">{workType.replace(/-/g, ' ')}</p>
 					{/if}

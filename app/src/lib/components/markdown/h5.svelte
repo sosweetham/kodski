@@ -1,8 +1,12 @@
 <script lang="ts">
-  import type {HTMLAttributes} from 'svelte/elements';
-  interface $$Props extends HTMLAttributes<HTMLHeadingElement> {}
+	import type { Snippet } from 'svelte';
+	import type { HTMLAttributes } from 'svelte/elements';
+
+	let {
+		class: className = '',
+		children,
+		...rest
+	}: HTMLAttributes<HTMLHeadingElement> & { children?: Snippet } = $props();
 </script>
 
-<h5 {...$$restProps} class={`h5 text-inherit ${$$restProps.class}`}>
-  <slot />
-</h5>
+<h5 {...rest} class="h5 text-inherit {className}">{@render children?.()}</h5>

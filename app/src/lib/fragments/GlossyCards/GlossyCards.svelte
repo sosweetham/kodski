@@ -1,60 +1,43 @@
 <script lang="ts">
 	import type { IGlossyCards } from './GlossyCards.types';
 
-	// eslint-disable-next-line @typescript-eslint/no-empty-interface
-	interface $$Props extends IGlossyCards {}
+	let { cards = [], height = 260, width = 300 }: IGlossyCards = $props();
 
-	export let cards = Array(6);
-	export let height = 260;
-	export let width = 300;
+	let container = $state<HTMLDivElement>();
 
-	const handleContainerMouseMove = (e: any) => {
-		//eslint-disable-next-line no-undef
-		const cards: HTMLCollectionOf<Element> = document.getElementsByClassName('card');
-		//eslint-disable-next-line no-undef
-		const realCards = cards as HTMLCollectionOf<HTMLElement>;
-		if (realCards) {
-			for (let i = 0; realCards.length; i++) {
-				realCards[i].setAttribute('aria-label', `Glossy Card ${i}`);
-				const rect = realCards[i].getBoundingClientRect(),
-					x = e.clientX - rect.left,
-					y = e.clientY - rect.top;
-
-				realCards[i].style.setProperty('--mouse-x', `${x}px`);
-				realCards[i].style.setProperty('--mouse-y', `${y}px`);
-			}
+	const handleContainerMouseMove = (e: MouseEvent) => {
+		if (!container) return;
+		for (const card of container.querySelectorAll<HTMLElement>('.glossy-card')) {
+			const rect = card.getBoundingClientRect();
+			card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+			card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
 		}
 	};
 </script>
 
-<div class="cards" on:mousemove={handleContainerMouseMove} >
-	{#each cards as card}
-		<div class="card" style={`height: ${height}px; width: ${width}px`}>
-			<div class="card-border" />
-			<div class={`card-content`}>
-				<svelte:component this={card.component} {...card.value} />
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div class="cards" bind:this={container} onmousemove={handleContainerMouseMove}>
+	{#each cards as card, i (i)}
+		<div class="glossy-card" style="height: {height}px; width: min({width}px, 100%)">
+			<div class="card-border"></div>
+			<div class="card-content">
+				<card.component {...card.value} />
 			</div>
 		</div>
 	{/each}
 </div>
 
-<style lang="postcss">
-	.clickable {
-		cursor: pointer;
-	}
-
+<style>
 	.cards {
 		display: flex;
-
 		flex-wrap: wrap;
-
 		width: 100%;
 		gap: 8px;
-
 		justify-content: center;
 
-		.card {
-			background-color: rgba(255, 255, 255, 0.1);
+		.glossy-card {
+			background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
+			border-radius: var(--radius);
 			position: relative;
 
 			&::before,
@@ -83,7 +66,7 @@
 			.card-border {
 				background: radial-gradient(
 					400px circle at var(--mouse-x) var(--mouse-y),
-					rgba(255, 255, 255, 0.3),
+					color-mix(in srgb, var(--primary) 60%, transparent),
 					transparent 40%
 				);
 				z-index: 1;
@@ -95,7 +78,7 @@
 			> .card-content {
 				height: calc(100% - 2px);
 				width: calc(100% - 2px);
-				background-color: var(--secondary);
+				background-color: var(--card);
 				border-radius: inherit;
 				margin: 1px;
 				position: relative;
@@ -103,7 +86,7 @@
 				overflow: hidden;
 			}
 		}
-		&:hover > .card > .card-border {
+		&:hover > .glossy-card > .card-border {
 			opacity: 1;
 		}
 	}

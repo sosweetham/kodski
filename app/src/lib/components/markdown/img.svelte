@@ -1,11 +1,7 @@
-<script lang='ts'>
-	import type { HTMLAttributes } from "svelte/elements";
-  interface $$Props extends HTMLAttributes<HTMLImageElement> {
-    alt: string;
-    src: string;
-  }
-  export let alt = "";
-  export let src = "";
+<script lang="ts">
+	import type { HTMLImgAttributes } from 'svelte/elements';
+
+	let { alt = '', src = '', ...rest }: HTMLImgAttributes = $props();
 </script>
 
-<img {...$$restProps} {src} {alt} loading="lazy">
+<img {...rest} {src} {alt} loading="lazy" />
