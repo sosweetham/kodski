@@ -134,9 +134,9 @@ Fix forget password flow
 Fix mobile deeplinks (custom URL schemes, AppLink/UniversalLink)
 
 </Project>
-<Project compact old name="MetaState Prototype" year="2025–2026" icon="Github" themed href="https://github.com/MetaState-Prototype-Project/prototype">
+<Project old name="MetaState Prototype" year="2025–2026" icon="Github" themed github="https://github.com/MetaState-Prototype-Project/prototype" docs="https://docs.w3ds.metastate.foundation/">
 
-W3DS and MetaState prototype contributions
+83 pull requests into an open-source client project: a W3DS prototype and its eID wallet. :$random$: It is the project that got me into data-space research, the kind of topics the International Data Spaces Association works on. :$random$:
 
 </Project>
 </Projects>
