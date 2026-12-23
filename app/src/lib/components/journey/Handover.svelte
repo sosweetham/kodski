@@ -17,7 +17,7 @@
 	</h3>
 
 	<div class="mt-4 grid items-center gap-x-10 gap-y-4 lg:grid-cols-2">
-		<div>
+		<div class="names">
 			<p class="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-lg">
 				{#each handover.tries as attempt (attempt)}
 					<s>{attempt}</s>
@@ -64,10 +64,14 @@
 </article>
 
 <style>
+	/* the nickname is as big as its column lets it be, on one line */
+	.names {
+		container-type: inline-size;
+	}
 	.nick {
-		font-size: clamp(1.9rem, 9.5vw, 3.25rem);
+		font-size: clamp(1.5rem, 11.5cqw, 3.5rem);
 		line-height: 1.05;
-		overflow-wrap: anywhere;
+		white-space: nowrap;
 	}
 	/* same hatched fill the year graph uses for the first account */
 	.old {

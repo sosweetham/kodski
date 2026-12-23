@@ -64,7 +64,7 @@
 			<div class="cards">
 				{#each chapter.items as item, i (i)}
 					{@const [phone, wide] = item.cols ?? [1, 1]}
-					<div class="p{phone} d{wide}">
+					<div class="p{phone} d{wide}" class:tall={item.kind === 'card' && item.tall}>
 						{#if item.kind === 'card'}
 							<Card card={item} agents={chapter.year >= agentsYear} />
 						{:else if item.kind === 'fix'}
@@ -192,6 +192,9 @@
 		}
 		.d4 {
 			grid-column: span 4;
+		}
+		.tall {
+			grid-row: span 2;
 		}
 	}
 </style>

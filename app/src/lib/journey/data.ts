@@ -231,9 +231,13 @@ export interface Card {
 	tile?: string;
 	icon?: string;
 	themed?: boolean;
+	/** ... a big number with its unit ... */
+	big?: { value: string; unit: string };
 	/** ... or an emote from /static/emojis, which makes it a slim one-line note */
 	emoji?: string;
 	chips?: string[];
+	/** a few words in front of the chips: 'I built' */
+	chipsLabel?: string;
 	/**
 	 * a step up in scope, numbered along the spine: a label ('Bots'), or '' for the number alone.
 	 * Two cards with the same label share the number.
@@ -241,6 +245,8 @@ export interface Card {
 	step?: string;
 	/** columns it takes: [phones, out of 2; wide screens, out of 4] */
 	cols?: [1 | 2, 1 | 2 | 3 | 4];
+	/** wide screens: a tall card that takes two rows, so two small ones stack beside it */
+	tall?: boolean;
 }
 
 /** the "Same dev, new name" card: sits in the year the commits moved to the second account */
@@ -425,8 +431,48 @@ export const spine: Stop[] = [
 		tag: 'Go',
 		title: 'Go, and a team',
 		emoji: 'KannaSip.png',
-		line: 'Lead engineer at Auvo: a no-code DID platform and up to 5 engineers.',
-		items: [{ kind: 'handover', cols: [2, 4] }]
+		items: [
+			{
+				kind: 'card',
+				when: 'Mar',
+				title: 'Lead engineer at Auvo',
+				line: 'My first organisation: Auvo OÜ, Estonia.',
+				big: { value: '5', unit: 'engineers, at the most' },
+				cols: [2, 1]
+			},
+			{
+				kind: 'card',
+				title: 'AuvoID',
+				line: 'No-code digital identity: design a credential, issue it from a dashboard.',
+				shots: ['auvoid-dashboard'],
+				chipsLabel: 'I built',
+				chips: [
+					'the SvelteKit dashboard',
+					'mail verification API',
+					'Stripe payments',
+					'tests',
+					'CI'
+				],
+				step: 'Identity platforms',
+				cols: [2, 2],
+				tall: true
+			},
+			{
+				kind: 'card',
+				title: 'Vira wallet',
+				line: 'Keeps those credentials on your phone. Scan a QR code to sign in.',
+				shots: ['vira-wallet-phone'],
+				tall: true
+			},
+			{
+				kind: 'card',
+				when: 'Jul',
+				title: 'Go',
+				line: 'gRPC, Fiber, an events API.',
+				model: '/models/goLogo.glb'
+			},
+			{ kind: 'handover', cols: [2, 4] }
+		]
 	},
 	{ kind: 'fact' },
 	{

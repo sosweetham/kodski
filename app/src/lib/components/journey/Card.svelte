@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Tech from '$lib/components/ThreeD/Tech/Tech.svelte';
-	import { stepOf, type Card } from '$lib/journey/data';
+	import { shot, stepOf, type Card } from '$lib/journey/data';
 	import Lazy from './Lazy.svelte';
 	import ShotFrame from './ShotFrame.svelte';
 
@@ -8,6 +8,11 @@
 	let { card, agents = false }: { card: Card; agents?: boolean } = $props();
 
 	const step = $derived(stepOf(card));
+	/** width over height, so pictures of different shapes end up equally tall side by side */
+	const ratioOf = (slug: string) => {
+		const [w, h] = (shot(slug)?.ratio ?? '16 / 10').split('/').map(Number);
+		return w / h;
+	};
 
 	const note = $derived(!!card.emoji);
 	const tiled = $derived(!card.shots && !note);
@@ -26,7 +31,10 @@
 	</div>
 	{#if card.line}<p class="text-muted-foreground text-sm leading-snug">{card.line}</p>{/if}
 	{#if card.chips?.length}
-		<ul class="mt-1.5 flex flex-wrap gap-1">
+		<ul class="mt-1.5 flex flex-wrap items-center gap-1">
+			{#if card.chipsLabel}
+				<li class="text-muted-foreground pr-0.5 text-xs font-bold">{card.chipsLabel}</li>
+			{/if}
 			{#each card.chips as chip (chip)}
 				<li class="border-foreground/20 bg-foreground/5 rounded-full border px-2 text-xs">
 					{chip}
@@ -46,7 +54,7 @@
 		{#if card.shots}
 			<div class="flex items-start gap-2">
 				{#each card.shots as slug (slug)}
-					<div class="min-w-0" style="flex: {slug.endsWith('-phone') ? 0.625 : 1.6} 1 0">
+					<div class="min-w-0" style="flex: {card.shots.length > 1 ? ratioOf(slug) : 1} 1 0">
 						<ShotFrame {slug} />
 					</div>
 				{/each}
@@ -57,6 +65,11 @@
 					<Lazy class="aspect-square h-full">
 						<Tech model={card.model} class="size-full" />
 					</Lazy>
+				{:else if card.big}
+					<span class="big">
+						<b class="gotham-ultra">{card.big.value}</b>
+						<span>{card.big.unit}</span>
+					</span>
 				{:else if card.code}
 					<span class="absolute top-2 left-2 flex gap-1" aria-hidden="true">
 						{#each ['bg-destructive', 'bg-tertiary', 'bg-primary'] as dot (dot)}
@@ -138,6 +151,21 @@
 		width: 1.4em;
 		height: 1.4em;
 		flex: none;
+	}
+	.big {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		line-height: 1;
+	}
+	.big b {
+		font-size: 2.4em;
+	}
+	.big span {
+		margin-top: 0.35rem;
+		font-size: 0.875rem;
+		font-weight: 700;
 	}
 	.tile.term {
 		background: var(--card);
