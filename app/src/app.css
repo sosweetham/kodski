@@ -34,6 +34,7 @@
 	--color-border: var(--border);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
+	--color-link: var(--link);
 	--color-glass: var(--glass);
 	--color-chart-1: var(--chart-1);
 	--color-chart-2: var(--chart-2);
@@ -85,7 +86,7 @@
 		@apply text-base font-bold;
 	}
 	.anchor {
-		@apply text-primary underline underline-offset-2 hover:brightness-110;
+		@apply text-link underline underline-offset-2 hover:brightness-110;
 	}
 	/* small pill used inside posts (`<span class="badge">2025</span>`) */
 	.badge {

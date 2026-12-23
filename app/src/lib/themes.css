@@ -25,6 +25,8 @@
 	--border: color-mix(in oklab, var(--surface) 38%, #ffffff);
 	--input: var(--border);
 	--ring: var(--primary);
+	/* --primary is a fill colour: too pale for text on the light palettes, so links get a darker mix */
+	--link: color-mix(in oklab, var(--primary) 55%, var(--foreground));
 	--destructive: #e11d48;
 	--glass: color-mix(in oklab, var(--surface) 30%, transparent);
 	--chart-1: var(--primary);
@@ -46,6 +48,7 @@
 	--border: color-mix(in oklab, var(--surface) 80%, #ffffff);
 	--glass: color-mix(in oklab, var(--surface) 30%, transparent);
 	--destructive: #fb7185;
+	--link: var(--primary);
 }
 
 /* the soft gradient page backdrop */

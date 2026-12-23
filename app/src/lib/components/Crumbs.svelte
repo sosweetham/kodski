@@ -11,7 +11,7 @@
 			{#if i > 0}<Breadcrumb.Separator />{/if}
 			<Breadcrumb.Item>
 				{#if item.href && i < items.length - 1}
-					<Breadcrumb.Link href={item.href} class="text-primary underline underline-offset-2"
+					<Breadcrumb.Link href={item.href} class="text-link underline underline-offset-2"
 						>{item.label}</Breadcrumb.Link
 					>
 				{:else}
