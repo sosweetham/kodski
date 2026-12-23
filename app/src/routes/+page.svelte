@@ -371,8 +371,8 @@
 	.hero-actions {
 		gap: clamp(0.75rem, 2.4dvh, 1.5rem);
 	}
-	/* a short, wide screen (a small laptop): copy on the left, the whole globe on the right, so it stays big */
-	@media (min-width: 1024px) and (max-height: 719px) {
+	/* a short, wide screen (a small laptop, a phone on its side): copy on the left, the whole globe on the right, so it stays big */
+	@media (min-width: 640px) and (max-height: 719px) {
 		.hero {
 			flex-direction: row;
 			align-items: stretch;
