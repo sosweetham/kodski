@@ -1,0 +1,188 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
+	import { shot as findShot } from '$lib/journey/data';
+
+	/**
+	 * One project card for the stuff post. The picture is a screenshot from $lib/journey/shots.ts when
+	 * `shot` names one, otherwise the tech icon. The description is the markdown between the tags.
+	 */
+	let {
+		name,
+		year = '',
+		shot = '',
+		icon = '',
+		themed = false,
+		href = '',
+		github = '',
+		npm = '',
+		gone = '',
+		featured = false,
+		compact = false,
+		old = false,
+		children
+	}: {
+		name: string;
+		year?: string;
+		/** slug in shots.ts */
+		shot?: string;
+		/** file in /static/icons without .svg */
+		icon?: string;
+		/** the icon comes as <icon>-Light.svg and <icon>-Dark.svg */
+		themed?: boolean;
+		/** makes the name a link (used for pull requests) */
+		href?: string;
+		github?: string;
+		npm?: string;
+		/** a site that is no longer up: shown struck through */
+		gone?: string;
+		/** full-width card with the picture on the side */
+		featured?: boolean;
+		/** one-liner: no picture area */
+		compact?: boolean;
+		/** muted year badge */
+		old?: boolean;
+		children?: Snippet;
+	} = $props();
+
+	const picture = $derived(shot ? findShot(shot) : undefined);
+	const link =
+		'bg-foreground/8 hover:bg-primary/20 focus-visible:ring-ring inline-flex min-h-10 items-center gap-1 rounded-full px-3.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 sm:min-h-9';
+</script>
+
+{#snippet techIcon(cls: string)}
+	{#if themed}
+		<img src="/icons/{icon}-Light.svg" alt="" loading="lazy" class="{cls} dark:hidden" />
+		<img src="/icons/{icon}-Dark.svg" alt="" loading="lazy" class="{cls} hidden dark:block" />
+	{:else}
+		<img src="/icons/{icon}.svg" alt="" loading="lazy" class={cls} />
+	{/if}
+{/snippet}
+
+<article class="project bg-card text-card-foreground rounded-xl border" class:featured>
+	{#if picture}
+		<a class="media" href={picture.src} target="_blank" rel="noopener" title={picture.project}>
+			<img src={picture.src} alt={picture.alt} loading="lazy" decoding="async" />
+		</a>
+	{:else if icon && !compact}
+		<!-- phones skip the big tile: the icon sits beside the name instead -->
+		<div class="media tile" aria-hidden="true">
+			{@render techIcon('size-16')}
+		</div>
+	{/if}
+	<div class="flex flex-1 flex-col gap-2 p-4">
+		<h3 class="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg leading-tight font-bold">
+			{#if icon && !picture}
+				<span class="shrink-0 {compact ? '' : 'sm:hidden'}">{@render techIcon('size-6')}</span>
+			{/if}
+			{#if href}
+				<a {href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4"
+					>{name}</a
+				>
+			{:else}
+				<span class="break-all">{name}</span>
+			{/if}
+			{#if year}<span class="badge {old ? 'badge-muted' : ''}">{year}</span>{/if}
+		</h3>
+		<div class="text text-muted-foreground text-sm leading-relaxed">
+			{@render children?.()}
+		</div>
+		{#if github || npm || gone}
+			<div class="mt-auto flex flex-wrap items-center gap-2 pt-1">
+				{#if github}
+					<a class={link} href={github} target="_blank" rel="noopener noreferrer">
+						Github <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
+					</a>
+				{/if}
+				{#if npm}
+					<a class={link} href={npm} target="_blank" rel="noopener noreferrer">
+						npm.js <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
+					</a>
+				{/if}
+				{#if gone}<s class="text-muted-foreground px-1 text-sm">{gone}</s>{/if}
+			</div>
+		{/if}
+	</div>
+</article>
+
+<style>
+	.project {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		transition:
+			transform 200ms ease,
+			box-shadow 200ms ease;
+	}
+	.project:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 14px 30px -18px color-mix(in oklab, var(--primary) 60%, transparent);
+	}
+	.media {
+		display: block;
+		aspect-ratio: 16 / 10;
+		border-bottom: 1px solid var(--border);
+		overflow: hidden;
+	}
+	.media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+	}
+	.tile {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: radial-gradient(
+			circle at 30% 20%,
+			color-mix(in oklab, var(--primary) 22%, transparent),
+			color-mix(in oklab, var(--secondary) 10%, transparent) 70%
+		);
+	}
+	.tile :global(img) {
+		width: 4rem;
+		height: 4rem;
+		object-fit: contain;
+	}
+	@media (max-width: 639px) {
+		.tile {
+			display: none;
+		}
+	}
+	/* the markdown between the tags arrives as paragraphs with post spacing */
+	.text :global(p) {
+		margin: 0 !important;
+	}
+	.text :global(p + p) {
+		margin-top: 0.5rem !important;
+	}
+	@media (min-width: 640px) {
+		.featured {
+			grid-column: 1 / -1;
+			flex-direction: row;
+		}
+		.featured .media img {
+			object-position: left top;
+		}
+		.featured .media {
+			flex: 0 0 min(50%, 28rem);
+			border-bottom: 0;
+			border-right: 1px solid var(--border);
+		}
+		.featured :global(h3) {
+			font-size: 1.5rem;
+		}
+		.featured .text {
+			font-size: 1rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.project {
+			transition: none;
+		}
+		.project:hover {
+			transform: none;
+		}
+	}
+</style>

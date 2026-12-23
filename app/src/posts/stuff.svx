@@ -8,90 +8,114 @@ categories:
 published: true
 ---
 
-# My Stuff!
+<script>
+	import Projects from '$lib/components/stuff/Projects.svelte';
+	import Project from '$lib/components/stuff/Project.svelte';
+</script>
+
 <span>
 I have been developing since high school and I'll take this opportunity to showcase some of the good ones among the sea of many :$random$:
 </span>
 
 ## Current Personal Project
 
-### SYR <span class="badge">2025</span>
+<Projects>
+<Project name="SYR" year="2025" shot="syr" featured github="https://github.com/syr-is/syr">
+
 A self-hosted multi-tenant self-sovereign identity manager built with SvelteKit. :$random$: Manages cryptographic identities, posts, and federated activity across SYR instances. Powered by a pnpm workspace monorepo with Turborepo, SurrealDB, SeaweedFS (S3-compatible), ActivityPub, W3C VC 2.0, and Identity-Based Auth. Implements Self-Sovereign Identity with the did:syr DID method and Ed25519. :$random$:
 
-Repo: [Github](https://github.com/syr-is/syr)
-
----
+</Project>
+</Projects>
 
 ## Noteworthy Projects
 
-### Kodski <span class="badge">2024</span>
+<Projects>
+<Project name="Kodski" year="2024" shot="kodski-2023" github="https://github.com/sosweetham/kodski">
+
 This very site! :$random$: Built with SvelteKit, shadcn-svelte, Threlte for 3D, and mdsvex for content. :$random$:
 
-Source: [Github](https://github.com/sosweetham/kodski)
+</Project>
+<Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed github="https://github.com/auvoid/tauri-plugin-crypto-hw">
 
-### tauri-plugin-crypto-hw <span class="badge">2025</span>
 Android/iOS StrongBox and Secure Enclave bindings and wrapper for Tauri. :$random$: Enables hardware-backed cryptography in cross-platform desktop and mobile apps. :$random$:
 
-Repo: [Github](https://github.com/auvoid/tauri-plugin-crypto-hw)
+</Project>
+<Project name="tauri-plugin-torch" year="2025" icon="Tauri" themed github="https://github.com/auvoid/tauri-plugin-torch">
 
-### tauri-plugin-torch <span class="badge">2025</span>
 A Tauri plugin that enables use of the device torch (flashlight) on Android and iOS. :$random$:
 
-Repo: [Github](https://github.com/auvoid/tauri-plugin-torch)
+</Project>
+<Project name="yourname-dots" year="2021–2022" shot="yourname-dots-terminal" github="https://github.com/sohamjaiswal/yourname-dots">
 
-### yourname-dots <span class="badge">2021–2022</span>
 i3WM rice with a Kimi no Nawa theme, nordish aesthetic. :$random$: A dotfiles configuration for a clean, themed Linux desktop. :$random$:
 
-Repo: [Github](https://github.com/sohamjaiswal/yourname-dots)
-
----
+</Project>
+</Projects>
 
 ## Contributions
 
 Open source contributions and collaborations. :$random$:
 
-- **[better-auth](https://github.com/better-auth/better-auth/pull/2083)** <span class="badge badge-muted">2025</span> — Fix forget password flow
-- **[seaweedfs](https://github.com/seaweedfs/seaweedfs/pull/8052)** <span class="badge badge-muted">2026</span> — Fix S3 API wildcard matching for IAM-compliant resource policies
-- **[tauri-apps/plugins-workspace](https://github.com/tauri-apps/plugins-workspace/pull/2870)** <span class="badge badge-muted">2025</span> — Fix mobile deeplinks (custom URL schemes, AppLink/UniversalLink)
-- **[MetaState Prototype](https://github.com/MetaState-Prototype-Project/prototype)** <span class="badge badge-muted">2026</span> — W3DS and MetaState prototype contributions
+<Projects>
+<Project compact old name="better-auth" year="2025" icon="TypeScript" href="https://github.com/better-auth/better-auth/pull/2083">
 
----
+Fix forget password flow
+
+</Project>
+<Project compact old name="seaweedfs" year="2026" icon="GoLang" href="https://github.com/seaweedfs/seaweedfs/pull/8052">
+
+Fix S3 API wildcard matching for IAM-compliant resource policies
+
+</Project>
+<Project compact old name="tauri-apps/plugins-workspace" year="2025" icon="Tauri" themed href="https://github.com/tauri-apps/plugins-workspace/pull/2870">
+
+Fix mobile deeplinks (custom URL schemes, AppLink/UniversalLink)
+
+</Project>
+<Project compact old name="MetaState Prototype" year="2026" icon="Github" themed href="https://github.com/MetaState-Prototype-Project/prototype">
+
+W3DS and MetaState prototype contributions
+
+</Project>
+</Projects>
 
 ## Legacy
 These projects were built for Guilded and are no longer available after Guilded's shutdown. :paimonshock: Links to live sites are struck (cuz they dont work anymore BUT, GitHubs are still linked lol). :confuseddog:
-### cardboard.js <span class="badge badge-muted">2023–2024</span>
+
+<Projects>
+<Project old name="cardboard.js" year="2023–2024" icon="TypeScript" npm="https://www.npmjs.com/package/cardboard.js" github="https://github.com/cardboard-ink/cardboard.js">
+
 JS/TS wrapper for the CardBoard API. :$random$: Provided a clean interface for integrating with the CardBoard OAuth ecosystem. :$random$:
 
-NPM: [npm.js](https://www.npmjs.com/package/cardboard.js), Repo: [Github](https://github.com/cardboard-ink/cardboard.js)
+</Project>
+<Project old name="sveltekit-place" year="2023–2024" icon="Svelte" github="https://github.com/sohamjaiswal/sveltekit-place">
 
-### sveltekit-place <span class="badge badge-muted">2023–2024</span>
 A r/place clone made in SvelteKit with Cardboard OAuth integration. :$random$: Collaborative pixel canvas experience. :$random$:
 
-Repo: [Github](https://github.com/sohamjaiswal/sveltekit-place)
+</Project>
+<Project old name="ghorde" year="2023" icon="TypeScript" github="https://github.com/ghorde/ghorde">
 
-### ghorde <span class="badge badge-muted">2023</span>
 Guilded fun bot with FREE Image Generation using the Horde API. :$random$:
 
-Repo: [Github](https://github.com/ghorde/ghorde)
+</Project>
+<Project old name="Grimoire" year="2024" icon="Python" themed github="https://github.com/sosweetham/Grimoire">
 
-### Grimoire <span class="badge badge-muted">2024</span>
 A handy spell book of unlimited secrets for lands unencountered. :$random$: A Python project for managing and discovering content. :$random$:
 
-Repo: [Github](https://github.com/sosweetham/Grimoire)
+</Project>
+<Project old name="GPlace" year="2023–2024" icon="Svelte" gone="GPlace.ink" github="https://github.com/sohamjaiswal/sveltekit-place">
 
-### GPlace <span class="badge badge-muted">2023–2024</span>
 GPlace was my reddit.com/r/place reverse engineering project where I tried to recreate r/place in SvelteKit. :$random$: I linked its auth with my existing cardboard project and managed to gain noticeable user traction on Guilded. :$random$:
 
-~~Viewable at: [GPlace.ink](https://gplace.ink)~~, Source Code: [Github](https://github.com/sohamjaiswal/sveltekit-place)
+</Project>
+<Project old name="Cardboard" year="2023–2024" shot="cardboard" gone="Cardboard.ink" github="https://github.com/cardboard-ink/cardboard" npm="https://www.npmjs.com/package/cardboard.js">
 
-### Cardboard <span class="badge badge-muted">2023–2024</span>
 Cardboard was my rfc6749/OAuth2.0 compliant third party OpenID provider for the Guilded platform, with a fully functional admin panel and user dashboard. :$random$: It had wrapper libs for NodeJS and NextAuthJS, plus a popular Python wrapper from its developer community. :$random$:
 
-~~Viewable at: [Cardboard.ink](https://cardboard.ink)~~, Repos: [Github](https://github.com/cardboard-ink/cardboard)
+</Project>
+<Project old name="GRASS" year="2023" icon="Rust" github="https://github.com/sohamjaiswal/grass">
 
-NPM Package: [npm.js](https://www.npmjs.com/package/cardboard.js)
-
-### GRASS <span class="badge badge-muted">2023</span>
 My first app in Tauri and introduction to Rust. :$random$: GRASS allowed you to set your Guilded **✨RICH✨** status to the song you were listening to on Spotify. Open source and made for myself, but available for others too. :$random$:
 
-Repo: [Github](https://github.com/sohamjaiswal/grass)
+</Project>
+</Projects>
