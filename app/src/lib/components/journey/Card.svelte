@@ -134,7 +134,7 @@
 	.then {
 		display: flex;
 		gap: 0.35rem;
-		color: color-mix(in oklab, var(--tertiary) 60%, var(--foreground));
+		color: color-mix(in oklab, var(--tertiary) 45%, var(--foreground));
 		font-weight: 600;
 	}
 	/* half a phone screen is too narrow for a frame */
@@ -173,14 +173,14 @@
 		align-self: start;
 	}
 	.when {
-		font-size: 0.7rem;
+		font-size: 0.75rem;
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: color-mix(in oklab, var(--tertiary) 60%, var(--foreground));
+		color: color-mix(in oklab, var(--tertiary) 45%, var(--foreground));
 	}
 	.step {
-		font-size: 0.7rem;
+		font-size: 0.75rem;
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
@@ -190,7 +190,7 @@
 		color: var(--link);
 	}
 	.num.agents {
-		color: color-mix(in oklab, var(--tertiary) 60%, var(--foreground));
+		color: color-mix(in oklab, var(--tertiary) 45%, var(--foreground));
 	}
 	.tile {
 		container-type: inline-size;
