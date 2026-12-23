@@ -40,15 +40,20 @@
 
 <PageHeader title="Blog" />
 
-<div class="max-w-3xl pb-16">
+<div class="pb-16">
 	{#each years as group (group.year)}
-		<section class="mb-10" aria-labelledby="year-{group.year}">
+		<!-- wide screens: the year sticks on the left while its posts scroll by -->
+		<section
+			class="mb-10 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-8"
+			aria-labelledby="year-{group.year}"
+		>
 			<h2
 				id="year-{group.year}"
-				class="year gotham-ultra text-muted-foreground/40 mb-1 text-5xl tabular-nums select-none sm:text-6xl"
+				class="year gotham-ultra text-muted-foreground/40 mb-1 flex items-start gap-1.5 text-5xl leading-none tabular-nums select-none sm:text-6xl lg:sticky lg:top-28 lg:mt-3 lg:self-start"
 			>
-				{group.year}<sup class="text-muted-foreground ml-2 align-super font-mono text-sm font-normal"
-					>{group.posts.length}</sup
+				{group.year}<span
+					class="text-muted-foreground year-count mt-1 font-mono text-sm leading-none font-normal"
+					>{group.posts.length}</span
 				>
 			</h2>
 			<ul class="divide-border/70 divide-y">
@@ -80,7 +85,7 @@
 								{minutes(post.readingTime)}
 							</span>
 							<span
-								class="text-muted-foreground col-span-3 row-start-3 truncate text-sm sm:col-span-2 sm:col-start-2 sm:row-start-2"
+								class="text-muted-foreground col-span-3 row-start-3 line-clamp-2 text-sm sm:col-span-2 sm:col-start-2 sm:row-start-2 sm:line-clamp-1"
 							>
 								{post.description}
 							</span>
@@ -161,6 +166,9 @@
 	}
 	.year {
 		-webkit-text-stroke: 1px color-mix(in srgb, var(--foreground) 25%, transparent);
+	}
+	.year-count {
+		-webkit-text-stroke: 0;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.row .title {
