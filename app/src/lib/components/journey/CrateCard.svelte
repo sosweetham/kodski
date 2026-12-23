@@ -67,7 +67,7 @@
 		display: block;
 		height: 100%;
 		border-radius: 999px;
-		background: color-mix(in oklab, var(--foreground) 45%, transparent);
+		background: var(--tertiary);
 		transform-origin: left;
 	}
 	.bar.agents {
