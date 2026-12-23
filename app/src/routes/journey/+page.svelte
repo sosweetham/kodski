@@ -9,6 +9,7 @@
 	import LangLanes from '$lib/components/journey/LangLanes.svelte';
 	import ScopeLadder from '$lib/components/journey/ScopeLadder.svelte';
 	import SectionTitle from '$lib/components/journey/SectionTitle.svelte';
+	import Upstream from '$lib/components/journey/Upstream.svelte';
 	import YearBars from '$lib/components/journey/YearBars.svelte';
 	import { firstYear, hero, sections } from '$lib/journey/data';
 </script>
@@ -48,6 +49,11 @@
 		<ScopeLadder class="mt-6" />
 		<EraMark era="agents" class="mt-14 md:mt-20" />
 		<Builds class="mt-6" />
+	</section>
+
+	<section>
+		<SectionTitle {...sections.upstream} />
+		<Upstream class="mt-8" />
 	</section>
 
 	<section>

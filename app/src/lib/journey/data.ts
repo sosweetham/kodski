@@ -161,6 +161,13 @@ export const sections = {
 		banner: '/emojis/thonkspin.gif',
 		caption: `One dot = one public repo I started. ${repos.length} of them, forks left out.`
 	},
+	upstream: {
+		before: 'Merged',
+		hot: 'upstream',
+		after: '',
+		banner: '/emojis/blobfoxcheck.png',
+		caption: "Fixes that now live in other people's repos."
+	},
 	scope: {
 		before: 'Scope',
 		hot: 'creep',
@@ -382,6 +389,81 @@ export const builds: Build[] = [
 ];
 
 export const shot = (slug: string): Shot | undefined => shots.find((s) => s.slug === slug);
+
+// ---------- merged upstream ----------
+
+export interface Fix {
+	repo: string;
+	/** GitHub stars when the snapshot was taken, in thousands */
+	stars: string;
+	pr: number;
+	href: string;
+	title: string;
+	when: string;
+	added: number;
+	removed: number;
+	files: number;
+	era: EraId;
+	/** shown instead of the file count */
+	note?: string;
+}
+
+/** the featured one: a password reset that said OK and changed nothing */
+export const hunt = {
+	fix: {
+		repo: 'better-auth/better-auth',
+		stars: '31k',
+		pr: 2083,
+		href: 'https://github.com/better-auth/better-auth/pull/2083',
+		title: 'fix(api): forget password flow',
+		when: 'Apr 2025',
+		added: 1,
+		removed: 1,
+		files: 1,
+		era: 'hand',
+		note: 'merged in under 6 hours'
+	} satisfies Fix,
+	issue: 'https://github.com/better-auth/better-auth/issues/2082',
+	file: 'forget-password.ts',
+	minus: 'value: user.user.id.toString(),',
+	plus: 'value: user.user.id,',
+	emoji: 'blobfoxthinksmart.png',
+	headline: 'Reset password said OK. The password never changed.',
+	/** the hunt, start to finish: keep each step to a few words */
+	steps: [
+		'No error anywhere. The maintainers read the code: looks right.',
+		'The database logs showed a second account row being created.',
+		'One .toString() had turned a record id into a string.'
+	],
+	took: '25 hours from first report to fix'
+};
+
+export const fixes: Fix[] = [
+	{
+		repo: 'tauri-apps/plugins-workspace',
+		stars: '1.9k',
+		pr: 2870,
+		href: 'https://github.com/tauri-apps/plugins-workspace/pull/2870',
+		title: 'fix(mobile): deeplinks',
+		when: 'Aug 2025',
+		added: 331,
+		removed: 195,
+		files: 21,
+		era: 'hand'
+	},
+	{
+		repo: 'seaweedfs/seaweedfs',
+		stars: '36k',
+		pr: 8052,
+		href: 'https://github.com/seaweedfs/seaweedfs/pull/8052',
+		title: 'fix(s3api): correct wildcard matching',
+		when: 'Jan 2026',
+		added: 158,
+		removed: 59,
+		files: 3,
+		era: 'agents'
+	}
+];
 
 // ---------- how I build now ----------
 
