@@ -249,17 +249,20 @@
 					>
 					<Stylish banner="/images/technology_memes/technology.gif">Tauri working group.</Stylish>
 				</div>
-				<div class="prose hero-code text-inherit">
-					<data.content />
-				</div>
 			</div>
-			<div class="lg:w-1/2 h-full hidden lg:flex justify-center flex-col gap-4">
-				<!-- the skyline is a square: on short screens it is capped by height so its label stays on screen -->
-				<div class="mx-auto w-full max-w-[calc(100dvh-15rem)]"><GhSkyLine /></div>
-				<h2 class="h1 text-center w-full">
-					GitHub SkyLine
-				</h2>
-			</div>
+		</div>
+	</section>
+	<!-- screen two: the code intro, with the skyline beside it from lg -->
+	<section
+		class="flex min-h-[calc(100dvh-6rem)] w-full snap-start flex-col justify-center pt-4 pb-16 lg:flex-row lg:items-center lg:gap-16 lg:py-16"
+	>
+		<div class="prose code-intro mx-auto w-full text-inherit lg:mx-0 lg:w-1/2 lg:max-w-none">
+			<data.content />
+		</div>
+		<div class="hidden flex-col justify-center gap-4 lg:flex lg:w-1/2">
+			<!-- the skyline is a square: on short screens it is capped by height so its label stays on screen -->
+			<div class="mx-auto w-full max-w-[calc(100dvh-15rem)]"><GhSkyLine /></div>
+			<h2 class="h1 w-full text-center">GitHub SkyLine</h2>
 		</div>
 	</section>
 	<!-- below lg Tech and Langs are one snap screen each; from lg they share one -->
@@ -347,41 +350,18 @@
 		line-height: 1;
 		font-weight: 700;
 	}
-	/* the code intro: tight on phones so the hero is one screen */
-	.hero-code :global(p) {
-		margin-top: 1rem !important;
-		margin-bottom: 0.5rem;
+	/* the code intro: smaller type on phones, so fewer lines run past the edge of the block */
+	.code-intro :global(p) {
+		margin-top: 0 !important;
+		margin-bottom: 0.75rem;
 	}
-	.hero-code :global(pre) {
+	.code-intro :global(pre) {
 		margin-block: 0;
 	}
 	@media (max-width: 639px) {
-		.hero-code :global(pre code) {
+		.code-intro :global(pre code) {
 			font-size: 0.75rem;
 			line-height: 1.6;
-		}
-	}
-	/* phones with the browser toolbars showing: tighter code, less room for the scroll pill */
-	@media (max-width: 639px) and (max-height: 760px) {
-		.hero {
-			padding-bottom: 3rem;
-		}
-		.hero-code :global(p) {
-			margin-top: 0.5rem !important;
-		}
-		.hero-code :global(pre) {
-			padding: 0.5rem 0.75rem;
-		}
-		.hero-code :global(pre),
-		.hero-code :global(pre code) {
-			font-size: 0.6875rem;
-			line-height: 1.3;
-		}
-	}
-	/* really short ones: the heading and the one-liner are the hero */
-	@media (max-width: 639px) and (max-height: 620px) {
-		.hero-code {
-			display: none;
 		}
 	}
 
