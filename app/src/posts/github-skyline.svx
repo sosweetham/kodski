@@ -27,4 +27,8 @@ Here are the last 16 weeks, live. Tap a day to fake some productivity:
 - Which makes the "more than 40" branch of the height function dead code. Nobody tell it.
 - Empty days still get a 4 unit stub, so the floor reads as a grid instead of a void.
 
+## 2026 update: it has to earn its canvas
+
+The home page now has twelve spinning logos too, and a phone only hands out a few WebGL contexts. So the city mounts only on wide screens, only when it scrolls near, and gives its context back when it leaves. It also got a big sibling on [/journey](/journey): one tower per month since 2020. :blobfoxcomputer:
+
 Green means touched grass, red means did not. :kekw:
