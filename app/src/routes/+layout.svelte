@@ -28,9 +28,11 @@
 			</Transition>
 		</div>
 		{#if page.url.pathname !== '/' || footer.visible}
-			<footer class="container mx-auto mt-6 mb-2 px-4">
-				<hr class="mb-2" />
-				<div class="text-center">I enjoyed making this, I hope you enjoyed reading it :D</div>
+			<footer class="container mx-auto mt-12 px-4 pb-4">
+				<hr class="mb-3" />
+				<p class="text-muted-foreground text-center text-sm text-balance">
+					I enjoyed making this, I hope you enjoyed reading it :D
+				</p>
 			</footer>
 		{/if}
 	</main>
