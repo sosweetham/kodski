@@ -35,7 +35,7 @@
 		<AsciiGlobe
 			rise={{ diameter: diameter - cell * 2, top: top + cell }}
 			tilt={[0.3, 0.2]}
-			sun={[-0.3, 0.5, 0.81]}
+			sun={[-0.1, 0.25, 0.96]}
 			lng={62}
 			period={200}
 			{cell}
