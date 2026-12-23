@@ -2,15 +2,29 @@
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import ShellKind from '$lib/components/blog/ShellKind.svelte';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
-	import { byNewest, dateParts, isoDate, shortDay, tagsOf } from '$lib/blog';
-	import type { Post } from '$lib/types';
+	import { page } from '$app/state';
+	import { byNewest, dateParts, isKind, isoDate, kinds, shortDay, tagsOf } from '$lib/blog';
+	import type { Post, PostKind } from '$lib/types';
 
 	let { data } = $props();
+
+	/** the filter lives in the address (?kind=project), so a filtered list can be shared */
+	const picked = $derived.by((): PostKind | null => {
+		const kind = page.url.searchParams.get('kind');
+		return isKind(kind) ? kind : null;
+	});
+	/** the kinds that have posts, with how many */
+	const filters = $derived(
+		kinds
+			.map((kind) => ({ kind, count: data.posts.filter((post) => post.kind === kind).length }))
+			.filter((filter) => filter.count > 0)
+	);
+	const shown = $derived(picked ? data.posts.filter((post) => post.kind === picked) : data.posts);
 
 	/** Newest first, grouped by year (keeps the order inside a year). */
 	const years = $derived.by(() => {
 		const groups: { year: number; posts: Post[] }[] = [];
-		for (const post of [...data.posts].sort(byNewest)) {
+		for (const post of [...shown].sort(byNewest)) {
 			const year = dateParts(post.date).y;
 			const last = groups.at(-1);
 			if (last?.year === year) last.posts.push(post);
@@ -35,7 +49,43 @@
 	<title>Blog</title>
 </svelte:head>
 
-<PageHeader title="Blog" />
+<PageHeader title="Blog" class="mb-4!" />
+
+{#if filters.length > 1}
+	<!-- plain links: they work before the page hydrates, and each one is 40px tall for a thumb -->
+	<nav class="-mx-1 mb-6 flex flex-wrap" aria-label="Filter posts by kind">
+		<a
+			href="/blog"
+			class="filter"
+			aria-label="All posts: {data.posts.length}"
+			aria-current={picked ? undefined : 'true'}
+			data-sveltekit-replacestate
+			data-sveltekit-noscroll
+			data-sveltekit-keepfocus
+		>
+			<ShellKind kind="all" big solid={!picked} count={data.posts.length} />
+		</a>
+		{#each filters as filter (filter.kind)}
+			<a
+				href="/blog?kind={filter.kind}"
+				class="filter"
+				aria-label="{filter.kind} posts: {filter.count}"
+				aria-current={picked === filter.kind ? 'true' : undefined}
+				data-sveltekit-replacestate
+				data-sveltekit-noscroll
+				data-sveltekit-keepfocus
+			>
+				<ShellKind
+					kind={filter.kind}
+					plural
+					big
+					solid={picked === filter.kind}
+					count={filter.count}
+				/>
+			</a>
+		{/each}
+	</nav>
+{/if}
 
 <div class="pb-16">
 	{#each years as group (group.year)}
@@ -99,11 +149,25 @@
 			</ul>
 		</section>
 	{:else}
-		<p class="text-muted-foreground">Nothing here yet.</p>
+		<p class="text-muted-foreground">
+			Nothing here yet.
+			{#if picked}<a href="/blog" class="anchor" data-sveltekit-replacestate>Show every post</a>{/if}
+		</p>
 	{/each}
 </div>
 
 <style>
+	.filter {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.5rem;
+		padding-inline: 0.25rem;
+		border-radius: 999px;
+		transition: transform 150ms;
+		&:hover {
+			transform: translateY(-1px);
+		}
+	}
 	.row {
 		isolation: isolate;
 		transition: background-color 200ms;
@@ -163,6 +227,12 @@
 		-webkit-text-stroke: 0;
 	}
 	@media (prefers-reduced-motion: reduce) {
+		.filter {
+			transition: none;
+			&:hover {
+				transform: none;
+			}
+		}
 		.row .title {
 			transition: none;
 		}
