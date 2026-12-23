@@ -70,6 +70,12 @@
 		animation: hue 15s infinite linear;
 	}
 
+	/* on the light page the bright stops wash out: deeper ones, same cycle */
+	:global(html:not(.dark)) .stylish {
+		color: #a82f08;
+		background-image: linear-gradient(92deg, #a82f08, #b45309);
+	}
+
 	@keyframes hue {
 		from {
 			filter: hue-rotate(0deg);
