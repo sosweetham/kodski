@@ -28,7 +28,8 @@
 
 	const pill = (href: string) =>
 		cn(
-			'inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors',
+			// the ::after pads the 32px pill out to a 44px tap target without making the bar taller
+			'focus-visible:ring-ring relative inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors outline-none after:absolute after:-inset-x-0.5 after:-inset-y-1.5 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
 			isActive(href)
 				? 'border-transparent bg-primary text-primary-foreground'
 				: 'border-foreground/20 bg-foreground/5 hover:bg-foreground/10'
@@ -45,7 +46,7 @@
 	<!-- phone: hamburger + sheet -->
 	<Sheet.Root bind:open={sheetOpen}>
 		<Sheet.Trigger
-			class="flex size-full items-center justify-center rounded-lg sm:hidden"
+			class="focus-visible:ring-ring flex size-full items-center justify-center rounded-lg outline-none focus-visible:ring-2 sm:hidden"
 			aria-label="Open menu"
 		>
 			<MenuIcon class="size-5" />
@@ -87,7 +88,7 @@
 		<div class="flex items-center gap-2 lg:gap-4">
 			<DropdownMenu.Root>
 				<DropdownMenu.Trigger
-					class="hover:bg-primary/15 data-open:bg-primary/15 inline-flex h-9 items-center gap-2 rounded-full px-3 text-base transition-colors"
+					class="hover:bg-primary/15 data-open:bg-primary/15 focus-visible:ring-ring relative inline-flex h-9 items-center gap-2 rounded-full px-3 text-base transition-colors outline-none after:absolute after:-inset-y-1 after:inset-x-0 focus-visible:ring-2"
 				>
 					<Palette class="size-[1.1em]" />
 					<span class="hidden md:inline">Theme</span>
