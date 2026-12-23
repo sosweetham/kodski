@@ -5,7 +5,6 @@
 	import Published from '$lib/components/journey/Published.svelte';
 	import SectionTitle from '$lib/components/journey/SectionTitle.svelte';
 	import Spine from '$lib/components/journey/Spine.svelte';
-	import Upstream from '$lib/components/journey/Upstream.svelte';
 	import YearBars from '$lib/components/journey/YearBars.svelte';
 	import { firstYear, hero, sections } from '$lib/journey/data';
 </script>
@@ -35,11 +34,6 @@
 	<section>
 		<SectionTitle {...sections.published} />
 		<Published class="mt-8" />
-	</section>
-
-	<section>
-		<SectionTitle {...sections.upstream} />
-		<Upstream class="mt-8" />
 	</section>
 
 	<section>

@@ -2,10 +2,16 @@
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import GitMerge from '@lucide/svelte/icons/git-merge';
 	import Star from '@lucide/svelte/icons/star';
-	import { eraSplit, fixes, hunt, type Fix } from '$lib/journey/data';
+	import { fixes, hunt, type Fix } from '$lib/journey/data';
 
-	/** Pull requests merged into other people's projects, led by the Better Auth bug hunt. */
-	let { class: className = '' }: { class?: string } = $props();
+	/**
+	 * A pull request merged into someone else's project.
+	 * `pr` picks one from `fixes`; the Better Auth bug hunt is the featured one and gets the whole story.
+	 */
+	let { pr }: { pr: number } = $props();
+
+	const featured = $derived(pr === hunt.fix.pr);
+	const fix = $derived<Fix | undefined>(featured ? hunt.fix : fixes.find((f) => f.pr === pr));
 </script>
 
 {#snippet head(fix: Fix)}
@@ -29,74 +35,69 @@
 {/snippet}
 
 {#snippet foot(fix: Fix)}
-	<div class="text-muted-foreground grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 text-sm">
-		<span class="flex flex-wrap gap-x-3 gap-y-1">
-			<span class="tabular-nums">
-				<b class="plus">+{fix.added}</b> <b class="minus">−{fix.removed}</b>
-			</span>
-			<span>{fix.note ?? `${fix.files} files`}</span>
-			<span>{fix.when}</span>
+	<div class="text-muted-foreground flex flex-wrap gap-x-3 gap-y-1 text-sm">
+		<span class="tabular-nums">
+			<b class="plus">+{fix.added}</b> <b class="minus">−{fix.removed}</b>
 		</span>
-		<span class="era" class:agents={fix.era === 'agents'}
-			>{eraSplit[fix.era].label.toLowerCase()}</span
-		>
+		<span>{fix.note ?? `${fix.files} files`}</span>
+		<span>{fix.when}</span>
 	</div>
 {/snippet}
 
-<div class="grid gap-4 lg:grid-cols-5 {className}">
+{#if fix && featured}
 	<!-- the featured fix: the whole diff fits on two lines -->
-	<article class="bg-card/70 flex flex-col gap-4 rounded-2xl border p-4 md:p-6 lg:col-span-3">
-		{@render head(hunt.fix)}
-		<h3 class="text-xl leading-tight font-bold md:text-2xl">
-			{hunt.headline}
-			<img
-				src="/emojis/{hunt.emoji}"
-				alt=""
-				loading="lazy"
-				class="ml-1 inline size-[1.5em] object-contain align-[-0.35em]"
-			/>
-		</h3>
-		<ol class="steps">
-			{#each hunt.steps as step, i (i)}
-				<li>
-					<span class="gotham-ultra text-primary text-lg leading-none"
-						>{String(i + 1).padStart(2, '0')}</span
-					>
-					<span>{step}</span>
-				</li>
-			{/each}
-		</ol>
-		<figure class="diff">
-			<figcaption>{hunt.file}</figcaption>
-			<pre><code
-					><span class="del"><i>-</i>{hunt.minus}</span><span class="add"><i>+</i>{hunt.plus}</span
-					></code
-				></pre>
-		</figure>
-		<div class="mt-auto space-y-2">
-			<p class="font-bold">{hunt.took}</p>
-			{@render foot(hunt.fix)}
+	<article class="hunt bg-card/70 rounded-2xl border p-4 md:p-6">
+		<div class="flex flex-col gap-4">
+			{@render head(fix)}
+			<h3 class="text-xl leading-tight font-bold md:text-2xl">
+				{hunt.headline}
+				<img
+					src="/emojis/{hunt.emoji}"
+					alt=""
+					loading="lazy"
+					class="ml-1 inline size-[1.5em] object-contain align-[-0.35em]"
+				/>
+			</h3>
+			<ol class="steps">
+				{#each hunt.steps as step, i (i)}
+					<li>
+						<span class="gotham-ultra num text-lg leading-none"
+							>{String(i + 1).padStart(2, '0')}</span
+						>
+						<span>{step}</span>
+					</li>
+				{/each}
+			</ol>
+		</div>
+		<div class="flex flex-col justify-center gap-4">
+			<figure class="diff">
+				<figcaption>{hunt.file}</figcaption>
+				<pre><code
+						><span class="del"><i>-</i>{hunt.minus}</span><span class="add"><i>+</i>{hunt.plus}</span
+						></code
+					></pre>
+			</figure>
+			<div class="space-y-2">
+				<p class="font-bold">{hunt.took}</p>
+				{@render foot(fix)}
+			</div>
 		</div>
 	</article>
-
-	<div class="grid gap-4 lg:col-span-2 lg:grid-rows-2">
-		{#each fixes as fix (fix.pr)}
-			<article class="bg-card/70 flex flex-col gap-3 rounded-2xl border p-4 md:p-5">
-				{@render head(fix)}
-				<h3 class="font-mono text-base leading-snug font-bold md:text-lg">{fix.title}</h3>
-				{#if fix.what}<p class="text-sm leading-snug md:text-base">{fix.what}</p>{/if}
-				{#if fix.origin}
-					<p class="origin text-muted-foreground text-sm leading-snug">{fix.origin}</p>
-				{/if}
-				<div class="churn" aria-hidden="true">
-					<span class="plus-bg" style="flex: {fix.added}"></span>
-					<span class="minus-bg" style="flex: {fix.removed}"></span>
-				</div>
-				<div class="mt-auto">{@render foot(fix)}</div>
-			</article>
-		{/each}
-	</div>
-</div>
+{:else if fix}
+	<article class="bg-card/70 flex flex-col gap-3 rounded-2xl border p-4 md:p-5">
+		{@render head(fix)}
+		<h3 class="font-mono text-base leading-snug font-bold md:text-lg">{fix.title}</h3>
+		{#if fix.what}<p class="text-sm leading-snug md:text-base">{fix.what}</p>{/if}
+		{#if fix.origin}
+			<p class="origin text-muted-foreground text-sm leading-snug">{fix.origin}</p>
+		{/if}
+		<div class="churn" aria-hidden="true">
+			<span class="plus-bg" style="flex: {fix.added}"></span>
+			<span class="minus-bg" style="flex: {fix.removed}"></span>
+		</div>
+		<div class="mt-auto">{@render foot(fix)}</div>
+	</article>
+{/if}
 
 <style>
 	.merged {
@@ -121,18 +122,18 @@
 	:global(.dark) .minus {
 		color: #f85149;
 	}
-	.era {
-		border: 1.5px solid color-mix(in oklab, var(--foreground) 40%, transparent);
-		border-radius: 999px;
-		padding: 0 0.55rem;
-		font-weight: 700;
-		color: var(--foreground);
-		white-space: nowrap;
+	.num {
+		color: var(--link);
 	}
-	.era.agents {
-		border-color: var(--tertiary);
-		background: var(--tertiary);
-		color: var(--tertiary-foreground);
+	.hunt {
+		display: grid;
+		gap: 1rem;
+	}
+	@media (min-width: 1024px) {
+		.hunt {
+			grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+			gap: 2.5rem;
+		}
 	}
 	.origin {
 		border-left: 3px solid color-mix(in oklab, var(--primary) 60%, transparent);

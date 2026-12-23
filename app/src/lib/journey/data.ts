@@ -142,13 +142,6 @@ export const sections = {
 		banner: '/emojis/Wow.gif',
 		caption: 'GitHub contributions per year, both accounts'
 	},
-	upstream: {
-		before: 'Merged',
-		hot: 'upstream',
-		after: '',
-		banner: '/emojis/blobfoxcheck.png',
-		caption: "Fixes that now live in other people's repos."
-	},
 	published: {
 		before: 'On the',
 		hot: 'registries',
@@ -259,7 +252,14 @@ export interface HandoverItem {
 	cols?: Card['cols'];
 }
 
-export type Item = Card | HandoverItem;
+/** a pull request merged upstream: `pr` is the number of one in `fixes`, or of the featured hunt */
+export interface FixItem {
+	kind: 'fix';
+	pr: number;
+	cols?: Card['cols'];
+}
+
+export type Item = Card | HandoverItem | FixItem;
 
 export interface Chapter {
 	kind: 'year';
@@ -434,6 +434,7 @@ export const spine: Stop[] = [
 				line: 'A side quest with a loud landing page.',
 				shots: ['anime-api']
 			},
+			{ kind: 'fix', pr: 2083, cols: [2, 4] },
 			{
 				kind: 'card',
 				title: 'orobo',
@@ -449,6 +450,7 @@ export const spine: Stop[] = [
 				emoji: 'jumpingblob.gif',
 				cols: [2, 1]
 			},
+			{ kind: 'fix', pr: 2870, cols: [2, 2] },
 			{
 				kind: 'card',
 				when: 'Nov',
@@ -467,6 +469,7 @@ export const spine: Stop[] = [
 		title: 'Runtimes and companies',
 		emoji: 'gigachad.gif',
 		items: [
+			{ kind: 'fix', pr: 8052, cols: [2, 2] },
 			{
 				kind: 'card',
 				title: 'Syr',
@@ -648,7 +651,6 @@ export interface Fix {
 	added: number;
 	removed: number;
 	files: number;
-	era: EraId;
 	/** shown instead of the file count */
 	note?: string;
 	/** what changed, in one short line */
@@ -669,7 +671,6 @@ export const hunt = {
 		added: 1,
 		removed: 1,
 		files: 1,
-		era: 'hand',
 		note: 'merged in under 6 hours'
 	} satisfies Fix,
 	issue: 'https://github.com/better-auth/better-auth/issues/2082',
@@ -698,7 +699,6 @@ export const fixes: Fix[] = [
 		added: 331,
 		removed: 195,
 		files: 21,
-		era: 'hand',
 		what: 'Custom URL schemes no longer need a host, and app links became opt-in.',
 		origin: 'The MetaState eID wallet, an open-source client project, needed w3id:// links.'
 	},
@@ -712,7 +712,6 @@ export const fixes: Fix[] = [
 		added: 158,
 		removed: 59,
 		files: 3,
-		era: 'agents',
 		what: 'Bucket policy wildcards now match anywhere in the path, the way S3 does it.',
 		origin:
 			"Syr's built-in blog kept its files in SeaweedFS and needed access rules for public assets."

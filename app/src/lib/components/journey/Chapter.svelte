@@ -2,6 +2,7 @@
 	import Stylish from '$lib/components/Stylish.svelte';
 	import { accounts, agentsYear, full, years, type Chapter } from '$lib/journey/data';
 	import Card from './Card.svelte';
+	import FixCard from './FixCard.svelte';
 	import Handover from './Handover.svelte';
 	import YearLangs from './YearLangs.svelte';
 
@@ -64,6 +65,8 @@
 					<div class="p{phone} d{wide}">
 						{#if item.kind === 'card'}
 							<Card card={item} agents={chapter.year >= agentsYear} />
+						{:else if item.kind === 'fix'}
+							<FixCard pr={item.pr} />
 						{:else if item.kind === 'handover'}
 							<Handover year={chapter.year} />
 						{/if}
