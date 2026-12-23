@@ -1,0 +1,30 @@
+---
+title: The GitHub skyline is scraped HTML
+description: How the 3D city on the home page gets built from my contribution graph.
+date: '2023-11-12'
+categories:
+  - internals
+  - threlte
+published: true
+---
+
+<script>
+  import SkylineDemo from '$lib/components/blog/SkylineDemo.svelte';
+</script>
+
+The spinning city on the home page is my GitHub contribution graph, stood up in 3D with Threlte. It landed in [this commit](https://github.com/sosweetham/kodski/commit/b27a2b40e86212796d4ff762ef62ef39b5896f4e) and has been flexing (or exposing) my commit habits since. :pepelaugh:
+
+No API token, no GraphQL. A server route grabs the same HTML fragment your profile page loads, parses it with linkedom and the edge caches the result for a day.
+
+Here are the last 16 weeks, live. Tap a day to fake some productivity:
+
+<SkylineDemo />
+
+## Fun bits
+
+- Rows are weekdays and columns are weeks, so the skyline is just the calendar lying on its back.
+- v1 read the tooltip text, like "5 contributions on …". GitHub moved the numbers out of the HTML, so in [Feb 2026](https://github.com/sosweetham/kodski/commit/a71d6278a7e416c6670ab8612123e8e45dba2d5a) it switched to the colour level. The counts are now fake buckets: 3, 10, 20, 35.
+- Which makes the "more than 40" branch of the height function dead code. Nobody tell it.
+- Empty days still get a 4 unit stub, so the floor reads as a grid instead of a void.
+
+Green means touched grass, red means did not. :kekw:
