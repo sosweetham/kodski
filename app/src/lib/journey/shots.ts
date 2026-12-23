@@ -110,7 +110,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'auvoid-dashboard',
 		src: '/images/journey/auvoid-dashboard.webp',
-		alt: 'AuvoID dashboard on a tablet: credentials issued this month, usage, the organisation profile and a table of the latest credentials',
+		alt: 'AuvoID product mock-up on a tablet: credentials issued this month, usage, the organisation profile and a table of the latest credentials',
 		year: 2024,
 		project: 'AuvoID',
 		source: 'local',

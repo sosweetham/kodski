@@ -517,7 +517,7 @@ export const spine: Stop[] = [
 				title: 'MetaState',
 				line: 'Open-source client work: a W3DS prototype and its eID wallet.',
 				then: 'It got me into data-space research: the topics the International Data Spaces Association works on.',
-				big: { value: '83', unit: 'pull requests, into 2026' },
+				big: { value: '79', unit: 'pull requests merged, into 2026' },
 				chipsLabel: 'started with',
 				chips: ['w3id', 'the eID wallet', 'Storybook', 'CI'],
 				links: [
@@ -571,17 +571,17 @@ export const spine: Stop[] = [
 		title: 'Runtimes and companies',
 		emoji: 'gigachad.gif',
 		items: [
-			{ kind: 'fix', pr: 8052, cols: [2, 2] },
 			{
 				kind: 'card',
 				title: 'Syr',
-				line: 'Self-hosted identity, did:syr.',
+				line: 'Self-hosted identity, did:syr. Begun in October 2025.',
 				shots: ['syr'],
 				chips: ['SvelteKit', 'SurrealDB', 'SeaweedFS', 'ActivityPub'],
 				step: '',
 				boxed: true,
 				cols: [2, 2]
 			},
+			{ kind: 'fix', pr: 8052, cols: [2, 2] },
 			{ kind: 'crate', name: 'tauri-plugin-rekognition-liveness', cols: [2, 2] },
 			{ kind: 'crate', name: 'tauri-plugin-health', cols: [2, 2] },
 			{ kind: 'crate', name: 'tauri-plugin-system-components', cols: [2, 2] },
@@ -685,7 +685,7 @@ export const crates: Crate[] = [
 		downloads: 661,
 		when: 'May 2025',
 		does: 'Secure Enclave and StrongBox keys',
-		npm: '@sosweetham/tauri-plugin-crypto-hw-api',
+		npm: '@auvo/tauri-plugin-crypto-hw-api',
 		owner: 'Auvo OÜ'
 	},
 	{
