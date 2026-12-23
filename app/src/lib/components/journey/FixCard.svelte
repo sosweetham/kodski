@@ -22,7 +22,7 @@
 			href={fix.href}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="order-last inline-flex min-h-10 min-w-0 basis-full items-center gap-0.5 font-bold underline-offset-4 hover:underline sm:order-none sm:min-h-0 sm:basis-auto"
+			class="order-last inline-flex min-h-10 min-w-0 basis-full items-center gap-0.5 font-bold underline-offset-4 hover:underline sm:order-none sm:basis-auto pointer-fine:sm:min-h-0"
 		>
 			<span class="truncate">{fix.repo}</span>
 			<span class="text-muted-foreground font-normal">#{fix.pr}</span>

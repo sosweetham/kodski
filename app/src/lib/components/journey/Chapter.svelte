@@ -26,7 +26,7 @@
 
 <section id="y{chapter.year}" class="chapter" aria-labelledby="y{chapter.year}-title">
 	<header class="rail">
-		<span class="year gotham-ultra">{chapter.year}</span>
+		<span class="year gotham-ultra" aria-hidden="true">{chapter.year}</span>
 		<div class="meter">
 			<div class="bg-foreground/10 h-1.5 overflow-hidden rounded-full">
 				<div
@@ -47,6 +47,7 @@
 
 	<div class="body">
 		<h2 id="y{chapter.year}-title" class="text-2xl leading-tight font-bold md:text-3xl">
+			<span class="sr-only">{chapter.year}:</span>
 			<Stylish banner="/emojis/{chapter.emoji}">{words.slice(0, -1).join(' ')}</Stylish>
 			<span class="whitespace-nowrap">
 				<Stylish banner="/emojis/{chapter.emoji}">{words[words.length - 1]}</Stylish>

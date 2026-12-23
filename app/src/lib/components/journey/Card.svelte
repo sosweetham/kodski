@@ -57,7 +57,7 @@
 					href={link.href}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="bg-foreground/8 hover:bg-primary/20 inline-flex min-h-10 items-center gap-1 rounded-full px-3.5 text-sm font-medium transition-colors sm:min-h-9"
+					class="bg-foreground/8 hover:bg-primary/20 inline-flex min-h-10 items-center gap-1 rounded-full px-3.5 text-sm font-medium transition-colors pointer-fine:sm:min-h-9"
 				>
 					{link.label}
 					<ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />

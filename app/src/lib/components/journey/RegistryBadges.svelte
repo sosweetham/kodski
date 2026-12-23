@@ -69,7 +69,7 @@
 		.badge::after {
 			content: '';
 			position: absolute;
-			inset: -0.6rem -0.2rem;
+			inset: -0.7rem -0.2rem;
 		}
 	}
 </style>
