@@ -1,0 +1,110 @@
+export type ShotSource = 'live' | 'wayback' | 'readme' | 'local';
+
+export interface Shot {
+	slug: string;
+	src: string;
+	alt: string;
+	year: number;
+	project: string;
+	source: ShotSource;
+}
+
+// All images are 16:10 except kodski-2023-phone (10:16 portrait).
+export const shots: Shot[] = [
+	{
+		slug: 'yourname-dots-terminal',
+		src: '/images/journey/yourname-dots-terminal.webp',
+		alt: 'My first i3 rice on Arch: neofetch, btop, a music visualiser and cmatrix tiled over a Your Name wallpaper',
+		year: 2021,
+		project: 'yourname-dots',
+		source: 'readme'
+	},
+	{
+		slug: 'yourname-dots-startpage',
+		src: '/images/journey/yourname-dots-startpage.webp',
+		alt: 'The browser start page from the same rice: a big clock, a search bar and three shortcut buttons',
+		year: 2021,
+		project: 'yourname-dots',
+		source: 'readme'
+	},
+	{
+		slug: 'apratim',
+		src: '/images/journey/apratim.webp',
+		alt: 'Apratim site landing: a gold phoenix behind "Apratim is here." with login and register buttons',
+		year: 2023,
+		project: 'apratim',
+		source: 'live'
+	},
+	{
+		slug: 'cardboard',
+		src: '/images/journey/cardboard.webp',
+		alt: 'CardBoard home page, the Guilded sign-in service, as archived in Nov 2023 (styles partly missing)',
+		year: 2023,
+		project: 'cardboard',
+		source: 'wayback'
+	},
+	{
+		slug: 'maya-dash',
+		src: '/images/journey/maya-dash.webp',
+		alt: 'Maya bot dashboard landing: "No catchphrases, let\'s get right into it." with dashboard, servers and invite buttons',
+		year: 2023,
+		project: 'maya-dash',
+		source: 'live'
+	},
+	{
+		slug: 'kodski-2023',
+		src: '/images/journey/kodski-2023.webp',
+		alt: 'kodski.com before the 2026 redesign: huge "Hi I\'m Ham!" heading, a code-block intro and the 3D contribution skyline',
+		year: 2023,
+		project: 'kodski.com',
+		source: 'live'
+	},
+	{
+		slug: 'kodski-2023-phone',
+		src: '/images/journey/kodski-2023-phone.webp',
+		alt: 'kodski.com on a phone before the 2026 redesign: stacked "Hi I\'m Ham!" heading with a pepe emote',
+		year: 2023,
+		project: 'kodski.com',
+		source: 'live'
+	},
+	{
+		slug: 'anime-api',
+		src: '/images/journey/anime-api.webp',
+		alt: 'anime-api landing: anime art over a jagged edge and an outlined "ANIME-API (coming soon)" title',
+		year: 2025,
+		project: 'anime-api',
+		source: 'live'
+	},
+	{
+		slug: 'orobo',
+		src: '/images/journey/orobo.webp',
+		alt: 'orobo.tech landing: "Digital Product Identity" next to a glowing globe, digital product passports',
+		year: 2025,
+		project: 'orobo.tech',
+		source: 'live'
+	},
+	{
+		slug: 'syr',
+		src: '/images/journey/syr.webp',
+		alt: 'Syr landing, "Self Yield Representations": a short essay on platforms versus people, with an anime gif',
+		year: 2026,
+		project: 'syr',
+		source: 'live'
+	},
+	{
+		slug: 'purrse',
+		src: '/images/journey/purrse.webp',
+		alt: 'Purrse landing: "Your agent built it. Sell it with Purrse." next to the ASCII globe',
+		year: 2026,
+		project: 'purrse',
+		source: 'local'
+	},
+	{
+		slug: 'kenbu',
+		src: '/images/journey/kenbu.webp',
+		alt: 'Kenbu in the headset: an avatar standing in a neon grid world, next to the floating menu panel',
+		year: 2026,
+		project: 'kenbu',
+		source: 'local'
+	}
+];
