@@ -230,12 +230,12 @@
 	class="container mx-auto snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar scroll-smooth"
 	style="height: calc(100dvh - 6rem)"
 >
-	<!-- screen one: who I am, and the globe rising from the bottom edge. Nothing else goes on top of the globe -->
+	<!-- screen one: who I am, and the whole globe under it. Nothing else goes on top of the globe -->
 	<section
 		class="hero relative isolate flex min-h-[calc(100dvh-6rem)] w-full snap-start flex-col items-center text-center"
 	>
 		<!-- first in the markup so the hover memes paint over it, last on screen -->
-		<div class="relative order-last min-h-20 w-full flex-1"><HeroGlobe /></div>
+		<div class="relative order-last min-h-40 w-full flex-1"><HeroGlobe /></div>
 		<div class="hero-copy flex w-full flex-col items-center">
 			<h1 class="gotham-ultra hero-title flex flex-wrap justify-center gap-x-[0.28em]">
 				<span class="whitespace-nowrap">
@@ -254,6 +254,8 @@
 				{#each heroLine as part, i (i)}{#if part.hot}<Stylish banner={part.meme}>{part.text}</Stylish
 						>{:else}{part.text}{/if}{/each}
 			</p>
+			<!-- chips and button share a row on wide screens: the globe gets the height -->
+			<div class="hero-actions flex flex-col items-center lg:flex-row-reverse lg:gap-4">
 			<ul class="hero-chips flex flex-wrap justify-center gap-2">
 				{#each hero.chips as chip (chip.label)}
 					<li class="bg-card/70 rounded-full border px-3.5 py-1 text-sm font-medium sm:text-base">
@@ -270,6 +272,7 @@
 					<ArrowRight class="size-5" />
 				</span>
 			</a>
+			</div>
 		</div>
 	</section>
 	<!-- screen two: the code intro, with the skyline beside it from lg -->
@@ -365,10 +368,29 @@
 
 <style>
 	/* the hero's copy: gaps that give way on short screens, so the globe keeps its share */
+	.hero-actions {
+		gap: clamp(0.75rem, 2.4dvh, 1.5rem);
+	}
+	/* a short, wide screen (a small laptop): copy on the left, the whole globe on the right, so it stays big */
+	@media (min-width: 1024px) and (max-height: 719px) {
+		.hero {
+			flex-direction: row;
+			align-items: stretch;
+		}
+		.hero > * {
+			width: 50%;
+		}
+		.hero-copy {
+			justify-content: center;
+		}
+		.hero-actions {
+			flex-direction: column;
+		}
+	}
 	.hero-copy {
 		gap: clamp(0.75rem, 2.4dvh, 1.5rem);
-		padding-top: clamp(0.5rem, 7dvh - 1.5rem, 4.5rem);
-		padding-bottom: clamp(1rem, 4dvh, 2.5rem);
+		padding-top: clamp(0.25rem, 4dvh - 1rem, 2.5rem);
+		padding-bottom: clamp(0.5rem, 1.5dvh, 1rem);
 	}
 	/* "Hi" and "I'm Ham!" share a line when there is room and stack on phones, where each stays whole down to 320px */
 	.hero-title {
@@ -376,8 +398,12 @@
 		line-height: 1;
 		font-weight: 700;
 	}
-	/* small phones with the browser toolbars showing: tighter copy, so the globe still gets its strip */
-	@media (max-width: 639px) and (max-height: 620px) {
+	/* phones with the browser toolbars showing: the heading on one line and tighter copy, so the globe keeps its size */
+	@media (max-width: 639px) and (max-height: 720px) {
+		.hero-title {
+			flex-wrap: nowrap;
+			font-size: min(12.5vw, 3.25rem);
+		}
 		.hero-line {
 			font-size: 1rem;
 			line-height: 1.5rem;
