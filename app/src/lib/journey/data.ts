@@ -837,7 +837,7 @@ export const fixes: Fix[] = [
 
 export const funFact = {
 	label: 'Fun fact',
-	line: 'A guy from Thailand once asked me to build the POS for his weed platform.',
+	line: 'A guy from Thailand once asked me to build the POS for his weed platform. I declined.',
 	emoji: 'kekw.png'
 };
 
