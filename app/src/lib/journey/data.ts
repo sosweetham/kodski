@@ -155,10 +155,8 @@ export const langYears: LangYear[] = years.map(({ year }) => {
 	return { year, cells, lead };
 });
 
-/** Python -> TypeScript -> ... : the leading lane per year, repeats in a row squashed */
-export const langShift: Lane[] = langYears
-	.map((y) => y.lead)
-	.filter((l, i, all) => i === 0 || l !== all[i - 1]);
+/** Python -> TypeScript -> ... : each lane once, in the order it first led a year */
+export const langShift: Lane[] = [...new Set(langYears.map((y) => y.lead))];
 
 // ---------- eras ----------
 
