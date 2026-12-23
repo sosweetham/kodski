@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { visit } from 'unist-util-visit';
 import { h } from "hastscript";
 import { findAndReplace } from "hast-util-find-and-replace";
@@ -10,7 +11,8 @@ import remarkEmoji from 'remark-emoji';
 import rehypeFormat from 'rehype-format';
 import rehypeAccessibleEmojis from 'rehype-accessible-emojis';
 import rehypeKatex from 'rehype-katex';
-import { shikiTwoslashHighlighter } from '@kitbook/mdsvex-shiki-twoslash';
+import { createHighlighter } from 'shiki';
+import { transformerTwoslash } from '@shikijs/twoslash';
 
 var __assign = (this && this.__assign) || function () {
 	__assign = Object.assign || function(t) {
@@ -107,13 +109,38 @@ var rehypeCustomEmoji = function (options) {
 	};
 };
 
+// Code blocks: shiki with light + dark themes (switched in app.css via .dark). ```ts twoslash blocks also get
+// TypeScript hover types (rendered at build time, shown with CSS on hover).
+const shikiThemes = { light: 'material-theme-lighter', dark: 'monokai' };
+const shikiLangs = ['ts', 'js', 'tsx', 'jsx', 'svelte', 'html', 'css', 'json', 'bash', 'shell', 'rust', 'go', 'python', 'toml', 'yaml', 'md', 'diff'];
+const shiki = await createHighlighter({ themes: Object.values(shikiThemes), langs: shikiLangs });
+const twoslash = transformerTwoslash({ explicitTrigger: true, throws: false });
+
+/** Escape highlighted HTML for mdsvex's {@html `...`} wrapper (Svelte would read { } and ` otherwise). */
+const escapeSvelte = (html) =>
+	html.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
+
+/** @param {string} code @param {string | undefined} lang @param {string | undefined} meta */
+async function highlighter(code, lang, meta) {
+	const language = lang && shiki.getLoadedLanguages().includes(lang) ? lang : 'text';
+	const html = shiki.codeToHtml(code, {
+		lang: language,
+		themes: shikiThemes,
+		defaultColor: false,
+		meta: { __raw: meta ?? '' },
+		transformers: [twoslash]
+	});
+	return `{@html \`${escapeSvelte(html)}\`}`;
+}
+
 /** @type {import('mdsvex').MdsvexOptions} */
 export const mdsvexOptions = {
 	extension: '.svx',
 	layout: {
-		_: "./src/lib/layouts/mdsvex.svelte"
+		_: fileURLToPath(new URL('./src/lib/layouts/mdsvex.svelte', import.meta.url))
 	},
-	highlight: shikiTwoslashHighlighter({themes: ['monokai', 'material-lighter']}),
+	layoutPropForwarding: 'runes',
+	highlight: { highlighter },
 	// remarkgfm, remarkmath, rehypekatex not working
 	remarkPlugins: [remarkGfm, remarkMath, remarkUnwrapImages, remarkEmoji],
 	rehypePlugins: [

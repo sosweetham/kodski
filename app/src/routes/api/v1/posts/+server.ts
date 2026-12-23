@@ -4,7 +4,7 @@ import readingTime from "reading-time";
 
 const getPosts = async() => {
   const posts: Post[] = [];
-  const postsData = import.meta.glob(`/src/posts/*.svx`, {as: 'raw',eager: true})
+  const postsData = import.meta.glob<string>('/src/posts/*.svx', { query: '?raw', import: 'default', eager: true })
   const paths = import.meta.glob('/src/posts/*.svx', {eager: true})
   const timeMap: Record<string, string> = {}
   for (const post in postsData) {
