@@ -51,7 +51,22 @@ export const emojiFiles = [
 	'anime.jpg',
 	'paimonshock.png',
 	'vibingkirby.gif',
-	'gigachad.gif'
+	'gigachad.gif',
+	'ferris.png',
+	'ferrisclassic.png',
+	'ferrishmm.png',
+	'gopherdance.gif',
+	'gophereyeroll.gif',
+	'gopherninja.gif',
+	'blobfoxbongo.png',
+	'blobfoxcheck.png',
+	'blobfoxcomputer.png',
+	'blobfoxdealwithit.png',
+	'blobfoxfacepalm.png',
+	'blobfoxnerd.png',
+	'blobfoxsignsrcpls.png',
+	'blobfoxtableflip.png',
+	'blobfoxthinksmart.png'
 ];
 
 /** Emoji filenames for hi banner rotation */
