@@ -14,12 +14,12 @@
 </script>
 
 <ol class="timeline {className}">
-	<li><EraMark era="hand" /></li>
+	<li><EraMark era="hand" stats={false} /></li>
 	{#each eras as era (era.year)}
 		{@const total = totalOf(era.year)}
 		{@const words = era.title.split(' ')}
 		{#if era.year === agentsYear}
-			<li><EraMark era="agents" /></li>
+			<li><EraMark era="agents" stats={false} /></li>
 		{/if}
 		<li class="era">
 			<div class="when">

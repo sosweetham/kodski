@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { eraSplit, now, paceTimes, type EraId } from '$lib/journey/data';
+	import { now, pace, paceTimes, type EraId } from '$lib/journey/data';
 	import { inview } from '$lib/journey/inview';
 
 	/** The closing beat: a few lines on how I build now, plus the guard rails. */
 	let { class: className = '' }: { class?: string } = $props();
 
 	const ids: EraId[] = ['hand', 'agents'];
-	const max = Math.max(...ids.map((id) => eraSplit[id].perMonth));
+	const max = Math.max(...ids.map((id) => pace[id].perMonth));
 
 	let armed = $state(false);
 	let seen = $state(false);
@@ -26,23 +26,20 @@
 	<div class="flex items-end gap-4">
 		<div class="min-w-0 flex-1 space-y-3">
 			{#each ids as id (id)}
-				{@const e = eraSplit[id]}
+				{@const e = pace[id]}
 				<div>
 					<div class="flex items-baseline justify-between gap-2 text-sm md:text-base">
 						<span class="font-bold">{e.label}</span>
 						<span class="text-muted-foreground">{e.span}</span>
 					</div>
 					<div class="mt-1 flex items-center gap-2">
-						<span
-							class="bar {id}"
-							style="width: {Math.max((e.perMonth / max) * 100, 3)}%; --w: {e.perMonth / max}"
-						></span>
+						<span class="bar {id}" style="width: calc((100% - 4rem) * {e.perMonth / max})"></span>
 						<b class="gotham-ultra text-xl tabular-nums md:text-2xl">{e.perMonth}</b>
 					</div>
 				</div>
 			{/each}
 		</div>
-		<div class="gotham-ultra text-tertiary shrink-0 text-6xl leading-none md:text-8xl">
+		<div class="gotham-ultra times shrink-0 text-6xl leading-none md:text-8xl">
 			{paceTimes}×
 		</div>
 	</div>
@@ -79,9 +76,13 @@
 		height: 1.5rem;
 		border-radius: 0.4rem;
 		flex: 0 0 auto;
-		max-width: calc(100% - 4rem);
+		min-width: 0.5rem;
 		background: color-mix(in oklab, var(--foreground) 40%, transparent);
 		transform-origin: left;
+	}
+	/* raw --tertiary is a fill colour: too pale for text on the light palettes */
+	.times {
+		color: color-mix(in oklab, var(--tertiary) 60%, var(--foreground));
 	}
 	.bar.agents {
 		background: var(--tertiary);

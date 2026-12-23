@@ -2,7 +2,12 @@
 	import { eraSplit, full, type EraId } from '$lib/journey/data';
 
 	/** The label over a block of work: which era it is, how long it ran and how fast the commits landed. */
-	let { era, class: className = '' }: { era: EraId; class?: string } = $props();
+	let {
+		era,
+		/** the total on the right; leave out where the same number is already on screen */
+		stats = true,
+		class: className = ''
+	}: { era: EraId; stats?: boolean; class?: string } = $props();
 
 	const e = $derived(eraSplit[era]);
 </script>
@@ -14,10 +19,11 @@
 	<span class="pill gotham-ultra">{e.label}</span>
 	<span class="text-muted-foreground text-sm md:text-base">{e.span}</span>
 	<span class="rule" aria-hidden="true"></span>
-	<span class="text-sm tabular-nums md:text-base">
-		<b>{full(e.total)}</b> <span class="text-muted-foreground">contributions,</span>
-		<b>{e.perMonth}</b> <span class="text-muted-foreground">a month</span>
-	</span>
+	{#if stats}
+		<span class="basis-full text-sm tabular-nums sm:basis-auto md:text-base">
+			<b>{full(e.total)}</b> <span class="text-muted-foreground">contributions {e.over}</span>
+		</span>
+	{/if}
 </div>
 
 <style>
@@ -42,10 +48,5 @@
 	}
 	.agents .rule {
 		border-color: color-mix(in oklab, var(--tertiary) 70%, transparent);
-	}
-	@media (max-width: 639px) {
-		.rule {
-			display: none;
-		}
 	}
 </style>

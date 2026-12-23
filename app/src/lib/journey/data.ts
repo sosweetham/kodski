@@ -66,55 +66,50 @@ export const accountTotals = Object.fromEntries(
 
 // ---------- two eras: typed by hand, then with agents ----------
 
-/** the first month that counts as "with agents"; everything before it was typed by hand */
-export const agentsFrom = '2025-12';
-/** the first full year on the far side of that line: the year graph and the timeline split in front of it */
+/**
+ * The switch happened around Nov-Dec 2025. Every number is counted on whole calendar years
+ * (by hand = up to the end of 2025, with agents = 2026 on) so the graph, the timeline and the
+ * markers all show the same figures.
+ */
 export const agentsYear = 2026;
-/** first repo: vella, Aug 2020 */
-const handFrom = '2020-08';
 
-const monthsBetween = (from: string, to: string) =>
-	(+to.slice(0, 4) - +from.slice(0, 4)) * 12 + (+to.slice(5, 7) - +from.slice(5, 7));
-
-const agentTotal = allYears.reduce(
-	(s, y) =>
-		s +
-		accounts.reduce(
-			(t, a) =>
-				t +
-				y.months[a.id].reduce(
-					(u, v, m) => u + (`${y.year}-${String(m + 1).padStart(2, '0')}` >= agentsFrom ? v : 0),
-					0
-				),
-			0
-		),
-	0
-);
-const handMonths = monthsBetween(handFrom, agentsFrom);
-const agentMonths = monthsBetween(agentsFrom, snapshot) + 1;
+const handYears = years.filter((y) => y.year < agentsYear);
+const agentYears = years.filter((y) => y.year >= agentsYear);
 
 export type EraId = 'hand' | 'agents';
-export const eraSplit: Record<
-	EraId,
-	{ label: string; span: string; total: number; months: number; perMonth: number }
-> = {
+export const eraSplit: Record<EraId, { label: string; span: string; total: number; over: string }> =
+	{
+		hand: {
+			label: 'Typed by hand',
+			span: '2020 to late 2025',
+			total: sum(handYears),
+			over: `in ${handYears.length} years`
+		},
+		agents: {
+			label: 'With agents',
+			span: 'late 2025 to now',
+			total: sum(agentYears),
+			over: `in ${agentsYear} alone`
+		}
+	};
+
+/** like for like: the last full year by hand against the first full year with agents */
+const lastHand = handYears[handYears.length - 1];
+const firstAgents = agentYears[0];
+export const pace: Record<EraId, { label: string; span: string; perMonth: number }> = {
 	hand: {
-		label: 'Typed by hand',
-		span: '2020 to late 2025',
-		total: totalContributions - agentTotal,
-		months: handMonths,
-		perMonth: Math.round((totalContributions - agentTotal) / handMonths)
+		label: 'Last year by hand',
+		span: String(lastHand.year),
+		perMonth: Math.round(lastHand.total / 12)
 	},
 	agents: {
-		label: 'With agents',
-		span: 'late 2025 to now',
-		total: agentTotal,
-		months: agentMonths,
-		perMonth: Math.round(agentTotal / agentMonths)
+		label: 'First year with agents',
+		span: String(firstAgents.year),
+		perMonth: Math.round(firstAgents.total / 12)
 	}
 };
 /** how many times faster the commits land now (whole number, rounded down) */
-export const paceTimes = Math.floor(eraSplit.agents.perMonth / eraSplit.hand.perMonth);
+export const paceTimes = Math.floor(pace.agents.perMonth / pace.hand.perMonth);
 
 // ---------- headline numbers ----------
 
@@ -210,8 +205,8 @@ export const handover = {
 	stripCaption: "Share of each year's contributions",
 	/** 2 short lines, tops */
 	lines: [
-		'The deeper the work got, the more international the teams got, and the fewer people could say "Soham".',
-		'So I went with a nickname a junior gave me back in school: easy to say, fun to use.'
+		'International teams kept tripping over "Soham".',
+		'So I took a nickname a junior gave me back in school: easy to say, fun to use.'
 	]
 };
 
@@ -327,7 +322,7 @@ export const eras: Era[] = [
 		year: 2025,
 		tag: 'Tauri',
 		title: 'Plugins, a degree, a company',
-		line: 'Secure Enclave keys for Tauri, a fix merged upstream, then Ensombl.',
+		line: 'Secure Enclave keys for Tauri, two fixes merged upstream, then Ensombl.',
 		chips: ['Rust', 'Tauri', 'IOTA'],
 		emoji: 'lolithumb.png',
 		shots: ['anime-api']
@@ -372,6 +367,9 @@ export interface Build {
 	/** screenshot slug, or the big word(s) on the tile when there is no picture */
 	shot?: string;
 	tile?: string;
+	/** file in /static/icons without .svg, shown on the tile; `themed` = it comes as -Light and -Dark */
+	icon?: string;
+	themed?: boolean;
 	chips?: string[];
 	/** published: shows the crates.io and npm badges, linked to the profiles */
 	published?: boolean;
@@ -385,6 +383,7 @@ export const builds: Build[] = [
 		title: 'OpenLoop',
 		line: 'An OpenXR runtime: VR from a Mac to a Quest 3.',
 		tile: 'Mac → Quest',
+		icon: 'Rust',
 		chips: ['Rust', '15 in-house crates', '~700 tests'],
 		wide: true
 	},
@@ -394,10 +393,18 @@ export const builds: Build[] = [
 		title: 'Tauri plugins',
 		line: 'Health, sharing, system UI, face liveness.',
 		tile: '×4',
+		icon: 'Tauri',
+		themed: true,
 		published: true,
 		wide: true
 	},
-	{ title: 'Slyng', line: 'Federated real-time chat on top of Syr.', tile: 'ws://' },
+	{
+		title: 'Slyng',
+		line: 'Federated real-time chat on top of Syr.',
+		tile: 'ws://',
+		icon: 'Fediverse',
+		themed: true
+	},
 	{ title: 'Purrse', line: 'Creator payments. Private for now.', tile: '$$$' }
 ];
 
@@ -526,7 +533,7 @@ export const hunt = {
 	steps: [
 		'No error anywhere. The maintainers read the code: looks right.',
 		'The database logs showed a second account row being created.',
-		'One .toString() had turned a record id into a string.'
+		'One .toString() had turned a SurrealDB record id into a string.'
 	],
 	took: '25 hours from first report to fix'
 };
@@ -572,7 +579,7 @@ export const now = {
 	emoji: 'emojis.gif',
 	/** 3 short lines, tops */
 	lines: [
-		'Five years of typing every line: bots, an OAuth server, DID platforms, fixes merged into Better Auth and Tauri.',
+		'Five years of typing every line came first.',
 		'Since late 2025 agents do most of the typing. Architecture, specs, taste and review stay with me.',
 		'Same bar, bigger ideas, a lot more of them shipped. Tests are the guard rails.'
 	],

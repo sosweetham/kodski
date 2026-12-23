@@ -27,12 +27,25 @@
 				<ShotFrame slug={build.shot} />
 			{:else}
 				<div class="tile rounded-lg border shadow-md">
+					{#if build.icon}
+						{#if build.themed}
+							<img src="/icons/{build.icon}-Light.svg" alt="" loading="lazy" class="dark:hidden" />
+							<img
+								src="/icons/{build.icon}-Dark.svg"
+								alt=""
+								loading="lazy"
+								class="hidden dark:block"
+							/>
+						{:else}
+							<img src="/icons/{build.icon}.svg" alt="" loading="lazy" />
+						{/if}
+					{/if}
 					<span class="gotham-ultra">{build.tile}</span>
 				</div>
 			{/if}
 			<div class="mt-2">
 				<div class="flex flex-wrap items-baseline gap-x-2">
-					<span class="gotham-ultra text-tertiary text-xl leading-none"
+					<span class="gotham-ultra num text-xl leading-none"
 						>{String(ladder.length + i + 1).padStart(2, '0')}</span
 					>
 					<span class="leading-tight font-bold md:text-lg">{build.title}</span>
@@ -60,10 +73,20 @@
 	.wide {
 		grid-column: span 2;
 	}
+	.num {
+		color: color-mix(in oklab, var(--tertiary) 60%, var(--foreground));
+	}
+	.tile img {
+		width: 1.1em;
+		height: 1.1em;
+		flex: none;
+	}
 	.tile {
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		gap: 0.35em;
+		padding-inline: 0.5rem;
 		aspect-ratio: 16 / 10;
 		font-size: clamp(1.5rem, 7vw, 2.75rem);
 		background: radial-gradient(

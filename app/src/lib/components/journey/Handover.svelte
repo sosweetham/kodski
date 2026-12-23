@@ -10,6 +10,7 @@
 		year: y.year,
 		pct: y.total ? Math.round((y.by[current.id] / y.total) * 100) : 0
 	}));
+	const stripLabel = `${handover.stripCaption}, @${current.id}: ${share.map((s) => `${s.year} ${s.pct}%`).join(', ')}`;
 </script>
 
 <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14 {className}">
@@ -38,7 +39,7 @@
 				<span class="bg-primary size-2.5 rounded-[3px]"></span>@{current.id}
 			</span>
 		</div>
-		<div class="mt-3 grid grid-cols-7 gap-1.5" role="img" aria-label={handover.stripCaption}>
+		<div class="mt-3 grid grid-cols-7 gap-1.5" role="img" aria-label={stripLabel}>
 			{#each share as s (s.year)}
 				<div title="{s.year}: {s.pct}% @{current.id}">
 					<div class="flex h-3 overflow-hidden rounded-full">
