@@ -103,8 +103,9 @@
 	]);
 	const picks = $derived(data.picks);
 
-	// the hero line: [bracketed] parts are the gradient words, each with its meme
+	// the hero line: [bracketed] parts are the gradient words, each with its meme; hyphens do not break ("text-first")
 	const heroLine = hero.line
+		.replaceAll('-', '\u2011')
 		.split(/\[(.+?)\]/)
 		.map((text, i) => ({ text, hot: i % 2 === 1, meme: hero.memes[(i - 1) / 2] ?? '' }))
 		.filter((part) => part.text);
@@ -234,7 +235,7 @@
 		class="hero relative isolate flex min-h-[calc(100dvh-6rem)] w-full snap-start flex-col items-center text-center"
 	>
 		<!-- first in the markup so the hover memes paint over it, last on screen -->
-		<div class="relative order-last min-h-28 w-full flex-1"><HeroGlobe /></div>
+		<div class="relative order-last min-h-20 w-full flex-1"><HeroGlobe /></div>
 		<div class="hero-copy flex w-full flex-col items-center">
 			<h1 class="gotham-ultra hero-title flex flex-wrap justify-center gap-x-[0.28em]">
 				<span class="whitespace-nowrap">
@@ -253,7 +254,7 @@
 				{#each heroLine as part, i (i)}{#if part.hot}<Stylish banner={part.meme}>{part.text}</Stylish
 						>{:else}{part.text}{/if}{/each}
 			</p>
-			<ul class="flex flex-wrap justify-center gap-2">
+			<ul class="hero-chips flex flex-wrap justify-center gap-2">
 				{#each hero.chips as chip (chip.label)}
 					<li class="bg-card/70 rounded-full border px-3.5 py-1 text-sm font-medium sm:text-base">
 						<Stylish banner={chip.meme}>{chip.label}</Stylish>
@@ -374,6 +375,24 @@
 		font-size: clamp(3.25rem, min(17.5vw, 10.5dvh), 6rem);
 		line-height: 1;
 		font-weight: 700;
+	}
+	/* small phones with the browser toolbars showing: tighter copy, so the globe still gets its strip */
+	@media (max-width: 639px) and (max-height: 620px) {
+		.hero-line {
+			font-size: 1rem;
+			line-height: 1.5rem;
+		}
+		.hero-chips {
+			gap: 0.375rem;
+		}
+		.hero-chips li {
+			padding-inline: 0.625rem;
+			font-size: 0.8125rem;
+		}
+		.hero-cta {
+			height: 2.75rem;
+			font-size: 1rem;
+		}
 	}
 	/* the code intro: smaller type on phones, so fewer lines run past the edge of the block */
 	.code-intro :global(p) {
