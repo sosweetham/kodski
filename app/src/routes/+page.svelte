@@ -2,6 +2,7 @@
 	import Stylish from '$lib/components/Stylish.svelte';
 	import Tech from '$lib/components/ThreeD/Tech/Tech.svelte';
 	import GhSkyLine from '$lib/components/ThreeD/GHSkyLine/GHSkyLine.svelte';
+	import HeroGlobe from '$lib/components/AsciiGlobe/HeroGlobe.svelte';
 	import { memeBanners, technologyBanners, hiBanners, cannonBanners } from './data';
 	import { footer } from '$lib/stores/footer.svelte';
 	import { mode } from 'mode-watcher';
@@ -206,7 +207,8 @@
 	class="container mx-auto snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar scroll-smooth"
 	style="height: calc(100dvh - 6rem)"
 >
-	<section class="min-h-[calc(100dvh-6rem)] flex flex-col justify-center py-16 lg:py-24 snap-start">
+	<section class="relative isolate min-h-[calc(100dvh-6rem)] flex flex-col justify-center py-16 lg:py-24 snap-start">
+		<HeroGlobe />
 		<div class="lg:flex items-center">
 			<div class="w-full lg:w-1/2">
 				<h1 class="h1 gotham-ultra text-8xl">
