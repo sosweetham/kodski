@@ -1,0 +1,34 @@
+---
+title: I rebuilt this site and kept the dog
+description: Svelte 5, ten themes made of four colours each, and who did what.
+date: '2026-12-23'
+categories:
+  - internals
+  - svelte
+  - tailwind
+cover: kodski-2023
+repo: https://github.com/sosweetham/kodski
+published: true
+---
+
+<script>
+  import ShellPalettes from '$lib/components/blog/ShellPalettes.svelte';
+</script>
+
+That picture is the old site: built in 2023 on Svelte 4, Skeleton UI and yarn, with a Storybook that still had the example button in it. :pensiveanimated: On 23 December 2026 it moved to Svelte 5 runes, SvelteKit 2, Tailwind 4, shadcn-svelte and Threlte 8. The first commit of the move deletes 10,811 lines.
+
+## The bit I like
+
+The ten themes came with Skeleton. Skeleton left, the themes stayed, and now a palette is about ten lines: four seed colours, the text that sits on them, three spots for the backdrop. Background, cards, borders, links: all mixed from the seeds, and light and dark come out of the same ten lines.
+
+Tap one. The whole site follows :$random$:
+
+<ShellPalettes />
+
+## Who did what
+
+I didn't type this one. Agents did, in parallel, a branch each.
+
+Mine: the stack, the list of things that must survive (the dog, the memes, the 3D, every theme) and one rule: one visible thing per commit, so whatever I don't like is a single revert. Then I looked at it and sent things back. The globe came home cut in half. Cards opened pictures instead of repos. Two crates turned grey for no reason.
+
+More than 140 commits later the dog has five friends and still zero thoughts. :earperk:
