@@ -65,21 +65,21 @@
 }
 
 @layer components {
-	/* Skeleton-era heading helpers, still used by pages and markdown components */
+	/* Skeleton-era heading helpers, still used by pages and markdown components (smaller on phones) */
 	.h1 {
-		@apply text-5xl font-bold;
+		@apply text-3xl font-bold md:text-5xl;
 	}
 	.h2 {
-		@apply text-4xl font-bold;
+		@apply text-2xl font-bold md:text-4xl;
 	}
 	.h3 {
-		@apply text-2xl font-bold;
+		@apply text-xl font-bold md:text-2xl;
 	}
 	.h4 {
-		@apply text-xl font-bold;
+		@apply text-lg font-bold md:text-xl;
 	}
 	.h5 {
-		@apply text-lg font-bold;
+		@apply text-base font-bold md:text-lg;
 	}
 	.h6 {
 		@apply text-base font-bold;
@@ -103,20 +103,38 @@
 @layer utilities {
 	/* the markdown components render <h1 class="h1"> inside .prose: keep their sizes */
 	.prose .h1 {
-		font-size: var(--text-5xl);
-		line-height: var(--text-5xl--line-height);
+		font-size: var(--text-3xl);
+		line-height: var(--text-3xl--line-height);
 	}
 	.prose .h2 {
-		font-size: var(--text-4xl);
-		line-height: var(--text-4xl--line-height);
-	}
-	.prose .h3 {
 		font-size: var(--text-2xl);
 		line-height: var(--text-2xl--line-height);
 	}
-	.prose .h4 {
+	.prose .h3 {
 		font-size: var(--text-xl);
 		line-height: var(--text-xl--line-height);
+	}
+	.prose .h4 {
+		font-size: var(--text-lg);
+		line-height: var(--text-lg--line-height);
+	}
+	@media (min-width: 48rem) {
+		.prose .h1 {
+			font-size: var(--text-5xl);
+			line-height: var(--text-5xl--line-height);
+		}
+		.prose .h2 {
+			font-size: var(--text-4xl);
+			line-height: var(--text-4xl--line-height);
+		}
+		.prose .h3 {
+			font-size: var(--text-2xl);
+			line-height: var(--text-2xl--line-height);
+		}
+		.prose .h4 {
+			font-size: var(--text-xl);
+			line-height: var(--text-xl--line-height);
+		}
 	}
 	.prose {
 		--tw-prose-body: var(--foreground);
