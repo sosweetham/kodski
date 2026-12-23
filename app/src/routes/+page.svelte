@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Stylish from '$lib/components/Stylish.svelte';
+	import JourneyTeaser from '$lib/components/journey/JourneyTeaser.svelte';
 	import Tech from '$lib/components/ThreeD/Tech/Tech.svelte';
 	import GhSkyLine from '$lib/components/ThreeD/GHSkyLine/GHSkyLine.svelte';
 	import { memeBanners, technologyBanners, hiBanners, cannonBanners } from './data';
@@ -289,6 +290,7 @@
 			</div>
 		</div>
 	</section>
+	<JourneyTeaser />
 	<section class="min-h-[calc(100dvh-6rem)] w-full snap-start flex flex-col justify-center py-16 lg:py-24">
 		<div class="flex flex-col justify-center items-center w-full">
 			<div class="flex gap-2 justify-center w-full flex-wrap text-center">
