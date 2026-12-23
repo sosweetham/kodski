@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { lanes, langShift, langYears } from '$lib/journey/data';
+	import { lanes, langLegend, langShift, langYears } from '$lib/journey/data';
 	import { inview } from '$lib/journey/inview';
 
 	/** Swimlanes: one row per language, one column per year, one dot per repo started that year. */
@@ -52,7 +52,11 @@
 		{/each}
 	</div>
 
+	<!-- the legend for the highlighted cells, then the same thing as a sentence -->
 	<p class="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm md:text-base">
+		<span class="text-muted-foreground inline-flex items-center gap-1.5">
+			<i class="key" aria-hidden="true"></i>{langLegend}
+		</span>
 		{#each langShift as lane, i (i)}
 			<span class="inline-flex items-center gap-2 whitespace-nowrap">
 				{#if i > 0}<span class="text-muted-foreground" aria-hidden="true">→</span>{/if}
@@ -93,6 +97,14 @@
 	}
 	.lead .dot {
 		background: var(--primary);
+	}
+	.key {
+		width: 0.8rem;
+		height: 0.8rem;
+		border-radius: 999px;
+		background: var(--primary);
+		box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 22%, transparent);
+		margin-inline: 4px 2px;
 	}
 	.armed .dot {
 		transform: scale(0);

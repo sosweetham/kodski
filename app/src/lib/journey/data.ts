@@ -245,6 +245,9 @@ export const langYears: LangYear[] = years.map(({ year }) => {
 	return { year, cells, lead };
 });
 
+/** what the highlighted cells in the swimlanes mean */
+export const langLegend = 'most new repos that year:';
+
 /** Python -> TypeScript -> ... : each lane once, in the order it first led a year */
 export const langShift: Lane[] = [...new Set(langYears.map((y) => y.lead))];
 
