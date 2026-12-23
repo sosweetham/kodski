@@ -52,6 +52,10 @@
 	} = $props();
 
 	const picture = $derived(shot ? findShot(shot) : undefined);
+	/** where the picture and the icon tile go: the pull request, the repo, the registry, the docs */
+	const main = $derived(
+		href || github || (crate ? `https://crates.io/crates/${crate}` : '') || npm || docs
+	);
 	const link =
 		'bg-foreground/8 hover:bg-primary/20 focus-visible:ring-ring inline-flex min-h-10 items-center gap-1 rounded-full px-3.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 sm:min-h-9';
 </script>
@@ -71,9 +75,9 @@
 		<a
 			class="media"
 			class:mock={picture.framed || picture.ratio === '10 / 16'}
-			href={picture.src}
+			href={main || picture.src}
 			target="_blank"
-			rel="noopener"
+			rel="noopener noreferrer"
 			title={picture.project}
 		>
 			<img
@@ -86,9 +90,17 @@
 		</a>
 	{:else if icon && !compact}
 		<!-- phones skip the big tile: the icon sits beside the name instead -->
-		<div class="media tile" aria-hidden="true">
+		<svelte:element
+			this={main ? 'a' : 'div'}
+			href={main || undefined}
+			target={main ? '_blank' : undefined}
+			rel={main ? 'noopener noreferrer' : undefined}
+			tabindex={main ? -1 : undefined}
+			class="media tile"
+			aria-hidden="true"
+		>
 			{@render techIcon('size-16')}
-		</div>
+		</svelte:element>
 	{/if}
 	<div class="flex flex-1 flex-col gap-2 p-4">
 		<h3 class="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg leading-tight font-bold">
