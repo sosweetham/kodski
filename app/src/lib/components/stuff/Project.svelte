@@ -67,10 +67,10 @@
 
 <article class="project bg-card text-card-foreground rounded-xl border" class:featured>
 	{#if picture}
-		<!-- a device mock-up brings its own frame: it sits whole on the tile instead of being cropped -->
+		<!-- a device mock-up or a portrait phone shot sits whole on the tile instead of being cropped -->
 		<a
 			class="media"
-			class:mock={picture.framed}
+			class:mock={picture.framed || picture.ratio === '10 / 16'}
 			href={picture.src}
 			target="_blank"
 			rel="noopener"
