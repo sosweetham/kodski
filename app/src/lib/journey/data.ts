@@ -340,12 +340,45 @@ export interface Rung {
 	code?: string;
 }
 
+/** the stairs I climbed typing every line myself */
 export const ladder: Rung[] = [
 	{ title: 'Bots', years: '2020 to 2023', shot: 'maya-dash' },
 	{ title: 'Libraries', years: '2023 to 2025', code: 'npm i cardboard.js' },
 	{ title: 'An OAuth server', years: '2023', shot: 'cardboard' },
-	{ title: 'Identity platforms', years: '2024 to 2026', shot: 'orobo' },
-	{ title: 'A VR runtime and companies', years: '2025 to 2026', shot: 'kenbu' }
+	{ title: 'Identity platforms', years: '2024 to 2025', shot: 'orobo' }
+];
+
+export interface Build {
+	title: string;
+	/** a handful of words */
+	line: string;
+	/** screenshot slug, or the big word(s) on the tile when there is no picture */
+	shot?: string;
+	tile?: string;
+	chips?: string[];
+	/** takes two columns */
+	wide?: boolean;
+}
+
+/** what the same person ships since the agents do the typing: numbering carries on from the ladder */
+export const builds: Build[] = [
+	{
+		title: 'OpenLoop',
+		line: 'An OpenXR runtime: VR from a Mac to a Quest 3.',
+		tile: '15 crates',
+		chips: ['Rust', '~700 tests'],
+		wide: true
+	},
+	{ title: 'Kenbu', line: 'A BeatSaver map client in Godot.', shot: 'kenbu' },
+	{ title: 'Syr', line: 'Self-hosted identity, did:syr.', shot: 'syr' },
+	{
+		title: 'Tauri plugins',
+		line: 'Hardware keys, health, sharing, torch, system UI.',
+		tile: '×5',
+		wide: true
+	},
+	{ title: 'Slyng', line: 'Federated real-time chat on top of Syr.', tile: 'ws://' },
+	{ title: 'Purrse', line: 'Creator payments. Private for now.', tile: '$$$' }
 ];
 
 export const shot = (slug: string): Shot | undefined => shots.find((s) => s.slug === slug);

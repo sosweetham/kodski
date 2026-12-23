@@ -1,6 +1,8 @@
 <script lang="ts">
 	import Crumbs from '$lib/components/Crumbs.svelte';
 	import BuildNow from '$lib/components/journey/BuildNow.svelte';
+	import Builds from '$lib/components/journey/Builds.svelte';
+	import EraMark from '$lib/components/journey/EraMark.svelte';
 	import EraTimeline from '$lib/components/journey/EraTimeline.svelte';
 	import Handover from '$lib/components/journey/Handover.svelte';
 	import Hero from '$lib/components/journey/Hero.svelte';
@@ -42,7 +44,10 @@
 
 	<section>
 		<SectionTitle {...sections.scope} />
-		<ScopeLadder class="mt-8" />
+		<EraMark era="hand" class="mt-8" />
+		<ScopeLadder class="mt-6" />
+		<EraMark era="agents" class="mt-14 md:mt-20" />
+		<Builds class="mt-6" />
 	</section>
 
 	<section>
