@@ -5,7 +5,7 @@
 		accountTotals,
 		agentsYear,
 		compact,
-		eraOf,
+		chapterOf,
 		eraSplit,
 		firstYear,
 		full,
@@ -23,8 +23,10 @@
 		height: fixedHeight = undefined,
 		/** era word under each year, the 2016 marker and the "everything before" line */
 		annotate = true,
+		/** a click on a year scrolls to its chapter (the element with id "y<year>") */
+		jump = false,
 		class: className = ''
-	}: { height?: number; annotate?: boolean; class?: string } = $props();
+	}: { height?: number; annotate?: boolean; jump?: boolean; class?: string } = $props();
 
 	const uid = $props.id();
 	let width = $state(358);
@@ -75,14 +77,42 @@
 				const isTop = k === parts.length - 1;
 				return { id: p.id, d: isTop ? roundTop(x, top, barW, sh) : roundTop(x, top, barW, sh, 0) };
 			});
-			return { ...y, i, x, cx: x + barW / 2, h, segs, tag: eraOf(y.year)?.tag ?? '' };
+			return { ...y, i, x, cx: x + barW / 2, h, segs, tag: chapterOf(y.year)?.tag ?? '' };
 		})
 	);
+
+	const pick = (year: number) => {
+		if (year >= firstYear) active = year;
+		if (jump) document.getElementById(`y${year}`)?.scrollIntoView({ block: 'start' });
+	};
+	const onkey = (e: KeyboardEvent, year: number) => {
+		if (e.key !== 'Enter' && e.key !== ' ') return;
+		e.preventDefault();
+		pick(year);
+	};
 
 	const refY = $derived(baseY - (prior / max) * plotH);
 	const shown = $derived(active === null ? null : (years.find((y) => y.year === active) ?? null));
 	const count = (id: AccountId) => (shown ? shown.by[id] : accountTotals[id]);
 </script>
+
+{#snippet joined()}
+	<circle cx={lead * 0.5} cy={baseY} r="4" class="dot fill-muted-foreground" />
+	<text
+		x={lead * 0.5}
+		y={baseY + fs + 8}
+		text-anchor="middle"
+		font-size={fs}
+		class="fill-foreground font-bold">{githubSince}</text
+	>
+	<text
+		x={lead * 0.5}
+		y={baseY + fs * 2 + 12}
+		text-anchor="middle"
+		font-size={fs}
+		class="fill-muted-foreground">{chapterOf(githubSince)?.tag}</text
+	>
+{/snippet}
 
 <div
 	class={className}
@@ -163,21 +193,21 @@
 				class="stroke-foreground/25"
 				stroke-dasharray="2 4"
 			/>
-			<circle cx={lead * 0.5} cy={baseY} r="4" class="fill-muted-foreground" />
-			<text
-				x={lead * 0.5}
-				y={baseY + fs + 8}
-				text-anchor="middle"
-				font-size={fs}
-				class="fill-foreground font-bold">{githubSince}</text
-			>
-			<text
-				x={lead * 0.5}
-				y={baseY + fs * 2 + 12}
-				text-anchor="middle"
-				font-size={fs}
-				class="fill-muted-foreground">{eraOf(githubSince)?.tag}</text
-			>
+			{#if jump}
+				<g
+					role="button"
+					tabindex="0"
+					aria-label="{githubSince}: go to that year"
+					class="year outline-none"
+					onclick={() => pick(githubSince)}
+					onkeydown={(e) => onkey(e, githubSince)}
+				>
+					<rect x="0" y={baseY - 24} width={lead} height={pad.bottom + 24} fill="transparent" />
+					{@render joined()}
+				</g>
+			{:else}
+				{@render joined()}
+			{/if}
 
 			<!-- everything before the last year, put together -->
 			{#if prior < last.total}
@@ -201,16 +231,15 @@
 			<g
 				role="button"
 				tabindex="0"
-				aria-label="{bar.year}: {full(bar.total)} contributions"
+				aria-label="{bar.year}: {full(bar.total)} contributions{jump ? ', go to that year' : ''}"
 				class="year outline-none"
 				class:dim={active !== null && active !== bar.year}
 				style="--i: {bar.i}"
 				onpointerenter={(e) => e.pointerType === 'mouse' && (active = bar.year)}
 				onfocus={() => (active = bar.year)}
 				onblur={() => (active = null)}
-				onclick={() => (active = bar.year)}
-				onkeydown={(e) =>
-					(e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), (active = bar.year))}
+				onclick={() => pick(bar.year)}
+				onkeydown={(e) => onkey(e, bar.year)}
 			>
 				<rect x={lead + bar.i * slot} y="0" width={slot} {height} fill="transparent" />
 				<g class="bar" style="transform-origin: 0 {baseY}px">
@@ -307,7 +336,7 @@
 	.year.dim {
 		opacity: 0.45;
 	}
-	.year:focus-visible .bar {
+	.year:focus-visible :is(.bar, .dot) {
 		outline: 2px solid var(--ring);
 		outline-offset: 3px;
 	}

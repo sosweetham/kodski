@@ -7,9 +7,15 @@ export interface Shot {
 	year: number;
 	project: string;
 	source: ShotSource;
+	/** width / height when it is not 16:10, as CSS: '4 / 3' */
+	ratio?: string;
+	/** the picture brings its own device frame (transparent corners): never crop it, no border around it */
+	framed?: boolean;
+	/** where to look when a card crops it to 16:10, as a CSS object-position: 'center 60%' */
+	focus?: string;
 }
 
-// All images are 16:10 except kodski-2023-phone (10:16 portrait).
+// All images are 16:10 unless they say otherwise with `ratio` (the -phone ones are 10:16 portrait).
 export const shots: Shot[] = [
 	{
 		slug: 'yourname-dots-terminal',
@@ -65,7 +71,8 @@ export const shots: Shot[] = [
 		alt: 'kodski.com on a phone before the 2026 redesign: stacked "Hi I\'m Ham!" heading with a pepe emote',
 		year: 2023,
 		project: 'kodski.com',
-		source: 'live'
+		source: 'live',
+		ratio: '10 / 16'
 	},
 	{
 		slug: 'anime-api',
@@ -106,7 +113,9 @@ export const shots: Shot[] = [
 		alt: 'AuvoID dashboard on a tablet: credentials issued this month, usage, the organisation profile and a table of the latest credentials',
 		year: 2024,
 		project: 'AuvoID',
-		source: 'local'
+		source: 'local',
+		ratio: '4 / 3',
+		framed: true
 	},
 	{
 		slug: 'auvoid-template',
@@ -122,6 +131,8 @@ export const shots: Shot[] = [
 		alt: 'Vira wallet on a phone, scanning the AuvoID login QR code; tabs for credentials, connections, scan, profiles and settings',
 		year: 2024,
 		project: 'Vira wallet',
-		source: 'local'
+		source: 'local',
+		ratio: '10 / 16',
+		focus: 'center 68%'
 	}
 ];

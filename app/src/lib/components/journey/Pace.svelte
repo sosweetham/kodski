@@ -3,7 +3,7 @@
 	import { now, pace, paceTimes, type EraId } from '$lib/journey/data';
 	import { inview } from '$lib/journey/inview';
 
-	/** The closing beat: a few lines on how I build now, plus the guard rails. */
+	/** The pace, before and after: the last year typed by hand against the first one with agents. */
 	let { class: className = '' }: { class?: string } = $props();
 
 	const ids: EraId[] = ['hand', 'agents'];
@@ -16,9 +16,8 @@
 	});
 </script>
 
-<!-- the pace, before and after: the one chart that says why the wall above got so big -->
 <figure
-	class="pace max-w-3xl {className}"
+	class="pace bg-card/60 rounded-2xl border p-4 md:p-6 {className}"
 	class:armed
 	class:in={seen}
 	use:inview={{ once: true, threshold: 0.4, onchange: (v) => v && (seen = true) }}
@@ -45,30 +44,6 @@
 	</div>
 	<figcaption class="text-muted-foreground mt-2 text-sm">{now.paceCaption}</figcaption>
 </figure>
-
-<div class="mt-8 max-w-3xl space-y-4 text-xl md:text-2xl">
-	{#each now.lines as line, i (i)}
-		<p>
-			{line}
-			{#if i === now.lines.length - 1}
-				<img
-					src="/emojis/{now.emoji}"
-					alt=""
-					loading="lazy"
-					class="ml-1 inline size-[1.6em] rounded-sm object-cover align-[-0.4em]"
-				/>
-			{/if}
-		</p>
-	{/each}
-	<dl class="grid grid-cols-3 gap-3 pt-2">
-		{#each now.rails as rail (rail.label)}
-			<div>
-				<dd class="gotham-ultra text-3xl leading-none md:text-4xl">{rail.value}</dd>
-				<dt class="text-muted-foreground mt-1 text-sm leading-tight">{rail.label}</dt>
-			</div>
-		{/each}
-	</dl>
-</div>
 
 <style>
 	.bar {

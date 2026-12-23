@@ -1,5 +1,8 @@
 /**
  * Everything the /journey page and the home teaser say or plot lives here.
+ * The page is one list, `spine`: an era marker, then a chapter per year with its cards, in the order
+ * things happened. To move, add or drop something on the page, edit that list; the crates, merged
+ * fixes and the name-change copy it points at are further down this file.
  * Numbers come from contributions.json (GitHub contribution calendar, both accounts, snapshot below)
  * and repos.json (public repos I created, forks left out). Reword any copy in this file.
  */
@@ -12,6 +15,10 @@ const raw = contributionsJson as Record<string, Record<string, YearRaw>>;
 const repos = reposJson as { repo: string; created: string; lang: string | null }[];
 
 export const snapshot = '2026-12-23';
+
+export const compact = (n: number) =>
+	n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
+export const full = (n: number) => n.toLocaleString('en-US');
 
 // ---------- accounts ----------
 
@@ -140,49 +147,7 @@ export const sections = {
 		hot: 'up',
 		after: '',
 		banner: '/emojis/Wow.gif',
-		caption: 'GitHub contributions per year, both accounts'
-	},
-	handle: {
-		before: 'Same dev, new',
-		hot: 'name',
-		after: '',
-		banner: '/emojis/confuseddog.gif',
-		caption: ''
-	},
-	langs: {
-		before: 'What I',
-		hot: 'typed',
-		after: 'in',
-		banner: '/emojis/thonkspin.gif',
-		caption: `One dot = one public repo I started. ${repos.length} of them, forks left out.`
-	},
-	upstream: {
-		before: 'Merged',
-		hot: 'upstream',
-		after: '',
-		banner: '/emojis/blobfoxcheck.png',
-		caption: "Fixes that now live in other people's repos."
-	},
-	published: {
-		before: 'On the',
-		hot: 'registries',
-		after: '',
-		banner: '/emojis/ferris.png',
-		caption: 'Published, versioned and installable by anyone. In-house crates do not count here.'
-	},
-	scope: {
-		before: 'Scope',
-		hot: 'creep',
-		after: '(on purpose)',
-		banner: '/emojis/monkamega.png',
-		caption: ''
-	},
-	eras: {
-		before: 'Year by',
-		hot: 'year',
-		after: '',
-		banner: '/emojis/zerotwo_hype.gif',
-		caption: ''
+		caption: 'GitHub contributions per year, both accounts. Tap a year to jump to it.'
 	},
 	now: {
 		before: 'How I build',
@@ -196,13 +161,15 @@ export const sections = {
 // ---------- why two accounts ----------
 
 export const handover = {
+	title: { before: 'Same dev, new', hot: 'name', banner: '/emojis/confuseddog.gif' },
 	/** how the old name came out on calls */
 	tries: ['So-hum?', 'Soam?', 'Sow-ham?'],
 	emoji: 'confuseddog.gif',
 	/** the nickname, split the way you say it */
 	nick: ['so', 'sweet', 'ham'],
 	nickBanner: '/emojis/vibingkirby.gif',
-	stripCaption: "Share of each year's contributions",
+	/** after the percentage; {year} is the chapter the card sits in */
+	shareCaption: 'of {year} landed on',
 	/** 2 short lines, tops */
 	lines: [
 		'International teams kept tripping over "Soham".',
@@ -212,7 +179,7 @@ export const handover = {
 
 // ---------- languages (derived from repos.json) ----------
 
-/** swimlanes, top to bottom; anything else (and repos with no language) lands in "Other" */
+/** the languages I count, oldest first; anything else (and repos with no language) lands in "Other" */
 export const lanes = ['Python', 'TypeScript', 'Svelte', 'Go', 'Rust', 'GDScript', 'Other'] as const;
 export type Lane = (typeof lanes)[number];
 
@@ -240,173 +207,449 @@ export const langYears: LangYear[] = years.map(({ year }) => {
 	return { year, cells, lead };
 });
 
-/** what the highlighted cells in the swimlanes mean */
-export const langLegend = 'most new repos that year:';
+/** the key to the dots beside each year, shown once where the spine starts */
+export const langKey = {
+	dot: 'a public repo I started that year',
+	lead: "the year's top language",
+	note: `${repos.length} repos, forks left out`
+};
 
-/** Python -> TypeScript -> ... : each lane once, in the order it first led a year */
-export const langShift: Lane[] = [...new Set(langYears.map((y) => y.lead))];
+// ---------- the spine: every stop of the trip, in the order it happened ----------
 
-// ---------- eras ----------
+/** A thing that happened: a picture (or a number, or a 3D logo) and one short line. */
+export interface Card {
+	kind: 'card';
+	/** the month, only where I know it: 'Aug' */
+	when?: string;
+	title: string;
+	/** one short line, tops */
+	line?: string;
+	/** where it led, one more short line (shown with an arrow) */
+	then?: string;
+	links?: { label: string; href: string }[];
+	/** a framed card with the picture beside the words: for the few that deserve the room */
+	boxed?: boolean;
+	/** something to look at, pick one: screenshot slugs from shots.ts ... */
+	shots?: string[];
+	/** ... a spinning 3D logo from /static/models ... */
+	model?: string;
+	/** ... a shell one-liner ... */
+	code?: string;
+	/** ... a big word on a tile, with an optional icon from /static/icons (`themed` = -Light / -Dark pair) ... */
+	tile?: string;
+	icon?: string;
+	themed?: boolean;
+	/** ... a big number with its unit ... */
+	big?: { value: string; unit: string };
+	/** ... or an emote from /static/emojis, which makes it a slim one-line note */
+	emoji?: string;
+	chips?: string[];
+	/** a few words in front of the chips: 'I built' */
+	chipsLabel?: string;
+	/**
+	 * a step up in scope, numbered along the spine: a label ('Bots'), or '' for the number alone.
+	 * Two cards with the same label share the number.
+	 */
+	step?: string;
+	/** columns it takes: [phones, out of 2; wide screens, out of 4] */
+	cols?: [1 | 2, 1 | 2 | 3 | 4];
+	/** wide screens: a tall card that takes two rows, so two small ones stack beside it */
+	tall?: boolean;
+}
 
-export interface Era {
+/** the "Same dev, new name" card: sits in the year the commits moved to the second account */
+export interface HandoverItem {
+	kind: 'handover';
+	cols?: Card['cols'];
+}
+
+/** a pull request merged upstream: `pr` is the number of one in `fixes`, or of the featured hunt */
+export interface FixItem {
+	kind: 'fix';
+	pr: number;
+	cols?: Card['cols'];
+}
+
+/** a published crate: `name` is one from `crates` */
+export interface CrateItem {
+	kind: 'crate';
+	name: string;
+	cols?: Card['cols'];
+}
+
+/** the pace chart: the last year by hand against the first one with agents */
+export interface PaceItem {
+	kind: 'pace';
+	cols?: Card['cols'];
+}
+
+export type Item = Card | HandoverItem | FixItem | CrateItem | PaceItem;
+
+export interface Chapter {
+	kind: 'year';
 	year: number;
 	/** one word, sits under the bar in the graph */
 	tag: string;
 	/** 2 to 5 words */
 	title: string;
-	/** one short line, tops */
-	line: string;
-	chips: string[];
-	/** file in /static/emojis */
+	/** file in /static/emojis: sits after the title and is the meme behind it */
 	emoji: string;
-	/** slugs from shots.ts */
-	shots?: string[];
-	/** a spinning 3D logo from /static/models */
-	model?: string;
+	/** one short line under the title, for a year with nothing else to show */
+	line?: string;
+	items: Item[];
 }
 
-export const eras: Era[] = [
+/** between two chapters: the marker where an era starts, or the sticky note (it has no date) */
+export type Stop = Chapter | { kind: 'era'; era: EraId } | { kind: 'fact' };
+
+export const spine: Stop[] = [
+	{ kind: 'era', era: 'hand' },
 	{
+		kind: 'year',
 		year: 2016,
 		tag: 'joined',
 		title: 'Made a GitHub account',
+		emoji: 'pensiveanimated.gif',
 		line: 'Then ignored it for four years.',
-		chips: [],
-		emoji: 'pensiveanimated.gif'
+		items: []
 	},
 	{
+		kind: 'year',
 		year: 2020,
 		tag: 'bots',
 		title: 'First bot',
-		line: 'A Discord bot in Python, and a Raspberry Pi to poke at.',
-		chips: ['Python', 'Discord', 'Raspberry Pi'],
 		emoji: 'pikahi.gif',
-		model: '/models/PythonLogo.glb'
+		items: [
+			{
+				kind: 'card',
+				when: 'Aug',
+				title: 'A Discord bot',
+				line: 'In Python. My first repo.',
+				model: '/models/PythonLogo.glb'
+			},
+			{
+				kind: 'card',
+				title: 'A Raspberry Pi',
+				line: 'Something to poke at.',
+				icon: 'RaspberryPi',
+				themed: true
+			}
+		]
 	},
 	{
+		kind: 'year',
 		year: 2021,
 		tag: 'rice',
 		title: 'Riced my desktop',
-		line: 'Also a hackathon final with an IOTA smart contract.',
-		chips: ['Python', 'Shell', 'i3', 'IOTA'],
 		emoji: 'catrave.gif',
-		shots: ['yourname-dots-terminal', 'yourname-dots-startpage']
+		items: [
+			{
+				kind: 'card',
+				when: 'Oct',
+				title: 'yourname-dots',
+				line: 'i3 on Arch, Your Name on the wallpaper.',
+				shots: ['yourname-dots-terminal', 'yourname-dots-startpage'],
+				cols: [2, 2]
+			},
+			{
+				kind: 'card',
+				when: 'Nov',
+				title: 'A hackathon final',
+				line: 'With a smart contract on IOTA.',
+				tile: 'IOTA',
+				cols: [2, 2]
+			}
+		]
 	},
 	{
+		kind: 'year',
 		year: 2022,
 		tag: 'TS',
 		title: 'The TypeScript era',
-		line: 'Guilded bots, and a first poke at Rust.',
-		chips: ['TypeScript', 'Guilded', 'Rust'],
 		emoji: 'thonkspin.gif',
-		model: '/models/TSLogo.glb'
+		items: [
+			{
+				kind: 'card',
+				title: 'TypeScript',
+				line: 'Types. Never went back.',
+				model: '/models/TSLogo.glb'
+			},
+			{
+				kind: 'card',
+				title: 'Guilded bots',
+				line: 'A handful of them, and later a dashboard.',
+				shots: ['maya-dash'],
+				step: 'Bots'
+			},
+			{
+				kind: 'card',
+				when: 'Mar',
+				title: 'First poke at Rust',
+				line: 'One tiny repo. It stuck later.',
+				icon: 'Rust',
+				cols: [2, 1]
+			},
+			{
+				kind: 'card',
+				title: '@sosweetham',
+				line: 'A second GitHub account. Barely touched until 2024.',
+				emoji: 'blobfoxnerd.png',
+				cols: [2, 1]
+			}
+		]
 	},
 	{
+		kind: 'year',
 		year: 2023,
 		tag: 'Svelte',
 		title: 'Svelte and an OAuth server',
-		line: 'Cardboard signed Guilded users in. Won Apratim. Built this site.',
-		chips: ['SvelteKit', 'OAuth 2.0', 'Redis', 'Tauri'],
 		emoji: 'happypikachu.png',
-		shots: ['kodski-2023', 'kodski-2023-phone', 'apratim']
+		items: [
+			{
+				kind: 'card',
+				title: 'Won Apratim',
+				line: 'First place at the Panjab University hackathon.',
+				shots: ['apratim']
+			},
+			{
+				kind: 'card',
+				title: 'Cardboard',
+				line: 'Signed Guilded users in.',
+				shots: ['cardboard'],
+				chips: ['OAuth 2.0', 'Prisma', 'PostgreSQL'],
+				step: 'An OAuth server',
+				boxed: true,
+				cols: [1, 2]
+			},
+			{
+				kind: 'card',
+				title: 'cardboard.js',
+				line: 'Its wrapper, on npm.',
+				code: 'npm i cardboard.js',
+				step: 'Libraries',
+				cols: [2, 1]
+			},
+			{
+				kind: 'card',
+				title: 'Built this site',
+				line: 'How it looked until 2026.',
+				shots: ['kodski-2023', 'kodski-2023-phone'],
+				cols: [2, 2]
+			},
+			{
+				kind: 'card',
+				when: 'Oct',
+				title: 'GPlace',
+				line: 'An r/place clone, signed in with Cardboard.',
+				tile: 'r/place',
+				icon: 'Svelte'
+			},
+			{
+				kind: 'card',
+				when: 'Oct',
+				title: 'GRASS',
+				line: 'My first Tauri app.',
+				icon: 'Tauri',
+				themed: true
+			}
+		]
 	},
 	{
+		kind: 'year',
 		year: 2024,
 		tag: 'Go',
 		title: 'Go, and a team',
-		line: 'Lead engineer at Auvo: a no-code DID platform and up to 5 engineers.',
-		chips: ['Go', 'SurrealDB', 'DIDs', 'Verifiable Credentials'],
-		emoji: 'KannaSip.png'
+		emoji: 'KannaSip.png',
+		items: [
+			{
+				kind: 'card',
+				when: 'Mar',
+				title: 'Lead engineer at Auvo',
+				line: 'My first organisation: Auvo OÜ, Estonia.',
+				big: { value: '5', unit: 'engineers, at the most' },
+				cols: [2, 1]
+			},
+			{
+				kind: 'card',
+				title: 'AuvoID',
+				line: 'No-code digital identity: design a credential, issue it from a dashboard.',
+				shots: ['auvoid-dashboard'],
+				chipsLabel: 'I built',
+				chips: [
+					'the SvelteKit dashboard',
+					'mail verification API',
+					'Stripe payments',
+					'tests',
+					'CI'
+				],
+				step: 'Identity platforms',
+				cols: [2, 2],
+				tall: true
+			},
+			{
+				kind: 'card',
+				title: 'Vira wallet',
+				line: 'Keeps those credentials on your phone. Scan a QR code to sign in.',
+				shots: ['vira-wallet-phone'],
+				tall: true
+			},
+			{
+				kind: 'card',
+				when: 'Jul',
+				title: 'Go',
+				line: 'gRPC, Fiber, an events API.',
+				model: '/models/goLogo.glb'
+			},
+			{ kind: 'handover', cols: [2, 4] }
+		]
 	},
+	{ kind: 'fact' },
 	{
+		kind: 'year',
 		year: 2025,
 		tag: 'Tauri',
 		title: 'Plugins, a degree, a company',
-		line: 'Secure Enclave keys for Tauri, two fixes merged upstream, then Ensombl.',
-		chips: ['Rust', 'Tauri', 'IOTA'],
 		emoji: 'lolithumb.png',
-		shots: ['anime-api']
+		items: [
+			{
+				kind: 'card',
+				when: 'Mar',
+				title: 'MetaState',
+				line: 'Open-source client work: a W3DS prototype and its eID wallet.',
+				then: 'It got me into data-space research: the topics the International Data Spaces Association works on.',
+				big: { value: '83', unit: 'pull requests, into 2026' },
+				chipsLabel: 'started with',
+				chips: ['w3id', 'the eID wallet', 'Storybook', 'CI'],
+				links: [
+					{ label: 'Repo', href: 'https://github.com/MetaState-Prototype-Project/prototype' },
+					{ label: 'Docs', href: 'https://docs.w3ds.metastate.foundation/' }
+				],
+				boxed: true,
+				cols: [2, 2]
+			},
+			{
+				kind: 'card',
+				when: 'Mar',
+				title: 'anime-api',
+				line: 'A side quest with a loud landing page.',
+				shots: ['anime-api']
+			},
+			{
+				kind: 'card',
+				title: 'orobo',
+				line: 'Digital product passports, on IOTA.',
+				shots: ['orobo'],
+				step: 'Identity platforms'
+			},
+			{ kind: 'fix', pr: 2083, cols: [2, 4] },
+			{ kind: 'crate', name: 'tauri-plugin-torch', cols: [2, 2] },
+			{ kind: 'crate', name: 'tauri-plugin-crypto-hw', cols: [2, 2] },
+			{
+				kind: 'card',
+				when: 'Jun',
+				title: 'Graduated',
+				line: 'B.E., Electronics and Communication.',
+				emoji: 'jumpingblob.gif',
+				cols: [2, 1]
+			},
+			{ kind: 'fix', pr: 2870, cols: [2, 2] },
+			{
+				kind: 'card',
+				when: 'Nov',
+				title: 'Founded Ensombl',
+				line: 'A company of my own, in Singapore.',
+				emoji: 'blobfoxdealwithit.png',
+				cols: [2, 1]
+			}
+		]
 	},
+	{ kind: 'era', era: 'agents' },
 	{
+		kind: 'year',
 		year: 2026,
 		tag: 'Rust',
 		title: 'Runtimes and companies',
-		line: 'OpenLoop takes OpenXR from a Mac to a Quest 3, with ~700 tests behind it.',
-		chips: ['Rust', 'OpenXR', 'Go', 'Godot', 'SvelteKit'],
 		emoji: 'gigachad.gif',
-		shots: ['syr']
+		items: [
+			{ kind: 'fix', pr: 8052, cols: [2, 2] },
+			{
+				kind: 'card',
+				title: 'Syr',
+				line: 'Self-hosted identity, did:syr.',
+				shots: ['syr'],
+				chips: ['SvelteKit', 'SurrealDB', 'SeaweedFS', 'ActivityPub'],
+				step: '',
+				boxed: true,
+				cols: [2, 2]
+			},
+			{ kind: 'crate', name: 'tauri-plugin-rekognition-liveness', cols: [2, 2] },
+			{ kind: 'crate', name: 'tauri-plugin-health', cols: [2, 2] },
+			{ kind: 'crate', name: 'tauri-plugin-system-components', cols: [2, 2] },
+			{ kind: 'crate', name: 'tauri-plugin-sharehub', cols: [2, 2] },
+			{
+				kind: 'card',
+				when: 'Jul',
+				title: 'Slyng',
+				line: 'Federated real-time chat on top of Syr.',
+				tile: 'ws://',
+				icon: 'Fediverse',
+				themed: true,
+				step: '',
+				cols: [2, 1]
+			},
+			{
+				kind: 'card',
+				when: 'Nov',
+				title: 'OpenLoop',
+				line: 'An OpenXR runtime: VR from a Mac to a Quest 3.',
+				tile: 'Mac → Quest',
+				icon: 'Rust',
+				chips: ['Rust', '15 in-house crates', '~700 tests'],
+				step: '',
+				cols: [2, 2]
+			},
+			{
+				kind: 'card',
+				when: 'Nov',
+				title: 'Kenbu',
+				line: 'A BeatSaver map client in Godot.',
+				shots: ['kenbu'],
+				step: ''
+			},
+			{
+				kind: 'card',
+				title: 'Purrse',
+				line: 'Creator payments. Private for now.',
+				tile: '$$$',
+				step: ''
+			},
+			{ kind: 'pace', cols: [2, 3] }
+		]
 	}
 ];
 
-export const eraOf = (year: number) => eras.find((e) => e.year === year);
+export const chapters = spine.filter((s): s is Chapter => s.kind === 'year');
+export const chapterOf = (year: number) => chapters.find((c) => c.year === year);
 
-// ---------- the scope ladder ----------
-
-export interface Rung {
-	title: string;
-	years: string;
-	/** main screenshot slug, optional small second one on top of it */
-	shot?: string;
-	inset?: string;
-	/** shown instead of a screenshot */
-	code?: string;
+/** the number on every card that is a step up in scope: 1, 2, 3 ... down the spine */
+const stepNumbers = new Map<Card, number>();
+{
+	const seen = new Map<string, number>();
+	let n = 0;
+	for (const chapter of chapters) {
+		for (const item of chapter.items) {
+			if (item.kind !== 'card' || item.step === undefined) continue;
+			if (item.step && seen.has(item.step)) {
+				stepNumbers.set(item, seen.get(item.step)!);
+				continue;
+			}
+			n += 1;
+			stepNumbers.set(item, n);
+			if (item.step) seen.set(item.step, n);
+		}
+	}
 }
-
-/** the stairs I climbed typing every line myself */
-export const ladder: Rung[] = [
-	{ title: 'Bots', years: '2020 to 2023', shot: 'maya-dash' },
-	{ title: 'Libraries', years: '2023 to 2025', code: 'npm i cardboard.js' },
-	{ title: 'An OAuth server', years: '2023', shot: 'cardboard' },
-	{ title: 'Identity platforms', years: '2024 to 2025', shot: 'orobo' }
-];
-
-export interface Build {
-	title: string;
-	/** a handful of words */
-	line: string;
-	/** screenshot slug, or the big word(s) on the tile when there is no picture */
-	shot?: string;
-	tile?: string;
-	/** file in /static/icons without .svg, shown on the tile; `themed` = it comes as -Light and -Dark */
-	icon?: string;
-	themed?: boolean;
-	chips?: string[];
-	/** published: shows the crates.io and npm badges, linked to the profiles */
-	published?: boolean;
-	/** takes two columns */
-	wide?: boolean;
-}
-
-/** what the same person ships since the agents do the typing: numbering carries on from the ladder */
-export const builds: Build[] = [
-	{
-		title: 'OpenLoop',
-		line: 'An OpenXR runtime: VR from a Mac to a Quest 3.',
-		tile: 'Mac → Quest',
-		icon: 'Rust',
-		chips: ['Rust', '15 in-house crates', '~700 tests'],
-		wide: true
-	},
-	{ title: 'Kenbu', line: 'A BeatSaver map client in Godot.', shot: 'kenbu' },
-	{ title: 'Syr', line: 'Self-hosted identity, did:syr.', shot: 'syr' },
-	{
-		title: 'Tauri plugins',
-		line: 'Health, sharing, system UI, face liveness.',
-		tile: '×4',
-		icon: 'Tauri',
-		themed: true,
-		published: true,
-		wide: true
-	},
-	{
-		title: 'Slyng',
-		line: 'Federated real-time chat on top of Syr.',
-		tile: 'ws://',
-		icon: 'Fediverse',
-		themed: true
-	},
-	{ title: 'Purrse', line: 'Creator payments. Private for now.', tile: '$$$' }
-];
+export const stepOf = (card: Card) => stepNumbers.get(card);
 
 export const shot = (slug: string): Shot | undefined => shots.find((s) => s.slug === slug);
 
@@ -424,7 +667,6 @@ export interface Crate {
 	npm?: string;
 	/** the company that owns it, when it is not mine */
 	owner?: string;
-	era: EraId;
 }
 
 /** everything on crates.io/users/sosweetham, most downloaded first */
@@ -435,8 +677,7 @@ export const crates: Crate[] = [
 		downloads: 895,
 		when: 'May 2025',
 		does: 'Flashlight control',
-		npm: '@tauri-community/plugin-torch',
-		era: 'hand'
+		npm: '@tauri-community/plugin-torch'
 	},
 	{
 		name: 'tauri-plugin-crypto-hw',
@@ -445,8 +686,7 @@ export const crates: Crate[] = [
 		when: 'May 2025',
 		does: 'Secure Enclave and StrongBox keys',
 		npm: '@sosweetham/tauri-plugin-crypto-hw-api',
-		owner: 'Auvo OÜ',
-		era: 'hand'
+		owner: 'Auvo OÜ'
 	},
 	{
 		name: 'tauri-plugin-sharehub',
@@ -454,8 +694,7 @@ export const crates: Crate[] = [
 		downloads: 551,
 		when: 'Jun 2026',
 		does: 'Native share sheet, in and out',
-		npm: '@sosweetham/tauri-plugin-sharehub-api',
-		era: 'agents'
+		npm: '@sosweetham/tauri-plugin-sharehub-api'
 	},
 	{
 		name: 'tauri-plugin-system-components',
@@ -463,8 +702,7 @@ export const crates: Crate[] = [
 		downloads: 290,
 		when: 'Jun 2026',
 		does: 'Native iOS tab bar and system UI',
-		npm: '@sosweetham/tauri-plugin-system-components-api',
-		era: 'agents'
+		npm: '@sosweetham/tauri-plugin-system-components-api'
 	},
 	{
 		name: 'tauri-plugin-health',
@@ -472,8 +710,7 @@ export const crates: Crate[] = [
 		downloads: 123,
 		when: 'Jun 2026',
 		does: 'HealthKit activity, sleep and heart rate',
-		npm: '@sosweetham/tauri-plugin-health-api',
-		era: 'agents'
+		npm: '@sosweetham/tauri-plugin-health-api'
 	},
 	{
 		name: 'tauri-plugin-rekognition-liveness',
@@ -482,10 +719,12 @@ export const crates: Crate[] = [
 		when: 'May 2026',
 		does: 'AWS face liveness, native UI',
 		npm: '@ensombl/tauri-plugin-rekognition-liveness-api',
-		owner: 'Ensombl, Singapore',
-		era: 'agents'
+		owner: 'Ensombl, Singapore'
 	}
 ];
+
+/** what the number beside a crate's bar counts */
+export const crateUnit = 'downloads';
 
 export const registries = {
 	crates: { label: 'crates on crates.io', href: 'https://crates.io/users/sosweetham' },
@@ -507,7 +746,6 @@ export interface Fix {
 	added: number;
 	removed: number;
 	files: number;
-	era: EraId;
 	/** shown instead of the file count */
 	note?: string;
 	/** what changed, in one short line */
@@ -528,7 +766,6 @@ export const hunt = {
 		added: 1,
 		removed: 1,
 		files: 1,
-		era: 'hand',
 		note: 'merged in under 6 hours'
 	} satisfies Fix,
 	issue: 'https://github.com/better-auth/better-auth/issues/2082',
@@ -557,7 +794,6 @@ export const fixes: Fix[] = [
 		added: 331,
 		removed: 195,
 		files: 21,
-		era: 'hand',
 		what: 'Custom URL schemes no longer need a host, and app links became opt-in.',
 		origin: 'The MetaState eID wallet, an open-source client project, needed w3id:// links.'
 	},
@@ -571,7 +807,6 @@ export const fixes: Fix[] = [
 		added: 158,
 		removed: 59,
 		files: 3,
-		era: 'agents',
 		what: 'Bucket policy wildcards now match anywhere in the path, the way S3 does it.',
 		origin:
 			"Syr's built-in blog kept its files in SeaweedFS and needed access rules for public assets."
@@ -597,11 +832,16 @@ export const now = {
 		'Same bar, bigger ideas, a lot more of them shipped. Tests are the guard rails.'
 	],
 	paceCaption: 'GitHub contributions a month',
+	/** the numbers under the lines: what is out there for anyone to install or read */
 	rails: [
-		{ value: String(crates.length), label: 'crates on crates.io' },
-		{ value: String(registries.npm.count), label: 'packages on npm' },
-		{ value: '3', label: 'fixes merged upstream' }
-	]
+		{ value: String(crates.length), label: registries.crates.label, href: registries.crates.href },
+		{ value: String(registries.npm.count), label: registries.npm.label, href: registries.npm.href },
+		{
+			value: full(crates.reduce((sum, c) => sum + c.downloads, 0)),
+			label: registries.downloads.label
+		},
+		{ value: String(fixes.length + 1), label: 'fixes merged upstream' }
+	] as { value: string; label: string; href?: string }[]
 };
 
 // ---------- home teaser ----------
@@ -617,7 +857,3 @@ export const teaser = {
 	toBanner: '/images/journey/kenbu.webp',
 	cta: 'See how it grew'
 };
-
-export const compact = (n: number) =>
-	n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
-export const full = (n: number) => n.toLocaleString('en-US');

@@ -94,6 +94,16 @@ Fix S3 API wildcard matching for IAM-compliant resource policies
 This very site! :$random$: Built with SvelteKit, shadcn-svelte, Threlte for 3D, and mdsvex for content. :$random$:
 
 </Project>
+<Project name="AuvoID" year="2024" shot="auvoid-dashboard">
+
+The no-code digital identity platform of Auvo OÜ, my first organisation, where I was lead engineer. :$random$: An organisation designs credential templates and issues verifiable credentials from a dashboard. My part: the SvelteKit dashboard, a mail verification API, Stripe payment flows, tests and CI. :$random$:
+
+</Project>
+<Project name="Vira wallet" year="2024" shot="vira-wallet-phone">
+
+Auvo's wallet for digital credentials. :$random$: It stores your verifiable credentials on your phone and presents them when asked, for example by scanning a QR code to sign in to AuvoID. :$random$:
+
+</Project>
 <Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed crate="tauri-plugin-crypto-hw" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-crypto-hw-api" github="https://github.com/auvoid/tauri-plugin-crypto-hw">
 
 Android/iOS StrongBox and Secure Enclave bindings and wrapper for Tauri. :$random$: Enables hardware-backed cryptography in cross-platform desktop and mobile apps. Property of Auvo OÜ. :$random$:
@@ -124,9 +134,9 @@ Fix forget password flow
 Fix mobile deeplinks (custom URL schemes, AppLink/UniversalLink)
 
 </Project>
-<Project compact old name="MetaState Prototype" year="2025–2026" icon="Github" themed href="https://github.com/MetaState-Prototype-Project/prototype">
+<Project old name="MetaState Prototype" year="2025–2026" icon="Github" themed github="https://github.com/MetaState-Prototype-Project/prototype" docs="https://docs.w3ds.metastate.foundation/">
 
-W3DS and MetaState prototype contributions
+83 pull requests into an open-source client project: a W3DS prototype and its eID wallet. :$random$: It is the project that got me into data-space research, the kind of topics the International Data Spaces Association works on. :$random$:
 
 </Project>
 </Projects>
