@@ -1,0 +1,52 @@
+---
+title: Your account is a key. The server is a landlord.
+description: Syr is self-hosted identity where your name is a public key, so you can change servers and keep it.
+date: '2026-3-9'
+categories:
+  - project
+  - identity
+  - rust
+  - sveltekit
+cover: syr
+repo: https://github.com/syr-is/syr
+published: true
+---
+
+<script>
+  import BldSyrMove from '$lib/components/blog/BldSyrMove.svelte';
+</script>
+
+Sign up anywhere and you get a row in someone else's database. They call it *your* account. Then the app dies and the row goes with it. :pensiveanimated:
+
+[Syr](https://github.com/syr-is/syr) (Self Yield Representations) flips that. Your name isn't a row. It's a public key with two bytes glued on the front, spelled in base58. No blockchain, no username table. It's also why every `did:syr` on earth starts with `z6Mk`.
+
+The server only hosts you. It's a landlord, and you can move out:
+
+<BldSyrMove />
+
+Same name on both sides. The registry in the middle is a phone book: one pointer to where you live now, signed with your key. It can be out of date. It can't be you.
+
+The whole naming scheme, for real:
+
+```rust
+pub fn derive_did(public_key: &[u8; 32]) -> String {
+    let mut prefixed = Vec::with_capacity(ED25519_MULTICODEC_PREFIX.len() + 32);
+    prefixed.extend_from_slice(&ED25519_MULTICODEC_PREFIX);
+    prefixed.extend_from_slice(public_key);
+    format!("did:syr:{}", encode_multibase(&prefixed))
+}
+```
+
+## Why an identity server has a blog
+
+Because what you post is part of who you are, so it has to fit in the moving truck. Every post id is `{ created_by: did, id: ulid }`: your key sits inside the primary key. Import on a new host and nothing collides, nothing gets renumbered.
+
+Follows work the same way. You follow a key, not a `user@server`.
+
+## Who typed it
+
+First push was 11 October 2025, by hand: auth, database, Docker. Most of what you just poked landed in 2026, with agents doing the typing.
+
+My calls: the name is the key, the registry stays dumb on purpose, and all crypto lives in Rust and ships as WASM, never rewritten in TypeScript. Review stayed with me too.
+
+The blog keeps its files in SeaweedFS, which is how I ended up [patching SeaweedFS](https://github.com/seaweedfs/seaweedfs/pull/8052). Landlords. :kekw: :$random$:
