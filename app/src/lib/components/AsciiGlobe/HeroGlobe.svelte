@@ -10,7 +10,9 @@
 	const diameter = $derived(Math.round(Math.min(960, h * 1.08, w * 1.65)));
 </script>
 
-<div class="hero-globe" aria-hidden="true">
+<div class="hero-globe" style:--d="{diameter}px" aria-hidden="true">
+	<!-- the ball's body and the glow along its rim, under the characters -->
+	<div class="rim"><span></span></div>
 	<!-- held so India, Estonia and Singapore cross the cap, India first in the middle, and lit from above so the cap
 	     is even; narrow screens get a larger cell: fewer characters to push around -->
 	<AsciiGlobe
@@ -35,5 +37,28 @@
 		position: absolute;
 		inset: 0;
 		pointer-events: none;
+	}
+	/* taller than the globe's box by --halo, so the glow has room above the ball */
+	.rim {
+		--halo: 6rem;
+		position: absolute;
+		inset: calc(var(--halo) * -1) 0 0;
+		z-index: -1;
+		overflow: hidden;
+		mask-image: var(--globe-mask);
+		mask-composite: intersect;
+	}
+	.rim span {
+		position: absolute;
+		top: var(--halo);
+		left: calc(50% - var(--d) / 2);
+		width: var(--d);
+		height: var(--d);
+		border-radius: 50%;
+		background: color-mix(in oklab, var(--background) 45%, transparent);
+		box-shadow:
+			0 0 5rem color-mix(in oklab, var(--primary) 32%, transparent),
+			0 0 1rem color-mix(in oklab, var(--primary) 38%, transparent),
+			inset 0 0.5rem 3.5rem color-mix(in oklab, var(--primary) 26%, transparent);
 	}
 </style>
