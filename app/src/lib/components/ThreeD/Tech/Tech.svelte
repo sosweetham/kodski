@@ -1,61 +1,48 @@
 <script lang="ts">
-  import { Canvas } from '@threlte/core'
+	import { Canvas } from '@threlte/core';
+	import { ACESFilmicToneMapping } from 'three';
+	import type { HTMLAttributes } from 'svelte/elements';
 	import Scene from './Model.svelte';
-  import type {HTMLAttributes} from 'svelte/elements';
-  
-  interface $$Props extends HTMLAttributes<HTMLDivElement> {
-    model: string;
-    clickModel?: string;
-    hoverModel?: string;
-  }
-  
-  export let model =  'https://threejsfundamentals.org/threejs/resources/models/cartoon_lowpoly_small_city_free_pack/scene.gltf';
-  export let clickModel = '';
-  export let hoverModel = '';
 
-  let activeModel = model;
-  let isMouseOver = false;
+	let {
+		model,
+		clickModel = '',
+		hoverModel = '',
+		class: className = '',
+		...rest
+	}: HTMLAttributes<HTMLDivElement> & {
+		model: string;
+		clickModel?: string;
+		hoverModel?: string;
+	} = $props();
 
-  const resetModel = () => {
-    if (isMouseOver && hoverModel) {
-      activeModel = hoverModel;
-    } else {
-      activeModel = model;
-    }
-  }
+	let isMouseOver = $state(false);
+	let isMouseDown = $state(false);
 
-  const handleMouseLeave = () => {
-    isMouseOver = false;
-    resetModel();
-  }
-
-  const handleMouseEnter = () => {
-    isMouseOver = true;
-    if (hoverModel) {
-      activeModel = hoverModel;
-    }
-  }
-
-  const handleMouseDown = () => {
-    if (clickModel) {
-      activeModel = clickModel;
-    }
-  }
-
-  const handleMouseUp = () => {
-    resetModel();
-  }
-
+	const activeModel = $derived(
+		isMouseDown && clickModel ? clickModel : isMouseOver && hoverModel ? hoverModel : model
+	);
 </script>
 
-<div {...$$restProps} class={`${$$restProps.class} scene`} on:mouseenter={handleMouseEnter} on:mousedown={handleMouseDown} on:mouseup={handleMouseUp} on:mouseleave={handleMouseLeave}>
-  <Canvas>
-    <Scene model={activeModel} />
-  </Canvas>
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div
+	{...rest}
+	class="scene {className}"
+	onmouseenter={() => (isMouseOver = true)}
+	onmouseleave={() => {
+		isMouseOver = false;
+		isMouseDown = false;
+	}}
+	onmousedown={() => (isMouseDown = true)}
+	onmouseup={() => (isMouseDown = false)}
+>
+	<Canvas toneMapping={ACESFilmicToneMapping}>
+		<Scene model={activeModel} />
+	</Canvas>
 </div>
 
-<style lang="postcss">
-  .scene {
-    aspect-ratio: 1;
-  }
+<style>
+	.scene {
+		aspect-ratio: 1;
+	}
 </style>
