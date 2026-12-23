@@ -221,6 +221,11 @@ export interface Card {
 	title: string;
 	/** one short line, tops */
 	line?: string;
+	/** where it led, one more short line (shown with an arrow) */
+	then?: string;
+	links?: { label: string; href: string }[];
+	/** a framed card with the picture beside the words: for the few that deserve the room */
+	boxed?: boolean;
 	/** something to look at, pick one: screenshot slugs from shots.ts ... */
 	shots?: string[];
 	/** ... a spinning 3D logo from /static/models ... */
@@ -481,8 +486,23 @@ export const spine: Stop[] = [
 		tag: 'Tauri',
 		title: 'Plugins, a degree, a company',
 		emoji: 'lolithumb.png',
-		line: 'Secure Enclave keys for Tauri, two fixes merged upstream, then Ensombl.',
 		items: [
+			{
+				kind: 'card',
+				when: 'Mar',
+				title: 'MetaState',
+				line: 'Open-source client work: a W3DS prototype and its eID wallet.',
+				then: 'It got me into data-space research: the topics the International Data Spaces Association works on.',
+				big: { value: '83', unit: 'pull requests, into 2026' },
+				chipsLabel: 'started with',
+				chips: ['w3id', 'the eID wallet', 'Storybook', 'CI'],
+				links: [
+					{ label: 'Repo', href: 'https://github.com/MetaState-Prototype-Project/prototype' },
+					{ label: 'Docs', href: 'https://docs.w3ds.metastate.foundation/' }
+				],
+				boxed: true,
+				cols: [2, 2]
+			},
 			{
 				kind: 'card',
 				when: 'Mar',
@@ -490,9 +510,6 @@ export const spine: Stop[] = [
 				line: 'A side quest with a loud landing page.',
 				shots: ['anime-api']
 			},
-			{ kind: 'fix', pr: 2083, cols: [2, 4] },
-			{ kind: 'crate', name: 'tauri-plugin-torch', cols: [2, 2] },
-			{ kind: 'crate', name: 'tauri-plugin-crypto-hw', cols: [2, 2] },
 			{
 				kind: 'card',
 				title: 'orobo',
@@ -500,6 +517,9 @@ export const spine: Stop[] = [
 				shots: ['orobo'],
 				step: 'Identity platforms'
 			},
+			{ kind: 'fix', pr: 2083, cols: [2, 4] },
+			{ kind: 'crate', name: 'tauri-plugin-torch', cols: [2, 2] },
+			{ kind: 'crate', name: 'tauri-plugin-crypto-hw', cols: [2, 2] },
 			{
 				kind: 'card',
 				when: 'Jun',

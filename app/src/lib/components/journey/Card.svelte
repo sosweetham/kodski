@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Tech from '$lib/components/ThreeD/Tech/Tech.svelte';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import { shot, stepOf, type Card } from '$lib/journey/data';
 	import Lazy from './Lazy.svelte';
 	import ShotFrame from './ShotFrame.svelte';
@@ -30,6 +32,12 @@
 		<h3 class="leading-tight font-bold md:text-lg">{card.title}</h3>
 	</div>
 	{#if card.line}<p class="text-muted-foreground text-sm leading-snug">{card.line}</p>{/if}
+	{#if card.then}
+		<p class="then mt-1.5 text-sm leading-snug">
+			<ArrowRight class="mt-[0.2em] size-3.5 shrink-0" aria-hidden="true" />
+			<span>{card.then}</span>
+		</p>
+	{/if}
 	{#if card.chips?.length}
 		<ul class="mt-1.5 flex flex-wrap items-center gap-1">
 			{#if card.chipsLabel}
@@ -42,6 +50,21 @@
 			{/each}
 		</ul>
 	{/if}
+	{#if card.links?.length}
+		<p class="mt-2 flex flex-wrap gap-2">
+			{#each card.links as link (link.href)}
+				<a
+					href={link.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="bg-foreground/8 hover:bg-primary/20 inline-flex min-h-10 items-center gap-1 rounded-full px-3.5 text-sm font-medium transition-colors sm:min-h-9"
+				>
+					{link.label}
+					<ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
+				</a>
+			{/each}
+		</p>
+	{/if}
 {/snippet}
 
 {#if note}
@@ -50,9 +73,9 @@
 		<div class="min-w-0">{@render label()}</div>
 	</article>
 {:else}
-	<article class="card">
+	<article class={card.boxed ? 'card boxed bg-card/60 rounded-2xl border p-4 md:p-5' : 'card'}>
 		{#if card.shots}
-			<div class="flex items-start gap-2">
+			<div class="media flex items-start gap-2">
 				{#each card.shots as slug (slug)}
 					<div class="min-w-0" style="flex: {card.shots.length > 1 ? ratioOf(slug) : 1} 1 0">
 						<ShotFrame {slug} />
@@ -60,7 +83,7 @@
 				{/each}
 			</div>
 		{:else if tiled}
-			<div class="tile rounded-lg border shadow-md" class:term={!!card.code}>
+			<div class="media tile rounded-lg border shadow-md" class:term={!!card.code}>
 				{#if card.model}
 					<Lazy class="aspect-square h-full">
 						<Tech model={card.model} class="size-full" />
@@ -95,7 +118,7 @@
 				{/if}
 			</div>
 		{/if}
-		<div class="mt-2">{@render label()}</div>
+		<div class="words">{@render label()}</div>
 	</article>
 {/if}
 
@@ -104,6 +127,36 @@
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
+	}
+	.words {
+		margin-top: 0.5rem;
+	}
+	.then {
+		display: flex;
+		gap: 0.35rem;
+		color: color-mix(in oklab, var(--tertiary) 60%, var(--foreground));
+		font-weight: 600;
+	}
+	/* a framed card: from 640px the picture sits beside the words */
+	@media (min-width: 640px) {
+		.boxed {
+			flex-direction: row;
+			align-items: center;
+			gap: 1.25rem;
+		}
+		.boxed .media {
+			flex: 0 0 42%;
+			min-width: 0;
+		}
+		.boxed .tile {
+			aspect-ratio: 1 !important;
+			min-height: 0 !important;
+		}
+		.boxed .words {
+			margin-top: 0;
+			min-width: 0;
+			flex: 1;
+		}
 	}
 	.note {
 		display: flex;
@@ -166,6 +219,22 @@
 		margin-top: 0.35rem;
 		font-size: 0.875rem;
 		font-weight: 700;
+	}
+	/* in a phone banner the number and its unit sit side by side */
+	@media (max-width: 639px) {
+		:global(.p2) > .card .big {
+			flex-direction: row;
+			align-items: baseline;
+			gap: 0.6rem;
+			text-align: left;
+		}
+		:global(.p2) > .card .big b {
+			font-size: 1.9em;
+		}
+		:global(.p2) > .card .big span {
+			max-width: 8rem;
+			line-height: 1.2;
+		}
 	}
 	.tile.term {
 		background: var(--card);

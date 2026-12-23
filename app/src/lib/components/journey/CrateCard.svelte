@@ -47,8 +47,8 @@
 		</div>
 		<p class="text-muted-foreground mt-1 flex flex-wrap justify-between gap-x-3 text-sm">
 			<span>
-				{crate.does}{#if crate.owner}<span class="text-foreground/80">
-						· property of {crate.owner}</span
+				{crate.does}{#if crate.owner}<span class="text-foreground/80"
+						>{' · '}property of {crate.owner}</span
 					>{/if}
 			</span>
 			<span>{crate.when}</span>
