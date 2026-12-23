@@ -260,11 +260,11 @@
 				<span class="gotham-ultra text-5xl"> I Like to Use...</span>
 			</div>
 			<div class="text-2xl flex relative mt-10 flex-wrap justify-center">
-				<Tech class="md:w-1/3 sm:w-1/2" model="/models/svelteLogo.glb" />
-				<Tech class="md:w-1/3 sm:w-1/2" model="/models/magicaVoxel.glb" />
-				<Tech class="md:w-1/3 sm:w-1/2" model="/models/blenderLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/svelteLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/magicaVoxel.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/blenderLogo.glb" />
 				<Tech
-					class="md:w-1/3 sm:w-1/2"
+					class="w-1/2 md:w-1/3"
 					model="/models/asepriteLogo.glb"
 					clickModel="/models/asepriteLogoPat.glb"
 					hoverModel="/models/asepriteLogoBlush.glb"
@@ -282,10 +282,10 @@
 				<span class="gotham-ultra text-5xl"> I Like to Use...</span>
 			</div>
 			<div class="text-2xl flex relative mt-10 flex-wrap justify-center">
-				<Tech class="md:w-1/3 sm:w-1/2" model="/models/CLogo.glb" />
-				<Tech class="md:w-1/3 sm:w-1/2" model="/models/CSharpLogo.glb" />
-				<Tech class="md:w-1/3 sm:w-1/2" model="/models/PythonLogo.glb" />
-				<Tech class="md:w-1/3 sm:w-1/2" model="/models/TSLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/CLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/CSharpLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/PythonLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/TSLogo.glb" />
 			</div>
 		</div>
 	</section>

@@ -36,7 +36,7 @@
 	onmousedown={() => (isMouseDown = true)}
 	onmouseup={() => (isMouseDown = false)}
 >
-	<Canvas toneMapping={ACESFilmicToneMapping}>
+	<Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
 		<Scene model={activeModel} />
 	</Canvas>
 </div>
@@ -44,5 +44,9 @@
 <style>
 	.scene {
 		aspect-ratio: 1;
+	}
+	/* OrbitControls sets touch-action: none; let vertical swipes scroll the page on phones */
+	.scene :global(> div) {
+		touch-action: pan-y !important;
 	}
 </style>
