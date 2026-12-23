@@ -84,6 +84,10 @@
 			<article class="bg-card/70 flex flex-col gap-3 rounded-2xl border p-4 md:p-5">
 				{@render head(fix)}
 				<h3 class="font-mono text-base leading-snug font-bold md:text-lg">{fix.title}</h3>
+				{#if fix.what}<p class="text-sm leading-snug md:text-base">{fix.what}</p>{/if}
+				{#if fix.origin}
+					<p class="origin text-muted-foreground text-sm leading-snug">{fix.origin}</p>
+				{/if}
 				<div class="churn" aria-hidden="true">
 					<span class="plus-bg" style="flex: {fix.added}"></span>
 					<span class="minus-bg" style="flex: {fix.removed}"></span>
@@ -129,6 +133,10 @@
 		border-color: var(--tertiary);
 		background: var(--tertiary);
 		color: var(--tertiary-foreground);
+	}
+	.origin {
+		border-left: 3px solid color-mix(in oklab, var(--primary) 60%, transparent);
+		padding-left: 0.6rem;
 	}
 	.steps {
 		display: grid;

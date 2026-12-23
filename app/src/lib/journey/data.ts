@@ -506,6 +506,10 @@ export interface Fix {
 	era: EraId;
 	/** shown instead of the file count */
 	note?: string;
+	/** what changed, in one short line */
+	what?: string;
+	/** the project that ran into it */
+	origin?: string;
 }
 
 /** the featured one: a password reset that said OK and changed nothing */
@@ -549,7 +553,9 @@ export const fixes: Fix[] = [
 		added: 331,
 		removed: 195,
 		files: 21,
-		era: 'hand'
+		era: 'hand',
+		what: 'Custom URL schemes no longer need a host, and app links became opt-in.',
+		origin: 'The MetaState eID wallet, an open-source client project, needed w3id:// links.'
 	},
 	{
 		repo: 'seaweedfs/seaweedfs',
@@ -561,7 +567,10 @@ export const fixes: Fix[] = [
 		added: 158,
 		removed: 59,
 		files: 3,
-		era: 'agents'
+		era: 'agents',
+		what: 'Bucket policy wildcards now match anywhere in the path, the way S3 does it.',
+		origin:
+			"Syr's built-in blog kept its files in SeaweedFS and needed access rules for public assets."
 	}
 ];
 
