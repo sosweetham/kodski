@@ -94,9 +94,9 @@
 
 <figure
 	bind:this={root}
-	class="not-prose bg-card text-card-foreground my-6 overflow-hidden rounded-lg border p-3 sm:p-4"
+	class="not-prose @container bg-card text-card-foreground my-6 overflow-hidden rounded-lg border p-3 sm:p-4"
 >
-	<div class="grid gap-3 sm:grid-cols-[18rem_1fr] sm:items-center">
+	<div class="grid gap-3 @xl:grid-cols-[18rem_1fr] @xl:items-center">
 		<!-- 2D: the calendar as GitHub draws it -->
 		<div>
 			<div class="text-muted-foreground mb-1 flex items-center justify-between font-mono text-[10px] uppercase">
@@ -134,7 +134,7 @@
 		</div>
 
 		<!-- 3D: same grid, standing up -->
-		<div class="bg-muted/40 relative h-56 overflow-hidden rounded-md border sm:h-64">
+		<div class="bg-muted/40 relative h-56 overflow-hidden rounded-md border @xl:h-64">
 			{#if browser && visible && days.length}
 				<Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
 					<SkylineScene {grid} spin={!reduced} />

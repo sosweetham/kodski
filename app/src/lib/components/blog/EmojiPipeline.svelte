@@ -58,7 +58,7 @@
 	const short = (path: string) => path.replace('/emojis/', '');
 </script>
 
-<figure class="not-prose bg-card text-card-foreground my-6 overflow-hidden rounded-lg border p-3 sm:p-4">
+<figure class="not-prose @container bg-card text-card-foreground my-6 overflow-hidden rounded-lg border p-3 sm:p-4">
 	<label class="text-muted-foreground mb-1 block font-mono text-[11px]" for="emoji-src">post.svx</label>
 	<textarea
 		id="emoji-src"
@@ -69,7 +69,7 @@
 		class="field bg-muted/60 focus-visible:ring-ring w-full resize-none rounded-md border p-2 font-mono text-sm outline-none focus-visible:ring-2"
 	></textarea>
 
-	<ol class="mt-3 grid gap-2 sm:grid-cols-3">
+	<ol class="mt-3 grid gap-2 @xl:grid-cols-3">
 		<!-- 1: tokens -->
 		<li class="stage">
 			<span class="step">1 · find <code>:name:</code></span>
@@ -207,7 +207,7 @@
 		}
 	}
 	/* arrows between stages */
-	@media (min-width: 640px) {
+	@container (min-width: 36rem) {
 		.stage + .stage::before {
 			content: '→';
 			position: absolute;
@@ -220,7 +220,7 @@
 			line-height: 1;
 		}
 	}
-	@media (max-width: 639px) {
+	@container (max-width: 35.99rem) {
 		.stage + .stage::before {
 			content: '↓';
 			position: absolute;
