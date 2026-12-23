@@ -326,11 +326,11 @@
 
 {#if showScrollIndicator}
 	<div
-		class="fixed bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-muted-foreground animate-bounce pointer-events-none z-50"
+		class="scroll-hint glass text-muted-foreground pointer-events-none fixed bottom-3 left-1/2 z-30 flex items-center gap-1.5 rounded-full py-1.5 pr-2.5 pl-3.5"
 		aria-hidden="true"
 	>
 		<span class="text-xs font-medium">Scroll for more</span>
-		<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
 			<path d="M12 5v14M19 12l-7 7-7-7" />
 		</svg>
 	</div>
@@ -357,6 +357,23 @@
 		.hero-code :global(pre code) {
 			font-size: 0.75rem;
 			line-height: 1.6;
+		}
+	}
+
+	.scroll-hint {
+		translate: -50% 0;
+	}
+	.scroll-hint .arrow {
+		animation: nudge 1.4s ease-in-out infinite;
+	}
+	@keyframes nudge {
+		50% {
+			transform: translateY(3px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.scroll-hint .arrow {
+			animation: none;
 		}
 	}
 
