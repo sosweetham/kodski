@@ -285,13 +285,13 @@ export interface PaceItem {
 	cols?: Card['cols'];
 }
 
-/** 2026 month by month, with the surgery marked: the bars keep going */
-export interface PulseItem {
-	kind: 'pulse';
+/** 2026 beside the code, as one card: leaving Ensombl, the surgery, the month chart, what came of it */
+export interface LifeItem {
+	kind: 'life';
 	cols?: Card['cols'];
 }
 
-export type Item = Card | HandoverItem | FixItem | CrateItem | PaceItem | PulseItem;
+export type Item = Card | HandoverItem | FixItem | CrateItem | PaceItem | LifeItem;
 
 export interface Chapter {
 	kind: 'year';
@@ -606,14 +606,6 @@ export const spine: Stop[] = [
 			},
 			{ kind: 'fix', pr: 8052, cols: [2, 2] },
 			{ kind: 'crate', name: 'tauri-plugin-rekognition-liveness', cols: [2, 2] },
-			{
-				kind: 'card',
-				when: 'May',
-				title: 'Left Ensombl',
-				line: 'Operational disagreements, and my health.',
-				emoji: 'pensiveanimated.gif',
-				cols: [2, 2]
-			},
 			{ kind: 'crate', name: 'tauri-plugin-health', cols: [2, 2] },
 			{ kind: 'crate', name: 'tauri-plugin-system-components', cols: [2, 2] },
 			{ kind: 'crate', name: 'tauri-plugin-sharehub', cols: [2, 2] },
@@ -629,24 +621,7 @@ export const spine: Stop[] = [
 				step: '',
 				cols: [2, 1]
 			},
-			{
-				kind: 'card',
-				when: 'Aug',
-				title: 'A brain aneurysm',
-				line: 'CT tubes, MRI tubes, then surgery on 18 August. A wild ride.',
-				then: 'Recovering strong. Follow-ups in November.',
-				shots: ['aneurysm-angiogram', 'surgery-hand', 'surgery-wrist'],
-				cols: [2, 2]
-			},
-			{
-				kind: 'card',
-				title: 'More than code',
-				line: 'It opened my eyes. So: growing as a person too.',
-				emoji: 'zerotwolove.png',
-				chips: ['travel more', 'read more', 'new languages', 'new people'],
-				cols: [2, 2]
-			},
-			{ kind: 'pulse', cols: [2, 4] },
+			{ kind: 'life', cols: [2, 4] },
 			{
 				kind: 'card',
 				when: 'Nov',
@@ -906,6 +881,29 @@ export const pulse = {
 		total: accounts.reduce((sum, a) => sum + (y2026?.months[a.id][i] ?? 0), 0),
 		mark: pulseMarks[i]
 	}))
+};
+
+/** the one card for 2026 beside the code: the steps in order, my own photos, and what I took from it */
+export const life = {
+	title: 'The year life got in the way',
+	emoji: 'pensiveanimated.gif',
+	steps: [
+		{ when: 'May', title: 'Left Ensombl', line: 'Operational disagreements, and my health.' },
+		{
+			when: 'Aug',
+			title: 'A brain aneurysm',
+			line: 'CT tubes, MRI tubes, then surgery on the 18th. A wild ride.'
+		},
+		{ when: 'Nov', title: 'Follow-ups', line: 'Recovering strong.' }
+	],
+	shots: ['aneurysm-angiogram', 'surgery-hand', 'surgery-wrist'].map((slug) => ({
+		slug,
+		ratio: shot(slug)?.ratio
+	})),
+	after: {
+		title: 'It opened my eyes. More than code now:',
+		chips: ['travel more', 'read more', 'new languages', 'new people']
+	}
 };
 
 // ---------- how I build now ----------

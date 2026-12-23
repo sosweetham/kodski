@@ -4,7 +4,8 @@
 	import { inview } from '$lib/journey/inview';
 
 	/** One year month by month, with a mark on the month life got in the way: the bars keep going. */
-	let { class: className = '' }: { class?: string } = $props();
+	/** `bare`: no frame of its own, for when it sits inside another card */
+	let { bare = false, class: className = '' }: { bare?: boolean; class?: string } = $props();
 
 	const max = Math.max(...pulse.months.map((m) => m.total), 1);
 
@@ -16,7 +17,7 @@
 </script>
 
 <figure
-	class="pulse bg-card/60 rounded-2xl border p-4 md:p-6 {className}"
+	class="pulse {bare ? '' : 'bg-card/60 rounded-2xl border p-4 md:p-6'} {className}"
 	class:armed
 	class:in={seen}
 	use:inview={{ once: true, threshold: 0.3, onchange: (v) => v && (seen = true) }}
