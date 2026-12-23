@@ -102,7 +102,7 @@
 		{/if}
 	</header>
 	<hr class="my-2" />
-	<div class="mt-2 flex justify-between gap-16 lg:gap-24">
+	<div class="mt-2 flex justify-between gap-12 xl:gap-24">
 		<div class="max-w-3xl min-w-0 flex-1">
 			{#if cover}
 				<!-- the box has the picture's shape before the picture arrives, so nothing below it jumps -->
@@ -125,7 +125,8 @@
 				<data.content />
 			</div>
 		</div>
-		<aside class="hidden w-56 shrink-0 md:block">
+		<!-- from lg: on a tablet it took a third of the page from the post -->
+		<aside class="hidden w-56 shrink-0 lg:block">
 			<Toc
 				target={article}
 				key={meta.slug}
