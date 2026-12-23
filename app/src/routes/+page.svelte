@@ -273,7 +273,7 @@
 	</section>
 	<!-- screen two: the code intro, with the skyline beside it from lg -->
 	<section
-		class="flex min-h-[calc(100dvh-6rem)] w-full snap-start flex-col justify-center pt-4 pb-16 lg:flex-row lg:items-center lg:gap-16 lg:py-16"
+		class="flex min-h-[calc(100dvh-6rem)] w-full snap-start flex-col justify-center pt-4 pb-16 lg:flex-row lg:items-center lg:gap-16 lg:py-8"
 	>
 		<div class="prose code-intro mx-auto w-full text-inherit lg:mx-0 lg:w-1/2 lg:max-w-none">
 			<data.content />
