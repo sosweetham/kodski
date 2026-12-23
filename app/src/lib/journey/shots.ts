@@ -11,6 +11,8 @@ export interface Shot {
 	ratio?: string;
 	/** the picture brings its own device frame (transparent corners): never crop it, no border around it */
 	framed?: boolean;
+	/** where to look when a card crops it to 16:10, as a CSS object-position: 'center 60%' */
+	focus?: string;
 }
 
 // All images are 16:10 unless they say otherwise with `ratio` (the -phone ones are 10:16 portrait).
@@ -130,6 +132,7 @@ export const shots: Shot[] = [
 		year: 2024,
 		project: 'Vira wallet',
 		source: 'local',
-		ratio: '10 / 16'
+		ratio: '10 / 16',
+		focus: 'center 68%'
 	}
 ];

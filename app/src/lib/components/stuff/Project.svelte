@@ -15,6 +15,7 @@
 		themed = false,
 		href = '',
 		github = '',
+		docs = '',
 		npm = '',
 		crate = '',
 		gone = '',
@@ -34,6 +35,8 @@
 		/** makes the name a link (used for pull requests) */
 		href?: string;
 		github?: string;
+		/** a documentation site */
+		docs?: string;
 		npm?: string;
 		/** crate name on crates.io: only for crates that are really published there */
 		crate?: string;
@@ -64,8 +67,22 @@
 
 <article class="project bg-card text-card-foreground rounded-xl border" class:featured>
 	{#if picture}
-		<a class="media" href={picture.src} target="_blank" rel="noopener" title={picture.project}>
-			<img src={picture.src} alt={picture.alt} loading="lazy" decoding="async" />
+		<!-- a device mock-up brings its own frame: it sits whole on the tile instead of being cropped -->
+		<a
+			class="media"
+			class:mock={picture.framed}
+			href={picture.src}
+			target="_blank"
+			rel="noopener"
+			title={picture.project}
+		>
+			<img
+				src={picture.src}
+				alt={picture.alt}
+				loading="lazy"
+				decoding="async"
+				style:object-position={picture.focus}
+			/>
 		</a>
 	{:else if icon && !compact}
 		<!-- phones skip the big tile: the icon sits beside the name instead -->
@@ -90,11 +107,16 @@
 		<div class="text text-muted-foreground text-sm leading-relaxed">
 			{@render children?.()}
 		</div>
-		{#if github || npm || crate || gone}
+		{#if github || docs || npm || crate || gone}
 			<div class="mt-auto flex flex-wrap items-center gap-2 pt-1">
 				{#if github}
 					<a class={link} href={github} target="_blank" rel="noopener noreferrer">
 						Github <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
+					</a>
+				{/if}
+				{#if docs}
+					<a class={link} href={docs} target="_blank" rel="noopener noreferrer">
+						Docs <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
 					</a>
 				{/if}
 				{#if crate}
@@ -143,15 +165,25 @@
 		object-fit: cover;
 		object-position: top;
 	}
-	.tile {
-		display: flex;
-		align-items: center;
-		justify-content: center;
+	.mock {
+		padding: 0.75rem;
+	}
+	.media.mock img {
+		object-fit: contain;
+		object-position: center;
+	}
+	.tile,
+	.mock {
 		background: radial-gradient(
 			circle at 30% 20%,
 			color-mix(in oklab, var(--primary) 22%, transparent),
 			color-mix(in oklab, var(--secondary) 10%, transparent) 70%
 		);
+	}
+	.tile {
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 	.tile :global(img) {
 		width: 4rem;
