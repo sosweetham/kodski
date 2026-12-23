@@ -261,8 +261,10 @@
 			</div>
 			<div class="text-2xl flex relative mt-10 flex-wrap justify-center">
 				<Tech class="w-1/2 md:w-1/3" model="/models/svelteLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/magicaVoxel.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/tauriLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/godotLogo.glb" />
 				<Tech class="w-1/2 md:w-1/3" model="/models/blenderLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/magicaVoxel.glb" />
 				<Tech
 					class="w-1/2 md:w-1/3"
 					model="/models/asepriteLogo.glb"
@@ -282,10 +284,12 @@
 				<span class="gotham-ultra text-5xl"> I Like to Use...</span>
 			</div>
 			<div class="text-2xl flex relative mt-10 flex-wrap justify-center">
-				<Tech class="w-1/2 md:w-1/3" model="/models/CLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/CSharpLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/PythonLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/rustLogo.glb" />
 				<Tech class="w-1/2 md:w-1/3" model="/models/TSLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/goLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/swiftLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/PythonLogo.glb" />
+				<Tech class="w-1/2 md:w-1/3" model="/models/CLogo.glb" />
 			</div>
 		</div>
 	</section>
