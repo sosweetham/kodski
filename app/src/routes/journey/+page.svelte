@@ -2,6 +2,7 @@
 	import Crumbs from '$lib/components/Crumbs.svelte';
 	import BuildNow from '$lib/components/journey/BuildNow.svelte';
 	import EraTimeline from '$lib/components/journey/EraTimeline.svelte';
+	import Handover from '$lib/components/journey/Handover.svelte';
 	import Hero from '$lib/components/journey/Hero.svelte';
 	import LangLanes from '$lib/components/journey/LangLanes.svelte';
 	import ScopeLadder from '$lib/components/journey/ScopeLadder.svelte';
@@ -27,6 +28,11 @@
 	<section>
 		<SectionTitle {...sections.graph} />
 		<YearBars class="mt-8" />
+	</section>
+
+	<section>
+		<SectionTitle {...sections.handle} />
+		<Handover class="mt-8" />
 	</section>
 
 	<section>

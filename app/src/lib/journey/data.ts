@@ -95,6 +95,13 @@ export const sections = {
 		banner: '/emojis/Wow.gif',
 		caption: 'GitHub contributions per year, both accounts'
 	},
+	handle: {
+		before: 'Same dev, new',
+		hot: 'name',
+		after: '',
+		banner: '/emojis/confuseddog.gif',
+		caption: ''
+	},
 	langs: {
 		before: 'What I',
 		hot: 'typed',
@@ -123,6 +130,23 @@ export const sections = {
 		banner: '/emojis/emojis.gif',
 		caption: ''
 	}
+};
+
+// ---------- why two accounts ----------
+
+export const handover = {
+	/** how the old name came out on calls */
+	tries: ['So-hum?', 'Soam?', 'Sow-ham?'],
+	emoji: 'confuseddog.gif',
+	/** the nickname, split the way you say it */
+	nick: ['so', 'sweet', 'ham'],
+	nickBanner: '/emojis/vibingkirby.gif',
+	stripCaption: "Share of each year's contributions",
+	/** 2 short lines, tops */
+	lines: [
+		'The deeper the work got, the more international the teams got, and the fewer people could say "Soham".',
+		'So I went with a nickname a junior gave me back in school: easy to say, fun to use.'
+	]
 };
 
 // ---------- languages (derived from repos.json) ----------
