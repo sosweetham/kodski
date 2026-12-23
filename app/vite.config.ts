@@ -1,17 +1,11 @@
 import { sveltekit } from '@sveltejs/kit/vite';
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
-import dynamicImport from 'vite-plugin-dynamic-import'
-import { purgeCss } from 'vite-plugin-tailwind-purgecss';
 
 export default defineConfig({
-	plugins: [dynamicImport(), sveltekit(), purgeCss({
-		safelist: {
-			// any selectors that begin with "hljs-" will not be purged
-			greedy: [/^hljs-/],
-		},
-	})],
+	plugins: [tailwindcss(), sveltekit()],
 	ssr: {
-		noExternal: ['three', 'troika-three-text']
+		noExternal: ['three']
 	},
 	test: {
 		include: ['src/**/*.{test,spec}.{js,ts}']

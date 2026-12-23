@@ -1,0 +1,189 @@
+/*
+ * Theme palettes. The theme name lives in a cookie and is rendered server-side as <body data-theme="…">
+ * (see hooks.server.ts); dark mode is the `.dark` class on <html> (mode-watcher).
+ *
+ * Each palette only sets a few seeds (light + dark): --surface (the tint of the page and cards), --primary,
+ * --secondary, --tertiary, their *-foreground colours and the three page-gradient spots --g1/--g2/--g3.
+ * Everything shadcn needs (background, card, muted, border, …) is derived from the seeds below, so a new
+ * palette is ~10 lines. Names and seeds follow the Skeleton UI themes the site used before.
+ */
+
+:root,
+[data-theme] {
+	--font-base: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--radius: 0.75rem;
+	--background: color-mix(in oklab, var(--surface) 14%, #ffffff);
+	--foreground: color-mix(in oklab, var(--surface) 10%, #050508);
+	--card: color-mix(in oklab, var(--surface) 24%, #ffffff);
+	--card-foreground: var(--foreground);
+	--popover: color-mix(in oklab, var(--surface) 8%, #ffffff);
+	--popover-foreground: var(--foreground);
+	--muted: color-mix(in oklab, var(--surface) 20%, #ffffff);
+	--muted-foreground: color-mix(in oklab, var(--surface) 55%, #1a1a1a);
+	--accent: color-mix(in oklab, var(--primary) 20%, var(--popover));
+	--accent-foreground: var(--foreground);
+	--border: color-mix(in oklab, var(--surface) 38%, #ffffff);
+	--input: var(--border);
+	--ring: var(--primary);
+	--destructive: #e11d48;
+	--glass: color-mix(in oklab, var(--surface) 30%, transparent);
+	--chart-1: var(--primary);
+	--chart-2: var(--secondary);
+	--chart-3: var(--tertiary);
+	--chart-4: color-mix(in oklab, var(--primary) 50%, var(--secondary));
+	--chart-5: var(--muted-foreground);
+	--g-alpha: 33%;
+}
+
+.dark [data-theme],
+:root.dark {
+	--background: color-mix(in oklab, var(--surface) 48%, #05060a);
+	--foreground: color-mix(in oklab, var(--surface) 6%, #ffffff);
+	--card: color-mix(in oklab, var(--surface) 64%, #05060a);
+	--popover: color-mix(in oklab, var(--surface) 56%, #05060a);
+	--muted: color-mix(in oklab, var(--surface) 66%, #05060a);
+	--muted-foreground: color-mix(in oklab, var(--surface) 30%, #e5e7eb);
+	--border: color-mix(in oklab, var(--surface) 80%, #ffffff);
+	--glass: color-mix(in oklab, var(--surface) 30%, transparent);
+	--destructive: #fb7185;
+}
+
+/* the soft gradient page backdrop */
+body[data-theme] {
+	background-image:
+		radial-gradient(at 0% 0%, color-mix(in srgb, var(--g1) var(--g-alpha), transparent) 0px, transparent 50%),
+		radial-gradient(at 98% 1%, color-mix(in srgb, var(--g2) var(--g-alpha), transparent) 0px, transparent 50%),
+		radial-gradient(at 100% 100%, color-mix(in srgb, var(--g3) 12%, transparent) 0px, transparent 50%);
+	background-attachment: fixed;
+}
+
+/* ---------- palettes ---------- */
+
+:root,
+[data-theme='skeleton'] {
+	--surface: #495a8f;
+	--primary: #0fba81;
+	--primary-foreground: #04130d;
+	--secondary: #4f46e5;
+	--secondary-foreground: #ffffff;
+	--tertiary: #0ea5e9;
+	--g1: #4f46e5;
+	--g2: #d41976;
+	--g3: #0fba81;
+}
+
+[data-theme='wintry'] {
+	--surface: #475b80;
+	--primary: #3b82f6;
+	--primary-foreground: #ffffff;
+	--secondary: #38bdf8;
+	--secondary-foreground: #04131c;
+	--tertiary: #6366f1;
+	--g1: #6366f1;
+	--g2: #38bdf8;
+	--g3: #3b82f6;
+}
+
+[data-theme='modern'] {
+	--font-base: 'Quicksand', ui-sans-serif, system-ui, sans-serif;
+	--surface: #6366f1;
+	--primary: #ec4899;
+	--primary-foreground: #ffffff;
+	--secondary: #06b6d4;
+	--secondary-foreground: #03161a;
+	--tertiary: #22c55e;
+	--g1: #f43f5e;
+	--g2: #06b6d4;
+	--g3: #ec4899;
+	--g-alpha: 20%;
+}
+
+[data-theme='rocket'] {
+	--surface: #6b7280;
+	--primary: #06b6d4;
+	--primary-foreground: #03161a;
+	--secondary: #3b82f6;
+	--secondary-foreground: #ffffff;
+	--tertiary: #a855f7;
+	--g1: #06b6d4;
+	--g2: #a855f7;
+	--g3: #3b82f6;
+	--g-alpha: 18%;
+	--radius: 0.375rem;
+}
+
+[data-theme='seafoam'] {
+	--surface: #1f7a85;
+	--primary: #5fd4c8;
+	--primary-foreground: #04201d;
+	--secondary: #1d5a79;
+	--secondary-foreground: #ffffff;
+	--tertiary: #f2c14e;
+	--g1: #5fd4c8;
+	--g2: #f2c14e;
+	--g3: #1d5a79;
+}
+
+[data-theme='vintage'] {
+	--surface: #8a7660;
+	--primary: #ea580c;
+	--primary-foreground: #ffffff;
+	--secondary: #14b8a6;
+	--secondary-foreground: #04201d;
+	--tertiary: #22c55e;
+	--g1: #14b8a6;
+	--g2: #ea580c;
+	--g3: #22c55e;
+	--g-alpha: 25%;
+}
+
+[data-theme='sahara'] {
+	--surface: #b08b5e;
+	--primary: #f59e0b;
+	--primary-foreground: #1f1300;
+	--secondary: #14b8a6;
+	--secondary-foreground: #04201d;
+	--tertiary: #f87171;
+	--g1: #f59e0b;
+	--g2: #f87171;
+	--g3: #14b8a6;
+	--g-alpha: 28%;
+}
+
+[data-theme='hamlindigo'] {
+	--surface: #4a5a82;
+	--primary: #7c9ce0;
+	--primary-foreground: #0a1022;
+	--secondary: #c99a2e;
+	--secondary-foreground: #1a1200;
+	--tertiary: #e0b98a;
+	--g1: #7c9ce0;
+	--g2: #c99a2e;
+	--g3: #4a5a82;
+	--g-alpha: 25%;
+}
+
+[data-theme='gold-nouveau'] {
+	--surface: #5b3f9e;
+	--primary: #ffc700;
+	--primary-foreground: #1d1300;
+	--secondary: #7c5cf0;
+	--secondary-foreground: #ffffff;
+	--tertiary: #38bdf8;
+	--g1: #7c5cf0;
+	--g2: #ffc700;
+	--g3: #38bdf8;
+}
+
+[data-theme='crimson'] {
+	--surface: #4b5563;
+	--primary: #d4163c;
+	--primary-foreground: #ffffff;
+	--secondary: #84cdda;
+	--secondary-foreground: #06191d;
+	--tertiary: #eab308;
+	--g1: #d4163c;
+	--g2: #84cdda;
+	--g3: #eab308;
+	--g-alpha: 25%;
+}

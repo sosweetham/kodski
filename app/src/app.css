@@ -1,0 +1,242 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './lib/themes.css';
+@import '@shikijs/twoslash/style-rich.css';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:is(.dark *));
+/* bits-ui marks state with data-state / data-orientation; the shadcn components use data-open: etc. */
+@custom-variant data-open (&:where([data-state='open'], [data-open]:not([data-open='false'])));
+@custom-variant data-closed (&:where([data-state='closed'], [data-closed]:not([data-closed='false'])));
+@custom-variant data-checked (&:where([data-state='checked'], [data-checked]:not([data-checked='false'])));
+@custom-variant data-unchecked (&:where([data-state='unchecked'], [data-unchecked]:not([data-unchecked='false'])));
+@custom-variant data-active (&:where([data-state='active'], [data-active]:not([data-active='false'])));
+@custom-variant data-horizontal (&:where([data-orientation='horizontal']));
+@custom-variant data-vertical (&:where([data-orientation='vertical']));
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-tertiary: var(--tertiary);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-glass: var(--glass);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--radius-2xl: calc(var(--radius) + 8px);
+	--radius-3xl: calc(var(--radius) + 12px);
+	--radius-4xl: calc(var(--radius) + 16px);
+	--font-sans: var(--font-base);
+	--font-gotham: 'Gotham Ultra', var(--font-base);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground font-sans;
+	}
+	button:not(:disabled),
+	[role='button']:not(:disabled) {
+		cursor: pointer;
+	}
+}
+
+@layer components {
+	/* Skeleton-era heading helpers, still used by pages and markdown components */
+	.h1 {
+		@apply text-5xl font-bold;
+	}
+	.h2 {
+		@apply text-4xl font-bold;
+	}
+	.h3 {
+		@apply text-2xl font-bold;
+	}
+	.h4 {
+		@apply text-xl font-bold;
+	}
+	.h5 {
+		@apply text-lg font-bold;
+	}
+	.h6 {
+		@apply text-base font-bold;
+	}
+	.anchor {
+		@apply text-primary underline underline-offset-2 hover:brightness-110;
+	}
+	/* small pill used inside posts (`<span class="badge">2025</span>`) */
+	.badge {
+		@apply bg-primary text-primary-foreground inline-flex items-center rounded-full px-2 py-0.5 align-middle text-xs font-bold;
+	}
+	.badge-muted {
+		@apply bg-muted-foreground text-background;
+	}
+	/* frosted surface used by the nav and floating panels */
+	.glass {
+		@apply border-border/60 bg-glass border shadow-sm backdrop-blur-md;
+	}
+}
+
+@layer utilities {
+	/* the markdown components render <h1 class="h1"> inside .prose: keep their sizes */
+	.prose .h1 {
+		font-size: var(--text-5xl);
+		line-height: var(--text-5xl--line-height);
+	}
+	.prose .h2 {
+		font-size: var(--text-4xl);
+		line-height: var(--text-4xl--line-height);
+	}
+	.prose .h3 {
+		font-size: var(--text-2xl);
+		line-height: var(--text-2xl--line-height);
+	}
+	.prose .h4 {
+		font-size: var(--text-xl);
+		line-height: var(--text-xl--line-height);
+	}
+	.prose {
+		--tw-prose-body: var(--foreground);
+		--tw-prose-headings: var(--foreground);
+		--tw-prose-lead: var(--foreground);
+		--tw-prose-links: var(--foreground);
+		--tw-prose-bold: var(--foreground);
+		--tw-prose-counters: var(--muted-foreground);
+		--tw-prose-bullets: var(--muted-foreground);
+		--tw-prose-hr: var(--border);
+		--tw-prose-quotes: var(--foreground);
+		--tw-prose-quote-borders: var(--primary);
+		--tw-prose-captions: var(--muted-foreground);
+		--tw-prose-code: var(--foreground);
+		--tw-prose-pre-code: var(--foreground);
+		--tw-prose-pre-bg: var(--card);
+		--tw-prose-th-borders: var(--border);
+		--tw-prose-td-borders: var(--border);
+		--tw-prose-kbd: var(--foreground);
+	}
+}
+
+/* place global styles here (unlayered: these win over utilities) */
+
+html,
+body {
+	height: 100%;
+	overflow: hidden;
+	cursor: default;
+}
+
+@font-face {
+	font-family: 'Quicksand';
+	src: url('/fonts/Quicksand.ttf');
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Gotham Ultra';
+	src: url('/fonts/Gotham-Ultra.woff2');
+	font-display: swap;
+}
+
+.gotham-ultra {
+	font-family: 'Gotham Ultra', var(--font-base);
+}
+
+span .custom-emoji {
+	width: 1.5em;
+	height: 1.5em;
+	vertical-align: -0.15em;
+	margin: 0 0.05em 0 0.1em;
+}
+
+hgroup {
+	margin-bottom: 16px;
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6) {
+	margin-top: 8px;
+	margin-bottom: 8px;
+}
+
+.prose p:not(:is(h2, h3, h4, h5, h6) + p) {
+	margin-top: 28px;
+}
+
+.prose :is(ul, ol) li {
+	margin-block: 8px;
+	padding-inline-start: 8px;
+}
+
+.prose pre {
+	max-inline-size: 100%;
+	padding: 12px;
+	border-radius: 8px;
+	tab-size: 2;
+}
+
+/* shiki dual themes: light colours inline, dark colours in --shiki-dark */
+.shiki {
+	background-color: var(--shiki-light-bg) !important;
+}
+.shiki span {
+	color: var(--shiki-light);
+}
+.dark .shiki {
+	background-color: var(--shiki-dark-bg) !important;
+}
+.dark .shiki span {
+	color: var(--shiki-dark);
+}
+.shiki .twoslash-popup-container,
+.shiki .twoslash-popup-container span {
+	--twoslash-popup-bg: var(--popover);
+	--twoslash-popup-color: var(--popover-foreground);
+	--twoslash-border-color: var(--border);
+}
+.prose .shiki code {
+	font-size: 0.875em;
+}
+
+.hide-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+/* ORCID brand green #A6CE39 */
+a.orcid-link {
+	color: #a6ce39 !important;
+}
+a.orcid-link:hover {
+	color: #8fb82e !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stylish {
+		animation: none !important;
+	}
+}

@@ -1,126 +1,135 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { page } from '$app/state';
 	import Dog from '$lib/components/pets/dog/Dog.svelte';
-	import { LightSwitch, popup, storePopup, type DrawerSettings, getDrawerStore } from '@skeletonlabs/skeleton';
-	import Icon from '@iconify/svelte';
-	import type { SubmitFunction } from '@sveltejs/kit';
-	import { storeTheme } from '$lib/stores/stores';
-	// Floating UI for Popups
-	import { computePosition, autoUpdate, flip, shift, offset, arrow } from '@floating-ui/dom';
+	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
+	import * as Sheet from '$lib/components/ui/sheet';
 	import { themes } from '$lib/config';
-	storePopup.set({ computePosition, autoUpdate, flip, shift, offset, arrow });
-	const setTheme: SubmitFunction = ({ formData }) => {
-		const theme = formData.get('theme')?.toString();
-		if (theme) {
-			document.body.setAttribute('data-theme', theme);
-			$storeTheme = theme;
-		}
-	};
-	const drawerStore = getDrawerStore();
-	const drawerSettings: DrawerSettings = {
-		position: 'left',
-		width: 'w-[280px] md:w-[480px]',
-		padding: 'p-4',
-		rounded: 'rounded-lg'
-	};
+	import { theme, setTheme } from '$lib/stores/theme.svelte';
+	import { cn } from '$lib/utils';
+	import MenuIcon from '@lucide/svelte/icons/menu';
+	import Palette from '@lucide/svelte/icons/palette';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import ModeSwitch from './ModeSwitch.svelte';
+	import ThemeList from './ThemeList.svelte';
+
+	const links = [
+		{ href: '/', label: 'Home', emoji: '🏡' },
+		{ href: '/stuff', label: 'Stuff', emoji: '🪀' },
+		{ href: '/achievements', label: 'Achievements', emoji: '🏆' },
+		{ href: '/publications', label: 'Publications', emoji: '📄' }
+	];
+	const blog = { href: '/blog', label: 'Blog', emoji: '📜' };
+
+	let sheetOpen = $state(false);
+
+	const isActive = (href: string) =>
+		href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href);
+
+	const pill = (href: string) =>
+		cn(
+			'inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors',
+			isActive(href)
+				? 'border-transparent bg-primary text-primary-foreground'
+				: 'border-foreground/20 bg-foreground/5 hover:bg-foreground/10'
+		);
 </script>
 
-<nav
-	class="card variant-glass-surface p-2 mt-7 h-12 fixed md:flex container mx-auto"
->
+<nav class="glass nav fixed top-7 z-40 container mx-auto rounded-xl p-2">
 	<div class="pet-space absolute">
 		<Dog />
 	</div>
-	<button
-		class="btn btn-icon hamburger flex flex-col justify-evenly opacity-100 w-full sm:w-0 sm:opacity-0 transition-all duration-300"
-		on:click={() => {
-			drawerStore.open(drawerSettings);
-		}}
-	>
-		<Icon icon="mdi:hamburger-menu" />
-</button>
-	<div
-		class="justify-between items-center opacity-0 overflow-hidden sm:opacity-100 transition-all duration-300 sm:flex sm:w-full"
-	>
-		<div class="flex gap-4">
-			<a class="btn btn-sm variant-ghost-surface" href="/" rel="noreferrer"> Home </a>
-			<a class="btn btn-sm variant-ghost-surface" href="/stuff" rel="noreferrer"> Stuff </a>
-			<a class="btn btn-sm variant-ghost-surface" href="/achievements" rel="noreferrer"> Achievements </a>
-			<a class="btn btn-sm variant-ghost-surface" href="/publications" rel="noreferrer"> Publications </a>
-		</div>
-		<div class="flex gap-4 items-center">
-			<button
-			class="btn hover:variant-soft-primary"
-			use:popup={{ event: 'click', target: 'theme', closeQuery: 'a[href]' }}
-			>
-			<Icon icon="fa6-solid:palette" class="text-lg" />
-			<span class="hidden md:inline-block">Theme</span>
-			<Icon icon="fa-solid:caret-down" class="opacity-50" />
-			</button>
-			<!-- popup -->
-			<div class="card p-4 w-60 shadow-xl" data-popup="theme">
-				<div class="space-y-4">
-					<section class="flex justify-between items-center">
-						<h6 class="h6">Mode</h6>
-						<LightSwitch />
-					</section>
-					<hr />
-					<nav class="list-nav p-4 -m-4 max-h-64 lg:max-h-[500px] overflow-x-hidden overflow-y-auto">
-						<form method="post" action="/api/v1/setTheme" use:enhance={setTheme}>
-							<ul>
-								<!-- , badge -->
-								{#each themes as { icon, name, type }}
-								<li>
-									<button
-									class="option w-full h-full"
-									type="submit"
-									name="theme"
-									value={type}
-									class:bg-primary-active-token={$storeTheme === type}
-									>
-									<span>{icon}</span>
-									<span class="flex-auto text-left">{name}</span>
-									<!-- {#if badge}<span class="badge variant-filled-secondary">{badge}</span>{/if} -->
-								</button>
-							</li>
-							{/each}
-						</ul>
-					</form>
-				</nav>
+
+	<!-- phone: hamburger + sheet -->
+	<Sheet.Root bind:open={sheetOpen}>
+		<Sheet.Trigger
+			class="flex size-full items-center justify-center rounded-lg sm:hidden"
+			aria-label="Open menu"
+		>
+			<MenuIcon class="size-5" />
+		</Sheet.Trigger>
+		<Sheet.Content side="left" class="w-[280px] gap-0 p-4 md:w-[480px]">
+			<Sheet.Header class="items-center p-0 pt-4">
+				<Sheet.Title class="h2 gotham-ultra">
+					<a href="/" onclick={() => (sheetOpen = false)}>Kodski</a>
+				</Sheet.Title>
+			</Sheet.Header>
+			<div class="mt-8 flex flex-col items-stretch gap-2">
+				{#each [...links, blog] as link (link.href)}
+					<a
+						href={link.href}
+						class={cn(pill(link.href), 'h-11 justify-center text-base')}
+						onclick={() => (sheetOpen = false)}
+					>
+						<span>{link.emoji}</span>{link.label}
+					</a>
+				{/each}
 			</div>
+			<div class="mt-auto space-y-3 border-t pt-4">
+				<div class="flex items-center justify-between">
+					<span class="text-sm font-semibold">Dark mode</span>
+					<ModeSwitch />
+				</div>
+				<ThemeList />
+			</div>
+		</Sheet.Content>
+	</Sheet.Root>
+
+	<!-- tablet / desktop -->
+	<div class="hidden w-full items-center justify-between gap-4 sm:flex">
+		<div class="flex flex-wrap gap-2 lg:gap-4">
+			{#each links as link (link.href)}
+				<a href={link.href} class={pill(link.href)}>{link.label}</a>
+			{/each}
 		</div>
-		<a class="btn btn-sm variant-ghost-surface" href="/blog" rel="noreferrer">📜 Blog</a>
+		<div class="flex items-center gap-2 lg:gap-4">
+			<DropdownMenu.Root>
+				<DropdownMenu.Trigger
+					class="hover:bg-primary/15 data-open:bg-primary/15 inline-flex h-9 items-center gap-2 rounded-full px-3 text-base transition-colors"
+				>
+					<Palette class="size-[1.1em]" />
+					<span class="hidden md:inline">Theme</span>
+					<ChevronDown class="size-4 opacity-50" />
+				</DropdownMenu.Trigger>
+				<DropdownMenu.Content align="end" class="w-60 p-2">
+					<div class="flex items-center justify-between px-1.5 py-1">
+						<span class="text-sm font-semibold">Mode</span>
+						<ModeSwitch />
+					</div>
+					<DropdownMenu.Separator class="my-2" />
+					<DropdownMenu.RadioGroup value={theme.current} onValueChange={setTheme}>
+						{#each themes as t (t.type)}
+							<DropdownMenu.RadioItem value={t.type} class="gap-3 py-1.5">
+								<span>{t.icon}</span>{t.name}
+							</DropdownMenu.RadioItem>
+						{/each}
+					</DropdownMenu.RadioGroup>
+				</DropdownMenu.Content>
+			</DropdownMenu.Root>
+			<a href={blog.href} class={pill(blog.href)}><span>{blog.emoji}</span>{blog.label}</a>
 		</div>
 	</div>
 </nav>
 
-<style lang="postcss">
-	nav {
-		.hamburger {
-			height: 100%;
-		}
-		.pet-space {
-				transform: translate(0, -135%);
-				width: calc(100% - 16px);
-			}
+<style>
+	.nav {
 		left: 16px;
-		transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
 		width: 48px;
-		@media (min-width: 640px) {
-			left: 16px;
+		height: 48px;
+		padding: 0;
+		transition: width 500ms cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.pet-space {
+		top: 8px;
+		left: 8px;
+		width: calc(100% - 16px);
+		transform: translate(0, -135%);
+	}
+	@media (min-width: 640px) {
+		.nav {
 			right: 16px;
 			width: calc(100% - 32px);
 			height: auto;
-			display: flex;
-			.pet-space {
-				transform: translate(0, -135%);
-				width: calc(100% - 16px);
-			}
-		}
-		@media (min-width: 768px) {
-			display: flex;
-		}
-		@media (min-width: 1024px) {
+			padding: 0.5rem;
 			display: flex;
 		}
 	}
