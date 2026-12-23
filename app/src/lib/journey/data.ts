@@ -383,14 +383,15 @@ export const spine: Stop[] = [
 				when: 'Mar',
 				title: 'First poke at Rust',
 				line: 'One tiny repo. It stuck later.',
-				icon: 'Rust'
+				icon: 'Rust',
+				cols: [2, 1]
 			},
 			{
 				kind: 'card',
 				title: '@sosweetham',
 				line: 'A second GitHub account. Barely touched until 2024.',
 				emoji: 'blobfoxnerd.png',
-				cols: [2, 2]
+				cols: [2, 1]
 			}
 		]
 	},
@@ -412,14 +413,18 @@ export const spine: Stop[] = [
 				title: 'Cardboard',
 				line: 'Signed Guilded users in.',
 				shots: ['cardboard'],
-				step: 'An OAuth server'
+				chips: ['OAuth 2.0', 'Prisma', 'PostgreSQL'],
+				step: 'An OAuth server',
+				boxed: true,
+				cols: [2, 2]
 			},
 			{
 				kind: 'card',
 				title: 'cardboard.js',
 				line: 'Its wrapper, on npm.',
 				code: 'npm i cardboard.js',
-				step: 'Libraries'
+				step: 'Libraries',
+				cols: [2, 1]
 			},
 			{
 				kind: 'card',
@@ -553,7 +558,9 @@ export const spine: Stop[] = [
 				title: 'Syr',
 				line: 'Self-hosted identity, did:syr.',
 				shots: ['syr'],
+				chips: ['SvelteKit', 'SurrealDB', 'SeaweedFS', 'ActivityPub'],
 				step: '',
+				boxed: true,
 				cols: [2, 2]
 			},
 			{ kind: 'crate', name: 'tauri-plugin-rekognition-liveness', cols: [2, 2] },
