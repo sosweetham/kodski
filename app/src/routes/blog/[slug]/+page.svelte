@@ -55,7 +55,12 @@
 </svelte:head>
 
 <!-- the title is the heading right below: the trail stops at Blog -->
-<Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }]} />
+<Crumbs
+	items={[
+		{ label: 'Home', href: '/' },
+		{ label: 'Blog', href: '/blog' }
+	]}
+/>
 
 <article>
 	<header class="mb-5">
@@ -79,7 +84,8 @@
 		{#if tags.length || repo}
 			<div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-3">
 				{#each tags as tag (tag)}
-					<span class="bg-foreground/8 text-foreground/80 rounded-full px-2.5 py-1 font-mono text-xs"
+					<span
+						class="bg-foreground/8 text-foreground/80 rounded-full px-2.5 py-1 font-mono text-xs"
 						>#{tag}</span
 					>
 				{/each}
@@ -150,7 +156,9 @@
 						<span class="mt-1 block leading-snug font-bold text-pretty">{data.older.title}</span>
 						<span class="mt-2 flex items-center gap-2">
 							<ShellKind kind={data.older.kind} />
-							<span class="text-muted-foreground font-mono text-xs">{shortDate(data.older.date)}</span>
+							<span class="text-muted-foreground font-mono text-xs"
+								>{shortDate(data.older.date)}</span
+							>
 						</span>
 					</a>
 				{/if}
@@ -169,7 +177,9 @@
 						<span class="mt-1 block leading-snug font-bold text-pretty">{data.newer.title}</span>
 						<span class="mt-2 flex items-center gap-2 sm:justify-end">
 							<ShellKind kind={data.newer.kind} />
-							<span class="text-muted-foreground font-mono text-xs">{shortDate(data.newer.date)}</span>
+							<span class="text-muted-foreground font-mono text-xs"
+								>{shortDate(data.newer.date)}</span
+							>
 						</span>
 					</a>
 				{/if}

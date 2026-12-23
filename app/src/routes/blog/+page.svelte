@@ -193,7 +193,8 @@
 	{:else}
 		<p class="text-muted-foreground">
 			Nothing here yet.
-			{#if picked}<a href="/blog" class="anchor" data-sveltekit-replacestate>Show every post</a>{/if}
+			{#if picked}<a href="/blog" class="anchor" data-sveltekit-replacestate>Show every post</a
+				>{/if}
 		</p>
 	{/each}
 </div>

@@ -48,9 +48,9 @@
 </script>
 
 <span class="kind {className}" class:solid class:big style:--kind={info.color}>
-	<Icon class="glyph" aria-hidden="true" />{plural ? info.plural : info.label}{#if count !== undefined}<span
-			class="count">{count}</span
-		>{/if}
+	<Icon class="glyph" aria-hidden="true" />{plural
+		? info.plural
+		: info.label}{#if count !== undefined}<span class="count">{count}</span>{/if}
 </span>
 
 <style>
