@@ -326,7 +326,7 @@ export const eras: Era[] = [
 		year: 2026,
 		tag: 'Rust',
 		title: 'Runtimes and companies',
-		line: 'OpenLoop takes OpenXR from a Mac to a Quest 3: 15 crates, ~700 tests.',
+		line: 'OpenLoop takes OpenXR from a Mac to a Quest 3, with ~700 tests behind it.',
 		chips: ['Rust', 'OpenXR', 'Go', 'Godot', 'SvelteKit'],
 		emoji: 'gigachad.gif',
 		shots: ['syr']
@@ -372,16 +372,17 @@ export const builds: Build[] = [
 	{
 		title: 'OpenLoop',
 		line: 'An OpenXR runtime: VR from a Mac to a Quest 3.',
-		tile: '15 crates',
-		chips: ['Rust', '~700 tests'],
+		tile: 'Mac → Quest',
+		chips: ['Rust', '15 in-house crates', '~700 tests'],
 		wide: true
 	},
 	{ title: 'Kenbu', line: 'A BeatSaver map client in Godot.', shot: 'kenbu' },
 	{ title: 'Syr', line: 'Self-hosted identity, did:syr.', shot: 'syr' },
 	{
 		title: 'Tauri plugins',
-		line: 'Health data, sharing and native system UI.',
-		tile: '×3',
+		line: 'Health, sharing, system UI, face liveness.',
+		tile: '×4',
+		chips: ['on crates.io'],
 		wide: true
 	},
 	{ title: 'Slyng', line: 'Federated real-time chat on top of Syr.', tile: 'ws://' },

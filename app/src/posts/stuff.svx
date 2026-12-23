@@ -32,7 +32,7 @@ A self-hosted multi-tenant self-sovereign identity manager built with SvelteKit.
 </Project>
 <Project name="OpenLoop" year="2026" icon="Rust" github="https://github.com/sosweetham/openloop">
 
-An OpenXR runtime in Rust that takes VR from a Mac to a Quest 3. :$random$: 15 crates and around 700 tests. :$random$:
+An OpenXR runtime in Rust that takes VR from a Mac to a Quest 3. :$random$: An in-house workspace of 15 crates (not on crates.io) with around 700 tests. :$random$:
 
 </Project>
 <Project name="Kenbu" year="2026" shot="kenbu" github="https://github.com/sosweetham/kenbu">
