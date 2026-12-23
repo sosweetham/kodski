@@ -389,14 +389,15 @@ export const now = {
 	emoji: 'emojis.gif',
 	/** 3 short lines, tops */
 	lines: [
-		'Bots, an OAuth server, DID platforms, fixes merged into Tauri and SeaweedFS: all typed by hand first.',
-		'These days agents do most of the typing. Architecture, specs, taste and review stay with me.',
-		'Tests are the guard rails.'
+		'Five years of typing every line: bots, an OAuth server, DID platforms, fixes merged into Better Auth and Tauri.',
+		'Since late 2025 agents do most of the typing. Architecture, specs, taste and review stay with me.',
+		'Same bar, bigger ideas, a lot more of them shipped. Tests are the guard rails.'
 	],
+	paceCaption: 'GitHub contributions a month',
 	rails: [
 		{ value: '15', label: 'crates in OpenLoop' },
 		{ value: '~700', label: 'tests guarding it' },
-		{ value: '2', label: 'fixes merged upstream' }
+		{ value: '3', label: 'fixes merged upstream' }
 	]
 };
 
