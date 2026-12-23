@@ -3,7 +3,16 @@
 	import ShellKind from '$lib/components/blog/ShellKind.svelte';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import { page } from '$app/state';
-	import { byNewest, dateParts, isKind, isoDate, kinds, shortDay, tagsOf } from '$lib/blog';
+	import {
+		byNewest,
+		coverOf,
+		dateParts,
+		isKind,
+		isoDate,
+		kinds,
+		shortDay,
+		tagsOf
+	} from '$lib/blog';
 	import type { Post, PostKind } from '$lib/types';
 
 	let { data } = $props();
@@ -105,10 +114,11 @@
 			</h2>
 			<ul class="divide-border/70 divide-y">
 				{#each group.posts as post (post.slug)}
+					{@const cover = coverOf(post)}
 					<li>
 						<a
 							href="/blog/{post.slug}"
-							class="row group relative -mx-3 flex flex-col gap-x-5 gap-y-1.5 rounded-lg px-3 py-4 sm:grid sm:grid-cols-[6.5rem_minmax(0,1fr)]"
+							class="row group relative -mx-3 flex flex-col gap-x-5 gap-y-1.5 rounded-lg px-3 py-4 sm:grid sm:grid-cols-[6.5rem_minmax(0,1fr)] lg:grid-cols-[6.5rem_minmax(0,1fr)_auto]"
 							onpointermove={track}
 						>
 							<!-- the rail: what it is, when, how long. One line on phones, a column beside the title from sm -->
@@ -143,6 +153,21 @@
 									</span>
 								{/if}
 							</span>
+							{#if cover}
+								<!-- wide screens only: `hidden` plus lazy means a phone never downloads it -->
+								<img
+									src={cover.src}
+									alt=""
+									loading="lazy"
+									decoding="async"
+									width="144"
+									height="90"
+									class="thumb hidden aspect-[16/10] w-36 self-center rounded-md lg:block {cover.framed
+										? 'object-contain'
+										: 'bg-card border object-cover'}"
+									style:object-position={cover.framed ? undefined : (cover.focus ?? 'top')}
+								/>
+							{/if}
 						</a>
 					</li>
 				{/each}
@@ -219,6 +244,12 @@
 		&:hover .title {
 			transform: translateX(4px);
 		}
+		.thumb {
+			transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+		}
+		&:hover .thumb {
+			transform: scale(1.04);
+		}
 	}
 	.year {
 		-webkit-text-stroke: 1px color-mix(in srgb, var(--foreground) 25%, transparent);
@@ -233,10 +264,12 @@
 				transform: none;
 			}
 		}
-		.row .title {
+		.row .title,
+		.row .thumb {
 			transition: none;
 		}
-		.row:hover .title {
+		.row:hover .title,
+		.row:hover .thumb {
 			transform: none;
 		}
 	}
