@@ -20,6 +20,13 @@
 	interface Props {
 		/** Globe diameter as a share of the box's shorter side. */
 		fit?: number;
+		/**
+		 * A rising globe instead: the ball is `diameter` CSS pixels across whatever the box measures, centred
+		 * sideways, its top `top` pixels under the box's top edge. The box shows the part that fits and cuts the rest.
+		 */
+		rise?: { diameter: number; top?: number };
+		/** How the ball is held, in radians: [nod towards the viewer, lean to the left]. */
+		tilt?: [nod: number, lean: number];
 		/** Width of one character cell in CSS pixels; a cell is twice as tall. Smaller cells cost more. */
 		cell?: number;
 		/** Cell width of the hover box's text, in CSS pixels. */
@@ -50,6 +57,8 @@
 	}
 	let {
 		fit = 0.94,
+		rise,
+		tilt = [0.32, -0.2],
 		cell = 6,
 		boxCell = 8,
 		period = 140,
@@ -94,7 +103,7 @@
 	});
 
 	$effect(() => {
-		void [cell, boxCell, fit];
+		void [cell, boxCell, fit, rise?.diameter, rise?.top, tilt[0], tilt[1]];
 		relayout?.();
 	});
 
@@ -211,11 +220,10 @@ void main() {
 			const earth = new THREE.Mesh(geometry, material);
 			// lng faces the viewer: longitude 0 sits on +x and the camera looks down -z
 			earth.rotation.y = (-(90 + lng) * Math.PI) / 180;
-			const tilt = new THREE.Group();
-			tilt.rotation.set(0.32, 0, -0.2);
-			tilt.add(earth);
+			const axis = new THREE.Group();
+			axis.add(earth);
 			const scene = new THREE.Scene();
-			scene.add(tilt);
+			scene.add(axis);
 			const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
 			camera.position.z = 4;
 
@@ -289,7 +297,11 @@ void main() {
 				rows = Math.ceil(h / (cell * 2));
 				const W = cols * cell;
 				const H = rows * cell * 2;
-				const r = (Math.min(w, h) * fit) / 2;
+				const r = Math.max(1, rise ? rise.diameter / 2 : (Math.min(w, h) * fit) / 2);
+				// the ball's centre in the box: the middle, or hanging from the top edge when it rises
+				const cx = w / 2;
+				const cy = rise ? (rise.top ?? 0) + r : h / 2;
+				axis.rotation.set(tilt[0], 0, tilt[1]);
 				// a tiny place's disc is wide enough to always catch a character at the centre of the ball
 				const nextR = Math.max(7, cell * 1.2) / r;
 				if (Math.abs(nextR - tinyR) > 1e-4) {
@@ -298,10 +310,10 @@ void main() {
 					if (hover && !world.shapes.includes(hover.shape)) hover = null;
 					drawMap(hover?.shape ?? null);
 				}
-				camera.left = -W / 2 / r;
-				camera.right = W / 2 / r;
-				camera.top = H / 2 / r;
-				camera.bottom = -H / 2 / r;
+				camera.left = -cx / r;
+				camera.right = (W - cx) / r;
+				camera.top = cy / r;
+				camera.bottom = (cy - H) / r;
 				camera.updateProjectionMatrix();
 				target.dispose();
 				target = new THREE.WebGLRenderTarget(cols, rows, { depthBuffer: true });
