@@ -3,7 +3,6 @@
 	import BuildNow from '$lib/components/journey/BuildNow.svelte';
 	import Builds from '$lib/components/journey/Builds.svelte';
 	import EraMark from '$lib/components/journey/EraMark.svelte';
-	import Handover from '$lib/components/journey/Handover.svelte';
 	import FunFact from '$lib/components/journey/FunFact.svelte';
 	import Hero from '$lib/components/journey/Hero.svelte';
 	import Published from '$lib/components/journey/Published.svelte';
@@ -36,11 +35,6 @@
 
 	<!-- the trip itself: one chapter per year, in order -->
 	<Spine />
-
-	<section>
-		<SectionTitle {...sections.handle} />
-		<Handover class="mt-8" />
-	</section>
 
 	<section>
 		<SectionTitle {...sections.scope} />

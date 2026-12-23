@@ -1,7 +1,8 @@
 <script lang="ts">
 	import Stylish from '$lib/components/Stylish.svelte';
-	import { full, years, type Chapter } from '$lib/journey/data';
+	import { accounts, full, years, type Chapter } from '$lib/journey/data';
 	import Card from './Card.svelte';
+	import Handover from './Handover.svelte';
 	import YearLangs from './YearLangs.svelte';
 
 	/**
@@ -13,6 +14,10 @@
 	const max = Math.max(...years.map((y) => y.total));
 	const row = $derived(years.find((y) => y.year === chapter.year));
 	const total = $derived(row?.total ?? 0);
+	/** the year's bar, split the way the graph splits it: first account hatched, second one solid */
+	const split = $derived(
+		accounts.map((a, i) => ({ id: a.id, old: i === 0, v: row?.by[a.id] ?? 0 })).filter((p) => p.v)
+	);
 	const words = $derived(chapter.title.split(' '));
 </script>
 
@@ -22,9 +27,13 @@
 		<div class="meter">
 			<div class="bg-foreground/10 h-1.5 overflow-hidden rounded-full">
 				<div
-					class="bg-primary h-full rounded-full"
+					class="flex h-full overflow-hidden rounded-full"
 					style="width: {Math.max((total / max) * 100, total ? 1.5 : 0)}%"
-				></div>
+				>
+					{#each split as part (part.id)}
+						<span class={part.old ? 'old' : 'bg-primary'} style="flex: {part.v}"></span>
+					{/each}
+				</div>
 			</div>
 			<span class="text-muted-foreground text-xs tabular-nums md:text-sm">
 				{total ? `${full(total)} contributions` : 'account created'}
@@ -53,7 +62,11 @@
 				{#each chapter.items as item, i (i)}
 					{@const [phone, wide] = item.cols ?? [1, 1]}
 					<div class="p{phone} d{wide}">
-						<Card card={item} />
+						{#if item.kind === 'card'}
+							<Card card={item} />
+						{:else if item.kind === 'handover'}
+							<Handover year={chapter.year} />
+						{/if}
 					</div>
 				{/each}
 			</div>
@@ -98,6 +111,16 @@
 	.meter {
 		min-width: 0;
 		flex: 1;
+	}
+	/* same hatched fill the year graph uses for the first account */
+	.old {
+		background:
+			repeating-linear-gradient(
+				45deg,
+				color-mix(in oklab, var(--background) 45%, transparent) 0 2px,
+				transparent 2px 4px
+			),
+			var(--secondary);
 	}
 	.cards {
 		display: grid;

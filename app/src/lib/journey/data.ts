@@ -142,13 +142,6 @@ export const sections = {
 		banner: '/emojis/Wow.gif',
 		caption: 'GitHub contributions per year, both accounts'
 	},
-	handle: {
-		before: 'Same dev, new',
-		hot: 'name',
-		after: '',
-		banner: '/emojis/confuseddog.gif',
-		caption: ''
-	},
 	upstream: {
 		before: 'Merged',
 		hot: 'upstream',
@@ -182,13 +175,15 @@ export const sections = {
 // ---------- why two accounts ----------
 
 export const handover = {
+	title: { before: 'Same dev, new', hot: 'name', banner: '/emojis/confuseddog.gif' },
 	/** how the old name came out on calls */
 	tries: ['So-hum?', 'Soam?', 'Sow-ham?'],
 	emoji: 'confuseddog.gif',
 	/** the nickname, split the way you say it */
 	nick: ['so', 'sweet', 'ham'],
 	nickBanner: '/emojis/vibingkirby.gif',
-	stripCaption: "Share of each year's contributions",
+	/** after the percentage; {year} is the chapter the card sits in */
+	shareCaption: 'of {year} landed on',
 	/** 2 short lines, tops */
 	lines: [
 		'International teams kept tripping over "Soham".',
@@ -260,7 +255,13 @@ export interface Card {
 	cols?: [1 | 2, 1 | 2 | 3 | 4];
 }
 
-export type Item = Card;
+/** the "Same dev, new name" card: sits in the year the commits moved to the second account */
+export interface HandoverItem {
+	kind: 'handover';
+	cols?: Card['cols'];
+}
+
+export type Item = Card | HandoverItem;
 
 export interface Chapter {
 	kind: 'year';
@@ -357,6 +358,13 @@ export const spine: Stop[] = [
 				title: 'First poke at Rust',
 				line: 'One tiny repo. It stuck later.',
 				icon: 'Rust'
+			},
+			{
+				kind: 'card',
+				title: '@sosweetham',
+				line: 'A second GitHub account. Barely touched until 2024.',
+				emoji: 'blobfoxnerd.png',
+				cols: [2, 2]
 			}
 		]
 	},
@@ -389,7 +397,7 @@ export const spine: Stop[] = [
 		title: 'Go, and a team',
 		emoji: 'KannaSip.png',
 		line: 'Lead engineer at Auvo: a no-code DID platform and up to 5 engineers.',
-		items: []
+		items: [{ kind: 'handover', cols: [2, 4] }]
 	},
 	{
 		kind: 'year',
