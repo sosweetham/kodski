@@ -380,8 +380,8 @@ export const builds: Build[] = [
 	{ title: 'Syr', line: 'Self-hosted identity, did:syr.', shot: 'syr' },
 	{
 		title: 'Tauri plugins',
-		line: 'Hardware keys, health, sharing, torch, system UI.',
-		tile: '×5',
+		line: 'Health data, sharing and native system UI.',
+		tile: '×3',
 		wide: true
 	},
 	{ title: 'Slyng', line: 'Federated real-time chat on top of Syr.', tile: 'ws://' },
