@@ -168,6 +168,13 @@ export const sections = {
 		banner: '/emojis/blobfoxcheck.png',
 		caption: "Fixes that now live in other people's repos."
 	},
+	published: {
+		before: 'On the',
+		hot: 'registries',
+		after: '',
+		banner: '/emojis/ferris.png',
+		caption: 'Published, versioned and installable by anyone. In-house crates do not count here.'
+	},
 	scope: {
 		before: 'Scope',
 		hot: 'creep',
@@ -391,6 +398,85 @@ export const builds: Build[] = [
 
 export const shot = (slug: string): Shot | undefined => shots.find((s) => s.slug === slug);
 
+// ---------- published packages (crates.io + npm, snapshot date above) ----------
+
+export interface Crate {
+	name: string;
+	version: string;
+	/** all-time crates.io downloads */
+	downloads: number;
+	/** first release */
+	when: string;
+	does: string;
+	/** the JS half of the plugin on npm, when there is one */
+	npm?: string;
+	era: EraId;
+}
+
+/** everything on crates.io/users/sosweetham, most downloaded first */
+export const crates: Crate[] = [
+	{
+		name: 'tauri-plugin-torch',
+		version: '1.0.1',
+		downloads: 895,
+		when: 'May 2025',
+		does: 'Flashlight control',
+		npm: '@tauri-community/plugin-torch',
+		era: 'hand'
+	},
+	{
+		name: 'tauri-plugin-crypto-hw',
+		version: '0.1.0',
+		downloads: 661,
+		when: 'May 2025',
+		does: 'Secure Enclave and StrongBox keys',
+		npm: '@sosweetham/tauri-plugin-crypto-hw-api',
+		era: 'hand'
+	},
+	{
+		name: 'tauri-plugin-sharehub',
+		version: '0.1.3',
+		downloads: 551,
+		when: 'Jun 2026',
+		does: 'Native share sheet, in and out',
+		npm: '@sosweetham/tauri-plugin-sharehub-api',
+		era: 'agents'
+	},
+	{
+		name: 'tauri-plugin-system-components',
+		version: '0.1.8',
+		downloads: 290,
+		when: 'Jun 2026',
+		does: 'Native iOS tab bar and system UI',
+		npm: '@sosweetham/tauri-plugin-system-components-api',
+		era: 'agents'
+	},
+	{
+		name: 'tauri-plugin-health',
+		version: '0.1.0',
+		downloads: 123,
+		when: 'Jun 2026',
+		does: 'HealthKit activity, sleep and heart rate',
+		npm: '@sosweetham/tauri-plugin-health-api',
+		era: 'agents'
+	},
+	{
+		name: 'tauri-plugin-rekognition-liveness',
+		version: '0.2.1',
+		downloads: 62,
+		when: 'May 2026',
+		does: 'AWS face liveness, native UI',
+		era: 'agents'
+	}
+];
+
+export const registries = {
+	crates: { label: 'crates on crates.io', href: 'https://crates.io/users/sosweetham' },
+	/** packages on npmjs.com/~sosweetham */
+	npm: { count: 5, label: 'packages on npm', href: 'https://www.npmjs.com/~sosweetham' },
+	downloads: { label: 'crate downloads' }
+};
+
 // ---------- merged upstream ----------
 
 export interface Fix {
@@ -486,8 +572,8 @@ export const now = {
 	],
 	paceCaption: 'GitHub contributions a month',
 	rails: [
-		{ value: '15', label: 'crates in OpenLoop' },
-		{ value: '~700', label: 'tests guarding it' },
+		{ value: String(crates.length), label: 'crates on crates.io' },
+		{ value: String(registries.npm.count), label: 'packages on npm' },
 		{ value: '3', label: 'fixes merged upstream' }
 	]
 };

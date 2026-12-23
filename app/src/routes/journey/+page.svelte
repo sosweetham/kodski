@@ -8,6 +8,7 @@
 	import FunFact from '$lib/components/journey/FunFact.svelte';
 	import Hero from '$lib/components/journey/Hero.svelte';
 	import LangLanes from '$lib/components/journey/LangLanes.svelte';
+	import Published from '$lib/components/journey/Published.svelte';
 	import ScopeLadder from '$lib/components/journey/ScopeLadder.svelte';
 	import SectionTitle from '$lib/components/journey/SectionTitle.svelte';
 	import Upstream from '$lib/components/journey/Upstream.svelte';
@@ -51,6 +52,11 @@
 		<EraMark era="agents" class="mt-14 md:mt-20" />
 		<Builds class="mt-6" />
 		<FunFact class="mt-14" />
+	</section>
+
+	<section>
+		<SectionTitle {...sections.published} />
+		<Published class="mt-8" />
 	</section>
 
 	<section>
