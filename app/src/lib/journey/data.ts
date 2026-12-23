@@ -278,24 +278,8 @@ export const shot = (slug: string): Shot | undefined => shots.find((s) => s.slug
 
 // ---------- how I build now ----------
 
-/** OWNER: check this year. From here on agents do most of the typing; everything before is by hand. */
-export const agentsFrom = 2026;
-
-const handYears = years.filter((y) => y.year < agentsFrom);
-const nowYears = years.filter((y) => y.year >= agentsFrom);
-
 export const now = {
 	emoji: 'emojis.gif',
-	hand: {
-		label: 'typed by hand',
-		span: `${firstYear} to ${agentsFrom - 1}`,
-		total: sum(handYears)
-	},
-	steer: {
-		label: 'me steering, agents typing',
-		span: nowYears.length > 1 ? `${agentsFrom} to ${lastYear}` : `${agentsFrom}`,
-		total: sum(nowYears)
-	},
 	/** 3 short lines, tops */
 	lines: [
 		'Bots, an OAuth server, DID platforms, fixes merged into Tauri and SeaweedFS: all typed by hand first.',
