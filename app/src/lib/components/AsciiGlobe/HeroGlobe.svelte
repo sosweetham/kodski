@@ -15,8 +15,9 @@
 <style>
 	/* no transform / opacity here: the globe's layers sort among the section's content */
 	.hero-globe {
-		--size: clamp(22rem, 62vw, 34rem);
-		--over: 0.24;
+		/* phones: small enough to sit beside "Hi", not behind the whole heading */
+		--size: clamp(13.5rem, 58vw, 34rem);
+		--over: 0.2;
 		/* the part hanging over the right edge fades out instead of being cut, the bottom before it reaches the copy */
 		--globe-mask:
 			radial-gradient(closest-side, black 58%, transparent 97%),
@@ -25,9 +26,9 @@
 				transparent calc(var(--over) * 100%),
 				black calc(var(--over) * 100% + 4.5rem)
 			),
-			linear-gradient(to bottom, black 52%, transparent 88%);
+			linear-gradient(to bottom, black 46%, transparent 84%);
 		position: absolute;
-		top: 0.5rem;
+		top: 0;
 		right: calc(var(--size) * var(--over) * -1);
 		width: var(--size);
 		height: var(--size);
