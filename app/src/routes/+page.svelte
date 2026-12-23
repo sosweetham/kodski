@@ -109,6 +109,7 @@
 	const logo = 'w-1/2 [@media(max-height:739px)]:w-1/3 sm:w-1/3 sm:max-lg:max-w-[min(33.333%,34dvh)]';
 
 	let iconsContainer = $state<HTMLDivElement>();
+	let iconsTitle = $state<HTMLDivElement>();
 	let scrollContainer = $state<HTMLDivElement>();
 	let showScrollIndicator = $state(true);
 
@@ -133,8 +134,10 @@
 		const tile = document.createElement('div');
 		tile.classList.add('stagger-tile');
 		tile.onclick = () => handleTileClick(index, tile);
-		const image = `url(/icons/${otherStuff[index]}.svg)`;
-		tile.style.setProperty('background-image', image);
+		// the last row can have spare tiles: they stay empty
+		if (otherStuff[index]) {
+			tile.style.setProperty('background-image', `url(/icons/${otherStuff[index]}.svg)`);
+		}
 		return tile;
 	};
 
@@ -187,10 +190,17 @@
 			iconsContainer.innerHTML = '';
 			const minTiles = otherStuff.length;
 			const icoWidth = iconsContainer.offsetWidth || iconsContainer.parentElement?.clientWidth || 800;
-			columns = Math.max(1, Math.floor(icoWidth / 100));
-			rows = Math.ceil(minTiles / columns);
+			// biggest tile (100px down to 40px) that lets the whole wall fit on one screen under its heading
+			const room = (scrollContainer?.clientHeight ?? 700) - (iconsTitle?.offsetHeight ?? 60) - 88;
+			let size = 100;
+			do {
+				columns = Math.max(1, Math.floor(icoWidth / size));
+				rows = Math.ceil(minTiles / columns);
+				size -= 2;
+			} while (rows * (size + 2) > room && size >= 40);
 			iconsContainer.style.setProperty('--columns', `${columns}`);
 			iconsContainer.style.setProperty('--rows', `${rows}`);
+			iconsContainer.style.setProperty('--tile', `${Math.min(size + 2, icoWidth / columns)}px`);
 			createTiles(columns * rows);
 		};
 		handleResize = () => {
@@ -297,19 +307,19 @@
 		</div>
 	</section>
 	<JourneyTeaser />
-	<section class="min-h-[calc(100dvh-6rem)] w-full snap-start flex flex-col justify-center py-16 lg:py-24">
+	<section class="min-h-[calc(100dvh-6rem)] w-full snap-start flex flex-col justify-center py-4 lg:py-8">
 		<div class="flex flex-col justify-center items-center w-full">
-			<div class="flex gap-2 justify-center w-full flex-wrap text-center">
-				<span class="gotham-ultra text-5xl">Some other </span>
+			<div bind:this={iconsTitle} class="flex gap-x-2 justify-center w-full flex-wrap text-center">
+				<span class="gotham-ultra text-4xl sm:text-5xl">Some other </span>
 				<Stylish
-					class="gotham-ultra text-5xl"
+					class="gotham-ultra text-4xl sm:text-5xl"
 					banner={`/images/programming_memes/${picks.things}`}
 				>
 					Things
 				</Stylish>
-				<span class="gotham-ultra text-5xl"> I have used... </span>
+				<span class="gotham-ultra text-4xl sm:text-5xl"> I have used... </span>
 			</div>
-			<div class="flex relative w-full mt-8 mb-12 px-4 custom-stagger" bind:this={iconsContainer}></div>
+			<div class="relative mt-4 w-full custom-stagger sm:mt-6" bind:this={iconsContainer}></div>
 		</div>
 	</section>
 </div>
@@ -352,13 +362,13 @@
 
 	.custom-stagger {
 		display: grid;
-		grid-template-columns: repeat(var(--columns), 1fr);
-		grid-template-rows: repeat(var(--rows), 1fr);
+		grid-template-columns: repeat(var(--columns), var(--tile, 1fr));
+		justify-content: center;
 	}
 
 	:global(.stagger-tile) {
 		width: calc(100% - 5px);
-		height: 90px;
+		height: calc(var(--tile, 95px) - 5px);
 		margin-top: 5px;
 		background-size: contain;
 		background-repeat: no-repeat;
