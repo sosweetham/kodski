@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Stylish from '$lib/components/Stylish.svelte';
 	import JourneyTeaser from '$lib/components/journey/JourneyTeaser.svelte';
 	import Tech from '$lib/components/ThreeD/Tech/Tech.svelte';
@@ -259,6 +260,15 @@
 					</li>
 				{/each}
 			</ul>
+			<a
+				href={hero.cta.href}
+				class="hero-cta bg-primary text-primary-foreground inline-flex h-12 items-center gap-3 rounded-full pr-2 pl-6 text-lg font-bold transition-transform hover:scale-105"
+			>
+				{hero.cta.label}
+				<span class="bg-primary-foreground/20 grid size-8 place-items-center rounded-full">
+					<ArrowRight class="size-5" />
+				</span>
+			</a>
 		</div>
 	</section>
 	<!-- screen two: the code intro, with the skyline beside it from lg -->

@@ -16,7 +16,9 @@ export const hero = {
 	chips: [
 		{ label: 'Based in India', meme: '/images/auto.gif' },
 		{ label: 'Tauri working group', meme: '/images/technology_memes/technology.gif' }
-	]
+	],
+	/** the pill button (the journey section further down says "See how it grew") */
+	cta: { label: 'How I got here', href: '/journey' }
 };
 
 export const cannonBanners = [
