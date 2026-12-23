@@ -101,6 +101,13 @@
 	]);
 	const picks = $derived(data.picks);
 
+	// Tech and Langs halves of the second screen
+	const half =
+		'flex min-h-[calc(100dvh-6rem)] w-full snap-start flex-col justify-center pt-4 pb-16 lg:block lg:min-h-0 lg:w-1/2 lg:snap-align-none lg:p-0';
+	const halfTitle = 'flex flex-wrap justify-center gap-x-2 text-center lg:justify-start';
+	/** two logos a row on phones (three when the screen is short), three from tablet up */
+	const logo = 'w-1/2 [@media(max-height:739px)]:w-1/3 sm:w-1/3 sm:max-lg:max-w-[min(33.333%,34dvh)]';
+
 	let iconsContainer = $state<HTMLDivElement>();
 	let scrollContainer = $state<HTMLDivElement>();
 	let showScrollIndicator = $state(true);
@@ -243,48 +250,49 @@
 			</div>
 		</div>
 	</section>
-	<section class="min-h-[calc(100dvh-6rem)] flex flex-wrap lg:flex-nowrap gap-12 lg:gap-16 py-16 lg:py-24 snap-start items-center">
-		<div class="w-full lg:w-1/2 lg:h-full">
-			<div class="flex gap-2 flex-wrap text-center justify-center md:justify-start">
+	<!-- below lg Tech and Langs are one snap screen each; from lg they share one -->
+	<section class="contents lg:flex lg:min-h-[calc(100dvh-6rem)] lg:snap-start lg:items-center lg:gap-16 lg:py-16">
+		<div class={half}>
+			<div class={halfTitle}>
 				<Stylish
-					class="gotham-ultra text-5xl"
+					class="gotham-ultra text-4xl sm:text-5xl"
 					banner={`/images/technology_memes/${picks.tech}`}
 				>
 					Tech
 				</Stylish>
-				<span class="gotham-ultra text-5xl"> I Like to Use...</span>
+				<span class="gotham-ultra text-4xl sm:text-5xl"> I Like to Use...</span>
 			</div>
-			<div class="text-2xl flex relative mt-10 flex-wrap justify-center">
-				<Tech class="w-1/2 md:w-1/3" model="/models/svelteLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/tauriLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/godotLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/blenderLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/magicaVoxel.glb" />
+			<div class="relative mt-4 flex flex-wrap justify-center sm:mt-8">
+				<Tech class={logo} model="/models/svelteLogo.glb" />
+				<Tech class={logo} model="/models/tauriLogo.glb" />
+				<Tech class={logo} model="/models/godotLogo.glb" />
+				<Tech class={logo} model="/models/blenderLogo.glb" />
+				<Tech class={logo} model="/models/magicaVoxel.glb" />
 				<Tech
-					class="w-1/2 md:w-1/3"
+					class={logo}
 					model="/models/asepriteLogo.glb"
 					clickModel="/models/asepriteLogoPat.glb"
 					hoverModel="/models/asepriteLogoBlush.glb"
 				/>
 			</div>
 		</div>
-		<div class="w-full lg:w-1/2 lg:h-full">
-			<div class="flex gap-2 flex-wrap text-center justify-center md:justify-start">
+		<div class={half}>
+			<div class={halfTitle}>
 				<Stylish
-					class="gotham-ultra text-5xl"
+					class="gotham-ultra text-4xl sm:text-5xl"
 					banner={`/images/programming_memes/${picks.langs}`}
 				>
 					Langs
 				</Stylish>
-				<span class="gotham-ultra text-5xl"> I Like to Use...</span>
+				<span class="gotham-ultra text-4xl sm:text-5xl"> I Like to Use...</span>
 			</div>
-			<div class="text-2xl flex relative mt-10 flex-wrap justify-center">
-				<Tech class="w-1/2 md:w-1/3" model="/models/rustLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/TSLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/goLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/swiftLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/PythonLogo.glb" />
-				<Tech class="w-1/2 md:w-1/3" model="/models/CLogo.glb" />
+			<div class="relative mt-4 flex flex-wrap justify-center sm:mt-8">
+				<Tech class={logo} model="/models/rustLogo.glb" />
+				<Tech class={logo} model="/models/TSLogo.glb" />
+				<Tech class={logo} model="/models/goLogo.glb" />
+				<Tech class={logo} model="/models/swiftLogo.glb" />
+				<Tech class={logo} model="/models/PythonLogo.glb" />
+				<Tech class={logo} model="/models/CLogo.glb" />
 			</div>
 		</div>
 	</section>
