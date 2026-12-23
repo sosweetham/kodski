@@ -144,7 +144,7 @@ export const sections = {
 		hot: 'up',
 		after: '',
 		banner: '/emojis/Wow.gif',
-		caption: 'GitHub contributions per year, both accounts'
+		caption: 'GitHub contributions per year, both accounts. Tap a year to jump to it.'
 	},
 	now: {
 		before: 'How I build',

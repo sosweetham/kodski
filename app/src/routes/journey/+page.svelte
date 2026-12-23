@@ -24,7 +24,7 @@
 
 	<section>
 		<SectionTitle {...sections.graph} />
-		<YearBars class="mt-8" />
+		<YearBars class="mt-8" jump />
 	</section>
 
 	<!-- the trip itself: one chapter per year, in order -->
