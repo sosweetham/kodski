@@ -203,24 +203,24 @@
 	class="container mx-auto snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar scroll-smooth"
 	style="height: calc(100dvh - 6rem)"
 >
-	<section class="relative isolate min-h-[calc(100dvh-6rem)] flex flex-col justify-center py-16 lg:py-24 snap-start">
+	<section class="relative isolate min-h-[calc(100dvh-6rem)] flex flex-col justify-center pt-4 pb-16 lg:py-16 snap-start">
 		<HeroGlobe />
 		<div class="lg:flex items-center">
 			<div class="w-full lg:w-1/2">
-				<h1 class="h1 gotham-ultra text-8xl">
+				<h1 class="gotham-ultra hero-title">
 					Hi
 					<img
 						src={`/emojis/${picks.hi}`}
 						alt="Hi! banner"
 						loading="lazy"
-						class="inline aspect-square h-20"
+						class="inline aspect-square h-[0.85em] align-baseline"
 					/>
 				</h1>
-				<h1>
-					<span class="h1 gotham-ultra text-8xl" style="margin-right:1rem">I'm </span>
-					<Stylish class="h1 gotham-ultra text-8xl" banner={`/images/pfps/${picks.pfp}`}>Ham!</Stylish>
+				<h1 class="whitespace-nowrap">
+					<span class="gotham-ultra hero-title mr-[0.15em]">I'm </span>
+					<Stylish class="gotham-ultra hero-title" banner={`/images/pfps/${picks.pfp}`}>Ham!</Stylish>
 				</h1>
-				<div class="text-2xl relative">
+				<div class="relative mt-2 text-xl text-balance sm:text-2xl">
 					<span>I am a </span>
 					<Stylish banner="/images/dev.gif">Platform & Backend Engineer</Stylish>
 					<span>and</span>
@@ -231,15 +231,15 @@
 					>
 					<Stylish banner="/images/technology_memes/technology.gif">Tauri working group.</Stylish>
 				</div>
-				<div class="prose text-inherit mb-20">
+				<div class="prose hero-code text-inherit">
 					<data.content />
 				</div>
 			</div>
 			<div class="lg:w-1/2 h-full hidden lg:flex justify-center flex-col gap-4">
 				<GhSkyLine />
-				<h1 class="h1 text-center w-full">
+				<h2 class="h1 text-center w-full">
 					GitHub SkyLine
-				</h1>
+				</h2>
 			</div>
 		</div>
 	</section>
@@ -321,6 +321,27 @@
 <svelte:window onresize={() => handleResize()} />
 
 <style>
+	/* "I'm Ham!" stays on one line down to 320px wide */
+	:global(.hero-title) {
+		font-size: clamp(3.25rem, 17.5vw, 6rem);
+		line-height: 1;
+		font-weight: 700;
+	}
+	/* the code intro: tight on phones so the hero is one screen */
+	.hero-code :global(p) {
+		margin-top: 1rem !important;
+		margin-bottom: 0.5rem;
+	}
+	.hero-code :global(pre) {
+		margin-block: 0;
+	}
+	@media (max-width: 639px) {
+		.hero-code :global(pre code) {
+			font-size: 0.75rem;
+			line-height: 1.6;
+		}
+	}
+
 	.custom-stagger {
 		display: grid;
 		grid-template-columns: repeat(var(--columns), 1fr);
