@@ -11,11 +11,12 @@
 {#snippet head(fix: Fix)}
 	<div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
 		<span class="merged"><GitMerge class="size-3.5" aria-hidden="true" />Merged</span>
+		<!-- phones: the repo gets a row of its own, so the three cards break the same way -->
 		<a
 			href={fix.href}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="inline-flex min-w-0 items-center gap-0.5 font-bold underline-offset-4 hover:underline"
+			class="order-last inline-flex min-h-10 min-w-0 basis-full items-center gap-0.5 font-bold underline-offset-4 hover:underline sm:order-none sm:min-h-0 sm:basis-auto"
 		>
 			<span class="truncate">{fix.repo}</span>
 			<span class="text-muted-foreground font-normal">#{fix.pr}</span>
@@ -28,13 +29,15 @@
 {/snippet}
 
 {#snippet foot(fix: Fix)}
-	<div class="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-		<span class="tabular-nums">
-			<b class="plus">+{fix.added}</b> <b class="minus">−{fix.removed}</b>
+	<div class="text-muted-foreground grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 text-sm">
+		<span class="flex flex-wrap gap-x-3 gap-y-1">
+			<span class="tabular-nums">
+				<b class="plus">+{fix.added}</b> <b class="minus">−{fix.removed}</b>
+			</span>
+			<span>{fix.note ?? `${fix.files} files`}</span>
+			<span>{fix.when}</span>
 		</span>
-		<span>{fix.note ?? `${fix.files} files`}</span>
-		<span>{fix.when}</span>
-		<span class="era ml-auto" class:agents={fix.era === 'agents'}
+		<span class="era" class:agents={fix.era === 'agents'}
 			>{eraSplit[fix.era].label.toLowerCase()}</span
 		>
 	</div>
@@ -76,7 +79,7 @@
 		</div>
 	</article>
 
-	<div class="grid content-start gap-4 lg:col-span-2">
+	<div class="grid gap-4 lg:col-span-2 lg:grid-rows-2">
 		{#each fixes as fix (fix.pr)}
 			<article class="bg-card/70 flex flex-col gap-3 rounded-2xl border p-4 md:p-5">
 				{@render head(fix)}
@@ -85,7 +88,7 @@
 					<span class="plus-bg" style="flex: {fix.added}"></span>
 					<span class="minus-bg" style="flex: {fix.removed}"></span>
 				</div>
-				{@render foot(fix)}
+				<div class="mt-auto">{@render foot(fix)}</div>
 			</article>
 		{/each}
 	</div>

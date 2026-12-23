@@ -3,25 +3,31 @@
 
 	/** A sticky note. Delete the tag on the page to drop it. */
 	let { class: className = '' }: { class?: string } = $props();
+
+	// the last word and the emote wrap together
+	const words = funFact.line.split(' ');
 </script>
 
 <aside class="note {className}">
 	<span class="gotham-ultra text-sm tracking-wide uppercase opacity-70">{funFact.label}</span>
 	<p class="mt-1 text-lg leading-snug font-medium md:text-xl">
-		{funFact.line}
-		<img
-			src="/emojis/{funFact.emoji}"
-			alt=""
-			loading="lazy"
-			class="ml-1 inline size-[1.5em] object-contain align-[-0.35em]"
-		/>
+		{words.slice(0, -1).join(' ')}
+		<span class="whitespace-nowrap">
+			{words[words.length - 1]}
+			<img
+				src="/emojis/{funFact.emoji}"
+				alt=""
+				loading="lazy"
+				class="ml-1 inline size-[1.5em] object-contain align-[-0.35em]"
+			/>
+		</span>
 	</p>
 </aside>
 
 <style>
 	.note {
 		width: fit-content;
-		max-width: min(100%, 26rem);
+		max-width: min(calc(100% - 2rem), 24rem);
 		margin-inline: auto;
 		padding: 1rem 1.25rem 1.1rem;
 		border-radius: 0.3rem 0.3rem 1.4rem 0.3rem;
