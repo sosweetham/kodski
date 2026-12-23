@@ -220,7 +220,7 @@
 	class="container mx-auto snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar scroll-smooth"
 	style="height: calc(100dvh - 6rem)"
 >
-	<section class="relative isolate min-h-[calc(100dvh-6rem)] flex flex-col justify-center pt-4 pb-16 lg:py-16 snap-start">
+	<section class="relative isolate min-h-[calc(100dvh-6rem)] flex flex-col justify-center pt-4 pb-16 lg:pb-14 snap-start">
 		<HeroGlobe />
 		<div class="lg:flex items-center">
 			<div class="w-full lg:w-1/2">
@@ -253,7 +253,8 @@
 				</div>
 			</div>
 			<div class="lg:w-1/2 h-full hidden lg:flex justify-center flex-col gap-4">
-				<GhSkyLine />
+				<!-- the skyline is a square: on short screens it is capped by height so its label stays on screen -->
+				<div class="mx-auto w-full max-w-[calc(100dvh-15rem)]"><GhSkyLine /></div>
 				<h2 class="h1 text-center w-full">
 					GitHub SkyLine
 				</h2>
@@ -339,9 +340,9 @@
 <svelte:window onresize={() => handleResize()} />
 
 <style>
-	/* "I'm Ham!" stays on one line down to 320px wide */
+	/* "I'm Ham!" stays on one line down to 320px wide, and shrinks a little on short laptop screens */
 	:global(.hero-title) {
-		font-size: clamp(3.25rem, 17.5vw, 6rem);
+		font-size: clamp(3.25rem, min(17.5vw, 10.5dvh), 6rem);
 		line-height: 1;
 		font-weight: 700;
 	}
