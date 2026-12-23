@@ -1,0 +1,50 @@
+---
+title: The commits never stopped
+description: 2026 came with a brain aneurysm and a surgery. The graph kept going anyway.
+date: '2026-12-24'
+categories:
+  - life
+  - github
+cover: aneurysm-angiogram
+published: true
+---
+
+<script>
+  import LifeFigure from '$lib/components/blog/LifeFigure.svelte';
+  import Pulse from '$lib/components/journey/Pulse.svelte';
+  import ShotFrame from '$lib/components/journey/ShotFrame.svelte';
+</script>
+
+2026 had a plot twist: a brain aneurysm. :monkamega:
+
+I sat in CT machines and MRI machines for analysis. Pretty wild experience, for sure. Big machines, all taking pictures of the one part of me I use for work.
+
+<LifeFigure class="grid max-w-md grid-cols-2 items-end gap-3">
+  <ShotFrame slug="aneurysm-angiogram" />
+  <ShotFrame slug="surgery-hand" />
+</LifeFigure>
+
+The surgery happened on 18 August, with follow-ups in November too. I've been recovering strong since.
+
+Before that, in May, I left Ensombl, the company I founded: operational disagreements, and my health.
+
+## The part I'm weirdly proud of
+
+<LifeFigure>
+  <Pulse />
+</LifeFigure>
+
+291 contributions in the month of the surgery. 1,047 the month after. 1,087 in November, follow-ups included. And that was me working on the projects on the side. That's my LOVVEEEE for this GAMEEEEE. :catrave:
+
+Fair disclosure: since late 2025 agents do most of my typing, which is how the bars get that tall. What gets built, how it fits together and whether it's good enough to ship stayed with me the whole time.
+
+## New tickets
+
+It was an eye-opening experience. This life is precious, and there is a lot to do. So I decided to develop more as a person too:
+
+- travel more
+- read more books
+- learn new languages
+- meet new people
+
+First backlog I've had that a compiler can't check. :zerotwolove:
