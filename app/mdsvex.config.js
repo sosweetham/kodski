@@ -27,21 +27,13 @@ var __assign = (this && this.__assign) || function () {
 };
 
 
-function objectToHtml(obj) {
-  const { tagName, properties } = obj;
-
-  const attributes = Object.entries(properties)
-    .map(([key, value]) => {
-      if (key === 'className') {
-        return `class="${value.join(' ')}"`;
-      }
-      return `${key}="${value}"`;
-    })
-    .join(' ');
-
-  // const childrenHtml = children.map(child => objectToHtml(child)).join('');
-
-  return `<${tagName} ${attributes} />`;
+/** Serialise img properties to a raw HTML tag (for emojis inside raw HTML nodes). */
+function imgHtml(properties) {
+	const attributes = Object.entries(properties)
+		.filter(([, value]) => value !== undefined)
+		.map(([key, value]) => `${key === 'className' ? 'class' : key}="${Array.isArray(value) ? value.join(' ') : value}"`)
+		.join(' ');
+	return `<img ${attributes} />`;
 }
 
 var defaultOptions = {
@@ -54,6 +46,7 @@ var defaultOptions = {
 var rehypeCustomEmoji = function (options) {
 	var opts = __assign(__assign({}, defaultOptions), options);
 	var replace_maps = {};
+	var raw_maps = {};
 	var emojiCodes = Object.keys(opts.emojis);
 	Object.entries(opts.emojis).forEach(function (_a) {
 			var emoji_code = _a[0], path = _a[1];
@@ -64,8 +57,12 @@ var rehypeCustomEmoji = function (options) {
 					alt: opts.alt ? emoji : undefined,
 			};
 			var inlineProperties = {...commonProperties, style: "display: inline; aspect-ratio: 1; width: 1.75em; margin: 0 0.2em"};
-			replace_maps["\n".concat(emoji)] = h("img", commonProperties);
-			replace_maps[emoji] = h("img", inlineProperties);
+			// factories, not shared nodes: mdsvex mutates the hast it gets, and a node reused across
+			// documents made the output depend on compile order (server/client hydration mismatch)
+			replace_maps["\n".concat(emoji)] = function () { return h("img", commonProperties); };
+			replace_maps[emoji] = function () { return h("img", inlineProperties); };
+			raw_maps["\n".concat(emoji)] = imgHtml(commonProperties);
+			raw_maps[emoji] = imgHtml(inlineProperties);
 	});
 	// :$random$: outputs a placeholder; client hydrates with random emoji on each load
 	var placeholderStyle = "display: inline-block; width: 1.75em; aspect-ratio: 1; margin: 0 0.2em;";
@@ -86,11 +83,7 @@ var rehypeCustomEmoji = function (options) {
 						});
 						// replace emoji strings taking values from replace_maps
 						node.value = node.value.replace(/(:[a-zA-Z0-9_+-]+:|\n:[a-zA-Z0-9_+-]+:)/g, function (match) {
-							// return replace_maps[match] || match;
-							if (replace_maps[match]) {
-								return objectToHtml(replace_maps[match])
-							}
-							return match
+							return raw_maps[match] || match;
 						});
 						break
 					case "element":
