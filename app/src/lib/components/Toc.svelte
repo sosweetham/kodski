@@ -13,6 +13,8 @@
 	type Entry = { id: string; text: string; level: number };
 	let entries = $state<Entry[]>([]);
 	let active = $state('');
+	/** while a clicked entry scrolls into place the observer must not move the highlight */
+	let pinnedUntil = 0;
 
 	const slugify = (s: string) =>
 		s
@@ -41,7 +43,7 @@
 			observer = new IntersectionObserver(
 				(items) => {
 					const visible = items.filter((i) => i.isIntersecting);
-					if (visible.length) active = visible[0].target.id;
+					if (visible.length && Date.now() > pinnedUntil) active = visible[0].target.id;
 				},
 				{ root: document.getElementById('page'), rootMargin: '0px 0px -70% 0px' }
 			);
@@ -74,6 +76,7 @@
 							e.preventDefault();
 							document.getElementById(entry.id)?.scrollIntoView({ behavior: 'smooth' });
 							active = entry.id;
+							pinnedUntil = Date.now() + 900;
 							history.replaceState(history.state, '', `#${entry.id}`);
 						}}>{entry.text}</a
 					>
