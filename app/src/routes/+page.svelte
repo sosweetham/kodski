@@ -190,14 +190,15 @@
 			iconsContainer.innerHTML = '';
 			const minTiles = otherStuff.length;
 			const icoWidth = iconsContainer.offsetWidth || iconsContainer.parentElement?.clientWidth || 800;
-			// biggest tile (100px down to 40px) that lets the whole wall fit on one screen under its heading
+			// biggest tile (100px down to 40px, 28px on short phones) that lets the whole wall fit on one screen under its heading
 			const room = (scrollContainer?.clientHeight ?? 700) - (iconsTitle?.offsetHeight ?? 60) - 88;
+			const floor = room < 480 ? 28 : 40;
 			let size = 100;
 			do {
 				columns = Math.max(1, Math.floor(icoWidth / size));
 				rows = Math.ceil(minTiles / columns);
 				size -= 2;
-			} while (rows * (size + 2) > room && size >= 40);
+			} while (rows * (size + 2) > room && size >= floor);
 			iconsContainer.style.setProperty('--columns', `${columns}`);
 			iconsContainer.style.setProperty('--rows', `${rows}`);
 			iconsContainer.style.setProperty('--tile', `${Math.min(size + 2, icoWidth / columns)}px`);
@@ -220,7 +221,7 @@
 	class="container mx-auto snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar scroll-smooth"
 	style="height: calc(100dvh - 6rem)"
 >
-	<section class="relative isolate min-h-[calc(100dvh-6rem)] flex flex-col justify-center pt-4 pb-16 lg:pb-14 snap-start">
+	<section class="hero relative isolate min-h-[calc(100dvh-6rem)] flex flex-col justify-center pt-4 pb-16 lg:pb-14 snap-start">
 		<HeroGlobe />
 		<div class="lg:flex items-center">
 			<div class="w-full lg:w-1/2">
@@ -358,6 +359,29 @@
 		.hero-code :global(pre code) {
 			font-size: 0.75rem;
 			line-height: 1.6;
+		}
+	}
+	/* phones with the browser toolbars showing: tighter code, less room for the scroll pill */
+	@media (max-width: 639px) and (max-height: 760px) {
+		.hero {
+			padding-bottom: 3rem;
+		}
+		.hero-code :global(p) {
+			margin-top: 0.5rem !important;
+		}
+		.hero-code :global(pre) {
+			padding: 0.5rem 0.75rem;
+		}
+		.hero-code :global(pre),
+		.hero-code :global(pre code) {
+			font-size: 0.6875rem;
+			line-height: 1.3;
+		}
+	}
+	/* really short ones: the heading and the one-liner are the hero */
+	@media (max-width: 639px) and (max-height: 620px) {
+		.hero-code {
+			display: none;
 		}
 	}
 

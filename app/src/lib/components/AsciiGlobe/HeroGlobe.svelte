@@ -15,8 +15,8 @@
 <style>
 	/* no transform / opacity here: the globe's layers sort among the section's content */
 	.hero-globe {
-		/* phones: small enough to sit beside "Hi", not behind the whole heading */
-		--size: clamp(13.5rem, 58vw, 34rem);
+		/* phones: small enough to sit beside "Hi", not behind the whole heading (which shrinks with the height) */
+		--size: clamp(10rem, min(58vw, 30dvh), 34rem);
 		--over: 0.2;
 		/* the part hanging over the right edge fades out instead of being cut, the bottom before it reaches the copy */
 		--globe-mask:
