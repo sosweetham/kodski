@@ -1,0 +1,50 @@
+---
+title: The Earth on my home page is a pre tag
+description: A spinning globe in ASCII. One tiny WebGL render, then a lot of punctuation.
+date: '2026-12-23'
+categories:
+  - internals
+  - webgl
+  - threejs
+repo: https://github.com/sosweetham/kodski
+published: true
+---
+
+<script>
+  import LifeGlobe from '$lib/components/blog/LifeGlobe.svelte';
+</script>
+
+The planet on the home page isn't a canvas. It's a `<pre>` full of punctuation, retyped 20 times a second. :thonkspin:
+
+Drag the slider, swap the characters, point at a country:
+
+<LifeGlobe />
+
+## How it gets drawn
+
+There is a real sphere in there, in three.js. It renders off screen into a buffer with **one pixel per character** (the live count is under the demo). Then each pixel's brightness picks a character off a ramp, emptiest first. Land is dense, sea is a faint stipple, the far side thins out.
+
+## The colours are lying
+
+That tiny render isn't a picture. Every channel carries something else:
+
+| channel | actually means |
+| ------- | -------------- |
+| red     | how dense the character is |
+| green   | which of 5 shades the country gets |
+| blue    | pinned, or under your cursor |
+
+One read-back, three answers. Bordering countries get shades far apart, map-colouring style, so borders show up without drawing a single line.
+
+## Bits I like
+
+- The atlas has no shape for Singapore. 32 places that small get a disc at least one character wide, so you can still point at them.
+- The hover box is ASCII too. Its text resolves out of random glyphs, and the `+-----` leader from your cursor is stamped into the globe's own grid.
+- Point at a country and the planet stops turning. Nobody likes chasing Estonia.
+- Scroll away for 1.5 s and it hands its WebGL context back. A page only gets a few.
+
+## Who typed it
+
+The globe started on the landing page of Purrse, my creator payments thing (private for now). For this site I asked for it to be brought over, and agents did the typing. My part was the review: one version rose from the bottom edge and showed only the planet's cap. I sent it back. You get the whole Earth. :gigachad:
+
+It is, technically, still flat. So that's one for the flat Earthers. :kekw:
