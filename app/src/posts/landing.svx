@@ -11,49 +11,42 @@ I'll present myself in code! :zerotwo_hype:
 ```ts twoslash
 // @module: esnext
 // @filename: species.ts
+export interface Spec {
+  idea: string
+  architecture: 'mine'
+}
+export interface PullRequest {
+  merge(): 'shipped'
+  redo(): 'try again'
+}
 export abstract class Human {
-  name: string
-  age: string
-  location: string
-  gender: boolean
   abstract nick: string
-  abstract social: Record<string, string | Array<string>>
-  abstract interests: string[]
-  // abstract specializationSpecific: Specialization
-  constructor(details: Omit<Human, "nick"|"social"|"interests">) {
-    this.name = details.name
-    this.age = details.age
-    this.location = details.location
-    this.gender = details.gender
+  abstract stack: string[]
+  design(idea: string): Spec {
+    return { idea, architecture: 'mine' }
+  }
+  review(pr: PullRequest): boolean {
+    return typeof pr.merge === 'function' && this.stack.length > 0
   }
 }
-// @filename: me.private.ts
-import { Human } from './species'
-const genericDetails: Omit<Human, "nick"|"social"|"interests"> = {
-    name:'Ham', 
-    age:'22', 
-    location:'India', 
-    gender: true
+// @filename: crew.ts
+import type { PullRequest, Spec } from './species'
+export const agents = {
+  type(spec: Spec): PullRequest {
+    return { merge: () => 'shipped', redo: () => 'try again' }
   }
-export default genericDetails
+}
 // @filename: me.public.ts
 // ---cut---
 import { Human } from './species' // Think grander ✨
-import genericDetails from './me.private'
+import { agents } from './crew'
 class Ham extends Human {
   nick = 'Ham'
-  social = {
-    discord: 'SoSweetHam',
-  }
-  interests = ['Programming', 'Gaming', 'Anime'] // :gigachad:
-  constructor(proDetails: Omit<Human, "nick"|"social"|"interests">) {
-    super(proDetails)
-  }
-  greet() {
-    return `Hello, I'm ${this.nick}! 
-    My interests are ${this.interests.join(', ')}!`
+  stack = ['Rust', 'TypeScript', 'Go']
+  ship(idea: string) {
+    const pr = agents.type(this.design(idea))
+    if (!this.review(pr)) return pr.redo() // :gigachad:
+    return pr.merge()
   }
 }
-const ham = new Ham(genericDetails)
-const greeting = ham.greet()
 ```
