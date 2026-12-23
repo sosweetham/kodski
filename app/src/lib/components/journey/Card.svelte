@@ -137,6 +137,14 @@
 		color: color-mix(in oklab, var(--tertiary) 60%, var(--foreground));
 		font-weight: 600;
 	}
+	/* half a phone screen is too narrow for a frame */
+	@media (max-width: 639px) {
+		:global(.p1) > .boxed {
+			border: 0;
+			padding: 0;
+			background: none;
+		}
+	}
 	/* a framed card: from 640px the picture sits beside the words */
 	@media (min-width: 640px) {
 		.boxed {

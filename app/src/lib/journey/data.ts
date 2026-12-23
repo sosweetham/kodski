@@ -416,7 +416,7 @@ export const spine: Stop[] = [
 				chips: ['OAuth 2.0', 'Prisma', 'PostgreSQL'],
 				step: 'An OAuth server',
 				boxed: true,
-				cols: [2, 2]
+				cols: [1, 2]
 			},
 			{
 				kind: 'card',
@@ -432,6 +432,22 @@ export const spine: Stop[] = [
 				line: 'How it looked until 2026.',
 				shots: ['kodski-2023', 'kodski-2023-phone'],
 				cols: [2, 2]
+			},
+			{
+				kind: 'card',
+				when: 'Oct',
+				title: 'GPlace',
+				line: 'An r/place clone, signed in with Cardboard.',
+				tile: 'r/place',
+				icon: 'Svelte'
+			},
+			{
+				kind: 'card',
+				when: 'Oct',
+				title: 'GRASS',
+				line: 'My first Tauri app.',
+				icon: 'Tauri',
+				themed: true
 			}
 		]
 	},
