@@ -1,0 +1,54 @@
+---
+title: I published a flashlight
+description: Two commands, 301 lines, three of them touch the LED. It's my most downloaded crate.
+date: '2025-5-26'
+categories:
+  - project
+  - rust
+  - tauri
+repo: https://github.com/tauri-community/tauri-plugin-torch
+published: true
+---
+
+<script>
+  import IdTorch from '$lib/components/blog/IdTorch.svelte';
+  import CrateCard from '$lib/components/journey/CrateCard.svelte';
+</script>
+
+My most downloaded crate turns a light on. :pepelaugh: Then off again, if you ask nicely.
+
+`tauri-plugin-torch` went up on 26 May 2025 with two commands, `toggle` and `check`. Tauri had nothing for the camera flash back then, so somebody had to cross over into Swift and Kotlin and flip it there. Might as well be a crate.
+
+This is v0.1.0, return values included:
+
+<IdTorch />
+
+## How little it is
+
+Every square is one line of source: 301 in total, blank ones counted. Most of them are the plugin saying hello to Tauri in four languages. The three ringed squares are the lines that actually touch the LED: two in Swift, one in Kotlin.
+
+```kotlin
+cameraManager.setTorchMode(id, turnOn)
+```
+
+That's the Android one. The other 66 lines of Kotlin are imports, error handling and finding out which camera has a flash.
+
+## Bits I found re-reading it
+
+- Turning it off answers `null`, not `false`. The wrapper returns `r.value ? r.value : null`, and `false` loses that fight.
+- `check()` never asks the phone. It reads a boolean the plugin set itself, so the truth is whatever it last believed.
+- The Swift file still ships a `PingArgs` class from the plugin template. Nothing pings.
+- On desktop every call says no. Laptops don't have a torch.
+
+## The scoreboard
+
+<div class="not-prose my-6 grid gap-2">
+  <CrateCard name="tauri-plugin-torch" />
+  <CrateCard name="tauri-plugin-crypto-hw" />
+</div>
+
+The second one [keeps signing keys inside a security chip](/blog/keys-that-never-leave-the-phone) and took a week. The flashlight is winning. :kekw:
+
+It has since moved to `tauri-community` and reached 1.0, after a Tauri maintainer [ported the official torch code](https://github.com/tauri-community/tauri-plugin-torch/pull/2) into it. The `null` is still in there, deprecated, for old times' sake.
+
+Still a flashlight. :pepesip:

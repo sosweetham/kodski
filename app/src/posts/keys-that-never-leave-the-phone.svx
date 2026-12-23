@@ -1,0 +1,53 @@
+---
+title: Keys that never leave the phone
+description: A Tauri plugin with five commands, and the sixth one I left out on purpose.
+date: '2025-5-12'
+categories:
+  - project
+  - rust
+  - tauri
+  - security
+repo: https://github.com/auvoid/tauri-plugin-crypto-hw
+published: true
+---
+
+<script>
+  import IdEnclave from '$lib/components/blog/IdEnclave.svelte';
+  import CrateCard from '$lib/components/journey/CrateCard.svelte';
+</script>
+
+The best feature of this plugin is a function it doesn't have. :pepeevilthink: There is no way to read the private key. Not for you, not for me, not for the webview your app lives in.
+
+`tauri-plugin-crypto-hw` gives a Tauri app a signing key that sits in the Secure Enclave on iOS and in StrongBox on Android. I wrote it at Auvo OÜ (it's theirs, and it's public) in one week of May 2025: first commit on the 5th, on crates.io on the 12th.
+
+The whole API is five commands. Try them, then try the red one:
+
+<IdEnclave />
+
+## Why so little
+
+A wallet has one job: prove it's you without handing over the thing that proves it. So the key is made inside the chip and signs inside the chip. The app only ever sees two strings: a public key as `0x` hex and a signature as `z` plus base58, the way the DID crowd likes it. P-256 on both sides, since that's the only curve the Secure Enclave takes.
+
+```kotlin
+if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P ||
+    !activity.packageManager.hasSystemFeature(PackageManager.FEATURE_STRONGBOX_KEYSTORE)) {
+    throw Exception("StrongBox is not available on this device.")
+}
+```
+
+That check landed 18 minutes after Android support did. No StrongBox, no key. A quiet fallback to software keys would have made the crate's name a lie.
+
+## Bits I found re-reading it
+
+- Swift and Kotlin each carry their own base58 encoder. Same alphabet, two languages, zero shared code.
+- `generate` on a key that's already there doesn't fail. It says "Key already exists" and carries on.
+- No delete command either. Commitment.
+- On desktop it's a stub. The only key that `exists` there is one literally named `exists`.
+
+Rust is the thin part: it forwards every call to Swift or Kotlin and stays out of the way. :ferris:
+
+<div class="not-prose my-6">
+  <CrateCard name="tauri-plugin-crypto-hw" />
+</div>
+
+Five commands in, zero keys out. :gigachad:
