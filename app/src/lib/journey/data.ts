@@ -226,6 +226,8 @@ export interface Card {
 	line?: string;
 	/** where it led, one more short line (shown with an arrow) */
 	then?: string;
+	/** where a click on the picture or the title goes: the repo, or the live site */
+	href?: string;
 	links?: { label: string; href: string }[];
 	/** a framed card with the picture beside the words: for the few that deserve the room */
 	boxed?: boolean;
@@ -324,6 +326,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Aug',
 				title: 'A Discord bot',
+				href: 'https://github.com/sohamjaiswal/vella',
 				line: 'In Python. My first repo.',
 				model: '/models/PythonLogo.glb'
 			},
@@ -347,6 +350,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Oct',
 				title: 'yourname-dots',
+				href: 'https://github.com/sohamjaiswal/yourname-dots',
 				line: 'i3 on Arch, Your Name on the wallpaper.',
 				shots: ['yourname-dots-terminal', 'yourname-dots-startpage'],
 				cols: [2, 2]
@@ -355,6 +359,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Nov',
 				title: 'A hackathon final',
+				href: 'https://github.com/sohamjaiswal/fair-food',
 				line: 'With a smart contract on IOTA.',
 				tile: 'IOTA',
 				cols: [2, 2]
@@ -377,6 +382,7 @@ export const spine: Stop[] = [
 			{
 				kind: 'card',
 				title: 'Guilded bots',
+				href: 'https://github.com/sosweetham/maya-dash',
 				line: 'A handful of them, and later a dashboard.',
 				shots: ['maya-dash'],
 				step: 'Bots'
@@ -385,6 +391,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Mar',
 				title: 'First poke at Rust',
+				href: 'https://github.com/sohamjaiswal/first_rust',
 				line: 'One tiny repo. It stuck later.',
 				icon: 'Rust',
 				cols: [2, 1]
@@ -408,12 +415,14 @@ export const spine: Stop[] = [
 			{
 				kind: 'card',
 				title: 'Won Apratim',
+				href: 'https://github.com/sohamjaiswal/apratim',
 				line: 'First place at the Panjab University hackathon.',
 				shots: ['apratim']
 			},
 			{
 				kind: 'card',
 				title: 'Cardboard',
+				href: 'https://github.com/cardboard-ink/cardboard',
 				line: 'Signed Guilded users in.',
 				shots: ['cardboard'],
 				chips: ['OAuth 2.0', 'Prisma', 'PostgreSQL'],
@@ -424,6 +433,7 @@ export const spine: Stop[] = [
 			{
 				kind: 'card',
 				title: 'cardboard.js',
+				href: 'https://github.com/cardboard-ink/cardboard.js',
 				line: 'Its wrapper, on npm.',
 				code: 'npm i cardboard.js',
 				step: 'Libraries',
@@ -432,6 +442,7 @@ export const spine: Stop[] = [
 			{
 				kind: 'card',
 				title: 'Built this site',
+				href: 'https://github.com/sosweetham/kodski',
 				line: 'How it looked until 2026.',
 				shots: ['kodski-2023', 'kodski-2023-phone'],
 				cols: [2, 2]
@@ -440,6 +451,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Oct',
 				title: 'GPlace',
+				href: 'https://github.com/sohamjaiswal/sveltekit-place',
 				line: 'An r/place clone, signed in with Cardboard.',
 				tile: 'r/place',
 				icon: 'Svelte'
@@ -448,6 +460,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Oct',
 				title: 'GRASS',
+				href: 'https://github.com/sohamjaiswal/grass',
 				line: 'My first Tauri app.',
 				icon: 'Tauri',
 				themed: true
@@ -497,6 +510,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Jul',
 				title: 'Go',
+				href: 'https://github.com/sosweetham/events-api',
 				line: 'gRPC, Fiber, an events API.',
 				model: '/models/goLogo.glb'
 			},
@@ -515,6 +529,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Mar',
 				title: 'MetaState',
+				href: 'https://github.com/MetaState-Prototype-Project/prototype',
 				line: 'Open-source client work: a W3DS prototype and its eID wallet.',
 				then: 'It got me into data-space research: the topics the International Data Spaces Association works on.',
 				big: { value: '79', unit: 'pull requests merged, into 2026' },
@@ -531,12 +546,14 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Mar',
 				title: 'anime-api',
+				href: 'https://github.com/sosweetham/anime-api',
 				line: 'A side quest with a loud landing page.',
 				shots: ['anime-api']
 			},
 			{
 				kind: 'card',
 				title: 'orobo',
+				href: 'https://www.orobo.tech/',
 				line: 'Digital product passports, on IOTA.',
 				shots: ['orobo'],
 				step: 'Identity platforms'
@@ -574,6 +591,7 @@ export const spine: Stop[] = [
 			{
 				kind: 'card',
 				title: 'Syr',
+				href: 'https://github.com/syr-is/syr',
 				line: 'Self-hosted identity, did:syr. Begun in October 2025.',
 				shots: ['syr'],
 				chips: ['SvelteKit', 'SurrealDB', 'SeaweedFS', 'ActivityPub'],
@@ -590,6 +608,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Jul',
 				title: 'Slyng',
+				href: 'https://github.com/syr-is/slyng',
 				line: 'Federated real-time chat on top of Syr.',
 				tile: 'ws://',
 				icon: 'Fediverse',
@@ -601,6 +620,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Nov',
 				title: 'OpenLoop',
+				href: 'https://github.com/sosweetham/openloop',
 				line: 'An OpenXR runtime: VR from a Mac to a Quest 3.',
 				tile: 'Mac → Quest',
 				icon: 'Rust',
@@ -612,6 +632,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Nov',
 				title: 'Kenbu',
+				href: 'https://github.com/sosweetham/kenbu',
 				line: 'A BeatSaver map client in Godot.',
 				shots: ['kenbu'],
 				step: ''

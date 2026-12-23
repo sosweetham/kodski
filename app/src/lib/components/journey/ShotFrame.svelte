@@ -1,17 +1,21 @@
 <script lang="ts">
 	import { shot as findShot } from '$lib/journey/data';
 
-	/** A project screenshot from shots.ts in a rounded frame; opens the full image in a new tab. */
-	let { slug, class: className = '' }: { slug: string; class?: string } = $props();
+	/** A project screenshot from shots.ts in a rounded frame. It links to `href` (the repo), or to the full image. */
+	let {
+		slug,
+		href = '',
+		class: className = ''
+	}: { slug: string; href?: string; class?: string } = $props();
 
 	const shot = $derived(findShot(slug));
 </script>
 
 {#if shot}
 	<a
-		href={shot.src}
+		href={href || shot.src}
 		target="_blank"
-		rel="noopener"
+		rel="noopener noreferrer"
 		title={shot.project}
 		class="frame block overflow-hidden rounded-lg {shot.framed
 			? ''

@@ -29,7 +29,13 @@
 				>{String(step).padStart(2, '0')}</span
 			>
 		{/if}
-		<h3 class="leading-tight font-bold md:text-lg">{card.title}</h3>
+		<h3 class="leading-tight font-bold md:text-lg">
+			{#if card.href}
+				<a href={card.href} target="_blank" rel="noopener noreferrer" class="title-link"
+					>{card.title}<ArrowUpRight class="arrow" aria-hidden="true" /></a
+				>
+			{:else}{card.title}{/if}
+		</h3>
 	</div>
 	{#if card.line}<p class="text-muted-foreground text-sm leading-snug">{card.line}</p>{/if}
 	{#if card.then}
@@ -78,12 +84,22 @@
 			<div class="media flex items-start gap-2">
 				{#each card.shots as slug (slug)}
 					<div class="min-w-0" style="flex: {card.shots.length > 1 ? ratioOf(slug) : 1} 1 0">
-						<ShotFrame {slug} />
+						<ShotFrame {slug} href={card.href} />
 					</div>
 				{/each}
 			</div>
 		{:else if tiled}
-			<div class="media tile rounded-lg border shadow-md" class:term={!!card.code}>
+			<!-- a tile with a destination is a link too; a 3D logo stays draggable, its title carries the link -->
+			<svelte:element
+				this={card.href && !card.model ? 'a' : 'div'}
+				href={card.href && !card.model ? card.href : undefined}
+				target={card.href && !card.model ? '_blank' : undefined}
+				rel={card.href && !card.model ? 'noopener noreferrer' : undefined}
+				tabindex={card.href && !card.model ? -1 : undefined}
+				aria-hidden={card.href && !card.model ? 'true' : undefined}
+				class="media tile rounded-lg border shadow-md"
+				class:term={!!card.code}
+			>
 				{#if card.model}
 					<Lazy class="aspect-square h-full">
 						<Tech model={card.model} class="size-full" />
@@ -116,7 +132,7 @@
 					{/if}
 					{#if card.tile}<span class="gotham-ultra">{card.tile}</span>{/if}
 				{/if}
-			</div>
+			</svelte:element>
 		{/if}
 		<div class="words">{@render label()}</div>
 	</article>
@@ -130,6 +146,37 @@
 	}
 	.words {
 		margin-top: 0.5rem;
+	}
+	.title-link {
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+		text-underline-offset: 0.2em;
+	}
+	.title-link:hover {
+		text-decoration-color: currentColor;
+	}
+	.title-link :global(.arrow) {
+		display: inline;
+		width: 0.8em;
+		height: 0.8em;
+		margin-left: 0.15em;
+		vertical-align: baseline;
+		opacity: 0.6;
+	}
+	a.tile {
+		color: inherit;
+		transition: transform 200ms ease;
+	}
+	a.tile:hover {
+		transform: translateY(-3px) scale(1.015);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		a.tile {
+			transition: none;
+		}
+		a.tile:hover {
+			transform: none;
+		}
 	}
 	.then {
 		display: flex;
