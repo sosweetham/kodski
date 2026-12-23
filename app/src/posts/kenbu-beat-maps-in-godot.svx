@@ -1,0 +1,54 @@
+---
+title: My rhythm game forgives you for living in the past
+description: Kenbu plays BeatSaver maps in Godot. Over a streamed headset a perfect swing used to miss.
+date: '2026-11-25'
+categories:
+  - project
+  - godot
+  - gdscript
+cover: kenbu
+repo: https://github.com/sosweetham/kenbu
+published: true
+---
+
+<script>
+  import RtSwingGrace from '$lib/components/blog/RtSwingGrace.svelte';
+</script>
+
+[Kenbu](https://github.com/sosweetham/kenbu) is a VR rhythm game in Godot. Blocks fly at you, you cut them with two blades, and the maps are the ones the community publishes on BeatSaver. :catrave:
+
+I play it from a Mac on a Quest 3, through [OpenLoop](/blog/openloop-mac-to-quest). So the picture in the headset is behind my hands. About 56 ms behind. At a note speed of 18 that is a whole metre of flight.
+
+Swing exactly when the note reaches your blade: perfect timing. The game, living in the present, watches you slice the air a metre behind the note. Miss. :blobfoxtableflip:
+
+Turn grace off and watch a perfect swing whiff:
+
+<RtSwingGrace />
+
+## The fix: rewind the note
+
+The cutter does not move the note and does not touch the song clock. When a swing misses a note where it is, it tries the note where it was: copies taken back along its flight, at most a quarter metre apart. First hit wins.
+
+```gdscript
+func _try_cut(id: int, hand: int, ta: float, tb: float) -> void:
+	_rewind = 0.0
+	if grace <= 0.0 or _spawner.kinds[id] == Spawner.Kind.BOMB:
+		_cut_at(id, hand, ta, tb)
+		return
+	var copies := maxi(ceili(grace * absf(_spawner.speeds[id]) / GRACE_SPACING), 1)
+	for k in copies + 1:
+		_rewind = grace * float(k) / float(copies)
+		if _cut_at(id, hand, ta, tb) != Cut.WANTED:
+			break
+	_rewind = 0.0
+```
+
+## House rules
+
+- Grace only ever helps. Bad cuts and bombs are judged where things really are.
+- Automatic by default. Kenbu reads the lag OpenLoop measures, from a file that gets rewritten every second. Any other runtime gets zero.
+- Autoplay gets none. It has no hands to be late with.
+
+Agents typed the GDScript, plus a 347 line test file that swings late at notes all day. How forgiving the game is allowed to be was my call, and so was every rule above.
+
+Late, but officially on time. :gigachad: :$random$:
