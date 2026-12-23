@@ -98,5 +98,30 @@ export const shots: Shot[] = [
 		year: 2026,
 		project: 'kenbu',
 		source: 'local'
+	},
+	// Auvo: from my 2024 internship deck. The dashboard mock-up is 4:3 (a tablet frame, transparent corners).
+	{
+		slug: 'auvoid-dashboard',
+		src: '/images/journey/auvoid-dashboard.webp',
+		alt: 'AuvoID dashboard on a tablet: credentials issued this month, usage, the organisation profile and a table of the latest credentials',
+		year: 2024,
+		project: 'AuvoID',
+		source: 'local'
+	},
+	{
+		slug: 'auvoid-template',
+		src: '/images/journey/auvoid-template.webp',
+		alt: 'AuvoID beta: the "Tell us about your new Credential Template" form, with the template preview beside it',
+		year: 2024,
+		project: 'AuvoID',
+		source: 'local'
+	},
+	{
+		slug: 'vira-wallet-phone',
+		src: '/images/journey/vira-wallet-phone.webp',
+		alt: 'Vira wallet on a phone, scanning the AuvoID login QR code; tabs for credentials, connections, scan, profiles and settings',
+		year: 2024,
+		project: 'Vira wallet',
+		source: 'local'
 	}
 ];
