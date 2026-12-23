@@ -1,12 +1,14 @@
 <script lang="ts">
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import ShellKind from '$lib/components/blog/ShellKind.svelte';
+	import EraMark from '$lib/components/journey/EraMark.svelte';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import { page } from '$app/state';
 	import {
 		byNewest,
 		coverOf,
 		dateParts,
+		eraOf,
 		isKind,
 		isoDate,
 		kinds,
@@ -30,14 +32,26 @@
 	);
 	const shown = $derived(picked ? data.posts.filter((post) => post.kind === picked) : data.posts);
 
-	/** Newest first, grouped by year (keeps the order inside a year). */
+	/**
+	 * Newest first, grouped by year (keeps the order inside a year). A group that opens an era gets its
+	 * mark, the same two as on /journey; 2025 comes twice when it has posts on both sides of December.
+	 */
 	const years = $derived.by(() => {
-		const groups: { year: number; posts: Post[] }[] = [];
+		const groups: { key: string; year: number; era?: 'hand' | 'agents'; posts: Post[] }[] = [];
+		let era: string | undefined;
 		for (const post of [...shown].sort(byNewest)) {
 			const year = dateParts(post.date).y;
+			const postEra = eraOf(post);
 			const last = groups.at(-1);
-			if (last?.year === year) last.posts.push(post);
-			else groups.push({ year, posts: [post] });
+			if (last?.year === year && postEra === era) last.posts.push(post);
+			else
+				groups.push({
+					key: `${year}-${postEra}`,
+					year,
+					era: postEra === era ? undefined : postEra,
+					posts: [post]
+				});
+			era = postEra;
 		}
 		return groups;
 	});
@@ -97,14 +111,17 @@
 {/if}
 
 <div class="pb-16">
-	{#each years as group (group.year)}
+	{#each years as group (group.key)}
+		{#if group.era}
+			<EraMark era={group.era} stats={false} class="mb-5 [&:not(:first-child)]:mt-12" />
+		{/if}
 		<!-- wide screens: the year sticks on the left while its posts scroll by -->
 		<section
 			class="mb-10 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-8"
-			aria-labelledby="year-{group.year}"
+			aria-labelledby="year-{group.key}"
 		>
 			<h2
-				id="year-{group.year}"
+				id="year-{group.key}"
 				class="year gotham-ultra text-muted-foreground/40 mb-1 flex items-start gap-1.5 text-5xl leading-none tabular-nums select-none sm:text-6xl lg:sticky lg:top-28 lg:mt-3 lg:self-start"
 			>
 				{group.year}<span
