@@ -79,7 +79,11 @@
 					<b class="w-10 shrink-0 text-right text-sm tabular-nums">{full(crate.downloads)}</b>
 				</div>
 				<p class="text-muted-foreground mt-1 flex flex-wrap justify-between gap-x-3 text-sm">
-					<span>{crate.does}</span>
+					<span>
+						{crate.does}{#if crate.owner}<span class="text-foreground/80">
+								· property of {crate.owner}</span
+							>{/if}
+					</span>
 					<span>{crate.when}</span>
 				</p>
 			</li>

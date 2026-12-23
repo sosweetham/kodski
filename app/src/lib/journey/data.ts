@@ -422,6 +422,8 @@ export interface Crate {
 	does: string;
 	/** the JS half of the plugin on npm, when there is one */
 	npm?: string;
+	/** the company that owns it, when it is not mine */
+	owner?: string;
 	era: EraId;
 }
 
@@ -443,6 +445,7 @@ export const crates: Crate[] = [
 		when: 'May 2025',
 		does: 'Secure Enclave and StrongBox keys',
 		npm: '@sosweetham/tauri-plugin-crypto-hw-api',
+		owner: 'Auvo OÜ',
 		era: 'hand'
 	},
 	{
@@ -479,6 +482,7 @@ export const crates: Crate[] = [
 		when: 'May 2026',
 		does: 'AWS face liveness, native UI',
 		npm: '@ensombl/tauri-plugin-rekognition-liveness-api',
+		owner: 'Ensombl, Singapore',
 		era: 'agents'
 	}
 ];

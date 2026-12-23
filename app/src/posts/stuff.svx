@@ -60,6 +60,11 @@ Native system UI for Tauri 2: an iOS tab bar over the webview and other system c
 Activity, sleep, heart-rate and workout data for Tauri 2 apps, through Apple HealthKit. :$random$:
 
 </Project>
+<Project name="tauri-plugin-rekognition-liveness" year="2026" icon="Tauri" themed crate="tauri-plugin-rekognition-liveness" npm="https://www.npmjs.com/package/@ensombl/tauri-plugin-rekognition-liveness-api" github="https://github.com/ensombl/tauri-plugin-rekognition-liveness">
+
+AWS Rekognition Face Liveness for Tauri 2, with native Android and iOS UI. Property of Ensombl, Singapore. :$random$:
+
+</Project>
 <Project compact name="Purrse" year="2026">
 
 Creator payments. Private for now. :$random$:
@@ -91,7 +96,7 @@ This very site! :$random$: Built with SvelteKit, shadcn-svelte, Threlte for 3D, 
 </Project>
 <Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed crate="tauri-plugin-crypto-hw" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-crypto-hw-api" github="https://github.com/auvoid/tauri-plugin-crypto-hw">
 
-Android/iOS StrongBox and Secure Enclave bindings and wrapper for Tauri. :$random$: Enables hardware-backed cryptography in cross-platform desktop and mobile apps. :$random$:
+Android/iOS StrongBox and Secure Enclave bindings and wrapper for Tauri. :$random$: Enables hardware-backed cryptography in cross-platform desktop and mobile apps. Property of Auvo OÜ. :$random$:
 
 </Project>
 <Project name="tauri-plugin-torch" year="2025" icon="Tauri" themed crate="tauri-plugin-torch" npm="https://www.npmjs.com/package/@tauri-community/plugin-torch" github="https://github.com/tauri-community/tauri-plugin-torch">
