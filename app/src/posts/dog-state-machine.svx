@@ -1,0 +1,45 @@
+---
+title: The dog is a dice-rolling state machine
+description: The navbar pup has six moods, one lookup table and zero thoughts.
+date: '2023-9-16'
+categories:
+  - internals
+  - svelte
+published: true
+---
+
+<script>
+  import DogStateMachine from '$lib/components/blog/DogStateMachine.svelte';
+</script>
+
+See the little dog on the navbar? :earperk: No AI, no pathfinding, no thoughts. It's a probabilistic state machine that has been looping since the [initial push](https://github.com/sosweetham/kodski/commit/cc5471a62a3dc9a19ed01f64f6aa6c0161af202a).
+
+Six states, one table. Every frame it rolls two dice:
+
+- **0.125%** chance to pick a new state (row = now, column = next)
+- **0.13%** chance to just turn around
+
+Here's a running copy of the same brain. Crank it to 1000× :$random$:
+
+<DogStateMachine />
+
+```ts
+// ~once every 13 s
+if (Math.random() > 0.99875) {
+  const r = Math.random();
+  let sum = 0;
+  for (const next of Object.keys(row)) {
+    sum += row[next];
+    if (r < sum) { state = next; break; }
+  }
+}
+```
+
+## Stuff I found re-reading it
+
+- `lie` and `run` don't add up to 1. The leftover (dashed **stay** column) means the roll lands on nothing, so lying down is the stickiest mood: ~32 s before it gets up.
+- It turns around every ~13 s, even mid-nap.
+- Past an edge it flips. Shrink the window while it naps beyond the new edge and it flips every single frame, moonwalking in place basically forever.
+- On phones the pet space is 32 px wide. Anything ≤ 33 px parks it in a random sitting pose and never rolls for a new state again. Hit the 📱 button: your phone dog is stuck in one pose for life, it just spins.
+
+Not a bug, a personality. :kekw: :zerotwo_hype:
