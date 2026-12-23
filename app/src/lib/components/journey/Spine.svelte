@@ -2,6 +2,7 @@
 	import { langKey, spine } from '$lib/journey/data';
 	import Chapter from './Chapter.svelte';
 	import EraMark from './EraMark.svelte';
+	import FunFact from './FunFact.svelte';
 
 	/** The whole trip, top to bottom, in the order it happened. Every stop comes from `spine` in data.ts. */
 	let { class: className = '' }: { class?: string } = $props();
@@ -10,7 +11,7 @@
 <div class={className}>
 	{#each spine as stop, i (i)}
 		{#if stop.kind === 'era'}
-			<EraMark era={stop.era} stats={false} class="mark" />
+			<EraMark era={stop.era} class="mark" />
 			{#if i === 0}
 				<!-- how to read the rail beside each year -->
 				<p class="key text-muted-foreground">
@@ -19,6 +20,8 @@
 					<span>{langKey.note}</span>
 				</p>
 			{/if}
+		{:else if stop.kind === 'fact'}
+			<FunFact class="fact" />
 		{:else}
 			<Chapter chapter={stop} />
 		{/if}
@@ -46,6 +49,9 @@
 	}
 	.dot.lead {
 		background: var(--primary);
+	}
+	div > :global(.fact) {
+		margin-block: 0 3.5rem;
 	}
 	div > :global(.mark) {
 		margin-block: 0 2rem;

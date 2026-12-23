@@ -156,13 +156,6 @@ export const sections = {
 		banner: '/emojis/ferris.png',
 		caption: 'Published, versioned and installable by anyone. In-house crates do not count here.'
 	},
-	scope: {
-		before: 'Scope',
-		hot: 'creep',
-		after: '(on purpose)',
-		banner: '/emojis/monkamega.png',
-		caption: ''
-	},
 	now: {
 		before: 'How I build',
 		hot: 'now',
@@ -251,6 +244,11 @@ export interface Card {
 	/** ... or an emote from /static/emojis, which makes it a slim one-line note */
 	emoji?: string;
 	chips?: string[];
+	/**
+	 * a step up in scope, numbered along the spine: a label ('Bots'), or '' for the number alone.
+	 * Two cards with the same label share the number.
+	 */
+	step?: string;
 	/** columns it takes: [phones, out of 2; wide screens, out of 4] */
 	cols?: [1 | 2, 1 | 2 | 3 | 4];
 }
@@ -277,8 +275,8 @@ export interface Chapter {
 	items: Item[];
 }
 
-/** a marker between two chapters: where an era starts */
-export type Stop = Chapter | { kind: 'era'; era: EraId };
+/** between two chapters: the marker where an era starts, or the sticky note (it has no date) */
+export type Stop = Chapter | { kind: 'era'; era: EraId } | { kind: 'fact' };
 
 export const spine: Stop[] = [
 	{ kind: 'era', era: 'hand' },
@@ -354,6 +352,13 @@ export const spine: Stop[] = [
 			},
 			{
 				kind: 'card',
+				title: 'Guilded bots',
+				line: 'A handful of them, and later a dashboard.',
+				shots: ['maya-dash'],
+				step: 'Bots'
+			},
+			{
+				kind: 'card',
 				when: 'Mar',
 				title: 'First poke at Rust',
 				line: 'One tiny repo. It stuck later.',
@@ -383,6 +388,20 @@ export const spine: Stop[] = [
 			},
 			{
 				kind: 'card',
+				title: 'Cardboard',
+				line: 'Signed Guilded users in.',
+				shots: ['cardboard'],
+				step: 'An OAuth server'
+			},
+			{
+				kind: 'card',
+				title: 'cardboard.js',
+				line: 'Its wrapper, on npm.',
+				code: 'npm i cardboard.js',
+				step: 'Libraries'
+			},
+			{
+				kind: 'card',
 				title: 'Built this site',
 				line: 'How it looked until 2026.',
 				shots: ['kodski-2023', 'kodski-2023-phone'],
@@ -399,6 +418,7 @@ export const spine: Stop[] = [
 		line: 'Lead engineer at Auvo: a no-code DID platform and up to 5 engineers.',
 		items: [{ kind: 'handover', cols: [2, 4] }]
 	},
+	{ kind: 'fact' },
 	{
 		kind: 'year',
 		year: 2025,
@@ -413,6 +433,13 @@ export const spine: Stop[] = [
 				title: 'anime-api',
 				line: 'A side quest with a loud landing page.',
 				shots: ['anime-api']
+			},
+			{
+				kind: 'card',
+				title: 'orobo',
+				line: 'Digital product passports, on IOTA.',
+				shots: ['orobo'],
+				step: 'Identity platforms'
 			},
 			{
 				kind: 'card',
@@ -439,13 +466,61 @@ export const spine: Stop[] = [
 		tag: 'Rust',
 		title: 'Runtimes and companies',
 		emoji: 'gigachad.gif',
-		line: 'OpenLoop takes OpenXR from a Mac to a Quest 3, with ~700 tests behind it.',
 		items: [
 			{
 				kind: 'card',
 				title: 'Syr',
 				line: 'Self-hosted identity, did:syr.',
-				shots: ['syr']
+				shots: ['syr'],
+				step: '',
+				cols: [2, 2]
+			},
+			{
+				kind: 'card',
+				title: 'Tauri plugins',
+				line: 'Health, sharing, system UI, face liveness.',
+				tile: '×4',
+				icon: 'Tauri',
+				themed: true,
+				step: '',
+				cols: [2, 2]
+			},
+			{
+				kind: 'card',
+				when: 'Jul',
+				title: 'Slyng',
+				line: 'Federated real-time chat on top of Syr.',
+				tile: 'ws://',
+				icon: 'Fediverse',
+				themed: true,
+				step: '',
+				cols: [2, 1]
+			},
+			{
+				kind: 'card',
+				when: 'Nov',
+				title: 'OpenLoop',
+				line: 'An OpenXR runtime: VR from a Mac to a Quest 3.',
+				tile: 'Mac → Quest',
+				icon: 'Rust',
+				chips: ['Rust', '15 in-house crates', '~700 tests'],
+				step: '',
+				cols: [2, 2]
+			},
+			{
+				kind: 'card',
+				when: 'Nov',
+				title: 'Kenbu',
+				line: 'A BeatSaver map client in Godot.',
+				shots: ['kenbu'],
+				step: ''
+			},
+			{
+				kind: 'card',
+				title: 'Purrse',
+				line: 'Creator payments. Private for now.',
+				tile: '$$$',
+				step: ''
 			}
 		]
 	}
@@ -454,73 +529,25 @@ export const spine: Stop[] = [
 export const chapters = spine.filter((s): s is Chapter => s.kind === 'year');
 export const chapterOf = (year: number) => chapters.find((c) => c.year === year);
 
-// ---------- the scope ladder ----------
-
-export interface Rung {
-	title: string;
-	years: string;
-	/** main screenshot slug, optional small second one on top of it */
-	shot?: string;
-	inset?: string;
-	/** shown instead of a screenshot */
-	code?: string;
+/** the number on every card that is a step up in scope: 1, 2, 3 ... down the spine */
+const stepNumbers = new Map<Card, number>();
+{
+	const seen = new Map<string, number>();
+	let n = 0;
+	for (const chapter of chapters) {
+		for (const item of chapter.items) {
+			if (item.kind !== 'card' || item.step === undefined) continue;
+			if (item.step && seen.has(item.step)) {
+				stepNumbers.set(item, seen.get(item.step)!);
+				continue;
+			}
+			n += 1;
+			stepNumbers.set(item, n);
+			if (item.step) seen.set(item.step, n);
+		}
+	}
 }
-
-/** the stairs I climbed typing every line myself */
-export const ladder: Rung[] = [
-	{ title: 'Bots', years: '2020 to 2023', shot: 'maya-dash' },
-	{ title: 'Libraries', years: '2023 to 2025', code: 'npm i cardboard.js' },
-	{ title: 'An OAuth server', years: '2023', shot: 'cardboard' },
-	{ title: 'Identity platforms', years: '2024 to 2025', shot: 'orobo' }
-];
-
-export interface Build {
-	title: string;
-	/** a handful of words */
-	line: string;
-	/** screenshot slug, or the big word(s) on the tile when there is no picture */
-	shot?: string;
-	tile?: string;
-	/** file in /static/icons without .svg, shown on the tile; `themed` = it comes as -Light and -Dark */
-	icon?: string;
-	themed?: boolean;
-	chips?: string[];
-	/** published: shows the crates.io and npm badges, linked to the profiles */
-	published?: boolean;
-	/** takes two columns */
-	wide?: boolean;
-}
-
-/** what the same person ships since the agents do the typing: numbering carries on from the ladder */
-export const builds: Build[] = [
-	{
-		title: 'OpenLoop',
-		line: 'An OpenXR runtime: VR from a Mac to a Quest 3.',
-		tile: 'Mac → Quest',
-		icon: 'Rust',
-		chips: ['Rust', '15 in-house crates', '~700 tests'],
-		wide: true
-	},
-	{ title: 'Kenbu', line: 'A BeatSaver map client in Godot.', shot: 'kenbu' },
-	{ title: 'Syr', line: 'Self-hosted identity, did:syr.', shot: 'syr' },
-	{
-		title: 'Tauri plugins',
-		line: 'Health, sharing, system UI, face liveness.',
-		tile: '×4',
-		icon: 'Tauri',
-		themed: true,
-		published: true,
-		wide: true
-	},
-	{
-		title: 'Slyng',
-		line: 'Federated real-time chat on top of Syr.',
-		tile: 'ws://',
-		icon: 'Fediverse',
-		themed: true
-	},
-	{ title: 'Purrse', line: 'Creator payments. Private for now.', tile: '$$$' }
-];
+export const stepOf = (card: Card) => stepNumbers.get(card);
 
 export const shot = (slug: string): Shot | undefined => shots.find((s) => s.slug === slug);
 

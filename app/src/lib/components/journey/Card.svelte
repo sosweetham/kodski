@@ -1,19 +1,27 @@
 <script lang="ts">
 	import Tech from '$lib/components/ThreeD/Tech/Tech.svelte';
-	import type { Card } from '$lib/journey/data';
+	import { stepOf, type Card } from '$lib/journey/data';
 	import Lazy from './Lazy.svelte';
 	import ShotFrame from './ShotFrame.svelte';
 
 	/** One thing that happened: a picture, a 3D logo, a tile or an emote, with a title and one line. */
-	let { card }: { card: Card } = $props();
+	let { card, agents = false }: { card: Card; agents?: boolean } = $props();
+
+	const step = $derived(stepOf(card));
 
 	const note = $derived(!!card.emoji);
 	const tiled = $derived(!card.shots && !note);
 </script>
 
 {#snippet label()}
+	{#if card.step}<p class="step">{card.step}</p>{/if}
 	<div class="flex flex-wrap items-baseline gap-x-2">
 		{#if card.when}<span class="when">{card.when}</span>{/if}
+		{#if step}
+			<span class="gotham-ultra num text-xl leading-none" class:agents
+				>{String(step).padStart(2, '0')}</span
+			>
+		{/if}
 		<h3 class="leading-tight font-bold md:text-lg">{card.title}</h3>
 	</div>
 	{#if card.line}<p class="text-muted-foreground text-sm leading-snug">{card.line}</p>{/if}
@@ -95,6 +103,19 @@
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
+		color: color-mix(in oklab, var(--tertiary) 60%, var(--foreground));
+	}
+	.step {
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
+	}
+	.num {
+		color: var(--link);
+	}
+	.num.agents {
 		color: color-mix(in oklab, var(--tertiary) 60%, var(--foreground));
 	}
 	.tile {

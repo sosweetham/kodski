@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Stylish from '$lib/components/Stylish.svelte';
-	import { accounts, full, years, type Chapter } from '$lib/journey/data';
+	import { accounts, agentsYear, full, years, type Chapter } from '$lib/journey/data';
 	import Card from './Card.svelte';
 	import Handover from './Handover.svelte';
 	import YearLangs from './YearLangs.svelte';
@@ -63,7 +63,7 @@
 					{@const [phone, wide] = item.cols ?? [1, 1]}
 					<div class="p{phone} d{wide}">
 						{#if item.kind === 'card'}
-							<Card card={item} />
+							<Card card={item} agents={chapter.year >= agentsYear} />
 						{:else if item.kind === 'handover'}
 							<Handover year={chapter.year} />
 						{/if}

@@ -1,12 +1,8 @@
 <script lang="ts">
 	import Crumbs from '$lib/components/Crumbs.svelte';
 	import BuildNow from '$lib/components/journey/BuildNow.svelte';
-	import Builds from '$lib/components/journey/Builds.svelte';
-	import EraMark from '$lib/components/journey/EraMark.svelte';
-	import FunFact from '$lib/components/journey/FunFact.svelte';
 	import Hero from '$lib/components/journey/Hero.svelte';
 	import Published from '$lib/components/journey/Published.svelte';
-	import ScopeLadder from '$lib/components/journey/ScopeLadder.svelte';
 	import SectionTitle from '$lib/components/journey/SectionTitle.svelte';
 	import Spine from '$lib/components/journey/Spine.svelte';
 	import Upstream from '$lib/components/journey/Upstream.svelte';
@@ -35,15 +31,6 @@
 
 	<!-- the trip itself: one chapter per year, in order -->
 	<Spine />
-
-	<section>
-		<SectionTitle {...sections.scope} />
-		<EraMark era="hand" class="mt-8" />
-		<ScopeLadder class="mt-6" />
-		<EraMark era="agents" class="mt-14 md:mt-20" />
-		<Builds class="mt-6" />
-		<FunFact class="mt-14" />
-	</section>
 
 	<section>
 		<SectionTitle {...sections.published} />
