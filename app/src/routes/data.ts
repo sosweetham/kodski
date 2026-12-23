@@ -1,5 +1,19 @@
 import { hiBanners } from '$lib/emojis';
 
+/**
+ * The first screen of the home page: reword here.
+ * In `line`, the parts in [square brackets] get the gradient text, and hovering one summons the meme at the same
+ * position in `memes`.
+ *
+ * Two other lines that fit, to swap in:
+ *   "I'm a [Platform & Backend Engineer] and [founder], working out what UI/UX means now that interfaces are mostly text."
+ *   "I'm a [Platform & Backend Engineer] and [founder], learning agentic, text-first UX the slow way: by shipping things in it."
+ */
+export const hero = {
+	line: "I'm a [Platform & Backend Engineer] and [founder], navigating the agentic, text-first era of UI/UX by building in it.",
+	memes: ['/images/dev.gif', '/images/pfps/real-giga-chad.gif']
+};
+
 export const cannonBanners = [
 	'giga-chad.gif',
 	'pfp.webp',

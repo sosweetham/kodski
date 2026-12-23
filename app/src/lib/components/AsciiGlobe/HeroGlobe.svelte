@@ -1,46 +1,39 @@
 <script lang="ts">
-	// The ASCII globe as the home hero's backdrop: behind the skyline on wide screens, peeking in from the right
-	// behind the heading on narrow ones. Its parent section needs `relative isolate`.
-	import { MediaQuery } from 'svelte/reactivity';
+	// The ASCII globe as the home hero's ground: one big ball rising from the bottom edge, only its cap in view.
+	// It fills its parent, which must be positioned and sit in a section with `relative isolate`.
+	import { innerHeight, innerWidth } from 'svelte/reactivity/window';
 	import AsciiGlobe from './AsciiGlobe.svelte';
 
-	const wide = new MediaQuery('min-width: 1024px', false);
+	const w = $derived(innerWidth.current ?? 1280);
+	const h = $derived(innerHeight.current ?? 800);
+	/** as big as the screen lets it be: wider than a phone (a horizon), never taller than the screen (a ball) */
+	const diameter = $derived(Math.round(Math.min(960, h * 1.08, w * 1.65)));
 </script>
 
 <div class="hero-globe" aria-hidden="true">
-	<!-- narrow screens get a larger cell: fewer characters to push around -->
-	<AsciiGlobe cell={wide.current ? 6 : 7} dim={wide.current ? 0.4 : 0.28} fit={0.92} />
+	<!-- held so India, Estonia and Singapore cross the cap, India first in the middle, and lit from above so the cap
+	     is even; narrow screens get a larger cell: fewer characters to push around -->
+	<AsciiGlobe
+		rise={{ diameter }}
+		tilt={[-0.2, 0.42]}
+		sun={[-0.12, 0.6, 0.79]}
+		lng={62}
+		period={200}
+		cell={w >= 1024 ? 6 : 7}
+		dim={0.62}
+	/>
 </div>
 
 <style>
 	/* no transform / opacity here: the globe's layers sort among the section's content */
 	.hero-globe {
-		/* phones: small enough to sit beside "Hi", not behind the whole heading (which shrinks with the height) */
-		--size: clamp(10rem, min(58vw, 30dvh), 34rem);
-		--over: 0.2;
-		/* the part hanging over the right edge fades out instead of being cut, the bottom before it reaches the copy */
+		/* where the ball is wider than the screen it fades out at the sides instead of being cut, and it thins
+		   towards the bottom edge */
 		--globe-mask:
-			radial-gradient(closest-side, black 58%, transparent 97%),
-			linear-gradient(
-				to left,
-				transparent calc(var(--over) * 100%),
-				black calc(var(--over) * 100% + 4.5rem)
-			),
-			linear-gradient(to bottom, black 46%, transparent 84%);
+			linear-gradient(to right, transparent, black 3.5rem, black calc(100% - 3.5rem), transparent),
+			linear-gradient(to bottom, black 55%, rgb(0 0 0 / 0.2));
 		position: absolute;
-		top: 0;
-		right: calc(var(--size) * var(--over) * -1);
-		width: var(--size);
-		height: var(--size);
+		inset: 0;
 		pointer-events: none;
-	}
-	@media (min-width: 1024px) {
-		.hero-globe {
-			--size: min(46rem, 48vw, calc(100dvh - 7rem));
-			--globe-mask: radial-gradient(closest-side, black 58%, transparent 97%);
-			top: calc((100dvh - 6rem - var(--size)) / 2);
-			right: auto;
-			left: calc(75% - var(--size) / 2);
-		}
 	}
 </style>

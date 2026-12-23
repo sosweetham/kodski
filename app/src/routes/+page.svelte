@@ -5,6 +5,7 @@
 	import GhSkyLine from '$lib/components/ThreeD/GHSkyLine/GHSkyLine.svelte';
 	import HeroGlobe from '$lib/components/AsciiGlobe/HeroGlobe.svelte';
 	import { footer } from '$lib/stores/footer.svelte';
+	import { hero } from './data';
 	import { mode } from 'mode-watcher';
 	import anime from 'animejs';
 	import { onMount, tick } from 'svelte';
@@ -100,6 +101,12 @@
 		`Webpack-${v}`
 	]);
 	const picks = $derived(data.picks);
+
+	// the hero line: [bracketed] parts are the gradient words, each with its meme
+	const heroLine = hero.line
+		.split(/\[(.+?)\]/)
+		.map((text, i) => ({ text, hot: i % 2 === 1, meme: hero.memes[(i - 1) / 2] ?? '' }))
+		.filter((part) => part.text);
 
 	// Tech and Langs halves of the second screen
 	const half =
@@ -221,35 +228,30 @@
 	class="container mx-auto snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar scroll-smooth"
 	style="height: calc(100dvh - 6rem)"
 >
-	<section class="hero relative isolate min-h-[calc(100dvh-6rem)] flex flex-col justify-center pt-4 pb-16 lg:pb-14 snap-start">
-		<HeroGlobe />
-		<div class="lg:flex items-center">
-			<div class="w-full lg:w-1/2">
-				<h1 class="gotham-ultra hero-title">
+	<!-- screen one: who I am, and the globe rising from the bottom edge. Nothing else goes on top of the globe -->
+	<section
+		class="hero relative isolate flex min-h-[calc(100dvh-6rem)] w-full snap-start flex-col items-center text-center"
+	>
+		<!-- first in the markup so the hover memes paint over it, last on screen -->
+		<div class="relative order-last min-h-28 w-full flex-1"><HeroGlobe /></div>
+		<div class="hero-copy flex w-full flex-col items-center">
+			<h1 class="gotham-ultra hero-title flex flex-wrap justify-center gap-x-[0.28em]">
+				<span class="whitespace-nowrap">
 					Hi
 					<img
 						src={`/emojis/${picks.hi}`}
-						alt="Hi! banner"
-						loading="lazy"
+						alt=""
 						class="inline aspect-square h-[0.85em] align-baseline"
 					/>
-				</h1>
-				<h1 class="whitespace-nowrap">
-					<span class="gotham-ultra hero-title mr-[0.15em]">I'm </span>
-					<Stylish class="gotham-ultra hero-title" banner={`/images/pfps/${picks.pfp}`}>Ham!</Stylish>
-				</h1>
-				<div class="relative mt-2 text-xl text-balance sm:text-2xl">
-					<span>I am a </span>
-					<Stylish banner="/images/dev.gif">Platform & Backend Engineer</Stylish>
-					<span>and</span>
-					<Stylish banner="/images/pfps/real-giga-chad.gif">founder</Stylish>
-					<span
-						>based in
-						<Stylish banner="/images/auto.gif">India</Stylish>, also in the</span
-					>
-					<Stylish banner="/images/technology_memes/technology.gif">Tauri working group.</Stylish>
-				</div>
-			</div>
+				</span>
+				<span class="whitespace-nowrap">
+					I'm <Stylish banner={`/images/pfps/${picks.pfp}`}>Ham!</Stylish>
+				</span>
+			</h1>
+			<p class="hero-line max-w-[40rem] text-lg text-balance sm:text-xl lg:text-2xl">
+				{#each heroLine as part, i (i)}{#if part.hot}<Stylish banner={part.meme}>{part.text}</Stylish
+						>{:else}{part.text}{/if}{/each}
+			</p>
 		</div>
 	</section>
 	<!-- screen two: the code intro, with the skyline beside it from lg -->
@@ -344,8 +346,14 @@
 <svelte:window onresize={() => handleResize()} />
 
 <style>
-	/* "I'm Ham!" stays on one line down to 320px wide, and shrinks a little on short laptop screens */
-	:global(.hero-title) {
+	/* the hero's copy: gaps that give way on short screens, so the globe keeps its share */
+	.hero-copy {
+		gap: clamp(0.75rem, 2.4dvh, 1.5rem);
+		padding-top: clamp(0.5rem, 7dvh - 1.5rem, 4.5rem);
+		padding-bottom: clamp(1rem, 4dvh, 2.5rem);
+	}
+	/* "Hi" and "I'm Ham!" share a line when there is room and stack on phones, where each stays whole down to 320px */
+	.hero-title {
 		font-size: clamp(3.25rem, min(17.5vw, 10.5dvh), 6rem);
 		line-height: 1;
 		font-weight: 700;
