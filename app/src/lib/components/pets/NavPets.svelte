@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import Pet from './Pet.svelte';
 	import { speciesNames, type SpeciesName } from './species';
 
@@ -22,11 +23,18 @@
 			start: (i + Math.random() * 0.8) / picks.length
 		}));
 	});
+
+	// phones only show the first pet: on the post about the dog, that one is the dog
+	const shown = $derived(
+		page.url.pathname.startsWith('/blog/dog')
+			? [...crew].sort((a, b) => Number(b.species === 'dog') - Number(a.species === 'dog'))
+			: crew
+	);
 </script>
 
 <!-- every pet shares one lane; only the first one shows on phones -->
 <div class="nav-pets">
-	{#each crew as slot, i (slot.species)}
+	{#each shown as slot, i (slot.species)}
 		<Pet species={slot.species} start={slot.start} class={i > 0 ? 'hidden sm:block' : ''} />
 	{/each}
 </div>
