@@ -3,6 +3,7 @@
 	import { onMount } from 'svelte';
 	import { crates, eraSplit, full, registries } from '$lib/journey/data';
 	import { inview } from '$lib/journey/inview';
+	import RegistryBadges from './RegistryBadges.svelte';
 
 	/** What is actually published: every crate on crates.io with its downloads, and its npm half. */
 	let { class: className = '' }: { class?: string } = $props();
@@ -62,15 +63,7 @@
 						<ArrowUpRight class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
 					</a>
 					<span class="text-muted-foreground font-mono text-xs">v{crate.version}</span>
-					{#if crate.npm}
-						<a
-							href="https://www.npmjs.com/package/{crate.npm}"
-							target="_blank"
-							rel="noopener noreferrer"
-							title={crate.npm}
-							class="npm">npm</a
-						>
-					{/if}
+					<RegistryBadges crate={crate.name} npm={crate.npm} />
 					<span class="era ml-auto" class:agents={crate.era === 'agents'}
 						>{eraSplit[crate.era].label.toLowerCase()}</span
 					>
@@ -102,16 +95,6 @@
 	}
 	.reg:hover {
 		text-decoration-color: var(--primary);
-	}
-	.npm {
-		border-radius: 0.3rem;
-		padding: 0 0.4rem;
-		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 0.75rem;
-		font-weight: 700;
-		line-height: 1.5;
-		color: #fff;
-		background: #cb3837;
 	}
 	.era {
 		border: 1.5px solid color-mix(in oklab, var(--foreground) 40%, transparent);

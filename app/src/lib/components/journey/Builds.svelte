@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { builds, ladder } from '$lib/journey/data';
+	import { builds, ladder, registries } from '$lib/journey/data';
 	import { inview } from '$lib/journey/inview';
+	import RegistryBadges from './RegistryBadges.svelte';
 	import ShotFrame from './ShotFrame.svelte';
 
 	/** What ships since the agents type: a wall instead of a ladder. Numbering carries on from the rungs. */
@@ -40,6 +41,9 @@
 							>{chip}</span
 						>
 					{/each}
+					{#if build.published}
+						<RegistryBadges crateHref={registries.crates.href} npmHref={registries.npm.href} />
+					{/if}
 				</div>
 				<span class="text-muted-foreground text-sm">{build.line}</span>
 			</div>

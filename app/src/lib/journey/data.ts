@@ -370,6 +370,8 @@ export interface Build {
 	shot?: string;
 	tile?: string;
 	chips?: string[];
+	/** published: shows the crates.io and npm badges, linked to the profiles */
+	published?: boolean;
 	/** takes two columns */
 	wide?: boolean;
 }
@@ -389,7 +391,7 @@ export const builds: Build[] = [
 		title: 'Tauri plugins',
 		line: 'Health, sharing, system UI, face liveness.',
 		tile: '×4',
-		chips: ['on crates.io'],
+		published: true,
 		wide: true
 	},
 	{ title: 'Slyng', line: 'Federated real-time chat on top of Syr.', tile: 'ws://' },
@@ -466,6 +468,7 @@ export const crates: Crate[] = [
 		downloads: 62,
 		when: 'May 2026',
 		does: 'AWS face liveness, native UI',
+		npm: '@ensombl/tauri-plugin-rekognition-liveness-api',
 		era: 'agents'
 	}
 ];
