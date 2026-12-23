@@ -6,7 +6,6 @@
 	import Handover from '$lib/components/journey/Handover.svelte';
 	import FunFact from '$lib/components/journey/FunFact.svelte';
 	import Hero from '$lib/components/journey/Hero.svelte';
-	import LangLanes from '$lib/components/journey/LangLanes.svelte';
 	import Published from '$lib/components/journey/Published.svelte';
 	import ScopeLadder from '$lib/components/journey/ScopeLadder.svelte';
 	import SectionTitle from '$lib/components/journey/SectionTitle.svelte';
@@ -41,11 +40,6 @@
 	<section>
 		<SectionTitle {...sections.handle} />
 		<Handover class="mt-8" />
-	</section>
-
-	<section>
-		<SectionTitle {...sections.langs} />
-		<LangLanes class="mt-8" />
 	</section>
 
 	<section>

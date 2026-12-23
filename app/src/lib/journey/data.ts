@@ -149,13 +149,6 @@ export const sections = {
 		banner: '/emojis/confuseddog.gif',
 		caption: ''
 	},
-	langs: {
-		before: 'What I',
-		hot: 'typed',
-		after: 'in',
-		banner: '/emojis/thonkspin.gif',
-		caption: `One dot = one public repo I started. ${repos.length} of them, forks left out.`
-	},
 	upstream: {
 		before: 'Merged',
 		hot: 'upstream',
@@ -205,7 +198,7 @@ export const handover = {
 
 // ---------- languages (derived from repos.json) ----------
 
-/** swimlanes, top to bottom; anything else (and repos with no language) lands in "Other" */
+/** the languages I count, oldest first; anything else (and repos with no language) lands in "Other" */
 export const lanes = ['Python', 'TypeScript', 'Svelte', 'Go', 'Rust', 'GDScript', 'Other'] as const;
 export type Lane = (typeof lanes)[number];
 
@@ -233,11 +226,12 @@ export const langYears: LangYear[] = years.map(({ year }) => {
 	return { year, cells, lead };
 });
 
-/** what the highlighted cells in the swimlanes mean */
-export const langLegend = 'most new repos that year:';
-
-/** Python -> TypeScript -> ... : each lane once, in the order it first led a year */
-export const langShift: Lane[] = [...new Set(langYears.map((y) => y.lead))];
+/** the key to the dots beside each year, shown once where the spine starts */
+export const langKey = {
+	dot: 'a public repo I started that year',
+	lead: "the year's top language",
+	note: `${repos.length} repos, forks left out`
+};
 
 // ---------- the spine: every stop of the trip, in the order it happened ----------
 

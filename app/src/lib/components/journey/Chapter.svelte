@@ -2,6 +2,7 @@
 	import Stylish from '$lib/components/Stylish.svelte';
 	import { full, years, type Chapter } from '$lib/journey/data';
 	import Card from './Card.svelte';
+	import YearLangs from './YearLangs.svelte';
 
 	/**
 	 * One year of the trip. Phones: a year header, then the cards.
@@ -29,6 +30,7 @@
 				{total ? `${full(total)} contributions` : 'account created'}
 			</span>
 		</div>
+		<YearLangs year={chapter.year} class="langs" />
 	</header>
 
 	<div class="body">
@@ -69,9 +71,13 @@
 	.rail {
 		position: relative;
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.9rem;
+		gap: 0.4rem 0.9rem;
 		margin-bottom: 0.9rem;
+	}
+	.rail :global(.langs) {
+		flex-basis: 100%;
 	}
 	/* the stop on the line */
 	.rail::before {
@@ -131,7 +137,7 @@
 			font-size: 3.5rem;
 		}
 		.meter {
-			margin-top: 0.6rem;
+			margin-block: 0.6rem 0.7rem;
 		}
 		.body {
 			border-left: 2px solid color-mix(in oklab, var(--foreground) 16%, transparent);

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { spine } from '$lib/journey/data';
+	import { langKey, spine } from '$lib/journey/data';
 	import Chapter from './Chapter.svelte';
 	import EraMark from './EraMark.svelte';
 
@@ -11,6 +11,14 @@
 	{#each spine as stop, i (i)}
 		{#if stop.kind === 'era'}
 			<EraMark era={stop.era} stats={false} class="mark" />
+			{#if i === 0}
+				<!-- how to read the rail beside each year -->
+				<p class="key text-muted-foreground">
+					<span><i class="dot"></i>{langKey.dot}</span>
+					<span><i class="dot lead"></i>{langKey.lead}</span>
+					<span>{langKey.note}</span>
+				</p>
+			{/if}
 		{:else}
 			<Chapter chapter={stop} />
 		{/if}
@@ -18,6 +26,27 @@
 </div>
 
 <style>
+	.key {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2rem 1rem;
+		margin: -1.25rem 0 2rem;
+		font-size: 0.8rem;
+	}
+	.key span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+	.dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 999px;
+		background: color-mix(in oklab, var(--foreground) 38%, transparent);
+	}
+	.dot.lead {
+		background: var(--primary);
+	}
 	div > :global(.mark) {
 		margin-block: 0 2rem;
 	}
