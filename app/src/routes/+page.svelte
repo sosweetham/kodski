@@ -252,6 +252,13 @@
 				{#each heroLine as part, i (i)}{#if part.hot}<Stylish banner={part.meme}>{part.text}</Stylish
 						>{:else}{part.text}{/if}{/each}
 			</p>
+			<ul class="flex flex-wrap justify-center gap-2">
+				{#each hero.chips as chip (chip.label)}
+					<li class="bg-card/70 rounded-full border px-3.5 py-1 text-sm font-medium sm:text-base">
+						<Stylish banner={chip.meme}>{chip.label}</Stylish>
+					</li>
+				{/each}
+			</ul>
 		</div>
 	</section>
 	<!-- screen two: the code intro, with the skyline beside it from lg -->

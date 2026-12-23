@@ -11,7 +11,12 @@ import { hiBanners } from '$lib/emojis';
  */
 export const hero = {
 	line: "I'm a [Platform & Backend Engineer] and [founder], navigating the agentic, text-first era of UI/UX by building in it.",
-	memes: ['/images/dev.gif', '/images/pfps/real-giga-chad.gif']
+	memes: ['/images/dev.gif', '/images/pfps/real-giga-chad.gif'],
+	/** small pills under the line, each with its hover meme */
+	chips: [
+		{ label: 'Based in India', meme: '/images/auto.gif' },
+		{ label: 'Tauri working group', meme: '/images/technology_memes/technology.gif' }
+	]
 };
 
 export const cannonBanners = [
