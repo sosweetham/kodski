@@ -20,13 +20,13 @@
 </PageHeader>
 
 {#if data.works?.length > 0}
-	<ul class="list-none p-0 space-y-6">
+	<ul class="grid list-none gap-4 p-0 md:grid-cols-2">
 		{#each data.works as work, i (i)}
 			{@const workType = toStr(work.type)}
 			{@const workJournal = toStr(work.journal)}
 			{@const workYear = toStr(work.year)}
 			<li class="bg-card text-card-foreground rounded-xl border p-4">
-				<h2 class="h4 mb-2">{toStr(work.title)}</h2>
+				{#if toStr(work.title)}<h2 class="h4 mb-2">{toStr(work.title)}</h2>{/if}
 				<div class="text-muted-foreground space-y-1 text-sm">
 					{#if workType}
 						<p class="capitalize">{workType.replace(/-/g, ' ')}</p>

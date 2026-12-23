@@ -48,7 +48,7 @@
 </PageHeader>
 
 {#if data.activities?.length > 0}
-	<ul class="list-none p-0 space-y-6">
+	<ul class="grid list-none gap-4 p-0 md:grid-cols-2">
 		{#each data.activities as item, i (i)}
 			<li class="bg-card text-card-foreground rounded-xl border p-4">
 				<div class="flex flex-wrap gap-2 items-center mb-2">
