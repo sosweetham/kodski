@@ -1,7 +1,8 @@
 <script lang="ts">
 	import Stylish from '$lib/components/Stylish.svelte';
 	import Tech from '$lib/components/ThreeD/Tech/Tech.svelte';
-	import { eras, full, years } from '$lib/journey/data';
+	import { agentsYear, eras, full, years } from '$lib/journey/data';
+	import EraMark from './EraMark.svelte';
 	import Lazy from './Lazy.svelte';
 	import ShotFrame from './ShotFrame.svelte';
 
@@ -13,9 +14,13 @@
 </script>
 
 <ol class="timeline {className}">
+	<li><EraMark era="hand" /></li>
 	{#each eras as era (era.year)}
 		{@const total = totalOf(era.year)}
 		{@const words = era.title.split(' ')}
+		{#if era.year === agentsYear}
+			<li><EraMark era="agents" /></li>
+		{/if}
 		<li class="era">
 			<div class="when">
 				<span class="gotham-ultra text-5xl leading-none md:text-6xl">{era.year}</span>
