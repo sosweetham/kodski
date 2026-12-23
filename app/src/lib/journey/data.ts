@@ -465,6 +465,14 @@ export const fixes: Fix[] = [
 	}
 ];
 
+// ---------- fun fact ----------
+
+export const funFact = {
+	label: 'Fun fact',
+	line: 'A guy from Thailand once asked me to build the POS for his weed platform.',
+	emoji: 'kekw.png'
+};
+
 // ---------- how I build now ----------
 
 export const now = {

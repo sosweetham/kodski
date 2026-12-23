@@ -5,6 +5,7 @@
 	import EraMark from '$lib/components/journey/EraMark.svelte';
 	import EraTimeline from '$lib/components/journey/EraTimeline.svelte';
 	import Handover from '$lib/components/journey/Handover.svelte';
+	import FunFact from '$lib/components/journey/FunFact.svelte';
 	import Hero from '$lib/components/journey/Hero.svelte';
 	import LangLanes from '$lib/components/journey/LangLanes.svelte';
 	import ScopeLadder from '$lib/components/journey/ScopeLadder.svelte';
@@ -49,6 +50,7 @@
 		<ScopeLadder class="mt-6" />
 		<EraMark era="agents" class="mt-14 md:mt-20" />
 		<Builds class="mt-6" />
+		<FunFact class="mt-14" />
 	</section>
 
 	<section>
