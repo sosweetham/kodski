@@ -25,7 +25,7 @@ I have been developing since high school and I'll take this opportunity to showc
 ## Building now
 
 <Projects>
-<Project name="SYR" year="2025" shot="syr" featured github="https://github.com/syr-is/syr">
+<Project name="SYR" year="2025–2026" shot="syr" featured github="https://github.com/syr-is/syr">
 
 A self-hosted multi-tenant self-sovereign identity manager built with SvelteKit. :$random$: Manages cryptographic identities, posts, and federated activity across SYR instances. Powered by a pnpm workspace monorepo with Turborepo, SurrealDB, SeaweedFS (S3-compatible), ActivityPub, W3C VC 2.0, and Identity-Based Auth. Implements Self-Sovereign Identity with the did:syr DID method and Ed25519. :$random$:
 
@@ -75,14 +75,9 @@ Creator payments. Private for now. :$random$:
 Fix S3 API wildcard matching for IAM-compliant resource policies
 
 </Project>
-<Project compact old name="MetaState Prototype" year="2026" icon="Github" themed href="https://github.com/MetaState-Prototype-Project/prototype">
-
-W3DS and MetaState prototype contributions
-
-</Project>
 </Projects>
 
-<div class="not-prose mt-14">
+<div class="not-prose mt-24">
 	<EraMark era="hand" />
 </div>
 
@@ -122,6 +117,11 @@ Fix forget password flow
 <Project compact old name="tauri-apps/plugins-workspace" year="2025" icon="Tauri" themed href="https://github.com/tauri-apps/plugins-workspace/pull/2870">
 
 Fix mobile deeplinks (custom URL schemes, AppLink/UniversalLink)
+
+</Project>
+<Project compact old name="MetaState Prototype" year="2025–2026" icon="Github" themed href="https://github.com/MetaState-Prototype-Project/prototype">
+
+W3DS and MetaState prototype contributions
 
 </Project>
 </Projects>
