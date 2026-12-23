@@ -29,6 +29,9 @@ export const tagsOf = (post: Pick<PostMeta, 'categories'>): string[] => {
 	return isKind(categories[0]?.toLowerCase()) ? categories.slice(1) : categories;
 };
 
+/** Posts that are really pages of the site: slug → where they live. They stay out of the blog. */
+export const pages: Record<string, string> = { landing: '/', stuff: '/stuff' };
+
 // ---------- dates ('YYYY-M-D', read by hand: Safari will not parse it and V8 reads it in local time) ----------
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

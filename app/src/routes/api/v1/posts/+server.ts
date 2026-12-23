@@ -1,4 +1,4 @@
-import { byNewest, kindOf } from '$lib/blog';
+import { byNewest, kindOf, pages } from '$lib/blog';
 import type { Post, PostMeta } from '$lib/types';
 import { json, type RequestHandler } from '@sveltejs/kit';
 import readingTime from 'reading-time';
@@ -14,13 +14,13 @@ const modules = import.meta.glob<{ metadata?: PostMeta }>('/src/posts/*.svx', { 
 const prose = (source = '') =>
 	source.replace(/^---[\s\S]*?\n---/, '').replace(/<script[\s\S]*?<\/script>/g, '');
 
-/** Published posts, newest first. */
+/** Published posts, newest first. The pages written as posts (home, stuff) are not blog posts. */
 const getPosts = () => {
 	const posts: Post[] = [];
 	for (const path in modules) {
 		const metadata = modules[path].metadata;
 		const slug = path.split('/').at(-1)?.replace('.svx', '');
-		if (!metadata?.published || !slug) continue;
+		if (!metadata?.published || !slug || slug in pages) continue;
 		posts.push({
 			...metadata,
 			categories: metadata.categories ?? [],
