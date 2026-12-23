@@ -8,20 +8,22 @@
 	const h = $derived(innerHeight.current ?? 800);
 	/** as big as the screen lets it be: wider than a phone (a horizon), never taller than the screen (a ball) */
 	const diameter = $derived(Math.round(Math.min(960, h * 1.08, w * 1.65)));
+	/** narrow screens get a larger character cell: fewer characters to push around */
+	const cell = $derived(w >= 1024 ? 6 : 7);
 </script>
 
 <div class="hero-globe" style:--d="{diameter}px" aria-hidden="true">
 	<!-- the ball's body and the glow along its rim, under the characters -->
 	<div class="rim"><span></span></div>
 	<!-- held so India, Estonia and Singapore cross the cap, India first in the middle, and lit from above so the cap
-	     is even; narrow screens get a larger cell: fewer characters to push around -->
+	     is even. One cell smaller than the rim all round: the characters on its edge stay inside the disc -->
 	<AsciiGlobe
-		rise={{ diameter }}
+		rise={{ diameter: diameter - cell * 2, top: cell }}
 		tilt={[-0.2, 0.42]}
 		sun={[-0.12, 0.6, 0.79]}
 		lng={62}
 		period={200}
-		cell={w >= 1024 ? 6 : 7}
+		{cell}
 		dim={0.62}
 	/>
 </div>
