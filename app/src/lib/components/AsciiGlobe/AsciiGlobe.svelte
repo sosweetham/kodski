@@ -27,6 +27,8 @@
 		rise?: { diameter: number; top?: number };
 		/** How the ball is held, in radians: [nod towards the viewer, lean to the left]. */
 		tilt?: [nod: number, lean: number];
+		/** Where the light comes from, as seen on screen: [right, up, towards the viewer]. The far side thins out. */
+		sun?: [x: number, y: number, z: number];
 		/** Width of one character cell in CSS pixels; a cell is twice as tall. Smaller cells cost more. */
 		cell?: number;
 		/** Cell width of the hover box's text, in CSS pixels. */
@@ -59,6 +61,7 @@
 		fit = 0.94,
 		rise,
 		tilt = [0.32, -0.2],
+		sun = [-0.55, 0.5, 0.67],
 		cell = 6,
 		boxCell = 8,
 		period = 140,
@@ -103,7 +106,7 @@
 	});
 
 	$effect(() => {
-		void [cell, boxCell, fit, rise?.diameter, rise?.top, tilt[0], tilt[1]];
+		void [cell, boxCell, fit, rise?.diameter, rise?.top, tilt[0], tilt[1], sun[0], sun[1], sun[2]];
 		relayout?.();
 	});
 
@@ -193,12 +196,13 @@
 			drawMap(null);
 
 			// Brightness is character density. Land is dense and the sea a faint stipple that runs out on the night side;
-			// one fixed light from the upper left thins both, so the ball reads as a ball. The lit country is solid and
-			// a pinned one a little denser. Out: red density, green tone, blue flags (0.4 pinned + 0.6 lit).
+			// one fixed light (`sun`, from the upper left unless told otherwise) thins both, so the ball reads as a ball.
+			// The lit country is solid and a pinned one a little denser. Out: red density, green tone, blue flags
+			// (0.4 pinned + 0.6 lit).
 			const material = new THREE.ShaderMaterial({
 				uniforms: {
 					map: { value: texture },
-					sun: { value: new THREE.Vector3(-0.55, 0.5, 0.67).normalize() }
+					sun: { value: new THREE.Vector3(...sun).normalize() }
 				},
 				vertexShader: `varying vec2 vUv; varying vec3 vN;
 void main() { vUv = uv; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
@@ -302,6 +306,7 @@ void main() {
 				const cx = w / 2;
 				const cy = rise ? (rise.top ?? 0) + r : h / 2;
 				axis.rotation.set(tilt[0], 0, tilt[1]);
+				material.uniforms.sun.value.set(...sun).normalize();
 				// a tiny place's disc is wide enough to always catch a character at the centre of the ball
 				const nextR = Math.max(7, cell * 1.2) / r;
 				if (Math.abs(nextR - tinyR) > 1e-4) {
