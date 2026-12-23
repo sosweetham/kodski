@@ -38,7 +38,7 @@ The placeholder came in with the first e-voting flow, so the screens could exist
 
 Onboarding now makes a key inside the phone's chip and sends the public half along when your eVault gets provisioned. Signing a vote asks the chip. The private half never shows up in JavaScript, so there's nothing in the app to steal.
 
-The wallet also had to open from `w3id://` links, which is how I ended up patching Tauri itself. That's [its own post](/blog/deep-links-without-a-host). :pepehmm:
+The wallet also had to open from `w3ds://` links, which is how I ended up patching Tauri itself. That's [its own post](/blog/deep-links-without-a-host). :pepehmm:
 
 ## The bug I shipped with it
 

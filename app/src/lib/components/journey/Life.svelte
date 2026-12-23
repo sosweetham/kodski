@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import { life } from '$lib/journey/data';
 	import Pulse from './Pulse.svelte';
 	import ShotFrame from './ShotFrame.svelte';
@@ -55,6 +56,13 @@
 				>{chip}</span
 			>
 		{/each}
+		<a
+			href={life.post.href}
+			class="bg-foreground/8 hover:bg-primary/20 ml-auto inline-flex min-h-10 items-center gap-1 rounded-full px-3.5 text-sm font-medium transition-colors"
+		>
+			{life.post.label}
+			<ArrowRight class="size-3.5 opacity-60" aria-hidden="true" />
+		</a>
 	</p>
 </article>
 

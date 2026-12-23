@@ -491,6 +491,7 @@ export const spine: Stop[] = [
 			{
 				kind: 'card',
 				title: 'AuvoID',
+				links: [{ label: 'Write-up', href: '/blog/auvoid-no-code-credentials' }],
 				line: 'No-code digital identity: design a credential, issue it from a dashboard.',
 				shots: ['auvoid-dashboard'],
 				chipsLabel: 'I built',
@@ -541,6 +542,7 @@ export const spine: Stop[] = [
 				chipsLabel: 'started with',
 				chips: ['w3id', 'the eID wallet', 'Storybook', 'CI'],
 				links: [
+					{ label: 'Write-up', href: '/blog/metastate-eid-wallet' },
 					{ label: 'Repo', href: 'https://github.com/MetaState-Prototype-Project/prototype' },
 					{ label: 'Docs', href: 'https://docs.w3ds.metastate.foundation/' }
 				],
@@ -596,10 +598,11 @@ export const spine: Stop[] = [
 			{
 				kind: 'card',
 				title: 'Syr',
+				links: [{ label: 'Write-up', href: '/blog/syr-self-yield-representations' }],
 				href: 'https://github.com/syr-is/syr',
 				line: 'Self-hosted identity, did:syr. Begun in October 2025.',
 				shots: ['syr'],
-				chips: ['SvelteKit', 'SurrealDB', 'SeaweedFS', 'ActivityPub'],
+				chips: ['SvelteKit', 'SurrealDB', 'SeaweedFS', 'did:syr'],
 				step: '',
 				boxed: true,
 				cols: [2, 2]
@@ -613,6 +616,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Jul',
 				title: 'Slyng',
+				links: [{ label: 'Write-up', href: '/blog/slyng-federated-chat' }],
 				href: 'https://github.com/syr-is/slyng',
 				line: 'Federated real-time chat on top of Syr.',
 				tile: 'ws://',
@@ -626,6 +630,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Nov',
 				title: 'OpenLoop',
+				links: [{ label: 'Write-up', href: '/blog/openloop-mac-to-quest' }],
 				href: 'https://github.com/sosweetham/openloop',
 				line: 'An OpenXR runtime: VR from a Mac to a Quest 3.',
 				tile: 'Mac → Quest',
@@ -638,6 +643,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Nov',
 				title: 'Kenbu',
+				links: [{ label: 'Write-up', href: '/blog/kenbu-beat-maps-in-godot' }],
 				href: 'https://github.com/sosweetham/kenbu',
 				line: 'A BeatSaver map client in Godot.',
 				shots: ['kenbu'],
@@ -821,8 +827,8 @@ export const fixes: Fix[] = [
 		added: 331,
 		removed: 195,
 		files: 21,
-		what: 'Custom URL schemes no longer need a host, and app links became opt-in.',
-		origin: 'The MetaState eID wallet, an open-source client project, needed w3id:// links.'
+		what: 'Custom URL schemes no longer need a host. App links are only set up for real web links.',
+		origin: 'The MetaState eID wallet, an open-source client project, needed w3ds:// links.'
 	},
 	{
 		repo: 'seaweedfs/seaweedfs',
@@ -834,7 +840,7 @@ export const fixes: Fix[] = [
 		added: 158,
 		removed: 59,
 		files: 3,
-		what: 'Bucket policy wildcards now match anywhere in the path, the way S3 does it.',
+		what: 'Wildcards in access rules now match anywhere in the path, the way S3 does it.',
 		origin:
 			"Syr's built-in blog kept its files in SeaweedFS and needed access rules for public assets."
 	}
@@ -886,6 +892,7 @@ export const pulse = {
 /** the one card for 2026 beside the code: the steps in order, my own photos, and what I took from it */
 export const life = {
 	title: 'The year life got in the way',
+	post: { label: 'The write-up', href: '/blog/the-commits-never-stopped' },
 	emoji: 'pensiveanimated.gif',
 	steps: [
 		{ when: 'May', title: 'Left Ensombl', line: 'Operational disagreements, and my health.' },
