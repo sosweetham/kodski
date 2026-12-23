@@ -271,7 +271,7 @@ export const ladder: Rung[] = [
 	{ title: 'Libraries', years: '2023 to 2025', code: 'npm i cardboard.js' },
 	{ title: 'An OAuth server', years: '2023', shot: 'cardboard' },
 	{ title: 'Identity platforms', years: '2024 to 2026', shot: 'orobo' },
-	{ title: 'A VR runtime and companies', years: '2025 to 2026', shot: 'kenbu', inset: 'purrse' }
+	{ title: 'A VR runtime and companies', years: '2025 to 2026', shot: 'kenbu' }
 ];
 
 export const shot = (slug: string): Shot | undefined => shots.find((s) => s.slug === slug);

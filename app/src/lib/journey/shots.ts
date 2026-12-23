@@ -92,14 +92,6 @@ export const shots: Shot[] = [
 		source: 'live'
 	},
 	{
-		slug: 'purrse',
-		src: '/images/journey/purrse.webp',
-		alt: 'Purrse landing: "Your agent built it. Sell it with Purrse." next to the ASCII globe',
-		year: 2026,
-		project: 'purrse',
-		source: 'local'
-	},
-	{
 		slug: 'kenbu',
 		src: '/images/journey/kenbu.webp',
 		alt: 'Kenbu in the headset: an avatar standing in a neon grid world, next to the floating menu panel',
