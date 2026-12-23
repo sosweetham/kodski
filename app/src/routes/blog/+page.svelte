@@ -1,26 +1,23 @@
 <script lang="ts">
 	import PageHeader from '$lib/components/PageHeader.svelte';
+	import ShellKind from '$lib/components/blog/ShellKind.svelte';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
+	import { byNewest, dateParts, isoDate, shortDay, tagsOf } from '$lib/blog';
 	import type { Post } from '$lib/types';
 
 	let { data } = $props();
 
-	const time = (post: Post) => new Date(post.date).getTime();
-
 	/** Newest first, grouped by year (keeps the order inside a year). */
 	const years = $derived.by(() => {
 		const groups: { year: number; posts: Post[] }[] = [];
-		for (const post of [...data.posts].sort((a, b) => time(b) - time(a))) {
-			const year = new Date(post.date).getFullYear();
+		for (const post of [...data.posts].sort(byNewest)) {
+			const year = dateParts(post.date).y;
 			const last = groups.at(-1);
 			if (last?.year === year) last.posts.push(post);
 			else groups.push({ year, posts: [post] });
 		}
 		return groups;
 	});
-
-	const day = (date: string) =>
-		new Date(date).toLocaleDateString('en-US', { month: 'short', day: '2-digit' });
 
 	/** "3 min read" → "3 min" */
 	const minutes = (readingTime?: string) => readingTime?.replace(/\s*read$/, '') ?? '';
@@ -61,46 +58,41 @@
 					<li>
 						<a
 							href="/blog/{post.slug}"
-							class="row group relative -mx-3 grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-1 rounded-lg px-3 py-4 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-x-5"
+							class="row group relative -mx-3 flex flex-col gap-x-5 gap-y-1.5 rounded-lg px-3 py-4 sm:grid sm:grid-cols-[6.5rem_minmax(0,1fr)]"
 							onpointermove={track}
 						>
-							<time
-								datetime={new Date(post.date).toISOString().slice(0, 10)}
-								class="text-muted-foreground font-mono text-xs uppercase sm:text-sm"
-							>
-								{day(post.date)}
-							</time>
+							<!-- the rail: what it is, when, how long. One line on phones, a column beside the title from sm -->
 							<span
-								class="title col-span-3 col-start-1 row-start-2 text-lg leading-snug font-bold sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:text-xl"
+								class="text-muted-foreground flex items-center gap-2.5 font-mono text-xs sm:flex-col sm:items-start sm:gap-1.5 sm:pt-1"
 							>
-								{post.title}
-								<ArrowUpRight
-									class="text-primary ml-0.5 inline size-4 -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100"
-									aria-hidden="true"
-								/>
+								<ShellKind kind={post.kind} />
+								<time datetime={isoDate(post.date)} class="uppercase sm:order-first sm:text-sm">
+									{shortDay(post.date)}
+								</time>
+								<span class="ml-auto whitespace-nowrap sm:ml-0">{minutes(post.readingTime)}</span>
 							</span>
-							<span
-								class="text-muted-foreground col-start-3 row-start-1 justify-self-end font-mono text-xs whitespace-nowrap sm:col-start-3"
-							>
-								{minutes(post.readingTime)}
-							</span>
-							<span
-								class="text-muted-foreground col-span-3 row-start-3 line-clamp-2 text-sm sm:col-span-2 sm:col-start-2 sm:row-start-2 sm:line-clamp-1"
-							>
-								{post.description}
-							</span>
-							{#if post.categories?.length}
-								<span
-									class="col-span-3 row-start-4 flex flex-wrap gap-1.5 sm:col-span-2 sm:col-start-2 sm:row-start-3"
-								>
-									{#each post.categories as category (category)}
-										<span
-											class="bg-foreground/8 text-foreground/80 group-hover:bg-primary/15 rounded-full px-2 py-0.5 font-mono text-[11px] transition-colors"
-											>#{category}</span
-										>
-									{/each}
+							<span class="flex min-w-0 flex-col gap-1">
+								<span class="title text-lg leading-snug font-bold text-pretty sm:text-xl">
+									{post.title}
+									<ArrowUpRight
+										class="text-primary ml-0.5 inline size-4 -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+										aria-hidden="true"
+									/>
 								</span>
-							{/if}
+								<span class="text-muted-foreground line-clamp-2 text-sm sm:line-clamp-1">
+									{post.description}
+								</span>
+								{#if tagsOf(post).length}
+									<span class="mt-0.5 flex flex-wrap gap-1.5">
+										{#each tagsOf(post) as tag (tag)}
+											<span
+												class="bg-foreground/8 text-foreground/80 group-hover:bg-primary/15 rounded-full px-2 py-0.5 font-mono text-[11px] transition-colors"
+												>#{tag}</span
+											>
+										{/each}
+									</span>
+								{/if}
+							</span>
 						</a>
 					</li>
 				{/each}
