@@ -136,7 +136,7 @@ Fix mobile deeplinks (custom URL schemes, AppLink/UniversalLink)
 </Project>
 <Project compact old name="MetaState Prototype" year="2025–2026" icon="Github" themed github="https://github.com/MetaState-Prototype-Project/prototype" docs="https://docs.w3ds.metastate.foundation/">
 
-79 merged pull requests in an open-source client project: a W3DS prototype and its eID wallet. :$random$: It got me into data-space research: the topics the International Data Spaces Association works on. :$random$:
+79 merged pull requests in an open-source client project: a W3DS prototype and its eID wallet. :$random$:
 
 </Project>
 </Projects>

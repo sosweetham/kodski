@@ -531,7 +531,6 @@ export const spine: Stop[] = [
 				title: 'MetaState',
 				href: 'https://github.com/MetaState-Prototype-Project/prototype',
 				line: 'Open-source client work: a W3DS prototype and its eID wallet.',
-				then: 'It got me into data-space research: the topics the International Data Spaces Association works on.',
 				big: { value: '79', unit: 'pull requests merged, into 2026' },
 				chipsLabel: 'started with',
 				chips: ['w3id', 'the eID wallet', 'Storybook', 'CI'],
