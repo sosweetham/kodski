@@ -5,7 +5,7 @@
 		accountTotals,
 		agentsYear,
 		compact,
-		eraOf,
+		chapterOf,
 		eraSplit,
 		firstYear,
 		full,
@@ -75,7 +75,7 @@
 				const isTop = k === parts.length - 1;
 				return { id: p.id, d: isTop ? roundTop(x, top, barW, sh) : roundTop(x, top, barW, sh, 0) };
 			});
-			return { ...y, i, x, cx: x + barW / 2, h, segs, tag: eraOf(y.year)?.tag ?? '' };
+			return { ...y, i, x, cx: x + barW / 2, h, segs, tag: chapterOf(y.year)?.tag ?? '' };
 		})
 	);
 
@@ -176,7 +176,7 @@
 				y={baseY + fs * 2 + 12}
 				text-anchor="middle"
 				font-size={fs}
-				class="fill-muted-foreground">{eraOf(githubSince)?.tag}</text
+				class="fill-muted-foreground">{chapterOf(githubSince)?.tag}</text
 			>
 
 			<!-- everything before the last year, put together -->

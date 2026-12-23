@@ -177,13 +177,6 @@ export const sections = {
 		banner: '/emojis/monkamega.png',
 		caption: ''
 	},
-	eras: {
-		before: 'Year by',
-		hot: 'year',
-		after: '',
-		banner: '/emojis/zerotwo_hype.gif',
-		caption: ''
-	},
 	now: {
 		before: 'How I build',
 		hot: 'now',
@@ -246,99 +239,218 @@ export const langLegend = 'most new repos that year:';
 /** Python -> TypeScript -> ... : each lane once, in the order it first led a year */
 export const langShift: Lane[] = [...new Set(langYears.map((y) => y.lead))];
 
-// ---------- eras ----------
+// ---------- the spine: every stop of the trip, in the order it happened ----------
 
-export interface Era {
+/** A thing that happened: a picture (or a number, or a 3D logo) and one short line. */
+export interface Card {
+	kind: 'card';
+	/** the month, only where I know it: 'Aug' */
+	when?: string;
+	title: string;
+	/** one short line, tops */
+	line?: string;
+	/** something to look at, pick one: screenshot slugs from shots.ts ... */
+	shots?: string[];
+	/** ... a spinning 3D logo from /static/models ... */
+	model?: string;
+	/** ... a shell one-liner ... */
+	code?: string;
+	/** ... a big word on a tile, with an optional icon from /static/icons (`themed` = -Light / -Dark pair) ... */
+	tile?: string;
+	icon?: string;
+	themed?: boolean;
+	/** ... or an emote from /static/emojis, which makes it a slim one-line note */
+	emoji?: string;
+	chips?: string[];
+	/** columns it takes: [phones, out of 2; wide screens, out of 4] */
+	cols?: [1 | 2, 1 | 2 | 3 | 4];
+}
+
+export type Item = Card;
+
+export interface Chapter {
+	kind: 'year';
 	year: number;
 	/** one word, sits under the bar in the graph */
 	tag: string;
 	/** 2 to 5 words */
 	title: string;
-	/** one short line, tops */
-	line: string;
-	chips: string[];
-	/** file in /static/emojis */
+	/** file in /static/emojis: sits after the title and is the meme behind it */
 	emoji: string;
-	/** slugs from shots.ts */
-	shots?: string[];
-	/** a spinning 3D logo from /static/models */
-	model?: string;
+	/** one short line under the title, for a year with nothing else to show */
+	line?: string;
+	items: Item[];
 }
 
-export const eras: Era[] = [
+/** a marker between two chapters: where an era starts */
+export type Stop = Chapter | { kind: 'era'; era: EraId };
+
+export const spine: Stop[] = [
+	{ kind: 'era', era: 'hand' },
 	{
+		kind: 'year',
 		year: 2016,
 		tag: 'joined',
 		title: 'Made a GitHub account',
+		emoji: 'pensiveanimated.gif',
 		line: 'Then ignored it for four years.',
-		chips: [],
-		emoji: 'pensiveanimated.gif'
+		items: []
 	},
 	{
+		kind: 'year',
 		year: 2020,
 		tag: 'bots',
 		title: 'First bot',
-		line: 'A Discord bot in Python, and a Raspberry Pi to poke at.',
-		chips: ['Python', 'Discord', 'Raspberry Pi'],
 		emoji: 'pikahi.gif',
-		model: '/models/PythonLogo.glb'
+		items: [
+			{
+				kind: 'card',
+				when: 'Aug',
+				title: 'A Discord bot',
+				line: 'In Python. My first repo.',
+				model: '/models/PythonLogo.glb'
+			},
+			{
+				kind: 'card',
+				title: 'A Raspberry Pi',
+				line: 'Something to poke at.',
+				icon: 'RaspberryPi',
+				themed: true
+			}
+		]
 	},
 	{
+		kind: 'year',
 		year: 2021,
 		tag: 'rice',
 		title: 'Riced my desktop',
-		line: 'Also a hackathon final with an IOTA smart contract.',
-		chips: ['Python', 'Shell', 'i3', 'IOTA'],
 		emoji: 'catrave.gif',
-		shots: ['yourname-dots-terminal', 'yourname-dots-startpage']
+		items: [
+			{
+				kind: 'card',
+				when: 'Oct',
+				title: 'yourname-dots',
+				line: 'i3 on Arch, Your Name on the wallpaper.',
+				shots: ['yourname-dots-terminal', 'yourname-dots-startpage'],
+				cols: [2, 2]
+			},
+			{
+				kind: 'card',
+				when: 'Nov',
+				title: 'A hackathon final',
+				line: 'With a smart contract on IOTA.',
+				tile: 'IOTA',
+				cols: [2, 2]
+			}
+		]
 	},
 	{
+		kind: 'year',
 		year: 2022,
 		tag: 'TS',
 		title: 'The TypeScript era',
-		line: 'Guilded bots, and a first poke at Rust.',
-		chips: ['TypeScript', 'Guilded', 'Rust'],
 		emoji: 'thonkspin.gif',
-		model: '/models/TSLogo.glb'
+		items: [
+			{
+				kind: 'card',
+				title: 'TypeScript',
+				line: 'Types. Never went back.',
+				model: '/models/TSLogo.glb'
+			},
+			{
+				kind: 'card',
+				when: 'Mar',
+				title: 'First poke at Rust',
+				line: 'One tiny repo. It stuck later.',
+				icon: 'Rust'
+			}
+		]
 	},
 	{
+		kind: 'year',
 		year: 2023,
 		tag: 'Svelte',
 		title: 'Svelte and an OAuth server',
-		line: 'Cardboard signed Guilded users in. Won Apratim. Built this site.',
-		chips: ['SvelteKit', 'OAuth 2.0', 'Redis', 'Tauri'],
 		emoji: 'happypikachu.png',
-		shots: ['kodski-2023', 'kodski-2023-phone', 'apratim']
+		items: [
+			{
+				kind: 'card',
+				title: 'Won Apratim',
+				line: 'First place at the Panjab University hackathon.',
+				shots: ['apratim']
+			},
+			{
+				kind: 'card',
+				title: 'Built this site',
+				line: 'How it looked until 2026.',
+				shots: ['kodski-2023', 'kodski-2023-phone'],
+				cols: [2, 2]
+			}
+		]
 	},
 	{
+		kind: 'year',
 		year: 2024,
 		tag: 'Go',
 		title: 'Go, and a team',
+		emoji: 'KannaSip.png',
 		line: 'Lead engineer at Auvo: a no-code DID platform and up to 5 engineers.',
-		chips: ['Go', 'SurrealDB', 'DIDs', 'Verifiable Credentials'],
-		emoji: 'KannaSip.png'
+		items: []
 	},
 	{
+		kind: 'year',
 		year: 2025,
 		tag: 'Tauri',
 		title: 'Plugins, a degree, a company',
-		line: 'Secure Enclave keys for Tauri, two fixes merged upstream, then Ensombl.',
-		chips: ['Rust', 'Tauri', 'IOTA'],
 		emoji: 'lolithumb.png',
-		shots: ['anime-api']
+		line: 'Secure Enclave keys for Tauri, two fixes merged upstream, then Ensombl.',
+		items: [
+			{
+				kind: 'card',
+				when: 'Mar',
+				title: 'anime-api',
+				line: 'A side quest with a loud landing page.',
+				shots: ['anime-api']
+			},
+			{
+				kind: 'card',
+				when: 'Jun',
+				title: 'Graduated',
+				line: 'B.E., Electronics and Communication.',
+				emoji: 'jumpingblob.gif',
+				cols: [2, 1]
+			},
+			{
+				kind: 'card',
+				when: 'Nov',
+				title: 'Founded Ensombl',
+				line: 'A company of my own, in Singapore.',
+				emoji: 'blobfoxdealwithit.png',
+				cols: [2, 1]
+			}
+		]
 	},
+	{ kind: 'era', era: 'agents' },
 	{
+		kind: 'year',
 		year: 2026,
 		tag: 'Rust',
 		title: 'Runtimes and companies',
-		line: 'OpenLoop takes OpenXR from a Mac to a Quest 3, with ~700 tests behind it.',
-		chips: ['Rust', 'OpenXR', 'Go', 'Godot', 'SvelteKit'],
 		emoji: 'gigachad.gif',
-		shots: ['syr']
+		line: 'OpenLoop takes OpenXR from a Mac to a Quest 3, with ~700 tests behind it.',
+		items: [
+			{
+				kind: 'card',
+				title: 'Syr',
+				line: 'Self-hosted identity, did:syr.',
+				shots: ['syr']
+			}
+		]
 	}
 ];
 
-export const eraOf = (year: number) => eras.find((e) => e.year === year);
+export const chapters = spine.filter((s): s is Chapter => s.kind === 'year');
+export const chapterOf = (year: number) => chapters.find((c) => c.year === year);
 
 // ---------- the scope ladder ----------
 

@@ -3,7 +3,6 @@
 	import BuildNow from '$lib/components/journey/BuildNow.svelte';
 	import Builds from '$lib/components/journey/Builds.svelte';
 	import EraMark from '$lib/components/journey/EraMark.svelte';
-	import EraTimeline from '$lib/components/journey/EraTimeline.svelte';
 	import Handover from '$lib/components/journey/Handover.svelte';
 	import FunFact from '$lib/components/journey/FunFact.svelte';
 	import Hero from '$lib/components/journey/Hero.svelte';
@@ -11,6 +10,7 @@
 	import Published from '$lib/components/journey/Published.svelte';
 	import ScopeLadder from '$lib/components/journey/ScopeLadder.svelte';
 	import SectionTitle from '$lib/components/journey/SectionTitle.svelte';
+	import Spine from '$lib/components/journey/Spine.svelte';
 	import Upstream from '$lib/components/journey/Upstream.svelte';
 	import YearBars from '$lib/components/journey/YearBars.svelte';
 	import { firstYear, hero, sections } from '$lib/journey/data';
@@ -34,6 +34,9 @@
 		<SectionTitle {...sections.graph} />
 		<YearBars class="mt-8" />
 	</section>
+
+	<!-- the trip itself: one chapter per year, in order -->
+	<Spine />
 
 	<section>
 		<SectionTitle {...sections.handle} />
@@ -62,11 +65,6 @@
 	<section>
 		<SectionTitle {...sections.upstream} />
 		<Upstream class="mt-8" />
-	</section>
-
-	<section>
-		<SectionTitle {...sections.eras} />
-		<EraTimeline class="mt-10" />
 	</section>
 
 	<section>
