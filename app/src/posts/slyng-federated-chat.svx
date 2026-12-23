@@ -1,0 +1,46 @@
+---
+title: The chat server doesn't know your name
+description: Slyng is chat on top of Syr. It keeps a key and a URL per person and asks your own server for the rest.
+date: '2026-7-14'
+categories:
+  - project
+  - websockets
+  - nestjs
+  - svelte
+repo: https://github.com/syr-is/slyng
+published: true
+---
+
+<script>
+  import BldSlyngHop from '$lib/components/blog/BldSlyngHop.svelte';
+</script>
+
+[Slyng](https://github.com/syr-is/slyng) looks like a Discord: servers, channels, roles, voice. :blobfoxcomputer: Open its database and look for your display name. It isn't there. Neither is your avatar.
+
+Per person it keeps two things: a `did:syr` key and the URL of the [Syr](/blog/syr-self-yield-representations) instance you call home. Everything else it asks your home for.
+
+Hit send. Then rename yourself at home and wait for it:
+
+<BldSlyngHop />
+
+One real line in the message component does the trick:
+
+```ts
+const profile = $derived(resolveProfile(message.sender_id, message.sender_instance_url));
+```
+
+## Why bother
+
+The usual way leaves a copy of you on every server you ever joined, each going stale at its own speed. Here there's one you. Change your face at home and every old message changes with it.
+
+The price is a lookup, so three rules keep it cheap and polite:
+
+- The watcher polls a tiny hash, not the profile. Every 30 s, 8 requests at a time, and only for people somebody is looking at.
+- Lookups go through the chat server's proxy. A stranger's home server doesn't get your IP because you opened a channel.
+- A changed hash becomes one `PROFILE_UPDATE` on the websocket. Clients drop their cache and ask again.
+
+## Who typed it
+
+Agents did most of the typing. I wrote the rules they work under, things like "profile data is never stored" and "every mutation is reactive end-to-end", and I read what came back. It was called syren until 14 July 2026.
+
+Federated chat, where most of the federating is refusing to remember you. :pepelaugh: :$random$:

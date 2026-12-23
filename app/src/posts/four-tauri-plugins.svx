@@ -1,0 +1,50 @@
+---
+title: Four Tauri plugins, one sandwich
+description: A JS call on top, a Rust core, Swift and Kotlin underneath. Plus the odd native thing each one needed.
+date: '2026-6-30'
+categories:
+  - project
+  - tauri
+  - rust
+  - swift
+repo: https://crates.io/users/sosweetham
+published: true
+---
+
+<script>
+  import BldPluginStack from '$lib/components/blog/BldPluginStack.svelte';
+</script>
+
+A Tauri app is a web page in a native window. :blobfoxthinksmart: Lovely, until the page wants something only the phone has: your heart rate, your face, a tab bar made of actual glass.
+
+So in 2026 I published four plugins, and all four are the same sandwich. A JS function on top, a Rust core in the middle, a Swift half and a Kotlin half underneath. Pick one and follow the call down:
+
+<BldPluginStack />
+
+## The odd bit in each
+
+- **rekognition-liveness** (a property of Ensombl, Singapore). Tauri's bridge speaks text, so camera frames never cross it. The native AWS screen slides in right above the webview and one `invoke` stays open until your face is done.
+- **health**. "HRV" is SDNN on iOS and RMSSD on Android. Same name, same unit, not comparable. The plugin hands you whichever the phone has and says so.
+- **sharehub**. Receiving a share on iOS runs in another process that can't call your app. It leaves the files and a `manifest.json` in a shared folder, then opens the app with a deep link.
+- **system-components**. A real `UITabBar` floats over the webview so iOS 26's Liquid Glass can refract your page, which CSS can't fake. A see-through view covers the screen and keeps only the taps that land on the bar:
+
+```swift
+final class PassthroughView: UIView {
+    weak var interactiveView: UIView?
+    // …
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        guard let hit = super.hitTest(point, with: event) else { return nil }
+        if let bar = interactiveView, !bar.isHidden, hit === bar || hit.isDescendant(of: bar) {
+            return hit
+        }
+        // …
+        return nil
+    }
+}
+```
+
+## Who typed it
+
+Agents typed the Swift, the Kotlin and most of the Rust. I chose the sandwich, what each one refuses to do (health only reads, camera frames stay native) and what gets published.
+
+On a desktop the liveness plugin answers `success` without looking. Congrats, your laptop is alive. :kekw: :$random$:
