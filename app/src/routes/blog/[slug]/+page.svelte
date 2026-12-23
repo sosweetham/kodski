@@ -2,11 +2,13 @@
 	import Crumbs from '$lib/components/Crumbs.svelte';
 	import Toc from '$lib/components/Toc.svelte';
 	import ShellKind from '$lib/components/blog/ShellKind.svelte';
+	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import FolderGit from '@lucide/svelte/icons/folder-git-2';
 	import GitPullRequest from '@lucide/svelte/icons/git-pull-request';
 	import Globe from '@lucide/svelte/icons/globe';
-	import { coverOf, isoDate, longDate, repoLabel, tagsOf } from '$lib/blog';
+	import { coverOf, isoDate, longDate, repoLabel, shortDate, tagsOf } from '$lib/blog';
 	import * as config from '$lib/config';
 
 	let { data } = $props();
@@ -131,4 +133,62 @@
 			/>
 		</aside>
 	</div>
+
+	<!-- the foot: the post before this one, the one after, and the way back to the list -->
+	<nav class="mt-14 max-w-3xl" aria-label="More posts">
+		{#if data.older || data.newer}
+			<div class="grid gap-3 sm:grid-cols-2">
+				{#if data.older}
+					<a href="/blog/{data.older.slug}" class="near bg-card/70 group rounded-lg border p-4">
+						<span class="text-muted-foreground flex items-center gap-1.5 text-sm">
+							<ArrowLeft
+								class="size-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none"
+								aria-hidden="true"
+							/> Previous
+						</span>
+						<span class="mt-1 block leading-snug font-bold text-pretty">{data.older.title}</span>
+						<span class="mt-2 flex items-center gap-2">
+							<ShellKind kind={data.older.kind} />
+							<span class="text-muted-foreground font-mono text-xs">{shortDate(data.older.date)}</span>
+						</span>
+					</a>
+				{/if}
+				{#if data.newer}
+					<a
+						href="/blog/{data.newer.slug}"
+						class="near bg-card/70 group rounded-lg border p-4 sm:col-start-2 sm:text-right"
+					>
+						<span class="text-muted-foreground flex items-center gap-1.5 text-sm sm:justify-end">
+							Next
+							<ArrowRight
+								class="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+								aria-hidden="true"
+							/>
+						</span>
+						<span class="mt-1 block leading-snug font-bold text-pretty">{data.newer.title}</span>
+						<span class="mt-2 flex items-center gap-2 sm:justify-end">
+							<ShellKind kind={data.newer.kind} />
+							<span class="text-muted-foreground font-mono text-xs">{shortDate(data.newer.date)}</span>
+						</span>
+					</a>
+				{/if}
+			</div>
+		{/if}
+		<a href="/blog" class="anchor mt-4 inline-flex min-h-10 items-center gap-1.5">
+			<ArrowLeft class="size-4" aria-hidden="true" /> All posts
+		</a>
+	</nav>
 </article>
+
+<style>
+	.near {
+		transition:
+			border-color 200ms,
+			background-color 200ms;
+	}
+	.near:hover,
+	.near:focus-visible {
+		border-color: color-mix(in oklab, var(--primary) 70%, transparent);
+		background-color: color-mix(in oklab, var(--primary) 10%, var(--card));
+	}
+</style>
