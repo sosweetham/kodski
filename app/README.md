@@ -1,50 +1,23 @@
-# create-svelte
+# kodski
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
-
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
-
-```bash
-# create a new project in the current directory
-npm create svelte@latest
-
-# create a new project in my-app
-npm create svelte@latest my-app
-```
+Source of [kodski.com](https://kodski.com): SvelteKit 2 + Svelte 5, Tailwind 4 + shadcn-svelte, Threlte 8, mdsvex posts.
 
 ## Developing
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Uses [pnpm](https://pnpm.io) (pinned in `package.json` → `packageManager`; `corepack enable` picks it up).
 
 ```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+pnpm install
+pnpm dev          # vite dev server
+pnpm check        # svelte-check
+pnpm build        # production build
+pnpm preview      # preview the build
 ```
 
-## Building
+Posts live in `src/posts/*.svx`. Theme palettes are in `src/lib/themes.css`, their names in `src/lib/config.ts`.
 
-To create a production version of your app:
+## Deploying
 
-```bash
-npm run build
-```
+**Vercel**: import the repo, set **Root Directory** to `app`. Vercel sets `VERCEL`, which selects `@sveltejs/adapter-vercel` (Node 24 runtime) in `svelte.config.js`, and installs with pnpm from `pnpm-lock.yaml`.
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
-
-## Deploying to Vercel
-
-This project is configured for Vercel deployment. The SvelteKit app uses `adapter-auto`, which automatically selects the Vercel adapter when deployed on Vercel.
-
-**If this repo has the app in an `app/` subdirectory** (monorepo layout), configure Vercel:
-
-1. Import the project in the [Vercel dashboard](https://vercel.com/new)
-2. In **Project Settings → General → Root Directory**, set `app`
-3. Deploy
-
-Build and output are handled automatically by Vercel's SvelteKit integration.
+**Docker / Node**: `NOT_VERCEL=1 pnpm build` produces a Node server in `build/`, served by `index.js` on `APP_PORT` (see `prod.docker-compose.yml`).

@@ -1,8 +1,9 @@
-FROM node:20-alpine
+FROM node:24-alpine
+
+RUN corepack enable
 
 WORKDIR /app
 
-COPY ../../app/package.json ./
-COPY ../../app/yarn.lock ./
+COPY app/package.json app/pnpm-lock.yaml app/.npmrc ./
 
-CMD yarn; yarn dev
+CMD pnpm install --frozen-lockfile; pnpm dev
