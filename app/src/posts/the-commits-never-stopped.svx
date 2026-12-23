@@ -19,8 +19,7 @@ published: true
 
 I sat in CT machines and MRI machines for analysis. Pretty wild experience, for sure. Big machines, all taking pictures of the one part of me I use for work.
 
-<LifeFigure class="grid max-w-md grid-cols-2 items-end gap-3">
-  <ShotFrame slug="aneurysm-angiogram" />
+<LifeFigure class="max-w-[14rem]">
   <ShotFrame slug="surgery-hand" />
 </LifeFigure>
 
