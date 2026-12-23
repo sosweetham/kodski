@@ -73,7 +73,8 @@
 			<figure class="diff">
 				<figcaption>{hunt.file}</figcaption>
 				<pre><code
-						><span class="del"><i>-</i>{hunt.minus}</span><span class="add"><i>+</i>{hunt.plus}</span
+						><span class="del"><i>-</i>{hunt.minus}</span><span class="add"
+							><i>+</i>{hunt.plus}</span
 						></code
 					></pre>
 			</figure>

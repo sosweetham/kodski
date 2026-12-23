@@ -56,7 +56,9 @@
 			</span>
 			<span class="inline-flex items-center gap-1.5">
 				<b class="tabular-nums">{pct}%</b>
-				<span class="text-muted-foreground">{handover.shareCaption.replace('{year}', String(year))}</span>
+				<span class="text-muted-foreground"
+					>{handover.shareCaption.replace('{year}', String(year))}</span
+				>
 				<span class="bg-primary size-2.5 rounded-[3px]"></span>@{current.id}
 			</span>
 		</div>

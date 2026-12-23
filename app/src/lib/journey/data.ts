@@ -1,5 +1,8 @@
 /**
  * Everything the /journey page and the home teaser say or plot lives here.
+ * The page is one list, `spine`: an era marker, then a chapter per year with its cards, in the order
+ * things happened. To move, add or drop something on the page, edit that list; the crates, merged
+ * fixes and the name-change copy it points at are further down this file.
  * Numbers come from contributions.json (GitHub contribution calendar, both accounts, snapshot below)
  * and repos.json (public repos I created, forks left out). Reword any copy in this file.
  */
@@ -833,7 +836,10 @@ export const now = {
 	rails: [
 		{ value: String(crates.length), label: registries.crates.label, href: registries.crates.href },
 		{ value: String(registries.npm.count), label: registries.npm.label, href: registries.npm.href },
-		{ value: full(crates.reduce((sum, c) => sum + c.downloads, 0)), label: registries.downloads.label },
+		{
+			value: full(crates.reduce((sum, c) => sum + c.downloads, 0)),
+			label: registries.downloads.label
+		},
 		{ value: String(fixes.length + 1), label: 'fixes merged upstream' }
 	] as { value: string; label: string; href?: string }[]
 };
@@ -851,4 +857,3 @@ export const teaser = {
 	toBanner: '/images/journey/kenbu.webp',
 	cta: 'See how it grew'
 };
-
