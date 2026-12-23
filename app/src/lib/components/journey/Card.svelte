@@ -145,8 +145,8 @@
 			background: none;
 		}
 	}
-	/* a framed card: from 640px the picture sits beside the words */
-	@media (min-width: 640px) {
+	/* a framed card: once its cell is wide enough, the picture sits beside the words */
+	@container cell (min-width: 30rem) {
 		.boxed {
 			flex-direction: row;
 			align-items: center;
@@ -193,6 +193,7 @@
 		color: color-mix(in oklab, var(--tertiary) 60%, var(--foreground));
 	}
 	.tile {
+		container-type: inline-size;
 		position: relative;
 		display: flex;
 		align-items: center;
@@ -220,8 +221,9 @@
 		text-align: center;
 		line-height: 1;
 	}
+	/* the number is as big as the tile lets it be */
 	.big b {
-		font-size: 2.4em;
+		font-size: clamp(2.5rem, 30cqw, 5rem);
 	}
 	.big span {
 		margin-top: 0.35rem;
@@ -237,7 +239,7 @@
 			text-align: left;
 		}
 		:global(.p2) > .card .big b {
-			font-size: 1.9em;
+			font-size: 3.5rem;
 		}
 		:global(.p2) > .card .big span {
 			max-width: 8rem;

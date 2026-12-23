@@ -138,7 +138,9 @@
 		gap: 1.25rem 0.75rem;
 		margin-top: 1.1rem;
 	}
+	/* each cell is a container, so a card can lay itself out by the room it gets */
 	.cards > div {
+		container: cell / inline-size;
 		display: grid;
 		min-width: 0;
 	}
