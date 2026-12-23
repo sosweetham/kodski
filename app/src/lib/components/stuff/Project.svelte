@@ -16,6 +16,7 @@
 		href = '',
 		github = '',
 		npm = '',
+		crate = '',
 		gone = '',
 		featured = false,
 		compact = false,
@@ -34,6 +35,8 @@
 		href?: string;
 		github?: string;
 		npm?: string;
+		/** crate name on crates.io: only for crates that are really published there */
+		crate?: string;
 		/** a site that is no longer up: shown struck through */
 		gone?: string;
 		/** full-width card with the picture on the side */
@@ -87,11 +90,21 @@
 		<div class="text text-muted-foreground text-sm leading-relaxed">
 			{@render children?.()}
 		</div>
-		{#if github || npm || gone}
+		{#if github || npm || crate || gone}
 			<div class="mt-auto flex flex-wrap items-center gap-2 pt-1">
 				{#if github}
 					<a class={link} href={github} target="_blank" rel="noopener noreferrer">
 						Github <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
+					</a>
+				{/if}
+				{#if crate}
+					<a
+						class={link}
+						href="https://crates.io/crates/{crate}"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						crates.io <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
 					</a>
 				{/if}
 				{#if npm}

@@ -45,14 +45,19 @@ A BeatSaver map client with BeatMods integrations, built in Godot. :$random$:
 A federated identity and communication ecosystem: real-time chat on top of SYR. :$random$:
 
 </Project>
-<Project name="tauri-plugin-sharehub" year="2026" icon="Tauri" themed github="https://github.com/sosweetham/tauri-plugin-sharehub">
+<Project name="tauri-plugin-sharehub" year="2026" icon="Tauri" themed crate="tauri-plugin-sharehub" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-sharehub-api" github="https://github.com/sosweetham/tauri-plugin-sharehub">
 
-The one ring of sharing stuff in Tauri land. :$random$:
+Share to and from Tauri 2 apps through the native OS share sheet. :$random$:
 
 </Project>
-<Project name="tauri-plugin-system-components" year="2026" icon="Tauri" themed github="https://github.com/sosweetham/tauri-plugin-system-components">
+<Project name="tauri-plugin-system-components" year="2026" icon="Tauri" themed crate="tauri-plugin-system-components" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-system-components-api" github="https://github.com/sosweetham/tauri-plugin-system-components">
 
-Liquid Glass and other native system components for Tauri apps. :$random$:
+Native system UI for Tauri 2: an iOS tab bar over the webview and other system components. :$random$:
+
+</Project>
+<Project name="tauri-plugin-health" year="2026" icon="Tauri" themed crate="tauri-plugin-health" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-health-api" github="https://github.com/sosweetham/tauri-plugin-health">
+
+Activity, sleep, heart-rate and workout data for Tauri 2 apps, through Apple HealthKit. :$random$:
 
 </Project>
 <Project compact name="Purrse" year="2026">
@@ -89,12 +94,12 @@ W3DS and MetaState prototype contributions
 This very site! :$random$: Built with SvelteKit, shadcn-svelte, Threlte for 3D, and mdsvex for content. :$random$:
 
 </Project>
-<Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed github="https://github.com/auvoid/tauri-plugin-crypto-hw">
+<Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed crate="tauri-plugin-crypto-hw" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-crypto-hw-api" github="https://github.com/auvoid/tauri-plugin-crypto-hw">
 
 Android/iOS StrongBox and Secure Enclave bindings and wrapper for Tauri. :$random$: Enables hardware-backed cryptography in cross-platform desktop and mobile apps. :$random$:
 
 </Project>
-<Project name="tauri-plugin-torch" year="2025" icon="Tauri" themed github="https://github.com/auvoid/tauri-plugin-torch">
+<Project name="tauri-plugin-torch" year="2025" icon="Tauri" themed crate="tauri-plugin-torch" npm="https://www.npmjs.com/package/@tauri-community/plugin-torch" github="https://github.com/tauri-community/tauri-plugin-torch">
 
 A Tauri plugin that enables use of the device torch (flashlight) on Android and iOS. :$random$:
 
