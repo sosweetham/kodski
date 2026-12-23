@@ -285,7 +285,13 @@ export interface PaceItem {
 	cols?: Card['cols'];
 }
 
-export type Item = Card | HandoverItem | FixItem | CrateItem | PaceItem;
+/** 2026 month by month, with the surgery marked: the bars keep going */
+export interface PulseItem {
+	kind: 'pulse';
+	cols?: Card['cols'];
+}
+
+export type Item = Card | HandoverItem | FixItem | CrateItem | PaceItem | PulseItem;
 
 export interface Chapter {
 	kind: 'year';
@@ -600,6 +606,14 @@ export const spine: Stop[] = [
 			},
 			{ kind: 'fix', pr: 8052, cols: [2, 2] },
 			{ kind: 'crate', name: 'tauri-plugin-rekognition-liveness', cols: [2, 2] },
+			{
+				kind: 'card',
+				when: 'May',
+				title: 'Left Ensombl',
+				line: 'Operational disagreements, and my health.',
+				emoji: 'pensiveanimated.gif',
+				cols: [2, 2]
+			},
 			{ kind: 'crate', name: 'tauri-plugin-health', cols: [2, 2] },
 			{ kind: 'crate', name: 'tauri-plugin-system-components', cols: [2, 2] },
 			{ kind: 'crate', name: 'tauri-plugin-sharehub', cols: [2, 2] },
@@ -615,6 +629,24 @@ export const spine: Stop[] = [
 				step: '',
 				cols: [2, 1]
 			},
+			{
+				kind: 'card',
+				when: 'Aug',
+				title: 'A brain aneurysm',
+				line: 'CT tubes, MRI tubes, then surgery on 18 August. A wild ride.',
+				then: 'Recovering strong. Follow-ups in November.',
+				shots: ['aneurysm-angiogram', 'surgery-hand', 'surgery-wrist'],
+				cols: [2, 2]
+			},
+			{
+				kind: 'card',
+				title: 'More than code',
+				line: 'It opened my eyes. So: growing as a person too.',
+				emoji: 'zerotwolove.png',
+				chips: ['travel more', 'read more', 'new languages', 'new people'],
+				cols: [2, 2]
+			},
+			{ kind: 'pulse', cols: [2, 4] },
 			{
 				kind: 'card',
 				when: 'Nov',
@@ -841,15 +873,51 @@ export const funFact = {
 	emoji: 'kekw.png'
 };
 
+// ---------- 2026 month by month: the surgery, and the commits around it ----------
+
+const y2026 = years.find((y) => y.year === 2026);
+const monthNames = [
+	'Jan',
+	'Feb',
+	'Mar',
+	'Apr',
+	'May',
+	'Jun',
+	'Jul',
+	'Aug',
+	'Sep',
+	'Oct',
+	'Nov',
+	'Dec'
+];
+/** what happened in a month, by its index: a word or two, it sits over the bar */
+const pulseMarks: Record<number, { text: string; big?: boolean }> = {
+	7: { text: 'surgery', big: true },
+	10: { text: 'follow-ups' }
+};
+
+export const pulse = {
+	title: 'The commits never stopped. That is love for this game.',
+	emoji: 'gigachad.gif',
+	label: 'GitHub contributions in each month of 2026',
+	caption: 'GitHub contributions a month, 2026. Surgery on 18 August.',
+	months: monthNames.map((name, i) => ({
+		name,
+		total: accounts.reduce((sum, a) => sum + (y2026?.months[a.id][i] ?? 0), 0),
+		mark: pulseMarks[i]
+	}))
+};
+
 // ---------- how I build now ----------
 
 export const now = {
 	emoji: 'emojis.gif',
-	/** 3 short lines, tops */
+	/** a few short lines, the last one is the one to leave on */
 	lines: [
 		'Five years of typing every line came first.',
 		'Since late 2025 agents do most of the typing. Architecture, specs, taste and review stay with me.',
-		'Same bar, bigger ideas, a lot more of them shipped. Tests are the guard rails.'
+		'Same bar, bigger ideas, a lot more of them shipped. Tests are the guard rails.',
+		'This life is precious, and there is a lot to do.'
 	],
 	paceCaption: 'GitHub contributions a month',
 	/** the numbers under the lines: what is out there for anyone to install or read */

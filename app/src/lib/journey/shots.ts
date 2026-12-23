@@ -134,5 +134,33 @@ export const shots: Shot[] = [
 		source: 'local',
 		ratio: '10 / 16',
 		focus: 'center 68%'
+	},
+	// 2026: my own photos
+	{
+		slug: 'aneurysm-angiogram',
+		src: '/images/journey/aneurysm-angiogram.webp',
+		alt: 'An angiogram of the arteries at the base of my brain, with the aneurysm: a dark round bulge on one of them',
+		year: 2026,
+		project: 'The scan',
+		source: 'local',
+		ratio: '1 / 1'
+	},
+	{
+		slug: 'surgery-hand',
+		src: '/images/journey/surgery-hand.webp',
+		alt: 'My open hand in a hospital bed after the surgery, a bandage around the wrist',
+		year: 2026,
+		project: 'After the surgery',
+		source: 'local',
+		ratio: '3 / 4'
+	},
+	{
+		slug: 'surgery-wrist',
+		src: '/images/journey/surgery-wrist.webp',
+		alt: 'My wrist after the surgery, with a clear pressure band over the spot the catheter went in',
+		year: 2026,
+		project: 'After the surgery',
+		source: 'local',
+		ratio: '3 / 4'
 	}
 ];
