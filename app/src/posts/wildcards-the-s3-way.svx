@@ -1,0 +1,56 @@
+---
+title: SeaweedFS read my wildcard literally
+description: One rule for public files, a check that took the star as plain text, and the fix upstream.
+date: '2026-1-18'
+categories:
+  - upstream
+  - go
+  - s3
+cover: syr
+repo: https://github.com/seaweedfs/seaweedfs/pull/8052
+published: true
+---
+
+<script>
+  import UpGlob from '$lib/components/blog/UpGlob.svelte';
+  import UpMerged from '$lib/components/blog/UpMerged.svelte';
+</script>
+
+[Syr](https://github.com/syr-is/syr) keeps its uploads in SeaweedFS. When its posts got pictures, strangers had to be able to read exactly one kind of file: whatever sits in somebody's `public` folder. One rule, two stars. Every picture came back 403. :confuseddog:
+
+Same rule, same files, old check next to the new one:
+
+<UpGlob />
+
+## The old check
+
+A star only counted as the very last character. Everything in front of it was plain text:
+
+```go
+if strings.HasSuffix(act, "*") {
+	if strings.HasPrefix(target, act[:len(act)-1]) {
+		return true
+	}
+```
+
+So my rule sat there waiting for a folder literally named `user:*`. The one rule that did work was `Read:syr/*`, which is the whole bucket, taxes included. That is the one I committed first. :pensiveanimated:
+
+AWS says a star swallows anything, slashes too. The fix is a small loop: walk the rule and the path together, remember the last star, rewind to it when things stop matching. No regex.
+
+## What was mine
+
+- Finding it, and reading the AWS page until the rule was not up for debate.
+- Regex was on the table. I said no.
+- Running a compiled build against Syr's real config before opening the PR.
+- SeaweedFS has a section in its PR template called "Checks for AI generated PRs". First box: "I have reviewed every line of code." Ticked.
+
+## Fun bits
+
+- A review bot asked for `?` as well. It went in eighteen minutes later.
+- One test path is `Bucket////x////uwu////y////admin`. It passed review.
+- Merged in under six hours. The maintainer's entire comment: "Thanks!"
+- My loop had its own bug. A file with a real `*` in its name could miss. The maintainer [swapped two cases](https://github.com/seaweedfs/seaweedfs/pull/12034) nine months later.
+
+<UpMerged pr={8052} day="18 Jan 2026" />
+
+Fixed a wildcard bug, shipped a wildcard bug. Balance. :kekw:
