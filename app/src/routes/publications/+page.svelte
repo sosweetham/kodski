@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Crumbs from '$lib/components/Crumbs.svelte';
+	import PageHeader from '$lib/components/PageHeader.svelte';
 
 	let { data } = $props();
 
@@ -14,14 +14,10 @@
 	}
 </script>
 
-<Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Publications' }]} />
-
-<h1 class="mb-4 text-5xl font-bold break-words sm:text-7xl">Publications</h1>
-
-<p class="prose text-inherit mb-8">
+<PageHeader title="Publications">
 	Research and academic publications. Full record at
-	<a class="orcid-link" href="https://orcid.org/0000-0002-7870-6367" target="_blank" rel="noopener noreferrer">ORCID</a>.
-</p>
+	<a class="orcid-link underline underline-offset-2" href="https://orcid.org/0000-0002-7870-6367" target="_blank" rel="noopener noreferrer">ORCID</a>.
+</PageHeader>
 
 {#if data.works?.length > 0}
 	<ul class="list-none p-0 space-y-6">

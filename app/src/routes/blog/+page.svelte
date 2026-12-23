@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Crumbs from '$lib/components/Crumbs.svelte';
+	import PageHeader from '$lib/components/PageHeader.svelte';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import type { Post } from '$lib/types';
 
@@ -38,9 +38,7 @@
 	<title>Blog</title>
 </svelte:head>
 
-<Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
-
-<h1 class="gotham-ultra mb-6 text-6xl sm:text-7xl">Blog</h1>
+<PageHeader title="Blog" />
 
 <div class="max-w-3xl pb-16">
 	{#each years as group (group.year)}
