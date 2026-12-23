@@ -7,6 +7,7 @@
 	import { browser } from '$app/environment';
 	import { mode } from 'mode-watcher';
 	import { Canvas } from '@threlte/core';
+	import ReleaseContext from '$lib/components/ThreeD/ReleaseContext.svelte';
 	import { ACESFilmicToneMapping } from 'three';
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import SkylineScene from './SkylineScene.svelte';
@@ -137,6 +138,7 @@
 		<div class="bg-muted/40 relative h-56 overflow-hidden rounded-md border @xl:h-64">
 			{#if browser && visible && days.length}
 				<Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
+					<ReleaseContext />
 					<SkylineScene {grid} spin={!reduced} />
 				</Canvas>
 			{:else}

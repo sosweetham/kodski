@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Canvas } from '@threlte/core';
+	import ReleaseContext from '../ReleaseContext.svelte';
 	import { ACESFilmicToneMapping } from 'three';
 	import Scene from './Model.svelte';
 
@@ -9,6 +10,7 @@
 
 <div class="scene {className}">
 	<Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
+		<ReleaseContext />
 		<Scene />
 	</Canvas>
 </div>

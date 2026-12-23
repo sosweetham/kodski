@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Canvas } from '@threlte/core';
+	import ReleaseContext from '../ReleaseContext.svelte';
 	import { ACESFilmicToneMapping } from 'three';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import Scene from './Model.svelte';
@@ -42,6 +43,7 @@
 >
 	{#if near}
 		<Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
+			<ReleaseContext />
 			<Scene model={activeModel} />
 		</Canvas>
 	{/if}
