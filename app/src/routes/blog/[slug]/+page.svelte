@@ -6,7 +6,8 @@
 	import FolderGit from '@lucide/svelte/icons/folder-git-2';
 	import GitPullRequest from '@lucide/svelte/icons/git-pull-request';
 	import Globe from '@lucide/svelte/icons/globe';
-	import { isoDate, longDate, repoLabel, tagsOf } from '$lib/blog';
+	import { coverOf, isoDate, longDate, repoLabel, tagsOf } from '$lib/blog';
+	import * as config from '$lib/config';
 
 	let { data } = $props();
 	let article = $state<HTMLElement>();
@@ -23,6 +24,12 @@
 				}
 			: null
 	);
+	const cover = $derived(coverOf(meta));
+	/** 'w / h' as a number: a portrait picture gets a narrow box, not a page-tall one */
+	const portrait = $derived.by(() => {
+		const [w, h] = (cover?.ratio ?? '16 / 10').split('/').map(Number);
+		return w < h;
+	});
 	const RepoIcon = $derived(
 		repo?.label === 'Pull request' ? GitPullRequest : repo?.label === 'Repo' ? FolderGit : Globe
 	);
@@ -35,6 +42,14 @@
 	<meta property="og:title" content={meta.title} />
 	<meta property="og:description" content={meta.description} />
 	<meta property="article:published_time" content={isoDate(meta.date)} />
+	<meta property="og:url" content="{config.url}/blog/{meta.slug}" />
+	{#if cover}
+		<meta property="og:image" content="{config.url}{cover.src}" />
+		<meta property="og:image:alt" content={cover.alt} />
+		<meta name="twitter:card" content="summary_large_image" />
+	{:else}
+		<meta name="twitter:card" content="summary" />
+	{/if}
 </svelte:head>
 
 <!-- the title is the heading right below: the trail stops at Blog -->
@@ -86,8 +101,27 @@
 	</header>
 	<hr class="my-2" />
 	<div class="mt-2 flex justify-between gap-16 lg:gap-24">
-		<div class="prose text-inherit max-w-3xl min-w-0 flex-1" bind:this={article}>
-			<data.content />
+		<div class="max-w-3xl min-w-0 flex-1">
+			{#if cover}
+				<!-- the box has the picture's shape before the picture arrives, so nothing below it jumps -->
+				<figure
+					class="cover mt-4 mb-2 overflow-hidden rounded-lg {cover.framed
+						? ''
+						: 'bg-card border shadow-md'} {portrait ? 'mx-auto max-w-56 sm:max-w-64' : ''}"
+					style:aspect-ratio={cover.ratio ?? '16 / 10'}
+				>
+					<img
+						src={cover.src}
+						alt={cover.alt}
+						loading="lazy"
+						decoding="async"
+						class="size-full {cover.framed ? 'object-contain' : 'object-cover object-top'}"
+					/>
+				</figure>
+			{/if}
+			<div class="prose text-inherit max-w-none" bind:this={article}>
+				<data.content />
+			</div>
 		</div>
 		<aside class="hidden w-56 shrink-0 md:block">
 			<Toc
