@@ -39,7 +39,7 @@
 		lng?: number;
 		/** Density ramp, emptiest first. */
 		chars?: string;
-		/** Theme token the characters take their colour from. */
+		/** Theme token the characters take their colour from (any custom property the globe's element can see). */
 		ink?: string;
 		/** Theme token of the pinned places. */
 		accent?: string;
@@ -100,7 +100,7 @@
 		// a frame later: the palette attribute and the dark class have landed by then
 		const id = requestAnimationFrame(() => {
 			for (const [name, token] of Object.entries(tokens))
-				el.style.setProperty(name, themeColor(token));
+				el.style.setProperty(name, themeColor(token, el));
 		});
 		return () => cancelAnimationFrame(id);
 	});

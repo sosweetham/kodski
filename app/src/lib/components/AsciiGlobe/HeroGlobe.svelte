@@ -24,6 +24,7 @@
 		lng={62}
 		period={200}
 		{cell}
+		accent="--pin"
 		dim={0.62}
 	/>
 </div>
@@ -36,6 +37,8 @@
 		--globe-mask:
 			linear-gradient(to right, transparent, black 3.5rem, black calc(100% - 3.5rem), transparent),
 			linear-gradient(to bottom, black 55%, rgb(0 0 0 / 0.2));
+		/* the pinned places: the primary pulled towards the text colour, so they read on the page in every theme */
+		--pin: color-mix(in oklab, var(--primary) 70%, var(--foreground));
 		position: absolute;
 		inset: 0;
 		pointer-events: none;
