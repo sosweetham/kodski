@@ -6,10 +6,10 @@
 
 	const w = $derived(innerWidth.current ?? 1280);
 	const h = $derived(innerHeight.current ?? 800);
-	/** as big as the screen lets it be: wider than a phone (a horizon), never taller than the screen (a ball) */
-	const diameter = $derived(Math.round(Math.min(960, h * 1.08, w * 1.65)));
-	/** narrow screens get a larger character cell: fewer characters to push around */
-	const cell = $derived(w >= 1024 ? 6 : 7);
+	/** grows with the screen so about half of it shows: wider than a phone (a horizon), a little taller than a laptop */
+	const diameter = $derived(Math.round(Math.min(1400, h * 1.08, w * 1.65)));
+	/** narrow screens get a larger character cell, and so does a very big ball: fewer characters to push around */
+	const cell = $derived(w >= 1024 ? Math.max(6, Math.round(diameter / 160)) : 7);
 </script>
 
 <div class="hero-globe" style:--d="{diameter}px" aria-hidden="true">
