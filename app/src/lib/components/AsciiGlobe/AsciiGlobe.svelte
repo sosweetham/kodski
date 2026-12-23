@@ -7,11 +7,12 @@
 	// character cell, read the brightness back, map it onto a density ramp. It is done here rather than through
 	// AsciiEffect so countries can carry their own tone and the hovered one can light up: pointing at a country
 	// pauses the turn and opens an ASCII box beside the cursor, its text resolving from glyphs, with the country's
-	// name and, for pinned places, a few lines more.
+	// name and, for the places in footprint.ts, what I did there.
 	// The page keeps pointer events: the globe reads the cursor from window, so it works under overlaid content too.
 	// three, d3-geo and the atlas load lazily in the browser, and the WebGL context is given back while off screen.
 	import { onMount } from 'svelte';
 	import { themeColor, themeKey } from '$lib/theme-colors';
+	import { FOOTPRINT } from './footprint';
 	import { TINY_PLACES } from './tiny';
 	import { countryName, type Pin } from './types';
 	import { loadWorld } from './world';
@@ -41,7 +42,7 @@
 		interactive?: boolean;
 		/** The pointer is ignored while it is over an element matching this selector. */
 		quiet?: string;
-		/** Places with something to say. */
+		/** Places with something to say (footprint.ts). */
 		pins?: Pin[];
 		/** Called when the cursor moves onto the globe (land or sea) and off it again. */
 		onhover?: (over: boolean) => void;
@@ -60,7 +61,7 @@
 		vignette = true,
 		interactive = true,
 		quiet = 'a, button, input, textarea, select, pre, .stylish, [role="menu"], [role="dialog"], [data-globe-quiet]',
-		pins = [],
+		pins = FOOTPRINT,
 		onhover,
 		class: klass = ''
 	}: Props = $props();
