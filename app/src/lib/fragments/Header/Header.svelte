@@ -54,8 +54,10 @@
 		<Sheet.Content side="left" class="w-[280px] gap-0 p-4 md:w-[480px]">
 			<Sheet.Header class="items-center p-0 pt-4">
 				<Sheet.Title class="gotham-ultra text-2xl">
-					<a href="/" class="inline-flex min-h-10 items-center px-2" onclick={() => (sheetOpen = false)}
-						>Kodski</a
+					<a
+						href="/"
+						class="inline-flex min-h-10 items-center px-2"
+						onclick={() => (sheetOpen = false)}>Kodski</a
 					>
 				</Sheet.Title>
 			</Sheet.Header>

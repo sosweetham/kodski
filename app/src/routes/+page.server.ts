@@ -1,7 +1,7 @@
 import type { Actions, PageServerLoad } from './$types';
 import { cannonBanners, hiBanners, memeBanners, technologyBanners } from './data';
 
-const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
+const pick = <T>(list: T[]) => list[Math.floor(Math.random() * list.length)];
 
 // picked once per request, so the server render and the browser agree on the same memes
 export const load: PageServerLoad = () => ({
