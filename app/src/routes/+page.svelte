@@ -4,7 +4,6 @@
 	import Tech from '$lib/components/ThreeD/Tech/Tech.svelte';
 	import GhSkyLine from '$lib/components/ThreeD/GHSkyLine/GHSkyLine.svelte';
 	import HeroGlobe from '$lib/components/AsciiGlobe/HeroGlobe.svelte';
-	import { memeBanners, technologyBanners, hiBanners, cannonBanners } from './data';
 	import { footer } from '$lib/stores/footer.svelte';
 	import { mode } from 'mode-watcher';
 	import anime from 'animejs';
@@ -100,11 +99,7 @@
 		`VueJS-${v}`,
 		`Webpack-${v}`
 	]);
-	const randomHi = () => hiBanners[Math.floor(Math.random() * hiBanners.length)];
-	const randomBanner = () => cannonBanners[Math.floor(Math.random() * cannonBanners.length)];
-	const randomMemeBanner = () => memeBanners[Math.floor(Math.random() * memeBanners.length)];
-	const randomTechnologyBanner = () =>
-		technologyBanners[Math.floor(Math.random() * technologyBanners.length)];
+	const picks = $derived(data.picks);
 
 	let iconsContainer = $state<HTMLDivElement>();
 	let scrollContainer = $state<HTMLDivElement>();
@@ -215,7 +210,7 @@
 				<h1 class="h1 gotham-ultra text-8xl">
 					Hi
 					<img
-						src={`/emojis/${randomHi()}`}
+						src={`/emojis/${picks.hi}`}
 						alt="Hi! banner"
 						loading="lazy"
 						class="inline aspect-square h-20"
@@ -223,7 +218,7 @@
 				</h1>
 				<h1>
 					<span class="h1 gotham-ultra text-8xl" style="margin-right:1rem">I'm </span>
-					<Stylish class="h1 gotham-ultra text-8xl" banner={`/images/pfps/${randomBanner()}`}>Ham!</Stylish>
+					<Stylish class="h1 gotham-ultra text-8xl" banner={`/images/pfps/${picks.pfp}`}>Ham!</Stylish>
 				</h1>
 				<div class="text-2xl relative">
 					<span>I am an </span>
@@ -256,7 +251,7 @@
 			<div class="flex gap-2 flex-wrap text-center justify-center md:justify-start">
 				<Stylish
 					class="gotham-ultra text-5xl"
-					banner={`/images/technology_memes/${randomTechnologyBanner()}`}
+					banner={`/images/technology_memes/${picks.tech}`}
 				>
 					Tech
 				</Stylish>
@@ -280,7 +275,7 @@
 			<div class="flex gap-2 flex-wrap text-center justify-center md:justify-start">
 				<Stylish
 					class="gotham-ultra text-5xl"
-					banner={`/images/programming_memes/${randomMemeBanner()}`}
+					banner={`/images/programming_memes/${picks.langs}`}
 				>
 					Langs
 				</Stylish>
@@ -303,7 +298,7 @@
 				<span class="gotham-ultra text-5xl">Some other </span>
 				<Stylish
 					class="gotham-ultra text-5xl"
-					banner={`/images/programming_memes/${randomMemeBanner()}`}
+					banner={`/images/programming_memes/${picks.things}`}
 				>
 					Things
 				</Stylish>

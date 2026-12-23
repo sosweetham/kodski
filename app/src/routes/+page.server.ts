@@ -1,4 +1,18 @@
-import type { Actions } from './$types';
+import type { Actions, PageServerLoad } from './$types';
+import { cannonBanners, hiBanners, memeBanners, technologyBanners } from './data';
+
+const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
+
+// picked once per request, so the server render and the browser agree on the same memes
+export const load: PageServerLoad = () => ({
+	picks: {
+		hi: pick(hiBanners),
+		pfp: pick(cannonBanners),
+		tech: pick(technologyBanners),
+		langs: pick(memeBanners),
+		things: pick(memeBanners)
+	}
+});
 
 export const actions: Actions = {
 	// This action is called when the user clicks the theme button

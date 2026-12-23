@@ -1,6 +1,6 @@
 import type { PageLoad } from './$types';
 
-export const load: PageLoad = async () => {
+export const load: PageLoad = async ({ data }) => {
 	const landingMd = await import('../posts/landing.svx');
-	return { content: landingMd.default };
+	return { ...data, content: landingMd.default };
 };
