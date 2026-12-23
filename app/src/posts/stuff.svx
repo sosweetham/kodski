@@ -11,13 +11,18 @@ published: true
 <script>
 	import Projects from '$lib/components/stuff/Projects.svelte';
 	import Project from '$lib/components/stuff/Project.svelte';
+	import EraMark from '$lib/components/journey/EraMark.svelte';
 </script>
 
 <span>
 I have been developing since high school and I'll take this opportunity to showcase some of the good ones among the sea of many :$random$:
 </span>
 
-## Current Personal Project
+<div class="not-prose mt-10">
+	<EraMark era="agents" />
+</div>
+
+## Building now
 
 <Projects>
 <Project name="SYR" year="2025" shot="syr" featured github="https://github.com/syr-is/syr">
@@ -25,9 +30,58 @@ I have been developing since high school and I'll take this opportunity to showc
 A self-hosted multi-tenant self-sovereign identity manager built with SvelteKit. :$random$: Manages cryptographic identities, posts, and federated activity across SYR instances. Powered by a pnpm workspace monorepo with Turborepo, SurrealDB, SeaweedFS (S3-compatible), ActivityPub, W3C VC 2.0, and Identity-Based Auth. Implements Self-Sovereign Identity with the did:syr DID method and Ed25519. :$random$:
 
 </Project>
+<Project name="OpenLoop" year="2026" icon="Rust" github="https://github.com/sosweetham/openloop">
+
+An OpenXR runtime in Rust that takes VR from a Mac to a Quest 3. :$random$: 15 crates and around 700 tests. :$random$:
+
+</Project>
+<Project name="Kenbu" year="2026" shot="kenbu" github="https://github.com/sosweetham/kenbu">
+
+A BeatSaver map client with BeatMods integrations, built in Godot. :$random$:
+
+</Project>
+<Project name="Slyng" year="2026" icon="Fediverse" themed github="https://github.com/syr-is/slyng">
+
+A federated identity and communication ecosystem: real-time chat on top of SYR. :$random$:
+
+</Project>
+<Project name="tauri-plugin-sharehub" year="2026" icon="Tauri" themed github="https://github.com/sosweetham/tauri-plugin-sharehub">
+
+The one ring of sharing stuff in Tauri land. :$random$:
+
+</Project>
+<Project name="tauri-plugin-system-components" year="2026" icon="Tauri" themed github="https://github.com/sosweetham/tauri-plugin-system-components">
+
+Liquid Glass and other native system components for Tauri apps. :$random$:
+
+</Project>
+<Project compact name="Purrse" year="2026">
+
+Creator payments. Private for now. :$random$:
+
+</Project>
 </Projects>
 
-## Noteworthy Projects
+## Contributions
+
+<Projects>
+<Project compact old name="seaweedfs" year="2026" icon="GoLang" href="https://github.com/seaweedfs/seaweedfs/pull/8052">
+
+Fix S3 API wildcard matching for IAM-compliant resource policies
+
+</Project>
+<Project compact old name="MetaState Prototype" year="2026" icon="Github" themed href="https://github.com/MetaState-Prototype-Project/prototype">
+
+W3DS and MetaState prototype contributions
+
+</Project>
+</Projects>
+
+<div class="not-prose mt-14">
+	<EraMark era="hand" />
+</div>
+
+## Noteworthy
 
 <Projects>
 <Project name="Kodski" year="2024" shot="kodski-2023" github="https://github.com/sosweetham/kodski">
@@ -52,9 +106,7 @@ i3WM rice with a Kimi no Nawa theme, nordish aesthetic. :$random$: A dotfiles co
 </Project>
 </Projects>
 
-## Contributions
-
-Open source contributions and collaborations. :$random$:
+## Earlier contributions
 
 <Projects>
 <Project compact old name="better-auth" year="2025" icon="TypeScript" href="https://github.com/better-auth/better-auth/pull/2083">
@@ -62,19 +114,9 @@ Open source contributions and collaborations. :$random$:
 Fix forget password flow
 
 </Project>
-<Project compact old name="seaweedfs" year="2026" icon="GoLang" href="https://github.com/seaweedfs/seaweedfs/pull/8052">
-
-Fix S3 API wildcard matching for IAM-compliant resource policies
-
-</Project>
 <Project compact old name="tauri-apps/plugins-workspace" year="2025" icon="Tauri" themed href="https://github.com/tauri-apps/plugins-workspace/pull/2870">
 
 Fix mobile deeplinks (custom URL schemes, AppLink/UniversalLink)
-
-</Project>
-<Project compact old name="MetaState Prototype" year="2026" icon="Github" themed href="https://github.com/MetaState-Prototype-Project/prototype">
-
-W3DS and MetaState prototype contributions
 
 </Project>
 </Projects>
