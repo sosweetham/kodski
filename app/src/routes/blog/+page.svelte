@@ -68,7 +68,7 @@
 								{day(post.date)}
 							</time>
 							<span
-								class="title col-span-2 col-start-1 row-start-2 text-lg leading-snug font-bold sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:text-xl"
+								class="title col-span-3 col-start-1 row-start-2 text-lg leading-snug font-bold sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:text-xl"
 							>
 								{post.title}
 								<ArrowUpRight
