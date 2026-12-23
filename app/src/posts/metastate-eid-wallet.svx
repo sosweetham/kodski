@@ -1,0 +1,58 @@
+---
+title: The vote signature was a timestamp
+description: MetaState's eID wallet signed votes with Date.now() for a day. Then I gave it a real key.
+date: '2025-8-13'
+categories:
+  - project
+  - tauri
+  - identity
+repo: https://github.com/MetaState-Prototype-Project/prototype
+published: true
+---
+
+<script>
+  import IdVote from '$lib/components/blog/IdVote.svelte';
+</script>
+
+For about a day, the eID wallet in the [MetaState prototype](https://github.com/MetaState-Prototype-Project/prototype) signed your vote with the word "simulated" and the current time. :kekw: Honest, at least.
+
+MetaState is open-source client work: a W3DS reference implementation with an eVault for your data, a w3id for your identity and an eID wallet, built on Tauri, that holds your keys. I have 79 pull requests merged there. This one is [number 295](https://github.com/MetaState-Prototype-Project/prototype/pull/295) and it's 81 lines.
+
+Flip it, vote, sign:
+
+<IdVote />
+
+## What changed
+
+The placeholder came in with the first e-voting flow, so the screens could exist before the crypto did. Fair enough. A day later I plugged in [the hardware key plugin](/blog/keys-that-never-leave-the-phone) I had written three months before:
+
+```diff
+-    signature: "simulated_signature_" + Date.now(),
++const signature = await signPayload(
++    "default",
++    JSON.stringify(signedPayload),
++);
++
++signedPayload.signature = signature;
+```
+
+Onboarding now makes a key inside the phone's chip and sends the public half along when your eVault gets provisioned. Signing a vote asks the chip. The private half never shows up in JavaScript, so there's nothing in the app to steal.
+
+The wallet also had to open from `w3id://` links, which is how I ended up patching Tauri itself. That's [its own post](/blog/deep-links-without-a-host). :pepehmm:
+
+## The bug I shipped with it
+
+```ts
+// check if default key pair exists
+const keyExists = exists("default");
+
+if (!keyExists) {
+    throw new Error("Default key pair does not exist");
+}
+```
+
+No `await`. `exists` hands back a Promise, a Promise is always truthy, so this check passed on every phone on earth, key or no key. Harmless in the end: with no key the very next call fails on its own. It lived until September, when a teammate's key manager replaced the whole block.
+
+Also still there after my pull request: a two second sleep, commented "Simulate signing delay".
+
+Real signature, fake suspense. :blobfoxdealwithit:
