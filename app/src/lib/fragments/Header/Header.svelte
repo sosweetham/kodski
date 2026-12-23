@@ -53,8 +53,10 @@
 		</Sheet.Trigger>
 		<Sheet.Content side="left" class="w-[280px] gap-0 p-4 md:w-[480px]">
 			<Sheet.Header class="items-center p-0 pt-4">
-				<Sheet.Title class="h2 gotham-ultra">
-					<a href="/" onclick={() => (sheetOpen = false)}>Kodski</a>
+				<Sheet.Title class="gotham-ultra text-2xl">
+					<a href="/" class="inline-flex min-h-10 items-center px-2" onclick={() => (sheetOpen = false)}
+						>Kodski</a
+					>
 				</Sheet.Title>
 			</Sheet.Header>
 			<div class="mt-8 flex flex-col items-stretch gap-2">
