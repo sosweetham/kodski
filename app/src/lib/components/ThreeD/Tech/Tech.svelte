@@ -3,6 +3,7 @@
 	import { ACESFilmicToneMapping } from 'three';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import Scene from './Model.svelte';
+	import { nearViewport } from '../near-viewport';
 
 	let {
 		model,
@@ -18,6 +19,8 @@
 
 	let isMouseOver = $state(false);
 	let isMouseDown = $state(false);
+	/** the canvas only exists while the tile is on (or right next to) the screen */
+	let near = $state(false);
 
 	const activeModel = $derived(
 		isMouseDown && clickModel ? clickModel : isMouseOver && hoverModel ? hoverModel : model
@@ -28,6 +31,7 @@
 <div
 	{...rest}
 	class="scene {className}"
+	{@attach nearViewport((v) => (near = v))}
 	onmouseenter={() => (isMouseOver = true)}
 	onmouseleave={() => {
 		isMouseOver = false;
@@ -36,12 +40,15 @@
 	onmousedown={() => (isMouseDown = true)}
 	onmouseup={() => (isMouseDown = false)}
 >
-	<Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
-		<Scene model={activeModel} />
-	</Canvas>
+	{#if near}
+		<Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
+			<Scene model={activeModel} />
+		</Canvas>
+	{/if}
 </div>
 
 <style>
+	/* the square box is the placeholder: mounting / unmounting the canvas never moves the layout */
 	.scene {
 		aspect-ratio: 1;
 	}
