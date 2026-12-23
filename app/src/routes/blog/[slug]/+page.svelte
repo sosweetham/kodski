@@ -1,45 +1,205 @@
 <script lang="ts">
 	import Crumbs from '$lib/components/Crumbs.svelte';
 	import Toc from '$lib/components/Toc.svelte';
+	import ShellKind from '$lib/components/blog/ShellKind.svelte';
+	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
+	import FolderGit from '@lucide/svelte/icons/folder-git-2';
+	import GitPullRequest from '@lucide/svelte/icons/git-pull-request';
+	import Globe from '@lucide/svelte/icons/globe';
+	import { coverOf, isoDate, longDate, repoLabel, shortDate, tagsOf } from '$lib/blog';
+	import * as config from '$lib/config';
 
 	let { data } = $props();
 	let article = $state<HTMLElement>();
+
+	const meta = $derived(data.meta);
+	const tags = $derived(tagsOf(meta));
+	const repo = $derived(
+		meta.repo
+			? {
+					href: meta.repo,
+					label: repoLabel(meta.repo),
+					/** 'tauri-apps/plugins-workspace' or 'orobo.tech': where the button goes, for the tooltip */
+					where: meta.repo.replace(/^https?:\/\/(www\.)?(github\.com\/)?/, '').replace(/\/$/, '')
+				}
+			: null
+	);
+	const cover = $derived(coverOf(meta));
+	/** 'w / h' as a number: a portrait picture gets a narrow box, not a page-tall one */
+	const portrait = $derived.by(() => {
+		const [w, h] = (cover?.ratio ?? '16 / 10').split('/').map(Number);
+		return w < h;
+	});
+	const RepoIcon = $derived(
+		repo?.label === 'Pull request' ? GitPullRequest : repo?.label === 'Repo' ? FolderGit : Globe
+	);
 </script>
 
 <svelte:head>
-	<title>{data.meta.title}</title>
+	<title>{meta.title}</title>
+	<meta name="description" content={meta.description} />
 	<meta property="og:type" content="article" />
-	<meta property="og:title" content={data.meta.title} />
-	<meta property="og:description" content={data.meta.description} />
+	<meta property="og:title" content={meta.title} />
+	<meta property="og:description" content={meta.description} />
+	<meta property="article:published_time" content={isoDate(meta.date)} />
+	<meta property="og:url" content="{config.url}/blog/{meta.slug}" />
+	{#if cover}
+		<meta property="og:image" content="{config.url}{cover.src}" />
+		<meta property="og:image:alt" content={cover.alt} />
+		<meta name="twitter:card" content="summary_large_image" />
+	{:else}
+		<meta name="twitter:card" content="summary" />
+	{/if}
 </svelte:head>
 
 <!-- the title is the heading right below: the trail stops at Blog -->
-<Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }]} />
+<Crumbs
+	items={[
+		{ label: 'Home', href: '/' },
+		{ label: 'Blog', href: '/blog' }
+	]}
+/>
 
 <article>
-	<hgroup>
-		<h1 class="h1 mb-2">{data.meta.title}</h1>
-		<p>Published at {new Date(data.meta.date).toLocaleDateString()}</p>
-	</hgroup>
-	<div class="flex flex-wrap gap-1">
-		{#each data.meta.categories as category (category)}
-			<span class="bg-foreground text-background rounded-full px-2 py-0.5 text-xs font-bold"
-				>#{category}</span
+	<header class="mb-5">
+		<!-- what it is, when, how long: the same three things as a row of the list -->
+		<p class="text-muted-foreground flex flex-wrap items-center gap-x-3 text-sm sm:text-base">
+			<a
+				href="/blog?kind={meta.kind}"
+				class="inline-flex min-h-10 items-center rounded-full"
+				aria-label="More {meta.kind} posts"
 			>
-		{/each}
-	</div>
-	<p class="mt-2 mb-3">{data.meta.description}</p>
+				<ShellKind kind={meta.kind} big />
+			</a>
+			<time datetime={isoDate(meta.date)}>{longDate(meta.date)}</time>
+			{#if meta.readingTime}
+				<span aria-hidden="true">·</span>
+				<span>{meta.readingTime}</span>
+			{/if}
+		</p>
+		<h1 class="h1 mt-1 text-balance">{meta.title}</h1>
+		<p class="text-muted-foreground mt-3 max-w-3xl text-lg text-pretty">{meta.description}</p>
+		{#if tags.length || repo}
+			<div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-3">
+				{#each tags as tag (tag)}
+					<span
+						class="bg-foreground/8 text-foreground/80 rounded-full px-2.5 py-1 font-mono text-xs"
+						>#{tag}</span
+					>
+				{/each}
+				{#if repo}
+					<a
+						href={repo.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						title={repo.where}
+						class="bg-primary text-primary-foreground inline-flex h-10 items-center gap-2 rounded-full pr-3 pl-4 text-sm font-bold transition-transform hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100 {tags.length
+							? 'sm:ml-2'
+							: ''}"
+					>
+						<RepoIcon class="size-4" aria-hidden="true" />
+						{repo.label}
+						<ArrowUpRight class="size-4 opacity-70" aria-hidden="true" />
+					</a>
+				{/if}
+			</div>
+		{/if}
+	</header>
 	<hr class="my-2" />
-	<div class="mt-2 flex justify-between gap-16 lg:gap-24">
-		<div class="prose text-inherit max-w-3xl min-w-0 flex-1" bind:this={article}>
-			<data.content />
+	<div class="mt-2 flex justify-between gap-12 xl:gap-24">
+		<div class="max-w-3xl min-w-0 flex-1">
+			{#if cover}
+				<!-- the box has the picture's shape before the picture arrives, so nothing below it jumps -->
+				<figure
+					class="cover mt-4 mb-2 overflow-hidden rounded-lg {cover.framed
+						? ''
+						: 'bg-card border shadow-md'} {portrait ? 'mx-auto max-w-56 sm:max-w-64' : ''}"
+					style:aspect-ratio={cover.ratio ?? '16 / 10'}
+				>
+					<img
+						src={cover.src}
+						alt={cover.alt}
+						loading="lazy"
+						decoding="async"
+						class="size-full {cover.framed ? 'object-contain' : 'object-cover object-top'}"
+					/>
+				</figure>
+			{/if}
+			<div class="prose text-inherit max-w-none" bind:this={article}>
+				<data.content />
+			</div>
 		</div>
-		<aside class="hidden w-56 shrink-0 md:block">
+		<!-- from lg: on a tablet it took a third of the page from the post -->
+		<aside class="hidden w-56 shrink-0 lg:block">
 			<Toc
 				target={article}
-				key={data.meta.title}
+				key={meta.slug}
 				class="hide-scrollbar sticky top-24 max-h-[calc(100dvh-8rem)] overflow-x-hidden overflow-y-auto"
 			/>
 		</aside>
 	</div>
+
+	<!-- the foot: the post before this one, the one after, and the way back to the list -->
+	<nav class="mt-14 max-w-3xl" aria-label="More posts">
+		{#if data.older || data.newer}
+			<div class="grid gap-3 sm:grid-cols-2">
+				{#if data.older}
+					<a href="/blog/{data.older.slug}" class="near bg-card/70 group rounded-lg border p-4">
+						<span class="text-muted-foreground flex items-center gap-1.5 text-sm">
+							<ArrowLeft
+								class="size-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none"
+								aria-hidden="true"
+							/> Previous
+						</span>
+						<span class="mt-1 block leading-snug font-bold text-pretty">{data.older.title}</span>
+						<span class="mt-2 flex items-center gap-2">
+							<ShellKind kind={data.older.kind} />
+							<span class="text-muted-foreground font-mono text-xs"
+								>{shortDate(data.older.date)}</span
+							>
+						</span>
+					</a>
+				{/if}
+				{#if data.newer}
+					<a
+						href="/blog/{data.newer.slug}"
+						class="near bg-card/70 group rounded-lg border p-4 sm:col-start-2 sm:text-right"
+					>
+						<span class="text-muted-foreground flex items-center gap-1.5 text-sm sm:justify-end">
+							Next
+							<ArrowRight
+								class="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+								aria-hidden="true"
+							/>
+						</span>
+						<span class="mt-1 block leading-snug font-bold text-pretty">{data.newer.title}</span>
+						<span class="mt-2 flex items-center gap-2 sm:justify-end">
+							<ShellKind kind={data.newer.kind} />
+							<span class="text-muted-foreground font-mono text-xs"
+								>{shortDate(data.newer.date)}</span
+							>
+						</span>
+					</a>
+				{/if}
+			</div>
+		{/if}
+		<a href="/blog" class="anchor mt-4 inline-flex min-h-10 items-center gap-1.5">
+			<ArrowLeft class="size-4" aria-hidden="true" /> All posts
+		</a>
+	</nav>
 </article>
+
+<style>
+	.near {
+		transition:
+			border-color 200ms,
+			background-color 200ms;
+	}
+	.near:hover,
+	.near:focus-visible {
+		border-color: color-mix(in oklab, var(--primary) 70%, transparent);
+		background-color: color-mix(in oklab, var(--primary) 10%, var(--card));
+	}
+</style>

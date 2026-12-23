@@ -12,7 +12,7 @@ published: true
   import EmojiPipeline from '$lib/components/blog/EmojiPipeline.svelte';
 </script>
 
-The posts here are full of emojis :zerotwo_hype: and none of them are unicode. They're gifs from `/static/emojis`, and the whole trick is a tiny rehype plugin I bolted onto mdsvex in the [initial push](https://github.com/sosweetham/kodski/commit/cc5471a62a3dc9a19ed01f64f6aa6c0161af202a).
+The posts here are full of emojis :zerotwo_hype: and none of them are unicode. They're gifs and pngs from `/static/emojis`, and the whole trick is a tiny rehype plugin I bolted onto mdsvex in the [initial push](https://github.com/sosweetham/kodski/commit/cc5471a62a3dc9a19ed01f64f6aa6c0161af202a).
 
 Type below, wrap a name in colons, poke the wall:
 
@@ -26,10 +26,16 @@ Type below, wrap a name in colons, poke the wall:
 
 ## Bits I forgot I did
 
-- v1 had exactly four emojis hard-coded in the svelte config: earperk, gigachad, aqualove, zerotwo_hype. Now one list feeds the posts, the random rolls and the hi banners on the home page.
+- v1 had exactly four emojis hard-coded in the svelte config: earperk, gigachad, aqualove, zerotwo_hype. Now one list of 67 files feeds the posts, the random rolls and the hi banners on the home page.
 - It only touches paragraphs and spans. Headings and list items are left alone.
-- Raw HTML gets a plain regex replace, so it even fires inside code blocks.
+- Raw HTML gets a plain regex replace, so it even fires inside highlighted code blocks.
 - `anime` and `emoji` each exist twice, as a gif and a jpeg. Names are keys, so the later file wins and the other one only ever shows up as a home page banner.
 - Classic ones like :smile: are remark-emoji's job, one step earlier.
+
+## 2026 update: one cursed bug
+
+The Svelte 5 rebuild made posts complain about hydration. The plugin had been handing the same `<img>` node to every post, mdsvex scribbles on the tree it gets, so the HTML depended on which post compiled first. Now every use builds a fresh node. :ferrishmm:
+
+Also new: Ferris, three gophers and nine blobfoxes, this time with a credits file.
 
 Colons are a lifestyle. :gigachad:

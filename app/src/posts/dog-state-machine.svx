@@ -42,4 +42,12 @@ if (Math.random() > 0.99875) {
 - Past an edge it flips. Shrink the window while it naps beyond the new edge and it flips every single frame, moonwalking in place basically forever.
 - On phones the pet space is 32 px wide. Anything ≤ 33 px parks it in a random sitting pose and never rolls for a new state again. Hit the 📱 button: your phone dog is stuck in one pose for life, it just spins.
 
+## 2026 update: it has friends now
+
+The brain moved out of `Dog.svelte` (now 8 lines) into one `Pet` with a species config. A fox, a crab, a snake, a duck and a turtle run the same table with a few cells nudged: the crab waves more, the turtle basically never sprints.
+
+- Snake, crab and duck have no `lie` gif, so that column gets deleted and its share becomes more **stay**.
+- Two or three pets share one frame loop, and it stops when the tab is hidden.
+- Tap one: a swipe and a tiny emote. On a phone that swipe is then held forever, see above.
+
 Not a bug, a personality. :kekw: :zerotwo_hype:

@@ -1,42 +1,35 @@
-import type { Post } from "$lib/types";
-import { json, type RequestHandler } from "@sveltejs/kit";
-import readingTime from "reading-time";
+import { byNewest, kindOf, pages } from '$lib/blog';
+import type { Post, PostMeta } from '$lib/types';
+import { json, type RequestHandler } from '@sveltejs/kit';
+import readingTime from 'reading-time';
 
-const getPosts = async() => {
-  const posts: Post[] = [];
-  const postsData = import.meta.glob<string>('/src/posts/*.svx', { query: '?raw', import: 'default', eager: true })
-  const paths = import.meta.glob('/src/posts/*.svx', {eager: true})
-  const timeMap: Record<string, string> = {}
-  for (const post in postsData) {
-    const data = postsData[post]
-    const metadataObj = paths[post]
-    if (metadataObj && typeof metadataObj === 'object' && 'metadata' in metadataObj) {
-      const metadata = metadataObj.metadata as Omit<Post, 'slug'>
-      if (!metadata.published){
-        continue
-      }
-      if (metadata.readingTime) {
-        timeMap[post] = metadata.readingTime
-        continue
-      }
-    }
-    const readTime = readingTime(data)
-    timeMap[post] = readTime.text
-  }
-  for (const path in paths) {
-    const file = paths[path]
-    const slug = path.split('/').at(-1)?.replace('.svx', '')
-    if (file && typeof file === 'object' && 'metadata' in file && slug) {
-      const metadata = file.metadata as Omit<Post, 'slug'>
-      const post = {...metadata, slug, readingTime: timeMap[path]} satisfies Post
-      post.published && posts.push(post)
-    }
-  }
-  posts.sort((first, second) => new Date(second.date).getTime() - new Date(first.date).getTime())
-  return posts
-}
+const sources = import.meta.glob<string>('/src/posts/*.svx', {
+	query: '?raw',
+	import: 'default',
+	eager: true
+});
+const modules = import.meta.glob<{ metadata?: PostMeta }>('/src/posts/*.svx', { eager: true });
 
-export const GET: RequestHandler = async () => {
-  const posts = await getPosts();
-  return json(posts);
+/** frontmatter and the script block are not reading */
+const prose = (source = '') =>
+	source.replace(/^---[\s\S]*?\n---/, '').replace(/<script[\s\S]*?<\/script>/g, '');
+
+/** Published posts, newest first. The pages written as posts (home, stuff) are not blog posts. */
+const getPosts = () => {
+	const posts: Post[] = [];
+	for (const path in modules) {
+		const metadata = modules[path].metadata;
+		const slug = path.split('/').at(-1)?.replace('.svx', '');
+		if (!metadata?.published || !slug || slug in pages) continue;
+		posts.push({
+			...metadata,
+			categories: metadata.categories ?? [],
+			slug,
+			kind: kindOf(metadata),
+			readingTime: metadata.readingTime ?? readingTime(prose(sources[path])).text
+		});
+	}
+	return posts.sort(byNewest);
 };
+
+export const GET: RequestHandler = () => json(getPosts());
