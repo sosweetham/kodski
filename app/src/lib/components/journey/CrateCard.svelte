@@ -35,7 +35,9 @@
 				<span class="break-all">{crate.name}</span>
 				<ArrowUpRight class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
 			</a>
-			<span class="text-muted-foreground font-mono text-xs">v{crate.version}</span>
+			<span class="text-muted-foreground text-xs">
+				{crate.when}{' · '}<span class="font-mono">v{crate.version}</span>
+			</span>
 			<RegistryBadges crate={crate.name} npm={crate.npm} class="ml-auto" />
 		</div>
 		<div class="mt-1.5 flex items-center gap-2">
@@ -45,13 +47,10 @@
 			<b class="shrink-0 text-right text-sm tabular-nums">{full(crate.downloads)}</b>
 			<span class="text-muted-foreground shrink-0 text-xs">{crateUnit}</span>
 		</div>
-		<p class="text-muted-foreground mt-1 flex flex-wrap justify-between gap-x-3 text-sm">
-			<span>
-				{crate.does}{#if crate.owner}<span class="text-foreground/80"
-						>{' · '}property of {crate.owner}</span
-					>{/if}
-			</span>
-			<span>{crate.when}</span>
+		<p class="text-muted-foreground mt-1 text-sm">
+			{crate.does}{#if crate.owner}<span class="text-foreground/80"
+					>{' · '}property of {crate.owner}</span
+				>{/if}
 		</p>
 	</article>
 {/if}
