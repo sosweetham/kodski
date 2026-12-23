@@ -13,7 +13,8 @@
 	<meta property="og:description" content={data.meta.description} />
 </svelte:head>
 
-<Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: data.meta.title }]} />
+<!-- the title is the heading right below: the trail stops at Blog -->
+<Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }]} />
 
 <article>
 	<hgroup>

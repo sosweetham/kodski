@@ -1,7 +1,7 @@
 <script lang="ts">
 	import * as Breadcrumb from '$lib/components/ui/breadcrumb';
 
-	/** Trail of links; the last item is the current page. */
+	/** Trail of links; an item without href is the current page. */
 	let { items }: { items: { label: string; href?: string }[] } = $props();
 </script>
 
@@ -10,7 +10,7 @@
 		{#each items as item, i (i)}
 			{#if i > 0}<Breadcrumb.Separator />{/if}
 			<Breadcrumb.Item>
-				{#if item.href && i < items.length - 1}
+				{#if item.href}
 					<Breadcrumb.Link href={item.href} class="text-link underline underline-offset-2"
 						>{item.label}</Breadcrumb.Link
 					>
