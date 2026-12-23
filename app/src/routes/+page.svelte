@@ -221,18 +221,15 @@
 					<Stylish class="h1 gotham-ultra text-8xl" banner={`/images/pfps/${picks.pfp}`}>Ham!</Stylish>
 				</h1>
 				<div class="text-2xl relative">
-					<span>I am an </span>
-					<Stylish style="margin-right: 0.025em" banner="/images/dev.gif"
-						>Independent Developer.</Stylish
-					>
+					<span>I am a </span>
+					<Stylish banner="/images/dev.gif">Platform & Backend Engineer</Stylish>
+					<span>and</span>
+					<Stylish banner="/images/pfps/real-giga-chad.gif">founder</Stylish>
 					<span
-						>I am based in
-						<Stylish banner="/images/auto.gif">India</Stylish>
-						and also a graduate in</span
+						>based in
+						<Stylish banner="/images/auto.gif">India</Stylish>, also in the</span
 					>
-					<Stylish banner="/images/arduino.gif"
-						>Electronics & Communications Engineering.</Stylish
-					>
+					<Stylish banner="/images/technology_memes/technology.gif">Tauri working group.</Stylish>
 				</div>
 				<div class="prose text-inherit mb-20">
 					<data.content />
