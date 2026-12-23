@@ -12,6 +12,8 @@ export interface Species {
 	states: PetState[];
 	/** rendered width in px */
 	width: number;
+	/** px to push the sprite down so its feet touch the nav (gifs have empty rows at the bottom) */
+	nudge?: number;
 	/** multiplier on the walk / walkFast / run speeds */
 	speed?: number;
 	/** overrides for single cells of the transition table */
@@ -56,6 +58,7 @@ export const species = {
 		colours: ['red'],
 		states: noLie,
 		width: 40,
+		nudge: -2,
 		speed: 0.8,
 		// ferris is a busy little guy: waves more, idles less
 		tweaks: { idle: { swipe: 0.4, idle: 0.1 } }
@@ -73,7 +76,8 @@ export const species = {
 		folder: 'rubber-duck',
 		colours: ['yellow'],
 		states: noLie,
-		width: 28,
+		width: 32,
+		nudge: 3,
 		speed: 0.9
 	},
 	turtle: {
@@ -81,7 +85,7 @@ export const species = {
 		folder: 'turtle',
 		colours: ['green', 'orange'],
 		states: all,
-		width: 34,
+		width: 40,
 		speed: 0.5,
 		// turtles do not sprint much
 		tweaks: { walk: { walkFast: 0.05, run: 0.01 }, run: { run: 0.2, walk: 0.3 } }

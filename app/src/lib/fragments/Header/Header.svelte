@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Dog from '$lib/components/pets/dog/Dog.svelte';
+	import NavPets from '$lib/components/pets/NavPets.svelte';
 	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
 	import * as Sheet from '$lib/components/ui/sheet';
 	import { themes } from '$lib/config';
@@ -36,7 +36,7 @@
 
 <nav class="glass nav fixed top-7 z-40 container mx-auto rounded-xl p-2">
 	<div class="pet-space absolute">
-		<Dog />
+		<NavPets />
 	</div>
 
 	<!-- phone: hamburger + sheet -->

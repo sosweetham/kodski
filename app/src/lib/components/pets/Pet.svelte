@@ -14,11 +14,14 @@
 		species: Species | keyof typeof allSpecies;
 		/** fixed colour; random (picked after hydration) when left out */
 		colour?: string;
+		/** where it starts, as a fraction of the play space (0 = left edge) */
+		start?: number;
 	}
 
 	let {
 		species: speciesProp,
 		colour: colourProp,
+		start = 0,
 		class: className = '',
 		...rest
 	}: Props = $props();
@@ -113,6 +116,13 @@
 	}
 
 	$effect(() => {
+		if (start && playSpace) {
+			offset = Math.max(0, start * (playSpace.offsetWidth - 32));
+			flip = Math.random() < 0.5;
+		}
+	});
+
+	$effect(() => {
 		randomColour = s.colours[Math.floor(Math.random() * s.colours.length)];
 	});
 
@@ -127,7 +137,7 @@
 
 <div {...rest} class="pet {className}" bind:this={playSpace}>
 	{#if colour}
-		<div class="pet-pos" style:--pet-offset="{offset}px">
+		<div class="pet-pos" style:--pet-offset="{offset}px" style:--pet-nudge="{s.nudge ?? 0}px">
 			{#key activeAnimation}
 				<img
 					class="pet-img"
@@ -144,8 +154,12 @@
 
 <style>
 	.pet-pos {
-		transform: translateX(var(--pet-offset, 0));
+		transform: translate(var(--pet-offset, 0), var(--pet-nudge, 0));
 		width: max-content;
+	}
+	.pet-img {
+		display: block;
+		max-width: none;
 	}
 	.flip {
 		transform: scaleX(-1);
