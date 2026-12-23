@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Crumbs from '$lib/components/Crumbs.svelte';
-	import BuildNow from '$lib/components/journey/BuildNow.svelte';
+	import Closing from '$lib/components/journey/Closing.svelte';
 	import Hero from '$lib/components/journey/Hero.svelte';
 	import SectionTitle from '$lib/components/journey/SectionTitle.svelte';
 	import Spine from '$lib/components/journey/Spine.svelte';
@@ -32,6 +32,6 @@
 
 	<section>
 		<SectionTitle {...sections.now} />
-		<BuildNow class="mt-8" />
+		<Closing class="mt-8" />
 	</section>
 </div>

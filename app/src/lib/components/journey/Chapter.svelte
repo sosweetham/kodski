@@ -5,6 +5,7 @@
 	import CrateCard from './CrateCard.svelte';
 	import FixCard from './FixCard.svelte';
 	import Handover from './Handover.svelte';
+	import Pace from './Pace.svelte';
 	import YearLangs from './YearLangs.svelte';
 
 	/**
@@ -70,6 +71,8 @@
 							<FixCard pr={item.pr} />
 						{:else if item.kind === 'crate'}
 							<CrateCard name={item.name} agents={chapter.year >= agentsYear} />
+						{:else if item.kind === 'pace'}
+							<Pace />
 						{:else if item.kind === 'handover'}
 							<Handover year={chapter.year} />
 						{/if}

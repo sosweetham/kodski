@@ -13,6 +13,10 @@ const repos = reposJson as { repo: string; created: string; lang: string | null 
 
 export const snapshot = '2026-12-23';
 
+export const compact = (n: number) =>
+	n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
+export const full = (n: number) => n.toLocaleString('en-US');
+
 // ---------- accounts ----------
 
 export const accounts = [
@@ -259,7 +263,13 @@ export interface CrateItem {
 	cols?: Card['cols'];
 }
 
-export type Item = Card | HandoverItem | FixItem | CrateItem;
+/** the pace chart: the last year by hand against the first one with agents */
+export interface PaceItem {
+	kind: 'pace';
+	cols?: Card['cols'];
+}
+
+export type Item = Card | HandoverItem | FixItem | CrateItem | PaceItem;
 
 export interface Chapter {
 	kind: 'year';
@@ -520,7 +530,8 @@ export const spine: Stop[] = [
 				line: 'Creator payments. Private for now.',
 				tile: '$$$',
 				step: ''
-			}
+			},
+			{ kind: 'pace', cols: [2, 3] }
 		]
 	}
 ];
@@ -729,11 +740,13 @@ export const now = {
 		'Same bar, bigger ideas, a lot more of them shipped. Tests are the guard rails.'
 	],
 	paceCaption: 'GitHub contributions a month',
+	/** the numbers under the lines: what is out there for anyone to install or read */
 	rails: [
-		{ value: String(crates.length), label: 'crates on crates.io' },
-		{ value: String(registries.npm.count), label: 'packages on npm' },
-		{ value: '3', label: 'fixes merged upstream' }
-	]
+		{ value: String(crates.length), label: registries.crates.label, href: registries.crates.href },
+		{ value: String(registries.npm.count), label: registries.npm.label, href: registries.npm.href },
+		{ value: full(crates.reduce((sum, c) => sum + c.downloads, 0)), label: registries.downloads.label },
+		{ value: String(fixes.length + 1), label: 'fixes merged upstream' }
+	] as { value: string; label: string; href?: string }[]
 };
 
 // ---------- home teaser ----------
@@ -750,6 +763,3 @@ export const teaser = {
 	cta: 'See how it grew'
 };
 
-export const compact = (n: number) =>
-	n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
-export const full = (n: number) => n.toLocaleString('en-US');
