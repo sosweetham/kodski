@@ -70,6 +70,7 @@ body[data-theme] {
 	--secondary: #4f46e5;
 	--secondary-foreground: #ffffff;
 	--tertiary: #0ea5e9;
+	--tertiary-foreground: #04131c;
 	--g1: #4f46e5;
 	--g2: #d41976;
 	--g3: #0fba81;
@@ -82,6 +83,7 @@ body[data-theme] {
 	--secondary: #38bdf8;
 	--secondary-foreground: #04131c;
 	--tertiary: #6366f1;
+	--tertiary-foreground: #ffffff;
 	--g1: #6366f1;
 	--g2: #38bdf8;
 	--g3: #3b82f6;
@@ -95,6 +97,7 @@ body[data-theme] {
 	--secondary: #06b6d4;
 	--secondary-foreground: #03161a;
 	--tertiary: #22c55e;
+	--tertiary-foreground: #04131c;
 	--g1: #f43f5e;
 	--g2: #06b6d4;
 	--g3: #ec4899;
@@ -108,6 +111,7 @@ body[data-theme] {
 	--secondary: #3b82f6;
 	--secondary-foreground: #ffffff;
 	--tertiary: #a855f7;
+	--tertiary-foreground: #ffffff;
 	--g1: #06b6d4;
 	--g2: #a855f7;
 	--g3: #3b82f6;
@@ -122,6 +126,7 @@ body[data-theme] {
 	--secondary: #1d5a79;
 	--secondary-foreground: #ffffff;
 	--tertiary: #f2c14e;
+	--tertiary-foreground: #04131c;
 	--g1: #5fd4c8;
 	--g2: #f2c14e;
 	--g3: #1d5a79;
@@ -134,6 +139,7 @@ body[data-theme] {
 	--secondary: #14b8a6;
 	--secondary-foreground: #04201d;
 	--tertiary: #22c55e;
+	--tertiary-foreground: #04131c;
 	--g1: #14b8a6;
 	--g2: #ea580c;
 	--g3: #22c55e;
@@ -147,6 +153,7 @@ body[data-theme] {
 	--secondary: #14b8a6;
 	--secondary-foreground: #04201d;
 	--tertiary: #f87171;
+	--tertiary-foreground: #04131c;
 	--g1: #f59e0b;
 	--g2: #f87171;
 	--g3: #14b8a6;
@@ -160,6 +167,7 @@ body[data-theme] {
 	--secondary: #c99a2e;
 	--secondary-foreground: #1a1200;
 	--tertiary: #e0b98a;
+	--tertiary-foreground: #04131c;
 	--g1: #7c9ce0;
 	--g2: #c99a2e;
 	--g3: #4a5a82;
@@ -173,6 +181,7 @@ body[data-theme] {
 	--secondary: #7c5cf0;
 	--secondary-foreground: #ffffff;
 	--tertiary: #38bdf8;
+	--tertiary-foreground: #04131c;
 	--g1: #7c5cf0;
 	--g2: #ffc700;
 	--g3: #38bdf8;
@@ -185,6 +194,7 @@ body[data-theme] {
 	--secondary: #84cdda;
 	--secondary-foreground: #06191d;
 	--tertiary: #eab308;
+	--tertiary-foreground: #04131c;
 	--g1: #d4163c;
 	--g2: #84cdda;
 	--g3: #eab308;
