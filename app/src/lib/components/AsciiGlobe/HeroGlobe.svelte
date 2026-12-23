@@ -10,11 +10,17 @@
 	const diameter = $derived(Math.round(Math.min(1400, h * 1.08, w * 1.65)));
 	/** narrow screens get a larger character cell, and so does a very big ball: fewer characters to push around */
 	const cell = $derived(w >= 1024 ? Math.max(6, Math.round(diameter / 160)) : 7);
+
+	// the rim is sized from the window, which the server does not have: it fades in once the real size is known
+	let sized = $state(false);
+	$effect(() => {
+		sized = true;
+	});
 </script>
 
 <div class="hero-globe" style:--d="{diameter}px" aria-hidden="true">
 	<!-- the ball's body and the glow along its rim, under the characters -->
-	<div class="rim"><span></span></div>
+	<div class="rim" class:sized><span></span></div>
 	<!-- held so India, Estonia and Singapore cross the cap, India first in the middle, and lit from above so the cap
 	     is even. One cell smaller than the rim all round: the characters on its edge stay inside the disc -->
 	<AsciiGlobe
@@ -52,6 +58,16 @@
 		overflow: hidden;
 		mask-image: var(--globe-mask);
 		mask-composite: intersect;
+		opacity: 0;
+		transition: opacity 900ms ease-out;
+	}
+	.rim.sized {
+		opacity: 1;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.rim {
+			transition: none;
+		}
 	}
 	.rim span {
 		position: absolute;
