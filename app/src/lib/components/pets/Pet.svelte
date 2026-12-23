@@ -115,6 +115,30 @@
 		updatePosition();
 	}
 
+	// tap / click: a swipe and a tiny emoji pop
+	const popEmojis = [
+		'zerotwolove.png',
+		'megublush.png',
+		'kawai.png',
+		'happypikachu.png',
+		'awoo.png'
+	];
+	let pops = $state<{ id: number; src: string }[]>([]);
+	let popId = 0;
+	let reduced = false;
+
+	function pat() {
+		if (s.states.includes('swipe')) activeAnimation = 'swipe';
+		const id = ++popId;
+		const src = `/emojis/${popEmojis[Math.floor(Math.random() * popEmojis.length)]}`;
+		pops = [...pops.slice(-2), { id, src }];
+		setTimeout(() => {
+			pops = pops.filter((p) => p.id !== id);
+			// nothing else will move it on when motion is reduced
+			if (reduced && id === popId) activeAnimation = 'idle';
+		}, 1000);
+	}
+
 	$effect(() => {
 		if (start && playSpace) {
 			offset = Math.max(0, start * (playSpace.offsetWidth - 32));
@@ -127,7 +151,8 @@
 	});
 
 	$effect(() => {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduced) {
 			activeAnimation = 'idle';
 			return;
 		}
@@ -138,15 +163,20 @@
 <div {...rest} class="pet {className}" bind:this={playSpace}>
 	{#if colour}
 		<div class="pet-pos" style:--pet-offset="{offset}px" style:--pet-nudge="{s.nudge ?? 0}px">
-			{#key activeAnimation}
-				<img
-					class="pet-img"
-					src={gif(s, colour, activeAnimation)}
-					alt={s.name}
-					width={s.width}
-					class:flip
-				/>
-			{/key}
+			<button type="button" class="pet-btn" aria-label="Pet the {s.name}" onclick={pat}>
+				{#key activeAnimation}
+					<img
+						class="pet-img"
+						src={gif(s, colour, activeAnimation)}
+						alt={s.name}
+						width={s.width}
+						class:flip
+					/>
+				{/key}
+			</button>
+			{#each pops as p (p.id)}
+				<img class="pet-pop" src={p.src} alt="" width="20" height="20" />
+			{/each}
 		</div>
 	{/if}
 </div>
@@ -156,6 +186,56 @@
 	.pet-pos {
 		transform: translate(var(--pet-offset, 0), var(--pet-nudge, 0));
 		width: max-content;
+		position: relative;
+	}
+	/* hit area a bit bigger than the sprite, without covering the nav below */
+	.pet-btn {
+		display: block;
+		padding: 8px 6px 0;
+		margin: -8px -6px 0;
+		border-radius: 8px;
+		cursor: pointer;
+	}
+	.pet-btn:focus-visible {
+		outline: 2px solid var(--ring);
+	}
+	.pet-pop {
+		position: absolute;
+		/* beside the head: there is no room above it, the nav sits near the top of the screen */
+		left: 80%;
+		bottom: 0;
+		pointer-events: none;
+		animation: pet-pop 1s ease-out forwards;
+	}
+	@keyframes pet-pop {
+		from {
+			opacity: 0;
+			transform: translate(0, 6px) scale(0.6);
+		}
+		25% {
+			opacity: 1;
+			transform: translate(0, -2px) scale(1.1);
+		}
+		to {
+			opacity: 0;
+			transform: translate(4px, -6px) scale(1);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.pet-pop {
+			animation-name: pet-pop-fade;
+			transform: none;
+		}
+		@keyframes pet-pop-fade {
+			from,
+			to {
+				opacity: 0;
+			}
+			25%,
+			60% {
+				opacity: 1;
+			}
+		}
 	}
 	.pet-img {
 		display: block;
