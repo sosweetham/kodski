@@ -2,7 +2,6 @@
 	import Crumbs from '$lib/components/Crumbs.svelte';
 	import BuildNow from '$lib/components/journey/BuildNow.svelte';
 	import Hero from '$lib/components/journey/Hero.svelte';
-	import Published from '$lib/components/journey/Published.svelte';
 	import SectionTitle from '$lib/components/journey/SectionTitle.svelte';
 	import Spine from '$lib/components/journey/Spine.svelte';
 	import YearBars from '$lib/components/journey/YearBars.svelte';
@@ -30,11 +29,6 @@
 
 	<!-- the trip itself: one chapter per year, in order -->
 	<Spine />
-
-	<section>
-		<SectionTitle {...sections.published} />
-		<Published class="mt-8" />
-	</section>
 
 	<section>
 		<SectionTitle {...sections.now} />

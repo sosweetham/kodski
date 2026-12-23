@@ -142,13 +142,6 @@ export const sections = {
 		banner: '/emojis/Wow.gif',
 		caption: 'GitHub contributions per year, both accounts'
 	},
-	published: {
-		before: 'On the',
-		hot: 'registries',
-		after: '',
-		banner: '/emojis/ferris.png',
-		caption: 'Published, versioned and installable by anyone. In-house crates do not count here.'
-	},
 	now: {
 		before: 'How I build',
 		hot: 'now',
@@ -259,7 +252,14 @@ export interface FixItem {
 	cols?: Card['cols'];
 }
 
-export type Item = Card | HandoverItem | FixItem;
+/** a published crate: `name` is one from `crates` */
+export interface CrateItem {
+	kind: 'crate';
+	name: string;
+	cols?: Card['cols'];
+}
+
+export type Item = Card | HandoverItem | FixItem | CrateItem;
 
 export interface Chapter {
 	kind: 'year';
@@ -435,6 +435,8 @@ export const spine: Stop[] = [
 				shots: ['anime-api']
 			},
 			{ kind: 'fix', pr: 2083, cols: [2, 4] },
+			{ kind: 'crate', name: 'tauri-plugin-torch', cols: [2, 2] },
+			{ kind: 'crate', name: 'tauri-plugin-crypto-hw', cols: [2, 2] },
 			{
 				kind: 'card',
 				title: 'orobo',
@@ -478,16 +480,10 @@ export const spine: Stop[] = [
 				step: '',
 				cols: [2, 2]
 			},
-			{
-				kind: 'card',
-				title: 'Tauri plugins',
-				line: 'Health, sharing, system UI, face liveness.',
-				tile: '×4',
-				icon: 'Tauri',
-				themed: true,
-				step: '',
-				cols: [2, 2]
-			},
+			{ kind: 'crate', name: 'tauri-plugin-rekognition-liveness', cols: [2, 2] },
+			{ kind: 'crate', name: 'tauri-plugin-health', cols: [2, 2] },
+			{ kind: 'crate', name: 'tauri-plugin-system-components', cols: [2, 2] },
+			{ kind: 'crate', name: 'tauri-plugin-sharehub', cols: [2, 2] },
 			{
 				kind: 'card',
 				when: 'Jul',
@@ -568,7 +564,6 @@ export interface Crate {
 	npm?: string;
 	/** the company that owns it, when it is not mine */
 	owner?: string;
-	era: EraId;
 }
 
 /** everything on crates.io/users/sosweetham, most downloaded first */
@@ -579,8 +574,7 @@ export const crates: Crate[] = [
 		downloads: 895,
 		when: 'May 2025',
 		does: 'Flashlight control',
-		npm: '@tauri-community/plugin-torch',
-		era: 'hand'
+		npm: '@tauri-community/plugin-torch'
 	},
 	{
 		name: 'tauri-plugin-crypto-hw',
@@ -589,8 +583,7 @@ export const crates: Crate[] = [
 		when: 'May 2025',
 		does: 'Secure Enclave and StrongBox keys',
 		npm: '@sosweetham/tauri-plugin-crypto-hw-api',
-		owner: 'Auvo OÜ',
-		era: 'hand'
+		owner: 'Auvo OÜ'
 	},
 	{
 		name: 'tauri-plugin-sharehub',
@@ -598,8 +591,7 @@ export const crates: Crate[] = [
 		downloads: 551,
 		when: 'Jun 2026',
 		does: 'Native share sheet, in and out',
-		npm: '@sosweetham/tauri-plugin-sharehub-api',
-		era: 'agents'
+		npm: '@sosweetham/tauri-plugin-sharehub-api'
 	},
 	{
 		name: 'tauri-plugin-system-components',
@@ -607,8 +599,7 @@ export const crates: Crate[] = [
 		downloads: 290,
 		when: 'Jun 2026',
 		does: 'Native iOS tab bar and system UI',
-		npm: '@sosweetham/tauri-plugin-system-components-api',
-		era: 'agents'
+		npm: '@sosweetham/tauri-plugin-system-components-api'
 	},
 	{
 		name: 'tauri-plugin-health',
@@ -616,8 +607,7 @@ export const crates: Crate[] = [
 		downloads: 123,
 		when: 'Jun 2026',
 		does: 'HealthKit activity, sleep and heart rate',
-		npm: '@sosweetham/tauri-plugin-health-api',
-		era: 'agents'
+		npm: '@sosweetham/tauri-plugin-health-api'
 	},
 	{
 		name: 'tauri-plugin-rekognition-liveness',
@@ -626,10 +616,12 @@ export const crates: Crate[] = [
 		when: 'May 2026',
 		does: 'AWS face liveness, native UI',
 		npm: '@ensombl/tauri-plugin-rekognition-liveness-api',
-		owner: 'Ensombl, Singapore',
-		era: 'agents'
+		owner: 'Ensombl, Singapore'
 	}
 ];
+
+/** what the number beside a crate's bar counts */
+export const crateUnit = 'downloads';
 
 export const registries = {
 	crates: { label: 'crates on crates.io', href: 'https://crates.io/users/sosweetham' },
