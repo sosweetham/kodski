@@ -5,7 +5,7 @@
 	import Lazy from './Lazy.svelte';
 </script>
 
-<section class="items-center gap-10 lg:flex lg:min-h-[calc(100dvh-13rem)]">
+<section class="items-center gap-10 lg:flex lg:min-h-[calc(100dvh-15rem)]">
 	<div class="w-full lg:w-1/2">
 		<h1 class="gotham-ultra big">
 			<span class="rise block" style="--i: 0">{hero.number} {hero.unit}</span>
@@ -33,11 +33,11 @@
 	</div>
 
 	<figure class="mt-10 w-full lg:mt-0 lg:w-1/2">
-		<Lazy class="mx-auto aspect-square w-full max-w-lg lg:max-w-none">
+		<Lazy class="mx-auto aspect-square w-full max-w-lg lg:aspect-[5/4] lg:max-w-none">
 			<CareerSkyline />
 		</Lazy>
 		<figcaption
-			class="text-muted-foreground mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-center text-sm"
+			class="text-muted-foreground relative -mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-center text-sm lg:-mt-12"
 		>
 			<span class="w-full">{hero.skylineCaption}</span>
 			{#each accounts as a, i (a.id)}
@@ -54,6 +54,12 @@
 	.big {
 		font-size: clamp(3.5rem, 17vw, 6rem);
 		line-height: 1.02;
+	}
+	/* wide screens: the heading is as loud as the skyline next to it */
+	@media (min-width: 1280px) {
+		.big {
+			font-size: 7.5rem;
+		}
 	}
 	.rise {
 		animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
