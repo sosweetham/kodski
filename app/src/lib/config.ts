@@ -1,7 +1,7 @@
 import { dev } from '$app/environment';
 
 export const title = "Ham's Hub";
-export const description = 'A site by an ECE student who also happens to be an Independent Developer.';
+export const description = 'A site by a platform & backend engineer who also happens to be a founder.';
 export const url = dev ? 'http://localhost:5173' : 'https://kodski.com';
 
 /** Theme palettes (colours live in src/lib/themes.css). */
