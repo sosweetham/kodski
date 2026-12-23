@@ -1,0 +1,328 @@
+/**
+ * Everything the /journey page and the home teaser say or plot lives here.
+ * Numbers come from contributions.json (GitHub contribution calendar, both accounts, snapshot below)
+ * and repos.json (public repos I created, forks left out). Reword any copy in this file.
+ */
+import contributionsJson from './contributions.json';
+import reposJson from './repos.json';
+import { shots, type Shot } from './shots';
+
+type YearRaw = { total: number; months: Record<string, number> };
+const raw = contributionsJson as Record<string, Record<string, YearRaw>>;
+const repos = reposJson as { repo: string; created: string; lang: string | null }[];
+
+export const snapshot = '2026-12-23';
+
+// ---------- accounts ----------
+
+export const accounts = [
+	{ id: 'sohamjaiswal', since: 2016, note: 'the early years' },
+	{ id: 'sosweetham', since: 2022, note: 'current' }
+] as const;
+export type AccountId = (typeof accounts)[number]['id'];
+
+// ---------- contributions ----------
+
+export const githubSince = 2016;
+export const firstYear = 2020; // first repo: vella, Aug 2020
+export const lastYear = 2026;
+
+export interface YearRow {
+	year: number;
+	total: number;
+	by: Record<AccountId, number>;
+	/** 12 values per account, Jan..Dec */
+	months: Record<AccountId, number[]>;
+}
+
+const yearRow = (year: number): YearRow => {
+	const by = {} as YearRow['by'];
+	const months = {} as YearRow['months'];
+	for (const { id } of accounts) {
+		const y = raw[id]?.[year];
+		by[id] = y?.total ?? 0;
+		months[id] = Array.from(
+			{ length: 12 },
+			(_, m) => y?.months[`${year}-${String(m + 1).padStart(2, '0')}`] ?? 0
+		);
+	}
+	return { year, total: accounts.reduce((sum, a) => sum + by[a.id], 0), by, months };
+};
+
+/** 2020..2026, the years with code in them */
+export const years: YearRow[] = Array.from({ length: lastYear - firstYear + 1 }, (_, i) =>
+	yearRow(firstYear + i)
+);
+
+const sum = (rows: YearRow[]) => rows.reduce((s, r) => s + r.total, 0);
+/** everything since the first account was made (2016 has exactly one contribution) */
+const allYears = Array.from({ length: lastYear - githubSince + 1 }, (_, i) =>
+	yearRow(githubSince + i)
+);
+export const totalContributions = sum(allYears);
+export const accountTotals = Object.fromEntries(
+	accounts.map((a) => [a.id, allYears.reduce((s, y) => s + y.by[a.id], 0)])
+) as Record<AccountId, number>;
+
+// ---------- headline numbers ----------
+
+export const publicRepos = 102;
+
+export const hero = {
+	number: lastYear - firstYear,
+	unit: 'years',
+	verb: 'deep.',
+	emoji: 'vibingkirby.gif',
+	banner: '/emojis/vibingkirby.gif',
+	line: `First bot in ${firstYear}. Still at it.`,
+	skylineCaption: 'Every month since 2020, one tower each'
+};
+
+export const stats: { value: number; label: string; plain?: boolean }[] = [
+	{ value: totalContributions, label: 'contributions' },
+	{ value: publicRepos, label: 'public repos' },
+	{ value: accounts.length, label: 'GitHub accounts' },
+	{ value: githubSince, label: 'on GitHub since', plain: true }
+];
+
+// ---------- section headings (the `hot` word gets the gradient + the meme) ----------
+
+export const sections = {
+	graph: {
+		before: 'Number go',
+		hot: 'up',
+		after: '',
+		banner: '/emojis/Wow.gif',
+		caption: 'GitHub contributions per year, both accounts'
+	},
+	langs: {
+		before: 'What I',
+		hot: 'typed',
+		after: 'in',
+		banner: '/emojis/thonkspin.gif',
+		caption: `One dot = one public repo I started. ${repos.length} of them, forks left out.`
+	},
+	scope: {
+		before: 'Scope',
+		hot: 'creep',
+		after: '(on purpose)',
+		banner: '/emojis/monkamega.png',
+		caption: ''
+	},
+	eras: {
+		before: 'Year by',
+		hot: 'year',
+		after: '',
+		banner: '/emojis/zerotwo_hype.gif',
+		caption: ''
+	},
+	now: {
+		before: 'How I build',
+		hot: 'now',
+		after: '',
+		banner: '/emojis/emojis.gif',
+		caption: ''
+	}
+};
+
+// ---------- languages (derived from repos.json) ----------
+
+/** swimlanes, top to bottom; anything else (and repos with no language) lands in "Other" */
+export const lanes = ['Python', 'TypeScript', 'Svelte', 'Go', 'Rust', 'GDScript', 'Other'] as const;
+export type Lane = (typeof lanes)[number];
+
+const laneOf = (lang: string | null): Lane =>
+	(lanes as readonly string[]).includes(lang ?? '') ? (lang as Lane) : 'Other';
+
+export interface LangYear {
+	year: number;
+	/** repo names per lane */
+	cells: Record<Lane, string[]>;
+	/** the lane with the most new repos that year ("Other" never leads, ties go to the older lane) */
+	lead: Lane;
+}
+
+export const langYears: LangYear[] = years.map(({ year }) => {
+	const cells = Object.fromEntries(lanes.map((l) => [l, [] as string[]])) as LangYear['cells'];
+	for (const r of repos) {
+		if (+r.created.slice(0, 4) === year) cells[laneOf(r.lang)].push(r.repo.split('/')[1]);
+	}
+	const named = lanes.filter((l) => l !== 'Other');
+	const lead = named.reduce(
+		(best, l) => (cells[l].length > cells[best].length ? l : best),
+		named[0]
+	);
+	return { year, cells, lead };
+});
+
+/** Python -> TypeScript -> ... : the leading lane per year, repeats in a row squashed */
+export const langShift: Lane[] = langYears
+	.map((y) => y.lead)
+	.filter((l, i, all) => i === 0 || l !== all[i - 1]);
+
+// ---------- eras ----------
+
+export interface Era {
+	year: number;
+	/** one word, sits under the bar in the graph */
+	tag: string;
+	/** 2 to 5 words */
+	title: string;
+	/** one short line, tops */
+	line: string;
+	chips: string[];
+	/** file in /static/emojis */
+	emoji: string;
+	/** slugs from shots.ts */
+	shots?: string[];
+	/** a spinning 3D logo from /static/models */
+	model?: string;
+}
+
+export const eras: Era[] = [
+	{
+		year: 2016,
+		tag: 'joined',
+		title: 'Made a GitHub account',
+		line: 'Then ignored it for four years.',
+		chips: [],
+		emoji: 'pensiveanimated.gif'
+	},
+	{
+		year: 2020,
+		tag: 'bots',
+		title: 'First bot',
+		line: 'A Discord bot in Python, and a Raspberry Pi to poke at.',
+		chips: ['Python', 'Discord', 'Raspberry Pi'],
+		emoji: 'pikahi.gif',
+		model: '/models/PythonLogo.glb'
+	},
+	{
+		year: 2021,
+		tag: 'rice',
+		title: 'Riced my desktop',
+		line: 'Also a hackathon final with an IOTA smart contract.',
+		chips: ['Python', 'Shell', 'i3', 'IOTA'],
+		emoji: 'catrave.gif',
+		shots: ['yourname-dots-terminal', 'yourname-dots-startpage']
+	},
+	{
+		year: 2022,
+		tag: 'TS',
+		title: 'The TypeScript era',
+		line: 'Guilded bots, and a first poke at Rust.',
+		chips: ['TypeScript', 'Guilded', 'Rust'],
+		emoji: 'thonkspin.gif',
+		model: '/models/TSLogo.glb'
+	},
+	{
+		year: 2023,
+		tag: 'Svelte',
+		title: 'Svelte and an OAuth server',
+		line: 'Cardboard signed Guilded users in. Won Apratim. Built this site.',
+		chips: ['SvelteKit', 'OAuth 2.0', 'Redis', 'Tauri'],
+		emoji: 'happypikachu.png',
+		shots: ['kodski-2023', 'kodski-2023-phone', 'apratim']
+	},
+	{
+		year: 2024,
+		tag: 'Go',
+		title: 'Go, and a team',
+		line: 'Lead engineer at Auvo: a no-code DID platform and up to 5 engineers.',
+		chips: ['Go', 'SurrealDB', 'DIDs', 'Verifiable Credentials'],
+		emoji: 'KannaSip.png'
+	},
+	{
+		year: 2025,
+		tag: 'Tauri',
+		title: 'Plugins, a degree, a company',
+		line: 'Secure Enclave keys for Tauri, a fix merged upstream, then Ensombl.',
+		chips: ['Rust', 'Tauri', 'IOTA'],
+		emoji: 'lolithumb.png',
+		shots: ['anime-api']
+	},
+	{
+		year: 2026,
+		tag: 'Rust',
+		title: 'Runtimes and companies',
+		line: 'OpenLoop takes OpenXR from a Mac to a Quest 3: 15 crates, ~700 tests.',
+		chips: ['Rust', 'OpenXR', 'Go', 'Godot', 'SvelteKit'],
+		emoji: 'gigachad.gif',
+		shots: ['syr']
+	}
+];
+
+export const eraOf = (year: number) => eras.find((e) => e.year === year);
+
+// ---------- the scope ladder ----------
+
+export interface Rung {
+	title: string;
+	years: string;
+	/** main screenshot slug, optional small second one on top of it */
+	shot?: string;
+	inset?: string;
+	/** shown instead of a screenshot */
+	code?: string;
+}
+
+export const ladder: Rung[] = [
+	{ title: 'Bots', years: '2020 to 2023', shot: 'maya-dash' },
+	{ title: 'Libraries', years: '2023 to 2025', code: 'npm i cardboard.js' },
+	{ title: 'An OAuth server', years: '2023', shot: 'cardboard' },
+	{ title: 'Identity platforms', years: '2024 to 2026', shot: 'orobo' },
+	{ title: 'A VR runtime and companies', years: '2025 to 2026', shot: 'kenbu', inset: 'purrse' }
+];
+
+export const shot = (slug: string): Shot | undefined => shots.find((s) => s.slug === slug);
+
+// ---------- how I build now ----------
+
+/** OWNER: check this year. From here on agents do most of the typing; everything before is by hand. */
+export const agentsFrom = 2026;
+
+const handYears = years.filter((y) => y.year < agentsFrom);
+const nowYears = years.filter((y) => y.year >= agentsFrom);
+
+export const now = {
+	emoji: 'emojis.gif',
+	hand: {
+		label: 'typed by hand',
+		span: `${firstYear} to ${agentsFrom - 1}`,
+		total: sum(handYears)
+	},
+	steer: {
+		label: 'me steering, agents typing',
+		span: nowYears.length > 1 ? `${agentsFrom} to ${lastYear}` : `${agentsFrom}`,
+		total: sum(nowYears)
+	},
+	/** 3 short lines, tops */
+	lines: [
+		'Bots, an OAuth server, DID platforms, fixes merged into Tauri and SeaweedFS: all typed by hand first.',
+		'These days agents do most of the typing. Architecture, specs, taste and review stay with me.',
+		'Tests are the guard rails.'
+	],
+	rails: [
+		{ value: '15', label: 'crates in OpenLoop' },
+		{ value: '~700', label: 'tests guarding it' },
+		{ value: '2', label: 'fixes merged upstream' }
+	]
+};
+
+// ---------- home teaser ----------
+
+export const teaser = {
+	before: 'The',
+	hot: 'journey',
+	after: 'so far...',
+	banner: '/emojis/gigachad.gif',
+	from: 'Discord bots',
+	fromBanner: '/emojis/pikahi.gif',
+	to: 'a VR runtime',
+	toBanner: '/images/journey/kenbu.webp',
+	cta: 'See how it grew'
+};
+
+export const compact = (n: number) =>
+	n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
+export const full = (n: number) => n.toLocaleString('en-US');
