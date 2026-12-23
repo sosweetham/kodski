@@ -3,8 +3,10 @@
 	import {
 		accounts,
 		accountTotals,
+		agentsYear,
 		compact,
 		eraOf,
+		eraSplit,
 		firstYear,
 		full,
 		githubSince,
@@ -40,11 +42,13 @@
 
 	const height = $derived(fixedHeight ?? (width < 480 ? 340 : width < 900 ? 400 : 460));
 	const fs = $derived(width < 480 ? 11 : 13);
-	const pad = $derived({ top: 30, bottom: annotate ? fs * 2 + 22 : fs + 14 });
+	const pad = $derived({ top: annotate ? 48 : 30, bottom: annotate ? fs * 2 + 22 : fs + 14 });
 	const lead = $derived(annotate ? Math.min(Math.max(width * 0.1, 38), 90) : 0);
 	const slot = $derived((width - lead) / years.length);
 	const barW = $derived(Math.min(slot * 0.64, 84));
 	const baseY = $derived(height - pad.bottom);
+	/** where typing by hand stops and the agents start: the left edge of the first agent year */
+	const splitX = $derived(lead + years.findIndex((y) => y.year === agentsYear) * slot);
 	const plotH = $derived(baseY - pad.top);
 
 	const roundTop = (x: number, y: number, w: number, h: number, r = 4) => {
@@ -112,6 +116,44 @@
 		<line x1={lead} x2={width} y1={baseY + 0.5} y2={baseY + 0.5} class="stroke-foreground/25" />
 
 		{#if annotate}
+			<!-- the two eras: a tinted band over the agent years, a dashed line where they start -->
+			<g class="fade" style="--i: {years.length}">
+				<rect
+					x={splitX}
+					y="0"
+					width={width - splitX}
+					height={baseY}
+					rx="8"
+					class="fill-tertiary/12"
+				/>
+				<line
+					x1={splitX}
+					x2={splitX}
+					y1="0"
+					y2={baseY}
+					class="stroke-tertiary"
+					stroke-dasharray="3 5"
+				/>
+				<text
+					x={splitX - 7}
+					y={fs + 3}
+					text-anchor="end"
+					font-size={fs}
+					class="fill-muted-foreground font-bold"
+				>
+					{eraSplit.hand.label.toLowerCase()}
+				</text>
+				<text
+					x={(splitX + width) / 2}
+					y={fs + 3}
+					text-anchor="middle"
+					font-size={fs}
+					class="fill-foreground font-bold"
+				>
+					{width - splitX < 90 ? 'agents' : eraSplit.agents.label.toLowerCase()}
+				</text>
+			</g>
+
 			<!-- 2016: the account exists, nothing happens -->
 			<line
 				x1={lead * 0.5}

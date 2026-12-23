@@ -64,6 +64,58 @@ export const accountTotals = Object.fromEntries(
 	accounts.map((a) => [a.id, allYears.reduce((s, y) => s + y.by[a.id], 0)])
 ) as Record<AccountId, number>;
 
+// ---------- two eras: typed by hand, then with agents ----------
+
+/** the first month that counts as "with agents"; everything before it was typed by hand */
+export const agentsFrom = '2025-12';
+/** the first full year on the far side of that line: the year graph and the timeline split in front of it */
+export const agentsYear = 2026;
+/** first repo: vella, Aug 2020 */
+const handFrom = '2020-08';
+
+const monthsBetween = (from: string, to: string) =>
+	(+to.slice(0, 4) - +from.slice(0, 4)) * 12 + (+to.slice(5, 7) - +from.slice(5, 7));
+
+const agentTotal = allYears.reduce(
+	(s, y) =>
+		s +
+		accounts.reduce(
+			(t, a) =>
+				t +
+				y.months[a.id].reduce(
+					(u, v, m) => u + (`${y.year}-${String(m + 1).padStart(2, '0')}` >= agentsFrom ? v : 0),
+					0
+				),
+			0
+		),
+	0
+);
+const handMonths = monthsBetween(handFrom, agentsFrom);
+const agentMonths = monthsBetween(agentsFrom, snapshot) + 1;
+
+export type EraId = 'hand' | 'agents';
+export const eraSplit: Record<
+	EraId,
+	{ label: string; span: string; total: number; months: number; perMonth: number }
+> = {
+	hand: {
+		label: 'Typed by hand',
+		span: '2020 to late 2025',
+		total: totalContributions - agentTotal,
+		months: handMonths,
+		perMonth: Math.round((totalContributions - agentTotal) / handMonths)
+	},
+	agents: {
+		label: 'With agents',
+		span: 'late 2025 to now',
+		total: agentTotal,
+		months: agentMonths,
+		perMonth: Math.round(agentTotal / agentMonths)
+	}
+};
+/** how many times faster the commits land now (whole number, rounded down) */
+export const paceTimes = Math.floor(eraSplit.agents.perMonth / eraSplit.hand.perMonth);
+
 // ---------- headline numbers ----------
 
 export const publicRepos = 102;
