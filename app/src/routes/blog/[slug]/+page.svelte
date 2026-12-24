@@ -27,10 +27,10 @@
 			: null
 	);
 	const cover = $derived(coverOf(meta));
-	/** 'w / h' as a number: a portrait picture gets a narrow box, not a page-tall one */
-	const portrait = $derived.by(() => {
+	/** a portrait or square picture gets a narrow box, not a page-tall one that hides the first words */
+	const coverWidth = $derived.by(() => {
 		const [w, h] = (cover?.ratio ?? '16 / 10').split('/').map(Number);
-		return w < h;
+		return w < h ? '16rem' : w === h ? '15rem' : undefined;
 	});
 	const RepoIcon = $derived(
 		repo?.label === 'Pull request' ? GitPullRequest : repo?.label === 'Repo' ? FolderGit : Globe
@@ -125,7 +125,7 @@
 				class="cover measure mt-4 mb-2 overflow-hidden rounded-lg {cover.framed
 					? ''
 					: 'bg-card border shadow-md'}"
-				style:--text={portrait ? '16rem' : undefined}
+				style:--text={coverWidth}
 				style:aspect-ratio={cover.ratio ?? '16 / 10'}
 			>
 				<img
