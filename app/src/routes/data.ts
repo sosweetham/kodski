@@ -18,7 +18,9 @@ export const hero = {
 		{ label: 'Tauri working group', meme: '/images/technology_memes/technology.webp' }
 	],
 	/** the pill button (the journey section further down says "See how it grew") */
-	cta: { label: 'How I got here', href: '/journey' }
+	cta: { label: 'How I got here', href: '/journey' },
+	/** the quieter button beside it */
+	contact: { label: 'Hit me up', href: '/contact' }
 };
 
 export const cannonBanners = [

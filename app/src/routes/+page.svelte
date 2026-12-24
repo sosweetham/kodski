@@ -366,6 +366,7 @@
 					</li>
 				{/each}
 			</ul>
+			<div class="flex flex-wrap items-center gap-2 sm:gap-3">
 			<a
 				href={hero.cta.href}
 				class="hero-cta bg-primary text-primary-foreground inline-flex h-12 items-center gap-3 rounded-full pr-2 pl-6 text-lg font-bold transition-transform hover:scale-105"
@@ -375,6 +376,13 @@
 					<ArrowRight class="size-5" />
 				</span>
 			</a>
+			<a
+				href={hero.contact.href}
+				class="hero-cta bg-card/70 inline-flex h-12 items-center rounded-full border px-6 text-lg font-bold transition-transform hover:scale-105"
+			>
+				{hero.contact.label}
+			</a>
+			</div>
 			</div>
 		</div>
 	</section>
