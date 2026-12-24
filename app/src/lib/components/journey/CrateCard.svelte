@@ -41,7 +41,7 @@
 				rel="noopener noreferrer"
 				class="inline-flex min-h-10 min-w-0 items-center gap-0.5 font-mono text-sm font-bold underline-offset-4 hover:underline pointer-fine:sm:min-h-0 md:text-base"
 			>
-				<span class="break-all">{crate.name}</span>
+				<span class="[overflow-wrap:anywhere]">{crate.name}</span>
 				<ArrowUpRight class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
 			</a>
 			<span class="text-muted-foreground text-xs">
