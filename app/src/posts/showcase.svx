@@ -26,7 +26,7 @@ Self-hosted identity where your name is a key, so you can change servers and kee
 
 </Project>
 
-<Project wide name="OpenLoop" year="2026" icon="Rust" github="https://github.com/sosweetham/openloop" post="openloop-mac-to-quest" stack="Rust, iroh, 15 in-house crates">
+<Project wide name="OpenLoop" year="2026" shot="openloop" github="https://github.com/sosweetham/openloop" post="openloop-mac-to-quest" stack="Rust, iroh, 15 in-house crates">
 
 An OpenXR runtime: VR from a Mac to a Quest 3. :$random$:
 

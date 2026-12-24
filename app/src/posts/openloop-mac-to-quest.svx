@@ -8,6 +8,7 @@ categories:
   - rust
   - openxr
   - iroh
+cover: openloop
 repo: https://github.com/sosweetham/openloop
 published: true
 ---

@@ -828,8 +828,7 @@ export const spine: Stop[] = [
 				links: [{ label: 'Write-up', href: '/blog/openloop-mac-to-quest' }],
 				href: 'https://github.com/sosweetham/openloop',
 				line: 'An OpenXR runtime: VR from a Mac to a Quest 3.',
-				tile: 'Mac → Quest',
-				icon: 'Rust',
+				shots: ['openloop'],
 				chips: ['Rust', 'iroh', '15 in-house crates', '~700 tests'],
 				step: '',
 				cols: [2, 2]
@@ -1165,7 +1164,7 @@ export const teaser = {
 	from: 'Discord bots',
 	fromBanner: '/emojis/pikahi.gif',
 	to: 'a VR runtime',
-	/** the runtime is OpenLoop, in Rust: no screenshot of it yet, so the crab stands in */
+	/** the runtime is OpenLoop, in Rust: the crab stands in for it at this size */
 	toBanner: '/emojis/ferris.png',
 	cta: 'See how it grew'
 };

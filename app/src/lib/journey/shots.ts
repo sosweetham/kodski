@@ -133,6 +133,17 @@ export const shots: Shot[] = [
 		source: 'readme'
 	},
 	{
+		slug: 'openloop',
+		src: '/images/journey/openloop.webp',
+		w: 1280,
+		ratio: '4 / 3',
+		focus: 'center 62%',
+		alt: 'The OpenLoop app on a Mac: its service running, a Quest 3 headset pictured in the middle, and a note that no headset is linked yet',
+		year: 2026,
+		project: 'openloop',
+		source: 'local'
+	},
+	{
 		slug: 'kenbu',
 		src: '/images/journey/kenbu.webp',
 		w: 1000,
