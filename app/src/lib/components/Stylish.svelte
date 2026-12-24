@@ -11,26 +11,36 @@
 
 	let bannerImage = $state<HTMLImageElement>();
 	let bannerActive = $state(false);
+	/** the meme costs nothing until a pointer or a finger first reaches the word: only then is it fetched */
+	let seen = $state(false);
 
-	const handleMouseMove = (e: MouseEvent) => {
-		bannerImage?.style.setProperty('--mouse-x', `${e.clientX}px`);
-		bannerImage?.style.setProperty('--mouse-y', `${e.clientY}px`);
+	let x = 0;
+	let y = 0;
+	const place = () => {
+		bannerImage?.style.setProperty('--mouse-x', `${x}px`);
+		bannerImage?.style.setProperty('--mouse-y', `${y}px`);
 	};
+	const handleMouseMove = (e: MouseEvent) => {
+		x = e.clientX;
+		y = e.clientY;
+		place();
+	};
+	const show = () => {
+		seen = true;
+		bannerActive = true;
+	};
+	// the image mounts on the first hover, after the pointer was already tracked
+	$effect(place);
 </script>
 
 {#if banner.length > 0}
-	<img
-		class="span-image"
-		class:active={bannerActive}
-		src={banner}
-		alt=""
-		bind:this={bannerImage}
-		loading="lazy"
-	/>
+	{#if seen}
+		<img class="span-image" class:active={bannerActive} src={banner} alt="" bind:this={bannerImage} />
+	{/if}
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<span
-		onmouseenter={() => (bannerActive = true)}
-		onmousedown={() => (bannerActive = true)}
+		onmouseenter={show}
+		onmousedown={show}
 		onmouseleave={() => (bannerActive = false)}
 		{...rest}
 		class="custom-span stylish relative {className}"
