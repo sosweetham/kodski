@@ -838,7 +838,10 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Nov',
 				title: 'Kenbu',
-				links: [{ label: 'Write-up', href: '/blog/kenbu-beat-maps-in-godot' }],
+				links: [
+					{ label: 'Write-up', href: '/blog/kenbu-beat-maps-in-godot' },
+					{ label: 'Video', href: 'https://youtu.be/i1q-N5V0iQs' }
+				],
 				href: 'https://github.com/sosweetham/kenbu',
 				line: 'A VR rhythm game in Godot that plays BeatSaver maps.',
 				shots: ['kenbu'],
