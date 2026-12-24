@@ -2,7 +2,8 @@
 	import '../app.css';
 	import { ModeWatcher } from 'mode-watcher';
 	import { afterNavigate, onNavigate } from '$app/navigation';
-	import { page } from '$app/state';
+	import { navigating, page, updated } from '$app/state';
+	import { onMount } from 'svelte';
 	import Header from '$lib/fragments/Header/Header.svelte';
 	import Transition from '$lib/components/Transition.svelte';
 	import { footer } from '$lib/stores/footer.svelte';
@@ -19,6 +20,16 @@
 	// sets none would keep the last page's: every client navigation starts from the default instead
 	onNavigate(() => {
 		document.title = 'Kodski';
+	});
+
+	// a lazy chunk that vanished in a deploy: load the new version instead of leaving a hole.
+	// (route chunks are SvelteKit's job: it already falls back to a full page load for those)
+	onMount(() => {
+		const onPreloadError = async () => {
+			if (!navigating.to && (await updated.check())) location.reload();
+		};
+		window.addEventListener('vite:preloadError', onPreloadError);
+		return () => window.removeEventListener('vite:preloadError', onPreloadError);
 	});
 </script>
 
