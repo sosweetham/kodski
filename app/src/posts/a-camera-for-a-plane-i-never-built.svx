@@ -1,0 +1,47 @@
+---
+title: I wanted a plane. I built the camera first.
+description: January 2025, Godot 4. A plane simulator needs a camera that follows from behind, so I started there. There is still no plane.
+date: '2025-1-6'
+written: '2026-12-24'
+categories:
+  - project
+  - godot
+repo: https://github.com/sohamjaiswal/godot-4-3pp-demo
+published: true
+---
+
+<script>
+  import CamRig from '$lib/components/blog/CamRig.svelte';
+</script>
+
+January 2025. I wanted to make a plane simulator. :zerotwo_hype: A plane needs a camera that follows it from behind, so I built that first, with a character running around instead of a plane.
+
+I [still don't have a plane](https://github.com/sohamjaiswal/godot-4-3pp-demo). :kekw: But I know how a third-person camera works now.
+
+<CamRig />
+
+## Four nodes and a spring
+
+The camera is not one thing. It is a chain: one node turns left and right, one tilts up and down, then an arm, then the camera on the end of the arm.
+
+- **The tilt has limits**, 75° one way and 55° the other, so you can't flip over the top.
+- **The arm is a spring.** If a wall or the floor is in the way it shortens, so the camera never ends up inside something.
+- **Nothing snaps.** Every frame the rig moves part of the way to where you asked:
+
+```gdscript
+pitch_node.rotation_degrees.x = lerp(pitch_node.rotation_degrees.x, pitch, pitch_acceleration * delta)
+```
+
+## Speed you can see
+
+Sprinting is 12 units a second against 8 for a run, which is hard to feel from behind. So the lens widens with it: 70° standing, 75° running, 85° sprinting, eased over half a second. :blobfoxthinksmart:
+
+And "forward" has to mean away from the camera, not north. One line turns the stick by wherever the camera is looking:
+
+```gdscript
+direction = _movement_direction.rotated(Vector3.UP, cam_rotation)
+```
+
+## Who typed it
+
+Me, by hand: 256 lines of GDScript in one commit, with a double jump and coins to pick up. The plane is still on the list. :pepehmm:
