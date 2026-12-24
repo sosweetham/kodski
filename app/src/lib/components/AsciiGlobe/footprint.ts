@@ -10,5 +10,6 @@ import type { Pin } from './types';
 export const FOOTPRINT: Pin[] = [
 	{ country: 'India', lines: ['Home base', 'Chandigarh'] },
 	{ country: 'Estonia', lines: ['Auvo OÜ', 'Lead engineer 2024-25'] },
-	{ country: 'Singapore', lines: ['Ensombl', 'Founder 2025-26'] }
+	{ country: 'Singapore', lines: ['Ensombl', 'Founder 2025-26'] },
+	{ country: 'United States', lines: ['WhiffTech LLC', 'Founder, present', 'whifftech.com'] }
 ];
