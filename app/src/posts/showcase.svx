@@ -1,0 +1,170 @@
+---
+title: Showcase
+description: The short list. What I'm building, what I keep alive, what I'm proud of and what it taught me.
+date: '2026-12-24'
+categories:
+  - SvelteKit
+published: true
+---
+
+<script>
+	import Projects from '$lib/components/showcase/Projects.svelte';
+	import Project from '$lib/components/showcase/Project.svelte';
+	import Lessons from '$lib/components/showcase/Lessons.svelte';
+	import Lesson from '$lib/components/showcase/Lesson.svelte';
+</script>
+
+Turns out I have too many projects. :kekw: This is the short list; the rest is on the [journey](/journey).
+
+## Building now
+
+<Projects>
+
+<Project name="Syr" year="2025–2026" shot="syr" featured github="https://github.com/syr-is/syr" post="syr-self-yield-representations" stack="SvelteKit, SurrealDB, SeaweedFS">
+
+Self-hosted identity where your name is a key, so you can change servers and keep it. :$random$:
+
+</Project>
+
+<Project wide name="OpenLoop" year="2026" icon="Rust" github="https://github.com/sosweetham/openloop" post="openloop-mac-to-quest" stack="Rust, iroh, 15 in-house crates">
+
+An OpenXR runtime: VR from a Mac to a Quest 3. :$random$:
+
+</Project>
+
+<Project name="Sloppy" year="2026" shot="sloppy-graph" github="https://github.com/sloppy-sh/sloppy" post="sloppy-why-beside-the-code" stack="Tauri, Svelte, Godot, iroh">
+
+Notes that keep the why beside the code, for people and agents. :$random$:
+
+</Project>
+
+<Project name="Kenbu" year="2026" shot="kenbu" github="https://github.com/sosweetham/kenbu" video="https://youtu.be/i1q-N5V0iQs" post="kenbu-beat-maps-in-godot" stack="Godot, GDScript">
+
+A VR rhythm game that plays BeatSaver maps. :$random$:
+
+</Project>
+
+<Project wide name="HazyQuill" year="2026" tile="Aa" post="hazyquill-a-reading-room" stack="SvelteKit, Tauri, FastAPI">
+
+A quiet reading room for serial fiction, from WhiffTech. Private for now. :$random$:
+
+</Project>
+
+<Project wide name="Purrse" year="2026" tile="$$$" post="purrse-fell-out-of-hazyquill">
+
+Creator payments, spun out of HazyQuill. Private for now. :$random$:
+
+</Project>
+
+</Projects>
+
+## Kept alive
+
+Published on crates.io and npm, and maintained.
+
+<Projects>
+
+<Project compact name="tauri-plugin-torch" year="2025" icon="Tauri" themed crate="tauri-plugin-torch" npm="https://www.npmjs.com/package/@tauri-community/plugin-torch" github="https://github.com/tauri-community/tauri-plugin-torch" post="a-flashlight-plugin">
+
+My most downloaded crate turns a light on. :$random$:
+
+</Project>
+
+<Project compact name="tauri-plugin-health" year="2026" icon="Tauri" themed crate="tauri-plugin-health" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-health-api" github="https://github.com/tauri-community/tauri-plugin-health" post="four-tauri-plugins">
+
+Activity, sleep and heart rate, from HealthKit and Health Connect. :$random$:
+
+</Project>
+
+<Project compact name="tauri-plugin-sharehub" year="2026" icon="Tauri" themed crate="tauri-plugin-sharehub" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-sharehub-api" github="https://github.com/sosweetham/tauri-plugin-sharehub" post="four-tauri-plugins">
+
+The native share sheet, in and out. :$random$:
+
+</Project>
+
+<Project compact name="tauri-plugin-system-components" year="2026" icon="Tauri" themed crate="tauri-plugin-system-components" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-system-components-api" github="https://github.com/sosweetham/tauri-plugin-system-components" post="four-tauri-plugins">
+
+A native iOS tab bar and system UI, over the webview. :$random$:
+
+</Project>
+
+</Projects>
+
+## Proud of
+
+<Projects>
+
+<Project wide name="AuvoID" year="2024" shot="auvoid-template" post="auvoid-no-code-credentials" stack="SvelteKit, NestJS, Stripe, GitHub Actions">
+
+No-code digital identity at Auvo OÜ, where I led a team of five. :$random$:
+
+</Project>
+
+<Project name="Vira wallet" year="2024" shot="vira-wallet-phone" post="auvoid-no-code-credentials">
+
+Auvo's wallet: your credentials on your phone, scan a QR code to sign in. :$random$:
+
+</Project>
+
+<Project name="VCV" year="2024" tile="1st" github="https://github.com/auvoid/vcv" devpost="https://devpost.com/software/vcv-jev1yt" post="vcv-a-cv-you-can-check" stack="SvelteKit, NestJS">
+
+A CV whose claims are signed. First place, DIF hackathon 2024. :$random$:
+
+</Project>
+
+<Project wide name="MetaState" year="2025–2026" tile="79" site="https://metastate.foundation" github="https://github.com/MetaState-Prototype-Project/prototype" post="metastate-eid-wallet" stack="Tauri, w3id, eVault">
+
+79 pull requests merged into an open-source W3DS prototype and its eID wallet. :$random$:
+
+</Project>
+
+<Project name="tauri-community" year="2026" icon="Tauri" themed href="https://github.com/tauri-community" post="first-into-tauri-community" stack="Tauri working group">
+
+Tauri's maintainers asked my plugins in first. :$random$:
+
+</Project>
+
+<Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed crate="tauri-plugin-crypto-hw" github="https://github.com/auvoid/tauri-plugin-crypto-hw" post="keys-that-never-leave-the-phone" stack="Rust, Swift, Kotlin">
+
+Secure Enclave and StrongBox keys. A property of Auvo OÜ. :$random$:
+
+</Project>
+
+</Projects>
+
+## Fixed upstream
+
+<Projects>
+
+<Project compact old name="better-auth" year="2025" icon="TypeScript" href="https://github.com/better-auth/better-auth/pull/2083" post="the-password-that-never-changed">
+
+Reset password said OK. The password never changed. :$random$:
+
+</Project>
+
+<Project compact old name="tauri-apps/plugins-workspace" year="2025" icon="Tauri" themed href="https://github.com/tauri-apps/plugins-workspace/pull/2870" post="deep-links-without-a-host">
+
+Custom URL schemes no longer need a host. :$random$:
+
+</Project>
+
+<Project compact old name="seaweedfs" year="2026" icon="GoLang" href="https://github.com/seaweedfs/seaweedfs/pull/8052" post="wildcards-the-s3-way">
+
+Wildcards in access rules now match the way S3 does it. :$random$:
+
+</Project>
+
+</Projects>
+
+## What it taught me
+
+<Lessons>
+<Lesson n="01" line="Admit every frame is already old." from="OpenLoop" post="openloop-mac-to-quest" />
+<Lesson n="02" line="When the player is late, rewind the note." from="Kenbu" post="kenbu-beat-maps-in-godot" />
+<Lesson n="03" line="Make the name a key, and you can move house." from="Syr" post="syr-self-yield-representations" />
+<Lesson n="04" line="The safest command is the one you leave out." from="tauri-plugin-crypto-hw" post="keys-that-never-leave-the-phone" />
+<Lesson n="05" line="“OK” is not proof. Read the database log." from="better-auth" post="the-password-that-never-changed" />
+<Lesson n="06" line="If the library is wrong, fix the library." from="Tauri deep links" post="deep-links-without-a-host" />
+<Lesson n="07" line="Write the why down, right beside the code." from="Sloppy" post="sloppy-why-beside-the-code" />
+<Lesson n="08" line="Agents can type. Deciding stays mine." from="How I build now" post="how-i-build-now" />
+</Lessons>
