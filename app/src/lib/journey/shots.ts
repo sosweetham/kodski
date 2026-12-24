@@ -151,6 +151,17 @@ export const shots: Shot[] = [
 		source: 'local'
 	},
 	{
+		slug: 'pendi',
+		src: '/images/journey/pendi.webp',
+		w: 1000,
+		ratio: '1 / 1',
+		focus: 'center 30%',
+		alt: 'Pendi on a phone: a drawing pinned as a widget, today\'s reading list, a journal prompt and a wellbeing ring for the day',
+		year: 2026,
+		project: 'pendi',
+		source: 'local'
+	},
+	{
 		slug: 'hazyquill',
 		src: '/images/journey/hazyquill.webp',
 		w: 1280,

@@ -1,0 +1,41 @@
+---
+title: The slump after lunch isn't the lunch
+description: Pendi, June 2026. An AI day planner where the model picks the words and never does the math.
+date: '2026-6-9'
+written: '2026-12-24'
+categories:
+  - project
+  - ai
+  - tauri
+cover: pendi
+published: true
+---
+
+<script>
+  import PendiEnergy from '$lib/components/blog/PendiEnergy.svelte';
+</script>
+
+Early in the afternoon you get sleepy and blame lunch. :kekw: It isn't lunch. Your body clock has a second, 12-hour wave in it, and it dips right there whether you ate or not.
+
+I learned that building Pendi, an AI day-planning companion, at Altruoso with two teammates. It learns your energy and your rhythm, then proposes a day around them. First commit: 9 June 2026.
+
+## The curve
+
+<PendiEnergy />
+
+Sleep researchers call this the two-process model: a 24-hour wave, a 12-hour wave, minus the sleep pressure that builds every hour you're awake. Untick the 12-hour wave and the slump is gone.
+
+## Who does the math
+
+Not the model. The curve is plain, tested arithmetic: same person, same day, same answer. Claude only gets to word the suggestions on top of it. :blobfoxnerd:
+
+The chat can't do anything you couldn't do by hand either. It has 60 tools, each one filling in a form the app already has, and anything that changes your day waits for a yes. We wrote that down as a rule: **AI is a feature, never a gate**.
+
+## Bits
+
+- No streaks, no coins, no guilt. Missing a block is a normal part of a human day.
+- It is built to run on our server, on one you host for your friends, or on nothing but your own API key.
+- The Discord bot merged at 05:50 on 18 August 2026. I had [surgery](/blog/the-commits-never-stopped) that day.
+- 917 commits between June and September, 674 of them mine, typed mostly by agents, [the way I build now](/blog/how-i-build-now).
+
+It is private for now. :pepesip:
