@@ -43,8 +43,6 @@ final class PassthroughView: UIView {
 }
 ```
 
-## Who typed it
-
-Agents typed the Swift, the Kotlin and most of the Rust. I chose the sandwich, what each one refuses to do (health only reads, camera frames stay native) and what gets published.
+What each one refuses to do is [the part I chose](/blog/how-i-build-now): health only reads, camera frames stay native.
 
 On a desktop the liveness plugin answers `success` without looking. Congrats, your laptop is alive. :kekw: :$random$:

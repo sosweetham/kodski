@@ -43,8 +43,6 @@ One read-back, three answers. Bordering countries get shades far apart, map-colo
 - Point at a country and the planet stops turning. Nobody likes chasing Estonia.
 - Scroll away for 1.5 s and it hands its WebGL context back. A page only gets a few.
 
-## Who typed it
-
-The globe started in another project of mine. For this site I asked for it to be brought over, and agents did the typing. My part was the review: one version rose from the bottom edge and showed only the planet's cap. I sent it back. You get the whole Earth. :gigachad:
+The globe started in another project of mine. On the way over, one version rose from the bottom edge and showed only the planet's cap. [I sent it back](/blog/how-i-build-now). You get the whole Earth. :gigachad:
 
 It is, technically, still flat. So that's one for the flat Earthers. :kekw:

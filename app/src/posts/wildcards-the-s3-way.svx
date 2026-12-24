@@ -35,17 +35,13 @@ if strings.HasSuffix(act, "*") {
 
 So my rule sat there waiting for a folder literally named `user:*`. The one rule that did work was `Read:syr/*`, which is the whole bucket, taxes included. That is the one I committed first. :pensiveanimated:
 
-AWS says a star swallows anything, slashes too. The fix is a small loop: walk the rule and the path together, remember the last star, rewind to it when things stop matching. No regex.
+AWS says a star swallows anything, slashes too. The fix is a small loop: walk the rule and the path together, remember the last star, rewind to it when things stop matching.
 
-## What was mine
-
-- Finding it, and reading the AWS page until the rule was not up for debate.
-- Regex was on the table. I said no.
-- Running a compiled build against Syr's real config before opening the PR.
-- SeaweedFS has a section in its PR template called "Checks for AI generated PRs". First box: "I have reviewed every line of code." Ticked.
+Regex was on the table. [I said no](/blog/how-i-build-now), and the compiled build ran against Syr's real config before the PR opened.
 
 ## Fun bits
 
+- The PR template has a section called "Checks for AI generated PRs". First box: "I have reviewed every line of code." Ticked.
 - A review bot asked for `?` as well. It went in eighteen minutes later.
 - One test path is `Bucket////x////uwu////y////admin`. It passed review.
 - Merged in under six hours. The maintainer's entire comment: "Thanks!"
