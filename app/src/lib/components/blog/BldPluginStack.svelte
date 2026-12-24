@@ -60,7 +60,7 @@
 		{#each plugins as plugin, i (plugin.crate)}
 			<button
 				type="button"
-				class="h-10 min-w-0 truncate rounded-full border px-3 font-mono text-xs font-bold transition-colors {picked ===
+				class="min-h-10 min-w-0 rounded-full border px-3 py-1 font-mono text-xs leading-none font-bold transition-colors {picked ===
 				i
 					? 'bg-primary text-primary-foreground border-transparent'
 					: 'hover:bg-accent'}"

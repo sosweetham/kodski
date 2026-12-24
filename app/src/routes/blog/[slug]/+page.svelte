@@ -65,7 +65,7 @@
 <article>
 	<header class="mb-5">
 		<!-- what it is, when, how long: the same three things as a row of the list -->
-		<p class="text-muted-foreground flex flex-wrap items-center gap-x-3 text-sm sm:text-base">
+		<p class="meta text-muted-foreground flex flex-wrap items-center gap-x-4 text-sm sm:text-base">
 			<a
 				href="/blog?kind={meta.kind}"
 				class="inline-flex min-h-10 items-center rounded-full"
@@ -75,8 +75,7 @@
 			</a>
 			<time datetime={isoDate(meta.date)}>{longDate(meta.date)}</time>
 			{#if meta.readingTime}
-				<span aria-hidden="true">·</span>
-				<span>{meta.readingTime}</span>
+				<span class="after-dot">{meta.readingTime}</span>
 			{/if}
 		</p>
 		<h1 class="h1 mt-1 text-balance">{meta.title}</h1>
@@ -192,6 +191,29 @@
 </article>
 
 <style>
+	/* the dot sits in the gap before its item, so an item that wraps to a new line leaves it outside the row, cut off */
+	.meta {
+		clip-path: inset(-0.5rem -0.5rem -0.5rem -5px);
+	}
+	.after-dot {
+		position: relative;
+		white-space: nowrap;
+	}
+	.after-dot::before {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: calc(-0.5rem - 1.5px);
+		width: 3px;
+		height: 3px;
+		margin-top: -1px;
+		border-radius: 50%;
+		background: currentColor;
+	}
+	/* a long path in inline code breaks instead of running off a phone */
+	.prose :global(:not(pre) > code) {
+		overflow-wrap: anywhere;
+	}
 	.near {
 		transition:
 			border-color 200ms,
