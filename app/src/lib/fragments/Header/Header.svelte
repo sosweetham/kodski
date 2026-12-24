@@ -54,7 +54,11 @@
 		>
 			<MenuIcon class="size-5" />
 		</Sheet.Trigger>
-		<Sheet.Content side="left" class="w-[280px] gap-0 p-4 md:w-[480px]">
+		<!-- short phones: the sheet scrolls, so the palettes at its bottom stay in reach -->
+		<Sheet.Content
+			side="left"
+			class="gap-0 overflow-y-auto overscroll-contain p-4 data-[side=left]:w-[min(19rem,calc(100vw-2.5rem))]"
+		>
 			<Sheet.Header class="items-center p-0 pt-4">
 				<Sheet.Title class="gotham-ultra text-2xl">
 					<a
@@ -64,7 +68,7 @@
 					>
 				</Sheet.Title>
 			</Sheet.Header>
-			<div class="mt-8 flex flex-col items-stretch gap-2">
+			<div class="mt-8 mb-4 flex flex-col items-stretch gap-2">
 				{#each [...links, blog] as link (link.href)}
 					<a
 						href={link.href}
