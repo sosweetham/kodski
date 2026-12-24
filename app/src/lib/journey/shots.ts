@@ -114,6 +114,16 @@ export const shots: Shot[] = [
 		source: 'live'
 	},
 	{
+		slug: 'guilded-music-chart',
+		src: '/images/journey/guilded-music-chart.webp',
+		w: 1000,
+		ratio: '1 / 1',
+		alt: 'My 2021 chart for the music bot: the script sits on the host machine between YouTube, a virtual audio cable and a Guilded client',
+		year: 2021,
+		project: 'guilded-music-bot',
+		source: 'readme'
+	},
+	{
 		slug: 'sloppy-graph',
 		src: '/images/journey/sloppy-graph.webp',
 		w: 1280,

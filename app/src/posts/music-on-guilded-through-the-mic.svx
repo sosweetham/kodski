@@ -1,0 +1,47 @@
+---
+title: The first music bot on Guilded played songs into its own mic
+description: May 2021. A script that signs in as a user, finds your song and plays it down a virtual audio cable into a voice channel.
+date: '2021-5-8'
+written: '2026-12-24'
+categories:
+  - project
+  - python
+  - guilded
+cover: guilded-music-chart
+repo: https://github.com/sohamjaiswal/guilded-music-bot
+published: true
+---
+
+<script>
+  import GmbCable from '$lib/components/blog/GmbCable.svelte';
+  import ShotFrame from '$lib/components/journey/ShotFrame.svelte';
+</script>
+
+May 2021. Guilded had voice channels and nothing to play music in them. :pepehmm: So I built the first music bot on Guilded, out of a 141-line Python script and a trick.
+
+The trick: it is not really a bot. It signs in as an ordinary account, and it never touches Guilded's voice at all.
+
+<GmbCable />
+
+## The cable
+
+On the host machine there is a virtual audio cable: whatever is played into one end comes out of the other as a "microphone". The script plays the song into the cable. A normal Guilded client, sitting in the voice channel, is told the cable is its mic. :blobfoxthinksmart:
+
+```python
+data, fs = sf.read(fn, dtype='float32')
+sd.play(data, fs, device = f"{mic}, {sound_api}")
+```
+
+That is the whole audio engine. One song at a time, kept honest by a single global called `state`.
+
+Here is the chart I drew for the readme in 2021:
+
+<div class="not-prose mx-auto my-6 max-w-[22rem]">
+  <ShotFrame slug="guilded-music-chart" />
+</div>
+
+## What happened to it
+
+It rode on a user API that Guilded's Python library stopped supporting, so I archived the repo in September 2022. The readme ends the way it should: "Enjoy the result of my suffering". :kekw:
+
+Typed by hand. It went up on 8 May 2021.
