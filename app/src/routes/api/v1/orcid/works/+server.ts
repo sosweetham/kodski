@@ -58,7 +58,8 @@ function parseOrcidJson(data: unknown): OrcidWork[] {
 		const summaries = Array.isArray(summary) ? summary : summary ? [summary] : [];
 		return summaries.map((s) => {
 			const work = s as Record<string, unknown>;
-			const title = extractStr(work.title);
+			// ORCID nests it: title.title.value
+			const title = extractStr((work.title as { title?: unknown } | undefined)?.title);
 			const type = extractStr(work.type);
 			const journal = extractStr(work['journal-title']);
 			const pubDate = work['publication-date'] as Record<string, unknown> | undefined;
