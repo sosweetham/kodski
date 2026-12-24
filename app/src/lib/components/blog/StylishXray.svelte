@@ -117,7 +117,7 @@
 				max="360"
 				bind:value={hue}
 				oninput={() => (auto = false)}
-				class="accent-primary min-w-0 flex-1"
+				class="accent-primary h-10 min-w-0 flex-1"
 				aria-label="hue rotation"
 			/>
 			<span class="w-9 text-right tabular-nums">{auto ? '15s' : `${hue}°`}</span>

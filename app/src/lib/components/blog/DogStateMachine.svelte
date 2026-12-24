@@ -205,7 +205,7 @@
 						<th class="p-0 text-left">
 							<button
 								type="button"
-								class="relative h-7 w-full overflow-hidden rounded text-left font-normal transition-colors {active
+								class="relative h-10 w-full overflow-hidden rounded text-left font-normal transition-colors {active
 									? 'text-primary-foreground bg-primary font-bold'
 									: 'hover:bg-accent'}"
 								onclick={() => (mood = from)}
@@ -224,7 +224,7 @@
 							<td class="p-0">
 								{#key hit ? last?.n : -1}
 									<div
-										class="grid h-7 place-items-center rounded {hit ? 'flash' : ''} {active
+										class="grid h-10 place-items-center rounded {hit ? 'flash' : ''} {active
 											? 'ring-primary/60 ring-1'
 											: ''}"
 										style:background="color-mix(in srgb, var(--primary) {Math.round(p * 160)}%, transparent)"
@@ -238,7 +238,7 @@
 						<td class="p-0">
 							{#key hitStay ? last?.n : -1}
 								<div
-									class="grid h-7 place-items-center rounded border border-dashed {hitStay
+									class="grid h-10 place-items-center rounded border border-dashed {hitStay
 										? 'flash'
 										: ''} {s > 0 ? 'border-tertiary text-tertiary font-bold' : 'border-border text-muted-foreground'}"
 								>
@@ -269,7 +269,7 @@
 			{#each speeds as s (s)}
 				<button
 					type="button"
-					class="h-9 min-w-10 rounded-full px-2 font-mono text-xs transition-colors {speed === s
+					class="h-10 min-w-10 rounded-full px-2 font-mono text-xs transition-colors {speed === s
 						? 'bg-background text-foreground shadow-sm'
 						: 'text-muted-foreground'}"
 					onclick={() => {
