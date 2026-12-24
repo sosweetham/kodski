@@ -480,6 +480,25 @@
 			font-size: 0.75rem;
 			line-height: 1.6;
 		}
+		/* a line too long for the phone wraps, and what wraps hangs indented, instead of running off the block's edge
+		   (each line becomes a row: the line breaks between them are not drawn inside a flex box) */
+		.code-intro :global(pre.twoslash > code) {
+			display: flex;
+			flex-direction: column;
+			white-space: pre-wrap;
+		}
+		.code-intro :global(pre.twoslash > code > .line) {
+			min-height: 1lh;
+			padding-left: 6ch;
+			text-indent: -6ch;
+		}
+		.code-intro :global(.twoslash-popup-container) {
+			text-indent: 0;
+		}
+		/* a comment that is only an emote moves down whole, the emote does not leave its slashes behind */
+		.code-intro :global(pre.twoslash .line span:has(> .custom-emoji)) {
+			white-space: nowrap;
+		}
 	}
 
 	.scroll-hint {
