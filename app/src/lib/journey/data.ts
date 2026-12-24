@@ -562,7 +562,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				title: 'orobo',
 				href: 'https://www.orobo.tech/',
-				line: 'Digital product passports, on IOTA.',
+				line: 'Client work at Auvo: digital product passports, on IOTA.',
 				shots: ['orobo'],
 				step: 'Identity platforms'
 			},
@@ -646,7 +646,7 @@ export const spine: Stop[] = [
 				title: 'Kenbu',
 				links: [{ label: 'Write-up', href: '/blog/kenbu-beat-maps-in-godot' }],
 				href: 'https://github.com/sosweetham/kenbu',
-				line: 'A BeatSaver map client in Godot.',
+				line: 'A VR rhythm game in Godot that plays BeatSaver maps.',
 				shots: ['kenbu'],
 				step: ''
 			},
@@ -948,6 +948,7 @@ export const teaser = {
 	from: 'Discord bots',
 	fromBanner: '/emojis/pikahi.gif',
 	to: 'a VR runtime',
-	toBanner: '/images/journey/kenbu.webp',
+	/** the runtime is OpenLoop, in Rust: no screenshot of it yet, so the crab stands in */
+	toBanner: '/emojis/ferris.png',
 	cta: 'See how it grew'
 };
