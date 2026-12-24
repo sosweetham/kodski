@@ -1,0 +1,31 @@
+<script>
+  import Tongues from '$lib/components/about/Tongues.svelte';
+  import Sketches from '$lib/components/about/Sketches.svelte';
+  import Games from '$lib/components/about/Games.svelte';
+  import Shelf from '$lib/components/about/Shelf.svelte';
+  import Shows from '$lib/components/about/Shows.svelte';
+</script>
+
+The part of me that isn't a commit graph. An aspiring polymath has to show interest. :kekw:
+
+## I speak
+
+A polyglot in progress: three languages from home, two I'm still chasing. :blobfoxnerd:
+
+<Tongues />
+
+## I draw
+
+<Sketches />
+
+## I play
+
+<Games />
+
+## I read
+
+<Shelf />
+
+## I watch
+
+<Shows />
