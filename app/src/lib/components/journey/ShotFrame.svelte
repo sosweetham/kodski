@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { shot as findShot } from '$lib/journey/data';
+	import { shotSrcset } from '$lib/journey/shots';
 
 	/** A project screenshot from shots.ts in a rounded frame. It links to `href` (the repo), or to the full image. */
 	let {
@@ -22,8 +23,11 @@
 			: 'bg-card border shadow-md'} {className}"
 		style="aspect-ratio: {shot.ratio ?? '16 / 10'}"
 	>
+		<!-- sizes: the slot's own width where the browser can work it out (lazy images), else a fair guess -->
 		<img
 			src={shot.src}
+			srcset={shotSrcset(shot)}
+			sizes={shotSrcset(shot) ? 'auto, (max-width: 640px) 50vw, 400px' : undefined}
 			alt={shot.alt}
 			loading="lazy"
 			decoding="async"

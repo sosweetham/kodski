@@ -1,18 +1,24 @@
 <script lang="ts">
+	import { browser } from '$app/environment';
 	import { T, useTask } from '@threlte/core';
 	import { GLTF, OrbitControls, interactivity } from '@threlte/extras';
 	import { Spring } from 'svelte/motion';
 
-	let { model }: { model: string } = $props();
+	let { model, onready }: { model: string; onready?: () => void } = $props();
 
 	interactivity();
 	const scale = new Spring(1);
 	let rotation = $state(0);
 	let bob = $state(0);
-	useTask((delta) => {
-		rotation += delta;
-		bob = Math.sin(Date.now() / 1000) / 10;
-	});
+	/** reduced motion: the logo holds still (it can still be dragged round) */
+	const still = browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	useTask(
+		(delta) => {
+			rotation += delta;
+			bob = Math.sin(Date.now() / 1000) / 10;
+		},
+		{ autoStart: !still }
+	);
 </script>
 
 <T.PerspectiveCamera makeDefault position={[0, 10, 0]}>
@@ -24,6 +30,7 @@
 <T.DirectionalLight position={[0, 200, -200]} intensity={1.5} color="#fff" />
 <GLTF
 	url={model}
+	onload={() => onready?.()}
 	rotation.z={0.5 * Math.sin(rotation / 1.35)}
 	position.z={bob}
 	receiveShadow

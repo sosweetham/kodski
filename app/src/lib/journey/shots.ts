@@ -13,13 +13,20 @@ export interface Shot {
 	framed?: boolean;
 	/** where to look when a card crops it to 16:10, as a CSS object-position: 'center 60%' */
 	focus?: string;
+	/** pixel width of the file, when a 640px-wide sibling `<name>-640.webp` sits beside it (for srcset) */
+	w?: number;
 }
+
+/** `srcset` for a shot: the 640px-wide sibling for small slots, the full file for the rest */
+export const shotSrcset = (shot: Shot) =>
+	shot.w ? `${shot.src.replace(/\.webp$/, '-640.webp')} 640w, ${shot.src} ${shot.w}w` : undefined;
 
 // All images are 16:10 unless they say otherwise with `ratio` (the -phone ones are 10:16 portrait).
 export const shots: Shot[] = [
 	{
 		slug: 'yourname-dots-terminal',
 		src: '/images/journey/yourname-dots-terminal.webp',
+		w: 1280,
 		alt: 'My first i3 rice on Arch: neofetch, btop, a music visualiser and cmatrix tiled over a Your Name wallpaper',
 		year: 2021,
 		project: 'yourname-dots',
@@ -28,6 +35,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'yourname-dots-startpage',
 		src: '/images/journey/yourname-dots-startpage.webp',
+		w: 1280,
 		alt: 'The browser start page from the same rice: a big clock, a search bar and three shortcut buttons',
 		year: 2021,
 		project: 'yourname-dots',
@@ -36,6 +44,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'apratim',
 		src: '/images/journey/apratim.webp',
+		w: 1280,
 		alt: 'Apratim site landing: a gold phoenix behind "Apratim is here." with login and register buttons',
 		year: 2023,
 		project: 'apratim',
@@ -44,6 +53,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'cardboard',
 		src: '/images/journey/cardboard.webp',
+		w: 960,
 		alt: 'CardBoard home page, the Guilded sign-in service, as archived in Nov 2023 (styles partly missing)',
 		year: 2023,
 		project: 'cardboard',
@@ -52,6 +62,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'maya-dash',
 		src: '/images/journey/maya-dash.webp',
+		w: 1280,
 		alt: 'Maya bot dashboard landing: "No catchphrases, let\'s get right into it." with dashboard, servers and invite buttons',
 		year: 2023,
 		project: 'maya-dash',
@@ -60,6 +71,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'kodski-2023',
 		src: '/images/journey/kodski-2023.webp',
+		w: 1280,
 		alt: 'kodski.com before the 2026 redesign: huge "Hi I\'m Ham!" heading, a code-block intro and the 3D contribution skyline',
 		year: 2023,
 		project: 'kodski.com',
@@ -77,6 +89,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'anime-api',
 		src: '/images/journey/anime-api.webp',
+		w: 1280,
 		alt: 'anime-api landing: anime art over a jagged edge and an outlined "ANIME-API (coming soon)" title',
 		year: 2025,
 		project: 'anime-api',
@@ -85,6 +98,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'orobo',
 		src: '/images/journey/orobo.webp',
+		w: 1280,
 		alt: 'orobo.tech landing: "Digital Product Identity" next to a glowing globe, digital product passports',
 		year: 2025,
 		project: 'orobo.tech',
@@ -93,6 +107,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'syr',
 		src: '/images/journey/syr.webp',
+		w: 1280,
 		alt: 'Syr landing, "Self Yield Representations": a short essay on platforms versus people, with an anime gif',
 		year: 2026,
 		project: 'syr',
@@ -101,6 +116,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'kenbu',
 		src: '/images/journey/kenbu.webp',
+		w: 1000,
 		alt: 'Kenbu in the headset: an avatar standing in a neon grid world, next to the floating menu panel',
 		year: 2026,
 		project: 'kenbu',
@@ -110,6 +126,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'auvoid-dashboard',
 		src: '/images/journey/auvoid-dashboard.webp',
+		w: 1280,
 		alt: 'AuvoID product mock-up on a tablet: credentials issued this month, usage, the organisation profile and a table of the latest credentials',
 		year: 2024,
 		project: 'AuvoID',
@@ -120,6 +137,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'auvoid-template',
 		src: '/images/journey/auvoid-template.webp',
+		w: 1440,
 		alt: 'AuvoID beta: the "Tell us about your new Credential Template" form, with the template preview beside it',
 		year: 2024,
 		project: 'AuvoID',
@@ -139,6 +157,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'aneurysm-angiogram',
 		src: '/images/journey/aneurysm-angiogram.webp',
+		w: 900,
 		alt: 'An angiogram of the arteries at the base of my brain, with the aneurysm: a dark round bulge on one of them',
 		year: 2026,
 		project: 'The scan',
@@ -148,6 +167,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'surgery-hand',
 		src: '/images/journey/surgery-hand.webp',
+		w: 720,
 		alt: 'My open hand in a hospital bed after the surgery, a bandage around the wrist',
 		year: 2026,
 		project: 'After the surgery',
@@ -157,6 +177,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'surgery-wrist',
 		src: '/images/journey/surgery-wrist.webp',
+		w: 720,
 		alt: 'My wrist after the surgery, with a clear pressure band over the spot the catheter went in',
 		year: 2026,
 		project: 'After the surgery',

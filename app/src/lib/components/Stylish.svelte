@@ -11,27 +11,86 @@
 
 	let bannerImage = $state<HTMLImageElement>();
 	let bannerActive = $state(false);
+	/** the meme costs nothing until a pointer or a finger first reaches the word: only then is it fetched */
+	let seen = $state(false);
 
-	const handleMouseMove = (e: MouseEvent) => {
-		bannerImage?.style.setProperty('--mouse-x', `${e.clientX}px`);
-		bannerImage?.style.setProperty('--mouse-y', `${e.clientY}px`);
+	/**
+	 * A finger has no hover: a tap shows the meme smaller, whole and just above the finger, and it leaves by
+	 * itself (it used to stay pinned over the text until the next tap).
+	 */
+	let touch = $state(false);
+	let lastPointer = '';
+	let timer: ReturnType<typeof setTimeout> | undefined;
+
+	let x = 0;
+	let y = 0;
+	const place = () => {
+		if (!bannerImage) return;
+		let cx = x;
+		let cy = y;
+		if (touch) {
+			const w = bannerImage.offsetWidth;
+			const h = bannerImage.offsetHeight;
+			cx = Math.min(Math.max(x, 8 + w / 2), window.innerWidth - 8 - w / 2);
+			cy = Math.max(y - h / 2 - 28, 8 + h / 2);
+		}
+		bannerImage.style.setProperty('--mouse-x', `${cx}px`);
+		bannerImage.style.setProperty('--mouse-y', `${cy}px`);
 	};
+	const handleMouseMove = (e: MouseEvent) => {
+		if (touch && bannerActive) return;
+		x = e.clientX;
+		y = e.clientY;
+		place();
+	};
+	const show = () => {
+		seen = true;
+		bannerActive = true;
+	};
+	const hover = (e: PointerEvent) => {
+		if (e.pointerType === 'touch') return;
+		touch = false;
+		show();
+	};
+	const tap = (e: MouseEvent) => {
+		if (lastPointer !== 'touch') return;
+		touch = true;
+		x = e.clientX;
+		y = e.clientY;
+		show();
+		clearTimeout(timer);
+		timer = setTimeout(() => (bannerActive = false), 2200);
+	};
+	// the image mounts on the first hover, after the pointer was already tracked
+	$effect(() => {
+		void touch;
+		place();
+	});
+	$effect(() => () => clearTimeout(timer));
 </script>
 
 {#if banner.length > 0}
-	<img
-		class="span-image"
-		class:active={bannerActive}
-		src={banner}
-		alt=""
-		bind:this={bannerImage}
-		loading="lazy"
-	/>
-	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	{#if seen}
+		<img
+			class="span-image"
+			class:active={bannerActive}
+			class:touch
+			src={banner}
+			alt=""
+			bind:this={bannerImage}
+			onload={place}
+		/>
+	{/if}
+	<!-- the meme is decoration: nothing here for a keyboard -->
+	<!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
 	<span
-		onmouseenter={() => (bannerActive = true)}
-		onmousedown={() => (bannerActive = true)}
-		onmouseleave={() => (bannerActive = false)}
+		onpointerenter={hover}
+		onpointerdown={(e) => {
+			lastPointer = e.pointerType;
+			hover(e);
+		}}
+		onpointerleave={(e) => e.pointerType !== 'touch' && (bannerActive = false)}
+		onclick={tap}
 		{...rest}
 		class="custom-span stylish relative {className}"
 	>
@@ -60,6 +119,11 @@
 			display: block;
 			opacity: 100%;
 		}
+		&.touch {
+			height: min(160px, 42vw);
+			max-width: calc(100vw - 16px);
+			object-fit: contain;
+		}
 	}
 	.stylish {
 		color: #f35626;
@@ -70,10 +134,11 @@
 		animation: hue 15s infinite linear;
 	}
 
-	/* on the light page the bright stops wash out: deeper ones, same cycle */
+	/* on the light page the bright stops wash out: deeper ones, same cycle. These two keep small text at 4.5:1 or
+	   better against the page all the way round the hue lap, in every theme (the lightest point of the lap decides) */
 	:global(html:not(.dark)) .stylish {
-		color: #a82f08;
-		background-image: linear-gradient(92deg, #a82f08, #b45309);
+		color: #7f2305;
+		background-image: linear-gradient(92deg, #7f2305, #853d06);
 	}
 
 	@keyframes hue {

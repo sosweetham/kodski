@@ -5,6 +5,7 @@
 	import Tech from '$lib/components/ThreeD/Tech/Tech.svelte';
 	import GhSkyLine from '$lib/components/ThreeD/GHSkyLine/GHSkyLine.svelte';
 	import HeroGlobe from '$lib/components/AsciiGlobe/HeroGlobe.svelte';
+	import { nearViewport } from '$lib/components/ThreeD/near-viewport';
 	import { footer } from '$lib/stores/footer.svelte';
 	import { hero } from './data';
 	import { mode } from 'mode-watcher';
@@ -102,6 +103,10 @@
 		`Webpack-${v}`
 	]);
 	const picks = $derived(data.picks);
+	/** the icon file names as words, for the hidden list beside the wall */
+	const otherNames = $derived(
+		otherStuff.map((icon) => icon.replace(/-(Light|Dark)$/, '').replace(/^CS$/, 'C#'))
+	);
 
 	// the hero line: [bracketed] parts are the gradient words, each with its meme; hyphens do not break ("text-first")
 	const heroLine = hero.line
@@ -118,7 +123,9 @@
 	const logo = 'w-1/2 [@media(max-height:739px)]:w-1/3 sm:w-1/3 sm:max-lg:max-w-[min(33.333%,34dvh)]';
 
 	let iconsContainer = $state<HTMLDivElement>();
-	let iconsTitle = $state<HTMLDivElement>();
+	let iconsTitle = $state<HTMLHeadingElement>();
+	/** the icon wall is the last screen: its 84 icons are fetched once it is one screen away, not with the page */
+	let iconsNear = $state(false);
 	let scrollContainer = $state<HTMLDivElement>();
 	let showScrollIndicator = $state(true);
 
@@ -135,6 +142,34 @@
 		const scrollingUp = scrollTop < lastScrollTop;
 		lastScrollTop = scrollTop;
 		footer.visible = !(scrollingUp || !nearBottom);
+	};
+	/**
+	 * The page scrolls inside the snap container, which has no focus on a fresh load (or after a click in the
+	 * margin), so the scroll keys did nothing. Pressed "on the page", they now turn its screens.
+	 */
+	const handleKeys = (e: KeyboardEvent) => {
+		if (!scrollContainer || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+		const at = document.activeElement;
+		// focus is inside the container: the browser scrolls it by itself
+		if (at && scrollContainer.contains(at)) return;
+		const onPage = !at || at === document.body || at.id === 'page';
+		const paging = ['PageDown', 'PageUp', 'Home', 'End'].includes(e.key);
+		// on a nav link or button only the paging keys scroll (space and the arrows belong to the control)
+		const busy = 'input, textarea, select, [contenteditable], [role="menu"], [role="dialog"]';
+		if (!onPage && (!paging || at?.closest(busy))) return;
+		const screen = scrollContainer.clientHeight;
+		const turn: Record<string, number> = {
+			PageDown: screen,
+			ArrowDown: screen,
+			' ': e.shiftKey ? -screen : screen,
+			PageUp: -screen,
+			ArrowUp: -screen
+		};
+		if (e.key === 'Home') scrollContainer.scrollTo({ top: 0 });
+		else if (e.key === 'End') scrollContainer.scrollTo({ top: scrollContainer.scrollHeight });
+		else if (e.key in turn) scrollContainer.scrollBy({ top: turn[e.key] });
+		else return;
+		e.preventDefault();
 	};
 	let createGrid = () => {};
 	let handleTileClick = (index: number, tile: HTMLDivElement) => {};
@@ -153,6 +188,7 @@
 	// rebuild the icon grid when light/dark changes (icons have -Light / -Dark variants)
 	$effect(() => {
 		void otherStuff;
+		void iconsNear;
 		createGrid();
 	});
 
@@ -195,7 +231,7 @@
 			});
 		};
 		createGrid = () => {
-			if (!iconsContainer) return;
+			if (!iconsContainer || !iconsNear) return;
 			iconsContainer.innerHTML = '';
 			const minTiles = otherStuff.length;
 			const icoWidth = iconsContainer.offsetWidth || iconsContainer.parentElement?.clientWidth || 800;
@@ -227,7 +263,7 @@
 <div
 	bind:this={scrollContainer}
 	onscroll={handleScroll}
-	class="container mx-auto snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar scroll-smooth"
+	class="container mx-auto snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar motion-safe:scroll-smooth"
 	style="height: calc(100dvh - 6rem)"
 >
 	<!-- screen one: who I am, and the whole globe under it. Nothing else goes on top of the globe -->
@@ -275,23 +311,23 @@
 			</div>
 		</div>
 	</section>
-	<!-- screen two: the code intro, with the skyline beside it from lg -->
+	<!-- screen two: the code intro, with the skyline beside it from lg, and under it on a tall tablet -->
 	<section
 		class="flex min-h-[calc(100dvh-6rem)] w-full snap-start flex-col justify-center pt-4 pb-16 lg:flex-row lg:items-center lg:gap-16 lg:py-8"
 	>
 		<div class="prose code-intro mx-auto w-full text-inherit lg:mx-0 lg:w-1/2 lg:max-w-none">
 			<data.content />
 		</div>
-		<div class="hidden flex-col justify-center gap-4 lg:flex lg:w-1/2">
+		<div class="skyline hidden flex-col justify-center gap-4 lg:flex lg:w-1/2">
 			<!-- the skyline is a square: on short screens it is capped by height so its label stays on screen -->
-			<div class="mx-auto w-full max-w-[calc(100dvh-15rem)]"><GhSkyLine /></div>
+			<div class="skyline-box mx-auto w-full max-w-[calc(100dvh-15rem)]"><GhSkyLine /></div>
 			<h2 class="h1 w-full text-center">GitHub SkyLine</h2>
 		</div>
 	</section>
 	<!-- below lg Tech and Langs are one snap screen each; from lg they share one -->
 	<section class="contents lg:flex lg:min-h-[calc(100dvh-6rem)] lg:snap-start lg:items-center lg:gap-16 lg:py-16">
 		<div class={half}>
-			<div class={halfTitle}>
+			<h2 class={halfTitle}>
 				<Stylish
 					class="gotham-ultra text-4xl sm:text-5xl"
 					banner={`/images/technology_memes/${picks.tech}`}
@@ -299,7 +335,7 @@
 					Tech
 				</Stylish>
 				<span class="gotham-ultra text-4xl sm:text-5xl"> I Like to Use...</span>
-			</div>
+			</h2>
 			<div class="relative mt-4 flex flex-wrap justify-center sm:mt-8">
 				<Tech class={logo} model="/models/svelteLogo.glb" />
 				<Tech class={logo} model="/models/tauriLogo.glb" />
@@ -315,7 +351,7 @@
 			</div>
 		</div>
 		<div class={half}>
-			<div class={halfTitle}>
+			<h2 class={halfTitle}>
 				<Stylish
 					class="gotham-ultra text-4xl sm:text-5xl"
 					banner={`/images/programming_memes/${picks.langs}`}
@@ -323,7 +359,7 @@
 					Langs
 				</Stylish>
 				<span class="gotham-ultra text-4xl sm:text-5xl"> I Like to Use...</span>
-			</div>
+			</h2>
 			<div class="relative mt-4 flex flex-wrap justify-center sm:mt-8">
 				<Tech class={logo} model="/models/rustLogo.glb" />
 				<Tech class={logo} model="/models/TSLogo.glb" />
@@ -335,9 +371,12 @@
 		</div>
 	</section>
 	<JourneyTeaser />
-	<section class="min-h-[calc(100dvh-6rem)] w-full snap-start flex flex-col justify-center py-4 lg:py-8">
+	<section
+		class="min-h-[calc(100dvh-6rem)] w-full snap-start flex flex-col justify-center py-4 lg:py-8"
+		{@attach nearViewport((near) => near && (iconsNear = true), '100%', '100%')}
+	>
 		<div class="flex flex-col justify-center items-center w-full">
-			<div bind:this={iconsTitle} class="flex gap-x-2 justify-center w-full flex-wrap text-center">
+			<h2 bind:this={iconsTitle} class="flex gap-x-2 justify-center w-full flex-wrap text-center">
 				<span class="gotham-ultra text-4xl sm:text-5xl">Some other </span>
 				<Stylish
 					class="gotham-ultra text-4xl sm:text-5xl"
@@ -346,8 +385,16 @@
 					Things
 				</Stylish>
 				<span class="gotham-ultra text-4xl sm:text-5xl"> I have used... </span>
-			</div>
-			<div class="relative mt-4 w-full custom-stagger sm:mt-6" bind:this={iconsContainer}></div>
+			</h2>
+			<!-- the wall is pictures only (tiles with a background): the names are here for screen readers -->
+			<ul class="sr-only">
+				{#each otherNames as name (name)}<li>{name}</li>{/each}
+			</ul>
+			<div
+				class="relative mt-4 w-full custom-stagger sm:mt-6"
+				bind:this={iconsContainer}
+				aria-hidden="true"
+			></div>
 		</div>
 	</section>
 </div>
@@ -364,7 +411,7 @@
 	</div>
 {/if}
 
-<svelte:window onresize={() => handleResize()} />
+<svelte:window onresize={() => handleResize()} onkeydown={handleKeys} />
 
 <style>
 	/* the hero's copy: gaps that give way on short screens, so the globe keeps its share */
@@ -428,10 +475,52 @@
 	.code-intro :global(pre) {
 		margin-block: 0;
 	}
+	/* from lg the code grows with the screen: it owns half of it */
+	@media (min-width: 1024px) {
+		.code-intro :global(p) {
+			font-size: clamp(1rem, 1.15vw, 1.375rem);
+		}
+		.code-intro :global(pre code) {
+			font-size: clamp(0.8rem, 0.95vw, 1.05rem);
+		}
+	}
+	/* a tall tablet (portrait): room for the skyline under the code, sized by the height the code leaves */
+	@media (min-width: 768px) and (max-width: 1023px) and (min-height: 900px) {
+		.skyline {
+			display: flex;
+			margin-top: 1.5rem;
+		}
+		.skyline-box {
+			max-width: calc(100dvh - 38rem);
+		}
+	}
 	@media (max-width: 639px) {
 		.code-intro :global(pre code) {
 			font-size: 0.75rem;
 			line-height: 1.6;
+		}
+		/* a line too long for the phone wraps, and what wraps hangs indented, instead of running off the block's edge
+		   (each line becomes a row: the line breaks between them are not drawn inside a flex box) */
+		.code-intro :global(pre.twoslash > code) {
+			display: flex;
+			flex-direction: column;
+			white-space: pre-wrap;
+		}
+		.code-intro :global(pre.twoslash > code > .line) {
+			min-height: 1lh;
+			padding-left: 6ch;
+			text-indent: -6ch;
+		}
+		.code-intro :global(.twoslash-popup-container) {
+			text-indent: 0;
+		}
+		/* a type popup that is not open takes no room: closed ones gave the block 70px of sideways scroll into nothing */
+		.code-intro :global(pre.twoslash :not(:hover) > .twoslash-popup-container) {
+			display: none;
+		}
+		/* a comment that is only an emote moves down whole, the emote does not leave its slashes behind */
+		.code-intro :global(pre.twoslash .line span:has(> .custom-emoji)) {
+			white-space: nowrap;
 		}
 	}
 

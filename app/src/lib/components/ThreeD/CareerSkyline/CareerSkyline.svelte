@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { Canvas } from '@threlte/core';
-	import ReleaseContext from '../ReleaseContext.svelte';
-	import { ACESFilmicToneMapping } from 'three';
-	import Scene from './Model.svelte';
+	import { onMount, type Component } from 'svelte';
 
 	/** Every month since the first repo as a tower, a row per year, both accounts stacked. */
 	let { class: className = '' }: { class?: string } = $props();
+
+	/** three.js and the canvas are fetched once this is on the page (its parent mounts it near the screen) */
+	let SkylineCanvas = $state.raw<Component>();
+	onMount(() => {
+		import('./SkylineCanvas.svelte').then((m) => (SkylineCanvas = m.default)).catch(() => {});
+	});
 </script>
 
 <div class="scene {className}">
-	<Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
-		<ReleaseContext />
-		<Scene />
-	</Canvas>
+	{#if SkylineCanvas}<SkylineCanvas />{/if}
 </div>
 
 <style>
