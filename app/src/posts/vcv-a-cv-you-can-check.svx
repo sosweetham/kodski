@@ -1,0 +1,51 @@
+---
+title: A PDF that knows where to be checked
+description: VCV is a CV whose claims are signed. It won the DIF hackathon in 2024. My part was getting the proof into the PDF.
+date: '2024-11-4'
+written: '2026-12-25'
+categories:
+  - project
+  - sveltekit
+  - identity
+repo: https://github.com/auvoid/vcv
+published: true
+---
+
+<script>
+  import IdVcvCheck from '$lib/components/blog/IdVcvCheck.svelte';
+</script>
+
+Anyone can type "Senior Engineer, 2019–2023" into a CV. :pepehmm: [VCV](https://github.com/auvoid/vcv) is Auvo's answer: a CV where every claim is signed. A colleague confirms your job from their company email, and certificates arrive as verifiable credentials.
+
+It took first place at the Decentralized Identity Foundation hackathon in 2024. :gigachad:
+
+The signing side was my teammates'. Mine was the last metre: getting that proof out of the app and into the thing people actually send. A PDF.
+
+<IdVcvCheck />
+
+## The trick
+
+A PDF has room for notes nobody sees. On export, the CV's id goes into them:
+
+```ts
+const doc = await html2PdfWorker.from(makePdf).set(opt).toPdf().get('pdf');
+await doc.addMetadata(cv.id, PUBLIC_BASE_URI);
+doc.save('VCV.pdf');
+```
+
+The verify page does the reverse. Drop a PDF on it and pdf.js reads the id back out, then opens that CV's record:
+
+```ts
+const metadata = (await pdfDoc.getMetadata()).metadata.getAll();
+if (metadata['jspdf:metadata']) goto(`/verify/${metadata['jspdf:metadata']}`);
+```
+
+## Why like that
+
+- The PDF proves nothing by itself. It only says where to look. The signed claims stay on the server, where nobody can edit them in Preview. :kekw:
+- Rename the file, forward it ten times: the id travels inside.
+- Print it and the notes are gone, so the page also carries a QR code to the same address.
+
+## What I typed
+
+Four commits over the last two days of the hackathon, all by hand: the PDF export, the id in the metadata, the verify page, and a login check on the dashboard. The whole repo went from first commit to last in eight days. :$random$:
