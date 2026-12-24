@@ -799,6 +799,18 @@ export const spine: Stop[] = [
 				cols: [2, 4]
 			},
 			{
+				kind: 'card',
+				when: 'Jun',
+				title: 'Pendi',
+				links: [{ label: 'Write-up', href: '/blog/pendi-the-model-never-does-the-math' }],
+				line: 'An AI day planner, built at Altruoso. The model picks the words, never the math.',
+				shots: ['pendi'],
+				boxed: true,
+				chips: ['Altruoso', 'NestJS', 'SvelteKit', 'Tauri', 'Claude API'],
+				step: '',
+				cols: [2, 4]
+			},
+			{
 				kind: 'crates',
 				when: 'May–Jun',
 				title: 'Four Tauri plugins',

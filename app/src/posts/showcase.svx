@@ -44,13 +44,19 @@ A VR rhythm game that plays BeatSaver maps. :$random$:
 
 </Project>
 
+<Project name="Pendi" year="2026" shot="pendi" post="pendi-the-model-never-does-the-math" stack="NestJS, SvelteKit, Tauri, Claude API">
+
+An AI day planner, built at Altruoso. The model picks the words, never the math. :$random$:
+
+</Project>
+
 <Project wide name="HazyQuill" year="2026" shot="hazyquill" post="hazyquill-a-reading-room" stack="SvelteKit, Tauri, FastAPI">
 
 A quiet reading room for serial fiction, from WhiffTech. Private for now. :$random$:
 
 </Project>
 
-<Project wide name="Purrse" year="2026" shot="purrse" post="purrse-fell-out-of-hazyquill">
+<Project name="Purrse" year="2026" shot="purrse" post="purrse-fell-out-of-hazyquill">
 
 Creator payments, spun out of HazyQuill. Private for now. :$random$:
 
@@ -164,7 +170,7 @@ Wildcards in access rules now match the way S3 does it. :$random$:
 <Lesson n="03" line="Make the name a key, and you can move house." from="Syr" post="syr-self-yield-representations" />
 <Lesson n="04" line="The safest command is the one you leave out." from="tauri-plugin-crypto-hw" post="keys-that-never-leave-the-phone" />
 <Lesson n="05" line="“OK” is not proof. Read the database log." from="better-auth" post="the-password-that-never-changed" />
-<Lesson n="06" line="If the library is wrong, fix the library." from="Tauri deep links" post="deep-links-without-a-host" />
+<Lesson n="06" line="Let the model pick the words. Never the math." from="Pendi" post="pendi-the-model-never-does-the-math" />
 <Lesson n="07" line="Write the why down, right beside the code." from="Sloppy" post="sloppy-why-beside-the-code" />
 <Lesson n="08" line="Agents can type. Deciding stays mine." from="How I build now" post="how-i-build-now" />
 </Lessons>
