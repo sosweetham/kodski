@@ -122,11 +122,14 @@
 		>
 			<h2
 				id="year-{group.key}"
-				class="year gotham-ultra text-muted-foreground/40 mb-1 flex items-start gap-1.5 text-5xl leading-none tabular-nums select-none sm:text-6xl lg:sticky lg:top-28 lg:mt-3 lg:self-start"
+				class="year gotham-ultra text-muted-foreground/75 mb-1 flex items-start gap-1.5 text-5xl leading-none tabular-nums select-none sm:text-6xl lg:sticky lg:top-28 lg:mt-3 lg:self-start"
 			>
-				{group.year}<span
+				<!-- read out as "2026, 10 posts", not "202610" -->
+				{group.year}<span class="sr-only">,&nbsp;</span><span
 					class="text-muted-foreground year-count mt-1 font-mono text-sm leading-none font-normal"
-					>{group.posts.length}</span
+					>{group.posts.length}<span class="sr-only"
+						>&nbsp;{group.posts.length === 1 ? 'post' : 'posts'}</span
+					></span
 				>
 			</h2>
 			<ul class="divide-border/70 divide-y">
