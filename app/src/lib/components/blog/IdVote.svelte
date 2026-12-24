@@ -87,7 +87,7 @@
 
 	<div class="mt-3 grid gap-3 sm:grid-cols-2">
 		<div class="bg-muted/40 flex flex-col gap-2 rounded-md border p-3">
-			<span class="text-muted-foreground font-mono text-[11px]">eID wallet · sign your vote</span>
+			<span class="text-muted-foreground font-mono text-xs">eID wallet · sign your vote</span>
 			<span class="text-base font-bold">Pineapple on pizza?</span>
 			<div class="flex flex-wrap gap-1.5" role="group" aria-label="your vote">
 				{#each options as label, i (label)}
@@ -123,7 +123,7 @@
 			class="bg-muted/40 min-h-44 rounded-md border p-3 font-mono text-xs leading-relaxed"
 			aria-live="polite"
 		>
-			<span class="text-muted-foreground block text-[11px]">POST redirect_uri</span>
+			<span class="text-muted-foreground block text-xs">POST redirect_uri</span>
 			{#if sent}
 				<div class="mt-1">sessionId: "{short(sent.sessionId, 13)}"</div>
 				<div>publicKey: "{short(sent.publicKey, 14)}"</div>

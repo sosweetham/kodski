@@ -180,7 +180,10 @@
 
 	<!-- the table: rows = now, columns = next -->
 	<div class="overflow-x-auto">
-		<table class="w-full min-w-[19rem] table-fixed border-separate border-spacing-0.5 font-mono text-[11px]">
+		<!-- phones: each column is as wide as its own 12px label, so "swipe" and ".075" do not touch their neighbours -->
+		<table
+			class="w-full table-auto border-separate border-spacing-0.5 font-mono text-xs max-sm:tracking-tighter sm:table-fixed"
+		>
 			<thead>
 				<tr class="text-muted-foreground">
 					<th class="w-11 text-left font-normal">now→</th>
@@ -188,7 +191,9 @@
 						<th class="font-normal">{LABEL[to]}</th>
 					{/each}
 					<th class="font-normal italic">stay</th>
-					<th class="w-9 font-normal" title="expected time in state at 60 fps">⏱</th>
+					<th class="w-9 font-normal max-[359px]:hidden" title="expected time in state at 60 fps"
+						>⏱</th
+					>
 				</tr>
 			</thead>
 			<tbody>
@@ -241,7 +246,9 @@
 								</div>
 							{/key}
 						</td>
-						<td class="text-muted-foreground text-right">{Math.round(dwell(from))}s</td>
+						<td class="text-muted-foreground text-right max-[359px]:hidden"
+							>{Math.round(dwell(from))}s</td
+						>
 					</tr>
 				{/each}
 			</tbody>
@@ -289,7 +296,7 @@
 		</button>
 		<button
 			type="button"
-			class="text-muted-foreground hover:text-foreground ml-auto grid min-h-10 grid-cols-[auto_auto] gap-x-2 font-mono text-[11px] leading-tight"
+			class="text-muted-foreground hover:text-foreground ml-auto grid min-h-10 grid-cols-[auto_auto] gap-x-2 font-mono text-xs leading-tight"
 			onclick={reset}
 			title="reset counters"
 		>

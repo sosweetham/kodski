@@ -67,13 +67,13 @@
 
 	<div class="mt-3 grid grid-cols-3 gap-x-1.5 gap-y-2 sm:grid-cols-6">
 		{#each mixed as token (token)}
-			<span class="text-muted-foreground flex min-w-0 flex-col gap-1 font-mono text-[11px]">
+			<span class="text-muted-foreground flex min-w-0 flex-col gap-1 font-mono text-xs">
 				<span class="chip" style:background="var(--{token})"></span>
 				<span class="truncate">{token}</span>
 			</span>
 		{/each}
 	</div>
-	<figcaption class="text-muted-foreground mt-3 font-mono text-[11px]">
+	<figcaption class="text-muted-foreground mt-3 font-mono text-xs">
 		4 seeds in, the rest is color-mix()
 	</figcaption>
 </figure>
@@ -112,7 +112,7 @@
 		justify-content: center;
 		gap: 0.3rem;
 		padding: 0.2rem 0.35rem;
-		font-size: 11px;
+		font-size: 0.75rem;
 		line-height: 1.6;
 	}
 	.dot {

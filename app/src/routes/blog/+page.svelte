@@ -166,7 +166,7 @@
 									<span class="mt-0.5 flex flex-wrap gap-1.5">
 										{#each tagsOf(post) as tag (tag)}
 											<span
-												class="bg-foreground/8 text-foreground/80 group-hover:bg-primary/15 rounded-full px-2 py-0.5 font-mono text-[11px] transition-colors"
+												class="bg-foreground/8 text-foreground/80 group-hover:bg-primary/15 rounded-full px-2 py-0.5 font-mono text-xs transition-colors"
 												>#{tag}</span
 											>
 										{/each}

@@ -86,14 +86,14 @@
 			<div class="grid grid-cols-2 gap-2">
 				<div class="layer" style="--i: 3">
 					<span class="tag">swift · ios</span>
-					<span class="text-sm leading-tight font-bold">{p.swift}</span>
+					<span class="text-sm leading-tight font-bold wrap-anywhere">{p.swift}</span>
 				</div>
 				<div class="layer" style="--i: 3">
 					<span class="tag">kotlin · android</span>
-					<span class="text-sm leading-tight font-bold">{p.kotlin}</span>
+					<span class="text-sm leading-tight font-bold wrap-anywhere">{p.kotlin}</span>
 				</div>
 			</div>
-			<div class="text-muted-foreground font-mono text-[11px]" style="--i: 4">
+			<div class="text-muted-foreground font-mono text-xs" style="--i: 4">
 				desktop → {p.desktop}
 			</div>
 		</div>
@@ -134,7 +134,7 @@
 		overflow-wrap: anywhere;
 		text-align: center;
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 10px;
+		font-size: 0.75rem;
 		color: var(--tertiary);
 		animation: lit 700ms ease both;
 		animation-delay: calc(var(--i) * 160ms);
@@ -144,7 +144,7 @@
 	}
 	.tag {
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 10px;
+		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--muted-foreground);

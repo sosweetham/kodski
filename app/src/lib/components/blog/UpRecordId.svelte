@@ -57,7 +57,7 @@
 			><span>,</span>
 		</div>
 	</div>
-	<div class="text-muted-foreground mt-1 font-mono text-[11px]">
+	<div class="text-muted-foreground mt-1 font-mono text-xs">
 		{bug ? 'tap .toString() to delete it' : 'deleted. tap it to put the bug back'}
 	</div>
 
@@ -130,7 +130,7 @@
 	.file {
 		display: block;
 		padding: 0.3rem 0.7rem;
-		font-size: 11px;
+		font-size: 0.75rem;
 		color: var(--muted-foreground);
 		border-bottom: 1px solid var(--border);
 		background: color-mix(in oklab, var(--foreground) 5%, transparent);
@@ -181,7 +181,7 @@
 	}
 	.n {
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 11px;
+		font-size: 0.75rem;
 		font-weight: 700;
 		color: var(--primary);
 	}
@@ -194,8 +194,10 @@
 	}
 	.id {
 		display: inline-flex;
+		/* in a narrow table cell the type drops under the id */
+		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0.3rem;
+		column-gap: 0.3rem;
 		border-radius: 0.4rem;
 		padding: 0 0.35rem;
 		font-family: var(--font-mono, ui-monospace, monospace);
@@ -205,7 +207,7 @@
 	}
 	.id i {
 		font-style: normal;
-		font-size: 9px;
+		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		opacity: 0.7;
@@ -227,7 +229,7 @@
 	}
 	.th {
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 10px;
+		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--muted-foreground);

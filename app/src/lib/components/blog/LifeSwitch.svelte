@@ -106,7 +106,12 @@
 					<span class="seg hatch" style="height: {c.share === null ? 0 : 100 - c.share}%"></span>
 					<span class="seg bg-primary" style="height: {c.share ?? 0}%"></span>
 				</span>
-				<span class="name">{c.name}</span>
+				<!-- twelve names do not fit a 320px phone: one letter each there -->
+				<span class="name"
+					><span class="max-[359px]:hidden">{c.name}</span><span class="min-[360px]:hidden"
+						>{c.name[0]}</span
+					></span
+				>
 			</div>
 		{/each}
 	</div>

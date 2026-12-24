@@ -82,7 +82,7 @@
 	<div class="mt-3 grid gap-3 sm:grid-cols-[1fr_12.5rem]">
 		<!-- the dashboard, in a browser -->
 		<div class="bg-muted/40 flex min-h-64 flex-col rounded-md border">
-			<div class="text-muted-foreground flex items-center gap-1.5 border-b px-3 py-1.5 text-[11px]">
+			<div class="text-muted-foreground flex items-center gap-1.5 border-b px-3 py-1.5 text-xs">
 				<i class="dot"></i><i class="dot"></i><i class="dot"></i>
 				<span class="ml-1 font-mono"
 					>auvoid / {step === 'design' ? 'templates / new' : 'login'}</span
@@ -151,7 +151,7 @@
 
 		<!-- the wallet, on a phone -->
 		<div class="phone bg-background/50 flex min-h-56 flex-col rounded-2xl border-2 p-2.5">
-			<div class="text-muted-foreground text-center text-[11px] font-bold">Vira wallet</div>
+			<div class="text-muted-foreground text-center text-xs font-bold">Vira wallet</div>
 			<div class="mt-2 flex-1">
 				{#if step === 'design'}
 					<div
@@ -161,11 +161,11 @@
 					</div>
 				{:else}
 					<div class="cred pop rounded-lg p-3">
-						<span class="block text-[11px] opacity-80">issued by kodski</span>
+						<span class="block text-xs opacity-80">issued by kodski</span>
 						<b class="block text-sm leading-tight wrap-anywhere">{title}</b>
-						<span class="mt-2 block font-mono text-[11px] uppercase wrap-anywhere">{code}</span>
+						<span class="mt-2 block font-mono text-xs uppercase wrap-anywhere">{code}</span>
 					</div>
-					<div class="text-muted-foreground mt-1.5 text-[11px]">
+					<div class="text-muted-foreground mt-1.5 text-xs">
 						{step === 'in' ? 'Shown, not handed over.' : 'It lives here now.'}
 					</div>
 				{/if}

@@ -100,7 +100,7 @@
 	<div class="grid gap-3 @xl:grid-cols-[18rem_1fr] @xl:items-center">
 		<!-- 2D: the calendar as GitHub draws it -->
 		<div>
-			<div class="text-muted-foreground mb-1 flex items-center justify-between font-mono text-[10px] uppercase">
+			<div class="text-muted-foreground mb-1 flex items-center justify-between font-mono text-xs uppercase">
 				<span>{failed ? 'fake weeks (github said no)' : 'last 16 weeks · tap a day'}</span>
 				<button
 					type="button"
@@ -112,7 +112,7 @@
 			</div>
 			<div class="grid grid-cols-[auto_repeat(16,minmax(0,1fr))] gap-[3px]">
 				{#each days as row, i (i)}
-					<span class="text-muted-foreground pr-1 font-mono text-[9px] leading-none self-center">{DAYS[i]}</span>
+					<span class="text-muted-foreground pr-1 font-mono text-xs leading-none self-center">{DAYS[i]}</span>
 					{#each row as day, j (j)}
 						{#if day}
 							<button
@@ -148,7 +148,7 @@
 	</div>
 
 	<!-- the mapping -->
-	<table class="mt-3 w-full table-fixed border-separate border-spacing-x-1 font-mono text-[11px]">
+	<table class="mt-3 w-full table-fixed border-separate border-spacing-x-1 font-mono text-xs">
 		<tbody>
 			<tr>
 				<th class="text-muted-foreground w-20 text-left font-normal">data-level</th>
@@ -171,7 +171,7 @@
 		</tbody>
 	</table>
 	{#if pickedDay}
-		<p class="text-muted-foreground mt-2 truncate font-mono text-[11px]">
+		<p class="text-muted-foreground mt-2 truncate font-mono text-xs">
 			&lt;td data-date="{pickedDay.date}" <span class="text-foreground">data-level="{pickedDay.level}"</span>&gt;
 		</p>
 	{/if}

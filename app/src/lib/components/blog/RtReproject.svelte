@@ -102,13 +102,13 @@
 	</div>
 
 	<div class="mt-3 flex items-end justify-between gap-3">
-		<div class="text-muted-foreground min-w-0 font-mono text-[11px] leading-5">
+		<div class="text-muted-foreground min-w-0 font-mono text-xs leading-5">
 			<div>head at <b class="text-foreground tabular-nums">{fmt(head)}</b></div>
 			<div>picture drawn for <b class="text-foreground tabular-nums">{fmt(shown)}</b></div>
 			<div class="flex items-center gap-1.5"><span class="key"></span> where the world is</div>
 		</div>
 		<div class="shrink-0 text-right">
-			<div class="text-muted-foreground font-mono text-[11px]">world is off by</div>
+			<div class="text-muted-foreground font-mono text-xs">world is off by</div>
 			<div
 				class="gotham-ultra text-4xl leading-none tabular-nums sm:text-5xl {off > 0.5
 					? 'text-destructive'
@@ -148,7 +148,7 @@
 		</button>
 	</div>
 
-	<label class="text-muted-foreground mt-2 flex items-center gap-2 font-mono text-[11px]">
+	<label class="text-muted-foreground mt-2 flex items-center gap-2 font-mono text-xs">
 		<span class="w-9 shrink-0">head</span>
 		<input
 			type="range"
@@ -162,7 +162,7 @@
 		/>
 		<span class="w-14 shrink-0 text-right tabular-nums">{fmt(head)}</span>
 	</label>
-	<label class="text-muted-foreground flex items-center gap-2 font-mono text-[11px]">
+	<label class="text-muted-foreground flex items-center gap-2 font-mono text-xs">
 		<span class="w-9 shrink-0">lag</span>
 		<input
 			type="range"
@@ -235,7 +235,7 @@
 		padding: 0.1rem 0.45rem;
 		border-radius: 999px;
 		font-family: ui-monospace, monospace;
-		font-size: 11px;
+		font-size: 0.75rem;
 		font-weight: 700;
 		color: var(--background);
 		background: color-mix(in oklab, var(--foreground) 80%, transparent);

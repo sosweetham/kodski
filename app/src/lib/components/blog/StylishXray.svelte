@@ -102,7 +102,7 @@
 				</button>
 			{/each}
 		</div>
-		<label class="text-muted-foreground flex min-w-0 flex-1 basis-44 items-center gap-2 font-mono text-[11px]">
+		<label class="text-muted-foreground flex min-w-0 flex-1 basis-44 items-center gap-2 font-mono text-xs">
 			<button
 				type="button"
 				class="h-10 shrink-0 rounded-full border px-3 transition-colors {auto

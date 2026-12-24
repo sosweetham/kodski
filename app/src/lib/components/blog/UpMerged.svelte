@@ -23,7 +23,7 @@
 	>
 		<span class="merged"><GitMerge class="size-3.5" aria-hidden="true" />Merged</span>
 		<span class="inline-flex min-w-0 items-center gap-1 font-bold">
-			<span class="truncate">{fix.repo}</span>
+			<span class="min-w-0 wrap-anywhere">{fix.repo}</span>
 			<span class="text-muted-foreground font-normal">#{fix.pr}</span>
 			<ArrowUpRight class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
 		</span>
