@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * Toy copy of what makes a did:syr portable. The name is derived the way syr-crypto-core does it
@@ -88,7 +91,7 @@
 		{#each PREFIX as b, i (i)}<span class="byte prefix">{hex(b)}</span>{/each}
 		{#each key as b, i (i)}<span class="byte">{hex(b)}</span>{/each}
 	</div>
-	<div class="text-muted-foreground mt-1.5 font-mono text-[11px]">
+	<div class="text-muted-foreground mt-1.5 font-mono text-xs">
 		<span class="text-primary font-bold">ed 01</span> + 32 key bytes → base58 ↓
 	</div>
 	<div
@@ -102,7 +105,7 @@
 	<div class="mt-3 grid grid-cols-2 gap-2">
 		{#each hosts as host, i (host)}
 			<div class="host" class:home={home === i}>
-				<span class="font-mono text-[11px] font-bold">{host}</span>
+				<span class="font-mono text-xs font-bold">{host}</span>
 				<div class="slot">
 					{#if home === i}
 						<div
@@ -112,12 +115,12 @@
 							out:send={{ key: 'bundle' }}
 						>
 							<img src="/emojis/vibingkirby.gif" alt="" class="size-8 object-contain" />
-							<span class="text-[11px] leading-tight">
+							<span class="text-xs leading-tight">
 								{step === 1 ? 'ham.syr (zip)' : 'keys · 3 posts · files'}
 							</span>
 						</div>
 					{:else}
-						<span class="text-muted-foreground text-[11px]">{moves ? 'moved out' : 'empty'}</span>
+						<span class="text-muted-foreground text-xs">{moves ? 'moved out' : 'empty'}</span>
 					{/if}
 				</div>
 			</div>
@@ -127,13 +130,13 @@
 	<!-- the phone book -->
 	<div class="row mt-2" class:flash={step === 3}>
 		<span class="tag">registry</span>
-		<span class="min-w-0 font-mono text-[11px] wrap-anywhere">
+		<span class="min-w-0 font-mono text-xs wrap-anywhere">
 			{short} → <b class="text-tertiary">https://{hosts[pointer]}</b>
 		</span>
 	</div>
 	<div class="row mt-2">
 		<span class="tag">a follower</span>
-		<span class="min-w-0 font-mono text-[11px] wrap-anywhere">
+		<span class="min-w-0 font-mono text-xs wrap-anywhere">
 			GET <b class="text-tertiary">{hosts[pointer]}</b>/api/public/posts/… → 3 posts
 		</span>
 	</div>
@@ -168,7 +171,7 @@
 		>
 			<Dices class="size-4" /> new key
 		</button>
-		<span class="text-muted-foreground font-mono text-[11px]" aria-live="polite">
+		<span class="text-muted-foreground font-mono text-xs" aria-live="polite">
 			{moves ? `moved ${moves}×, same name` : 'random bytes play the key'}
 		</span>
 	</div>
@@ -177,8 +180,14 @@
 <style>
 	.bytes {
 		display: grid;
-		grid-template-columns: repeat(17, minmax(0, 1fr));
+		/* 34 bytes: three rows of 12px hex on a phone, two rows of 17 from 640px */
+		grid-template-columns: repeat(12, minmax(0, 1fr));
 		gap: 2px;
+	}
+	@media (min-width: 640px) {
+		.bytes {
+			grid-template-columns: repeat(17, minmax(0, 1fr));
+		}
 	}
 	.byte {
 		display: grid;
@@ -187,7 +196,7 @@
 		border-radius: 3px;
 		background: color-mix(in oklab, var(--foreground) 8%, transparent);
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 9px;
+		font-size: 0.75rem;
 		line-height: 1;
 	}
 	.byte.prefix {
@@ -255,7 +264,7 @@
 	.tag {
 		flex-shrink: 0;
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 10px;
+		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--muted-foreground);
@@ -269,7 +278,7 @@
 		border-radius: 999px;
 		border: 1px solid var(--border);
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 10px;
+		font-size: 0.75rem;
 	}
 	.dot.on {
 		background: var(--primary);

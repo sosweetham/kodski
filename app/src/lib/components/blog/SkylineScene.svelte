@@ -11,6 +11,8 @@
 
 	const cols = $derived(grid[0]?.length ?? 0);
 	const rows = $derived(grid.length);
+	/** a phone stands up 6 weeks, not 16: spread them out so the block still fills the view */
+	const spread = $derived(cols > 0 && cols <= 8 ? 1.7 : 1);
 
 	let angle = $state(0.6);
 	useTask((delta) => {
@@ -45,7 +47,7 @@
 <T.DirectionalLight position={[60, 160, 120]} intensity={1.6} />
 <T.DirectionalLight position={[-80, 120, -120]} intensity={0.8} />
 
-<T.Group rotation.y={angle}>
+<T.Group rotation.y={angle} scale={[spread, 1, spread]}>
 	{#each grid as row, i (i)}
 		{#each row as bar, j (j)}
 			{@const h = Math.max(heights[i]?.[j] ?? 0, 0.2)}

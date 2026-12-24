@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * The loop I build in, one stop at a time, with who holds each stop and something public to
@@ -86,7 +89,7 @@
 	class="not-prose bg-card text-card-foreground my-6 overflow-hidden rounded-lg border p-3 sm:p-4"
 	use:inview={{ onchange: (v) => (visible = v) }}
 >
-	<div class="text-muted-foreground mb-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px]">
+	<div class="text-muted-foreground mb-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
 		{#each whos as who (who)}
 			<span class="inline-flex items-center gap-1.5">
 				<span class="size-3 rounded-full {tone[who]}"></span>{who}
@@ -111,17 +114,17 @@
 					}}>{i + 1}</button
 				>
 				<span
-					class="font-mono text-[11px] {i === at
+					class="font-mono text-xs max-sm:tracking-tighter {i === at
 						? 'text-foreground font-bold'
 						: 'text-muted-foreground'}">{s.name}</span
 				>
 			</li>
 		{/each}
 	</ol>
-	<div class="text-muted-foreground mt-1 text-center font-mono text-[11px]">↺ and round again</div>
+	<div class="text-muted-foreground mt-1 text-center font-mono text-xs">↺ and round again</div>
 
 	<div class="bg-muted/50 mt-3 min-h-44 rounded-md border p-3 sm:p-4" aria-live="polite">
-		<div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+		<div class="flex items-center justify-between gap-2 font-mono text-xs">
 			<span class="text-muted-foreground">{at + 1}. {step.name}</span>
 			<span class="rounded-full px-2 py-0.5 font-bold {tone[step.who]}">{step.who}</span>
 		</div>

@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * tauri-apps/plugins-workspace #2870 as a toy: type a link, see what the deep-link plugin's build
@@ -88,7 +91,7 @@
 <figure
 	class="not-prose @container bg-card text-card-foreground my-6 overflow-hidden rounded-lg border p-3 sm:p-4"
 >
-	<label class="text-muted-foreground mb-1 block font-mono text-[11px]" for="up-link"
+	<label class="text-muted-foreground mb-1 block font-mono text-xs" for="up-link"
 		>the link your app should open</label
 	>
 	<input
@@ -144,7 +147,7 @@
 	.label {
 		display: block;
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 10px;
+		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--muted-foreground);
@@ -152,7 +155,7 @@
 	.code {
 		margin: 0.2rem 0 0;
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 11.5px;
+		font-size: 0.75rem;
 		line-height: 1.6;
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
@@ -214,7 +217,7 @@
 		border-radius: 999px;
 		padding: 0.05rem 0.55rem;
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 11px;
+		font-size: 0.75rem;
 		font-weight: 700;
 		background: color-mix(in oklab, var(--primary) 18%, transparent);
 	}

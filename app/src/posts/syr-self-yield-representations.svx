@@ -2,6 +2,7 @@
 title: Your account is a key. The server is a landlord.
 description: Syr is self-hosted identity where your name is a public key, so you can change servers and keep it.
 date: '2026-3-9'
+written: '2026-12-24'
 categories:
   - project
   - identity
@@ -43,10 +44,8 @@ Because what you post is part of who you are, so it has to fit in the moving tru
 
 Follows work the same way. You follow a key, not a `user@server`.
 
-## Who typed it
+## Three things that don't move
 
-First push was 11 October 2025, by hand: auth, database, Docker. Most of what you just poked landed in 2026, with agents doing the typing.
+First push was 11 October 2025, by hand: auth, database, Docker. Since then three things have been [non-negotiable](/blog/how-i-build-now): the name is the key, the registry stays dumb on purpose, and all crypto lives in Rust and ships as WASM.
 
-My calls: the name is the key, the registry stays dumb on purpose, and all crypto lives in Rust and ships as WASM, never rewritten in TypeScript. Review stayed with me too.
-
-The blog keeps its files in SeaweedFS, which is how I ended up [patching SeaweedFS](https://github.com/seaweedfs/seaweedfs/pull/8052). Landlords. :kekw: :$random$:
+The blog keeps its files in SeaweedFS, which is how I ended up [patching SeaweedFS](/blog/wildcards-the-s3-way). Landlords. :kekw: :$random$:

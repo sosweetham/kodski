@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * A self-contained copy of the Stylish trick (gradient-clipped text + a meme that follows the pointer),
@@ -102,7 +105,7 @@
 				</button>
 			{/each}
 		</div>
-		<label class="text-muted-foreground flex min-w-0 flex-1 basis-44 items-center gap-2 font-mono text-[11px]">
+		<label class="text-muted-foreground flex min-w-0 flex-1 basis-44 items-center gap-2 font-mono text-xs">
 			<button
 				type="button"
 				class="h-10 shrink-0 rounded-full border px-3 transition-colors {auto
@@ -117,7 +120,7 @@
 				max="360"
 				bind:value={hue}
 				oninput={() => (auto = false)}
-				class="accent-primary min-w-0 flex-1"
+				class="accent-primary h-10 min-w-0 flex-1"
 				aria-label="hue rotation"
 			/>
 			<span class="w-9 text-right tabular-nums">{auto ? '15s' : `${hue}°`}</span>

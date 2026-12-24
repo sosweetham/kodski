@@ -2,6 +2,7 @@
 title: Every frame reaches the Quest late. On purpose.
 description: OpenLoop streams VR from a Mac to a Quest 3 by admitting each picture is already old.
 date: '2026-11-18'
+written: '2026-12-24'
 categories:
   - project
   - rust

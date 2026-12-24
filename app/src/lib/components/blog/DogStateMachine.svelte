@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * A running copy of the navbar dog's brain (a copy on purpose, not an import): same table, same per-frame
@@ -180,7 +183,10 @@
 
 	<!-- the table: rows = now, columns = next -->
 	<div class="overflow-x-auto">
-		<table class="w-full min-w-[19rem] table-fixed border-separate border-spacing-0.5 font-mono text-[11px]">
+		<!-- phones: each column is as wide as its own 12px label, so "swipe" and ".075" do not touch their neighbours -->
+		<table
+			class="w-full table-auto border-separate border-spacing-0.5 font-mono text-xs max-sm:tracking-tighter sm:table-fixed"
+		>
 			<thead>
 				<tr class="text-muted-foreground">
 					<th class="w-11 text-left font-normal">now→</th>
@@ -188,7 +194,9 @@
 						<th class="font-normal">{LABEL[to]}</th>
 					{/each}
 					<th class="font-normal italic">stay</th>
-					<th class="w-9 font-normal" title="expected time in state at 60 fps">⏱</th>
+					<th class="w-9 font-normal max-[359px]:hidden" title="expected time in state at 60 fps"
+						>⏱</th
+					>
 				</tr>
 			</thead>
 			<tbody>
@@ -200,7 +208,7 @@
 						<th class="p-0 text-left">
 							<button
 								type="button"
-								class="relative h-7 w-full overflow-hidden rounded text-left font-normal transition-colors {active
+								class="relative h-10 w-full overflow-hidden rounded text-left font-normal transition-colors {active
 									? 'text-primary-foreground bg-primary font-bold'
 									: 'hover:bg-accent'}"
 								onclick={() => (mood = from)}
@@ -219,7 +227,7 @@
 							<td class="p-0">
 								{#key hit ? last?.n : -1}
 									<div
-										class="grid h-7 place-items-center rounded {hit ? 'flash' : ''} {active
+										class="grid h-10 place-items-center rounded {hit ? 'flash' : ''} {active
 											? 'ring-primary/60 ring-1'
 											: ''}"
 										style:background="color-mix(in srgb, var(--primary) {Math.round(p * 160)}%, transparent)"
@@ -233,7 +241,7 @@
 						<td class="p-0">
 							{#key hitStay ? last?.n : -1}
 								<div
-									class="grid h-7 place-items-center rounded border border-dashed {hitStay
+									class="grid h-10 place-items-center rounded border border-dashed {hitStay
 										? 'flash'
 										: ''} {s > 0 ? 'border-tertiary text-tertiary font-bold' : 'border-border text-muted-foreground'}"
 								>
@@ -241,7 +249,9 @@
 								</div>
 							{/key}
 						</td>
-						<td class="text-muted-foreground text-right">{Math.round(dwell(from))}s</td>
+						<td class="text-muted-foreground text-right max-[359px]:hidden"
+							>{Math.round(dwell(from))}s</td
+						>
 					</tr>
 				{/each}
 			</tbody>
@@ -262,7 +272,7 @@
 			{#each speeds as s (s)}
 				<button
 					type="button"
-					class="h-9 min-w-10 rounded-full px-2 font-mono text-xs transition-colors {speed === s
+					class="h-10 min-w-10 rounded-full px-2 font-mono text-xs transition-colors {speed === s
 						? 'bg-background text-foreground shadow-sm'
 						: 'text-muted-foreground'}"
 					onclick={() => {
@@ -289,7 +299,7 @@
 		</button>
 		<button
 			type="button"
-			class="text-muted-foreground hover:text-foreground ml-auto grid min-h-10 grid-cols-[auto_auto] gap-x-2 font-mono text-[11px] leading-tight"
+			class="text-muted-foreground hover:text-foreground ml-auto grid min-h-10 grid-cols-[auto_auto] gap-x-2 font-mono text-xs leading-tight"
 			onclick={reset}
 			title="reset counters"
 		>

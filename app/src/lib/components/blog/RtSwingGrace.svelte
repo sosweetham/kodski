@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * Kenbu's swing grace, seen from the side and slowed down. Over a streamed headset the note you
@@ -117,9 +120,7 @@
 		{/if}
 	</div>
 
-	<div
-		class="text-muted-foreground mt-2 flex flex-wrap justify-between gap-x-4 font-mono text-[11px]"
-	>
+	<div class="text-muted-foreground mt-2 flex flex-wrap justify-between gap-x-4 font-mono text-xs">
 		<span
 			>{lag} ms late = <b class="text-foreground">{lagM.toFixed(1)} m</b> of flight{copies
 				? `, ${copies} copies`
@@ -162,7 +163,7 @@
 		</button>
 	</div>
 
-	<label class="text-muted-foreground mt-2 flex items-center gap-2 font-mono text-[11px]">
+	<label class="text-muted-foreground mt-2 flex items-center gap-2 font-mono text-xs">
 		<span class="w-9 shrink-0">lag</span>
 		<input
 			type="range"
@@ -238,7 +239,7 @@
 		position: absolute;
 		transform: translateX(-50%);
 		font-family: ui-monospace, monospace;
-		font-size: 11px;
+		font-size: 0.75rem;
 		color: var(--muted-foreground);
 		pointer-events: none;
 	}

@@ -2,6 +2,7 @@
 	/**
 	 * The skyline pipeline in miniature: the same level → count → height maths as the home page skyline, on the
 	 * last 16 weeks of real data. Tap a day to change its level and watch the 3D bar follow.
+	 * A phone shows the last 6 of those weeks, so every day is a square a thumb can hit.
 	 */
 	import { onMount } from 'svelte';
 	import { browser } from '$app/environment';
@@ -15,6 +16,7 @@
 	type Day = { date: string; level: number } | null;
 
 	const WEEKS = 16;
+	const PHONE_WEEKS = 6;
 	const DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 	const LEVELS = [0, 1, 2, 3, 4];
 
@@ -32,6 +34,8 @@
 	let reduced = $state(false);
 	let failed = $state(false);
 	let root = $state<HTMLElement>();
+	/** under 640px: the same breakpoint the calendar's classes hide the older weeks at */
+	let narrow = $state(false);
 
 	const light = $derived(mode.current !== 'dark');
 	const grid = $derived(
@@ -43,6 +47,10 @@
 		)
 	);
 	const pickedDay = $derived(selected ? days[selected.i]?.[selected.j] : null);
+	/** the 3D side stands up exactly the weeks the calendar shows */
+	const standing = $derived(narrow ? grid.map((row) => row.slice(-PHONE_WEEKS)) : grid);
+	/** a week the phone leaves out */
+	const older = (j: number) => j < WEEKS - PHONE_WEEKS;
 
 	/** fake but plausible weeks if GitHub is having a moment */
 	const fakeWeeks = (): Day[][] =>
@@ -53,22 +61,37 @@
 			}))
 		);
 
-	onMount(async () => {
+	onMount(() => {
+		const phone = matchMedia('(max-width: 639.98px)');
+		const sync = () => (narrow = phone.matches);
+		sync();
+		phone.addEventListener('change', sync);
+		load();
+		return () => phone.removeEventListener('change', sync);
+	});
+
+	const load = async () => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		try {
 			const res = await fetch('/api/v1/ghStats/sosweetham');
 			if (!res.ok) throw new Error(String(res.status));
 			const rows: Day[][] = await res.json();
-			// the last column is the current, half-finished week; take the 16 before it inclusive
-			const width = Math.max(...rows.map((r) => r.length));
-			original = rows.map((r) => r.slice(width - WEEKS).map((d) => (d ? { date: d.date, level: d.level } : null)));
+			// GitHub pads the grid to full columns: stop at the last week that has a day in it (the current one)
+			const width =
+				Math.max(...rows.map((r) => r.findLastIndex((d) => d !== null && d !== undefined))) + 1;
+			original = rows.map((r) =>
+				Array.from({ length: WEEKS }, (_, j) => {
+					const d = r[width - WEEKS + j];
+					return d ? { date: d.date, level: d.level } : null;
+				})
+			);
 			if (original.length !== 7) throw new Error('shape');
 		} catch {
 			failed = true;
 			original = fakeWeeks();
 		}
 		days = original.map((r) => r.map((d) => (d ? { ...d } : d)));
-	});
+	};
 
 	// mount the WebGL canvas only while the figure is on screen
 	$effect(() => {
@@ -100,8 +123,12 @@
 	<div class="grid gap-3 @xl:grid-cols-[18rem_1fr] @xl:items-center">
 		<!-- 2D: the calendar as GitHub draws it -->
 		<div>
-			<div class="text-muted-foreground mb-1 flex items-center justify-between font-mono text-[10px] uppercase">
-				<span>{failed ? 'fake weeks (github said no)' : 'last 16 weeks · tap a day'}</span>
+			<div class="text-muted-foreground mb-1 flex items-center justify-between font-mono text-xs uppercase">
+				<span
+					>{#if failed}fake weeks (github said no){:else}last <span class="sm:hidden"
+							>{PHONE_WEEKS}</span
+						><span class="max-sm:hidden">{WEEKS}</span> weeks · tap a day{/if}</span
+				>
 				<button
 					type="button"
 					class="hover:text-foreground grid size-10 place-items-center rounded-full"
@@ -110,24 +137,28 @@
 					title="reset"><RotateCcw class="size-3.5" /></button
 				>
 			</div>
-			<div class="grid grid-cols-[auto_repeat(16,minmax(0,1fr))] gap-[3px]">
+			<div
+				class="grid grid-cols-[auto_repeat(6,minmax(0,1fr))] gap-[3px] sm:grid-cols-[auto_repeat(16,minmax(0,1fr))]"
+			>
 				{#each days as row, i (i)}
-					<span class="text-muted-foreground pr-1 font-mono text-[9px] leading-none self-center">{DAYS[i]}</span>
+					<span class="text-muted-foreground pr-1 font-mono text-xs leading-none self-center">{DAYS[i]}</span>
 					{#each row as day, j (j)}
 						{#if day}
+							<!-- the ::after covers the gap around a square, so a phone's squares touch for a thumb -->
 							<button
 								type="button"
-								class="aspect-square min-w-0 rounded-[3px] transition-transform hover:scale-125 {selected?.i === i &&
-								selected?.j === j
-									? 'ring-foreground ring-2'
-									: ''}"
+								class="relative aspect-square min-w-0 rounded-[3px] transition-transform after:absolute after:-inset-[1.5px] hover:scale-125 {older(
+									j
+								)
+									? 'max-sm:hidden'
+									: ''} {selected?.i === i && selected?.j === j ? 'ring-foreground ring-2' : ''}"
 								style:background={color(day.level, light)}
 								style:outline="1px solid color-mix(in srgb, var(--foreground) 8%, transparent)"
 								onclick={() => poke(i, j)}
 								aria-label="{day.date}: level {day.level}"
 							></button>
 						{:else}
-							<span></span>
+							<span class={older(j) ? 'max-sm:hidden' : ''}></span>
 						{/if}
 					{/each}
 				{/each}
@@ -135,11 +166,11 @@
 		</div>
 
 		<!-- 3D: same grid, standing up -->
-		<div class="bg-muted/40 relative h-56 overflow-hidden rounded-md border @xl:h-64">
+		<div class="bg-muted/40 relative h-44 overflow-hidden rounded-md border sm:h-56 @xl:h-64">
 			{#if browser && visible && days.length}
 				<Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
 					<ReleaseContext />
-					<SkylineScene {grid} spin={!reduced} />
+					<SkylineScene grid={standing} spin={!reduced} />
 				</Canvas>
 			{:else}
 				<div class="text-muted-foreground grid h-full place-items-center font-mono text-xs">building…</div>
@@ -148,7 +179,7 @@
 	</div>
 
 	<!-- the mapping -->
-	<table class="mt-3 w-full table-fixed border-separate border-spacing-x-1 font-mono text-[11px]">
+	<table class="mt-3 w-full table-fixed border-separate border-spacing-x-1 font-mono text-xs">
 		<tbody>
 			<tr>
 				<th class="text-muted-foreground w-20 text-left font-normal">data-level</th>
@@ -171,7 +202,7 @@
 		</tbody>
 	</table>
 	{#if pickedDay}
-		<p class="text-muted-foreground mt-2 truncate font-mono text-[11px]">
+		<p class="text-muted-foreground mt-2 truncate font-mono text-xs">
 			&lt;td data-date="{pickedDay.date}" <span class="text-foreground">data-level="{pickedDay.level}"</span>&gt;
 		</p>
 	{/if}

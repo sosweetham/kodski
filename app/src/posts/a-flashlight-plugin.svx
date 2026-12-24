@@ -2,6 +2,7 @@
 title: I published a flashlight
 description: Two commands, 301 lines, three of them touch the LED. It's my most downloaded crate.
 date: '2025-5-26'
+written: '2026-12-24'
 categories:
   - project
   - rust

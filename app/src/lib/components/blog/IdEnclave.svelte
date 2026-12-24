@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * The five commands of tauri-plugin-crypto-hw, with the browser's WebCrypto standing in for the
@@ -115,11 +118,11 @@
 >
 	<div class="grid grid-cols-2 gap-2 sm:gap-3">
 		<div class="zone bg-muted/40 rounded-md border p-2.5 sm:p-3">
-			<div class="text-muted-foreground font-mono text-[11px]">your app (JS)</div>
+			<div class="text-muted-foreground font-mono text-xs">your app (JS)</div>
 			<div class="mt-2 space-y-1.5">
 				{#each out as item (item.label)}
 					<div class="pop">
-						<span class="text-muted-foreground block text-[11px]">{item.label}</span>
+						<span class="text-muted-foreground block text-xs">{item.label}</span>
 						<span class="block font-mono text-xs break-all">{item.value}</span>
 					</div>
 				{:else}
@@ -128,7 +131,7 @@
 			</div>
 		</div>
 		<div class="zone chip rounded-md border border-dashed p-2.5 sm:p-3">
-			<div class="text-muted-foreground flex items-center gap-1 font-mono text-[11px]">
+			<div class="text-muted-foreground flex items-center gap-1 font-mono text-xs">
 				<Cpu class="size-3.5" aria-hidden="true" /> the chip
 			</div>
 			<div class="grid flex-1 place-items-center py-2">
@@ -137,7 +140,7 @@
 						<span class="key pop" class:shake={refused > 0}>
 							<KeyRound class="size-7" aria-hidden="true" />
 							<span class="text-xs font-bold">private key</span>
-							<span class="text-muted-foreground text-[11px]">stays here</span>
+							<span class="text-muted-foreground text-xs">stays here</span>
 						</span>
 					{/key}
 				{:else}
@@ -148,7 +151,7 @@
 	</div>
 
 	<label class="mt-3 block">
-		<span class="text-muted-foreground font-mono text-[11px]">payload</span>
+		<span class="text-muted-foreground font-mono text-xs">payload</span>
 		<input
 			bind:value={payload}
 			maxlength="60"

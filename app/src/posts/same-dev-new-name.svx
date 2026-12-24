@@ -2,6 +2,7 @@
 title: Same dev, new name
 description: Why my commits moved from @sohamjaiswal to @sosweetham, and the month it flipped.
 date: '2024-3-31'
+written: '2026-12-24'
 categories:
   - life
   - github

@@ -7,6 +7,8 @@ export type PostMeta = {
 	description: string;
 	/** 'YYYY-M-D': the day the thing shipped */
 	date: string;
+	/** 'YYYY-M-D': the day the post was written, when it tells the story in hindsight. Never used for ordering. */
+	written?: string;
 	/** the kind first, then one to three tech tags */
 	categories: string[];
 	published: boolean;

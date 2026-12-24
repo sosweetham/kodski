@@ -2,6 +2,7 @@
 title: w3ds:// has no host. Tauri wanted one.
 description: A wallet that opens from a QR code, a plugin that insisted on a domain, and the fix upstream.
 date: '2025-8-19'
+written: '2026-12-24'
 categories:
   - upstream
   - tauri
@@ -15,7 +16,7 @@ published: true
   import UpMerged from '$lib/components/blog/UpMerged.svelte';
 </script>
 
-The [MetaState](https://github.com/MetaState-Prototype-Project/prototype) eID wallet logs you in from a QR code. Scan it and the phone opens `w3ds://auth?session=…`. A made-up scheme with no domain behind it and no website. :pepehmm:
+The [MetaState](/blog/metastate-eid-wallet) eID wallet logs you in from a QR code. Scan it and the phone opens `w3ds://auth?session=…`. A made-up scheme with no domain behind it and no website. :pepehmm:
 
 Tauri's deep-link plugin disagreed. On mobile every link needed a `host`, and every host got treated like a website the app owns. Try the wallet's link:
 

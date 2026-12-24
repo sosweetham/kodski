@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * SeaweedFS #8052 as a toy: one access rule for the anonymous user, a handful of files, and the
@@ -134,7 +137,7 @@
 <figure
 	class="not-prose bg-card text-card-foreground my-6 overflow-hidden rounded-lg border p-3 sm:p-4"
 >
-	<label class="text-muted-foreground mb-1 block font-mono text-[11px]" for="up-glob-rule"
+	<label class="text-muted-foreground mb-1 block font-mono text-xs" for="up-glob-rule"
 		>s3_config.json · anonymous · actions</label
 	>
 	<input
@@ -200,7 +203,7 @@
 			{@render verdict(row.now, row.open)}
 		{/each}
 
-		<span class="text-muted-foreground font-mono text-[11px]"
+		<span class="text-muted-foreground font-mono text-xs"
 			><mark>like this</mark> = what a star swallowed</span
 		>
 		<span class="tally">{score((r) => r.was)}/{judged.length}</span>
@@ -208,7 +211,7 @@
 	</div>
 
 	{#if literal}
-		<div class="path text-muted-foreground mt-3 font-mono text-[11px] leading-relaxed">
+		<div class="path text-muted-foreground mt-3 font-mono text-xs leading-relaxed">
 			before read it as: starts with the exact text
 			<span class="text-foreground">"{literal}"</span>
 		</div>
@@ -219,7 +222,7 @@
 	.head,
 	.tally {
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 10px;
+		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--muted-foreground);

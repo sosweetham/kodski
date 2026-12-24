@@ -2,6 +2,7 @@
 title: My rhythm game forgives you for living in the past
 description: Kenbu plays BeatSaver maps in Godot. Over a streamed headset a perfect swing used to miss.
 date: '2026-11-25'
+written: '2026-12-24'
 categories:
   - project
   - godot
@@ -49,6 +50,6 @@ func _try_cut(id: int, hand: int, ta: float, tb: float) -> void:
 - Automatic by default. Kenbu reads the lag OpenLoop measures, from a file that gets rewritten every second. Any other runtime gets zero.
 - Autoplay gets none. It has no hands to be late with.
 
-Agents typed the GDScript, plus a 347 line test file that swings late at notes all day. How forgiving the game is allowed to be was my call, and so was every rule above.
+How forgiving the game is allowed to be [stays my call](/blog/how-i-build-now). A 347 line test file swings late at notes all day to keep it that way.
 
 Late, but officially on time. :gigachad: :$random$:

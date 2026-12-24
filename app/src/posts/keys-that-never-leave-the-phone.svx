@@ -2,6 +2,7 @@
 title: Keys that never leave the phone
 description: A Tauri plugin with five commands, and the sixth one I left out on purpose.
 date: '2025-5-12'
+written: '2026-12-24'
 categories:
   - project
   - rust

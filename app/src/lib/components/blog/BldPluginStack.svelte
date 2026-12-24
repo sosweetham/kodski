@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * The one shape all four plugins share, traced with the real names from each repo: the JS call,
@@ -60,7 +63,7 @@
 		{#each plugins as plugin, i (plugin.crate)}
 			<button
 				type="button"
-				class="h-10 min-w-0 truncate rounded-full border px-3 font-mono text-xs font-bold transition-colors {picked ===
+				class="min-h-10 min-w-0 rounded-full border px-3 py-1 font-mono text-xs leading-none font-bold transition-colors {picked ===
 				i
 					? 'bg-primary text-primary-foreground border-transparent'
 					: 'hover:bg-accent'}"
@@ -86,14 +89,14 @@
 			<div class="grid grid-cols-2 gap-2">
 				<div class="layer" style="--i: 3">
 					<span class="tag">swift · ios</span>
-					<span class="text-sm leading-tight font-bold">{p.swift}</span>
+					<span class="text-sm leading-tight font-bold wrap-anywhere">{p.swift}</span>
 				</div>
 				<div class="layer" style="--i: 3">
 					<span class="tag">kotlin · android</span>
-					<span class="text-sm leading-tight font-bold">{p.kotlin}</span>
+					<span class="text-sm leading-tight font-bold wrap-anywhere">{p.kotlin}</span>
 				</div>
 			</div>
-			<div class="text-muted-foreground font-mono text-[11px]" style="--i: 4">
+			<div class="text-muted-foreground font-mono text-xs" style="--i: 4">
 				desktop → {p.desktop}
 			</div>
 		</div>
@@ -134,7 +137,7 @@
 		overflow-wrap: anywhere;
 		text-align: center;
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 10px;
+		font-size: 0.75rem;
 		color: var(--tertiary);
 		animation: lit 700ms ease both;
 		animation-delay: calc(var(--i) * 160ms);
@@ -144,7 +147,7 @@
 	}
 	.tag {
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 10px;
+		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--muted-foreground);

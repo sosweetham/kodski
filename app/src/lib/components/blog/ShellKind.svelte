@@ -63,7 +63,7 @@
 		background: color-mix(in oklab, var(--kind) 16%, transparent);
 		padding: 0.1rem 0.5rem 0.1rem 0.4rem;
 		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-		font-size: 11px;
+		font-size: 0.75rem;
 		line-height: 1.5;
 		white-space: nowrap;
 		color: var(--foreground);

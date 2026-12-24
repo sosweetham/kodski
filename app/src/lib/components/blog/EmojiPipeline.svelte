@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * Toy copy of the emoji pipeline: the same token rules as rehypeCustomEmoji (mdsvex.config.js) and the
@@ -59,7 +62,7 @@
 </script>
 
 <figure class="not-prose @container bg-card text-card-foreground my-6 overflow-hidden rounded-lg border p-3 sm:p-4">
-	<label class="text-muted-foreground mb-1 block font-mono text-[11px]" for="emoji-src">post.svx</label>
+	<label class="text-muted-foreground mb-1 block font-mono text-xs" for="emoji-src">post.svx</label>
 	<textarea
 		id="emoji-src"
 		bind:this={input}
@@ -84,7 +87,7 @@
 		<!-- 2: build output -->
 		<li class="stage">
 			<span class="step">2 · build → html</span>
-			<div class="font-mono text-[11px] leading-relaxed break-all">
+			<div class="font-mono text-xs leading-relaxed break-all">
 				{#each parts as part, i (i)}
 					{#if part.kind === 'emoji'}<span class="text-primary"
 							>&lt;img src="{short(emojisMap[part.value.slice(1, -1)])}"&gt;</span
@@ -121,7 +124,7 @@
 		>
 			<Dices class="size-4" /> reroll
 		</button>
-		<span class="text-muted-foreground font-mono text-[11px]">step 1 + 2 = build · step 3 = every load</span>
+		<span class="text-muted-foreground font-mono text-xs">step 1 + 2 = build · step 3 = every load</span>
 	</div>
 
 	<!-- the wall -->
@@ -164,7 +167,7 @@
 	}
 	.step {
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 10px;
+		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--muted-foreground);

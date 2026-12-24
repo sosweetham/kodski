@@ -71,6 +71,11 @@ export const longDate = (date: string) => {
 	const { y, m, d } = dateParts(date);
 	return `${d} ${MONTHS_LONG[m - 1]} ${y}`;
 };
+/** 'September 2023' */
+export const monthYear = (date: string) => {
+	const { y, m } = dateParts(date);
+	return `${MONTHS_LONG[m - 1]} ${y}`;
+};
 /** '16 Sep 2023' */
 export const shortDate = (date: string) => {
 	const { y, m, d } = dateParts(date);

@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * Toy copy of how Slyng shows a name. The chat server keeps a DID and a home URL per person and
@@ -123,14 +126,14 @@
 	<!-- the chat server -->
 	<div class="box border-primary">
 		<span class="tag">slyng · what it stores</span>
-		<div class="mt-1 grid gap-0.5 font-mono text-[11px]">
+		<div class="mt-1 grid gap-0.5 font-mono text-xs">
 			{#each people as p (p.did)}
 				<span class="wrap-anywhere"
 					>{p.did} <span class="text-muted-foreground">@</span> {p.host}</span
 				>
 			{/each}
 		</div>
-		<div class="text-muted-foreground mt-1.5 font-mono text-[11px]">
+		<div class="text-muted-foreground mt-1.5 font-mono text-xs">
 			{#if countdown}
 				hash poll in <b class="text-tertiary tabular-nums">{countdown}</b>
 			{:else}
@@ -155,7 +158,7 @@
 						{#key name}<b class="pop shrink-0">{name}</b>{/key}
 					{:else}
 						<span class="ghost size-6 shrink-0"></span>
-						<span class="text-muted-foreground shrink-0 font-mono text-[11px]">{p.did}</span>
+						<span class="text-muted-foreground shrink-0 font-mono text-xs">{p.did}</span>
 					{/if}
 					<span class="min-w-0 truncate">{m.text}</span>
 				</div>
@@ -163,7 +166,7 @@
 		</div>
 	</div>
 
-	<div class="mt-2 min-h-12 font-mono text-[11px] leading-snug" aria-live="polite">
+	<div class="mt-2 min-h-12 font-mono text-xs leading-snug" aria-live="polite">
 		{#if frame}<div class="text-primary wrap-anywhere">{frame}</div>{/if}
 		<div class="text-muted-foreground">{note}</div>
 	</div>
@@ -201,7 +204,7 @@
 	.tag {
 		display: block;
 		font-family: var(--font-mono, ui-monospace, monospace);
-		font-size: 10px;
+		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--muted-foreground);
