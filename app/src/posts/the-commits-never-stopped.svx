@@ -19,7 +19,7 @@ published: true
 
 I sat in CT machines and MRI machines for analysis. Pretty wild experience, for sure. Big machines, all taking pictures of the one part of me I use for work.
 
-<LifeFigure class="max-w-[14rem]">
+<LifeFigure class="mx-auto max-w-[14rem]">
   <ShotFrame slug="surgery-hand" />
 </LifeFigure>
 
