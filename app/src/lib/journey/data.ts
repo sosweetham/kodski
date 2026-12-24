@@ -354,14 +354,16 @@ export const spine: Stop[] = [
 				title: 'A Discord bot',
 				href: 'https://github.com/sohamjaiswal/vella',
 				line: 'In Python. My first repo.',
-				model: '/models/PythonLogo.glb'
+				model: '/models/PythonLogo.glb',
+				cols: [1, 2]
 			},
 			{
 				kind: 'card',
 				title: 'A Raspberry Pi',
 				line: 'Something to poke at.',
 				icon: 'RaspberryPi',
-				themed: true
+				themed: true,
+				cols: [1, 2]
 			}
 		]
 	},
@@ -691,7 +693,7 @@ export const spine: Stop[] = [
 				tile: '$$$',
 				step: ''
 			},
-			{ kind: 'pace', post: 'how-i-build-now', cols: [2, 3] }
+			{ kind: 'pace', post: 'how-i-build-now', cols: [2, 4] }
 		]
 	}
 ];

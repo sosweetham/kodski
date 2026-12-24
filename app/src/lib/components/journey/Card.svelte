@@ -105,7 +105,8 @@
 				class:term={!!card.code}
 			>
 				{#if card.model}
-					<Lazy class="aspect-square h-full">
+					<!-- capped, so in a wide tile the logo makes a banner, not a wall -->
+					<Lazy class="aspect-square h-full max-h-40">
 						<Tech model={card.model} class="size-full" />
 					</Lazy>
 				{:else if card.big}
@@ -322,6 +323,12 @@
 	@media (min-width: 1024px) {
 		:global(.p2) > .card .tile {
 			aspect-ratio: 16 / 10;
+		}
+		/* one card beside a three-column block: its tile grows with the block, so no hole is left under it */
+		:global(.d3 + .d1) > .card .tile,
+		:global(.d1:has(+ .d3)) > .card .tile {
+			flex: 1 0 auto;
+			max-height: 15rem;
 		}
 		/* a wide tile is as tall as the pictures beside it */
 		:global(:is(.d2, .d3, .d4)) > .card .tile {
