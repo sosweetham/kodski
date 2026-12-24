@@ -109,6 +109,11 @@ No-code digital identity at Auvo OÜ, where I was lead engineer. :$random$:
 Auvo's wallet: your credentials on your phone, scan a QR code to sign in. :$random$:
 
 </Project>
+<Project name="VCV" year="2024" tile="1st" github="https://github.com/auvoid/vcv" post="vcv-a-cv-you-can-check" stack="SvelteKit, NestJS, jsPDF, pdf.js">
+
+A CV whose claims are signed. First place, DIF hackathon 2024. :$random$:
+
+</Project>
 <Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed crate="tauri-plugin-crypto-hw" npm="https://www.npmjs.com/package/@auvo/tauri-plugin-crypto-hw-api" github="https://github.com/auvoid/tauri-plugin-crypto-hw" post="keys-that-never-leave-the-phone" stack="Rust, Swift, Kotlin">
 
 Secure Enclave and StrongBox keys. A property of Auvo OÜ. :$random$:
