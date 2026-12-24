@@ -327,7 +327,8 @@
 	class="home-scroll snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar motion-safe:scroll-smooth"
 	style="height: calc(100dvh - 6rem)"
 >
-	<!-- screen one: who I am on the left; on the right the globe, half of it past the edge of the page -->
+	<!-- screen one: who I am on the left; on the right the globe, half of it past the edge of the page.
+	     On phones the copy is on top and the globe rises from the bottom edge -->
 	<section class="hero relative isolate min-h-[calc(100dvh-6rem)] w-full snap-start text-left">
 		<!-- first in the markup so the hover memes paint over it, last on screen -->
 		<div class="hero-globe-box relative"><HeroGlobe /></div>
@@ -350,7 +351,7 @@
 						>{:else}{part.text}{/if}{/each}
 			</p>
 			<div class="hero-actions flex flex-col items-start">
-			<ul class="hero-chips flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
+			<ul class="hero-chips flex flex-wrap gap-2">
 				{#each hero.chips as chip (chip.label)}
 					<li class="bg-card/70 rounded-full border px-3.5 py-1 text-sm font-medium sm:text-base">
 						<Stylish banner={chip.meme}>{chip.label}</Stylish>
@@ -479,80 +480,47 @@
 		margin-inline: calc((100% - 100vw) / 2);
 		padding-inline: calc((100vw - 100%) / 2);
 	}
-	/* phones: the heading and the line across the top, then the chips and the button beside the globe */
+	/* phones: the copy on top, and the globe rising from the bottom edge of the screen under it */
 	.hero {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) 47%;
-		grid-template-rows: auto auto minmax(10rem, 1fr);
-		row-gap: clamp(0.75rem, 2.4dvh, 1.5rem);
+		display: flex;
+		flex-direction: column;
 		padding-top: clamp(0.25rem, 4dvh - 1rem, 2.5rem);
 	}
 	.hero-copy {
-		display: contents;
-	}
-	.hero-title {
-		grid-area: 1 / 1 / 2 / 3;
-	}
-	.hero-line {
-		grid-area: 2 / 1 / 3 / 3;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(0.75rem, 2.4dvh, 1.5rem);
+		padding-bottom: clamp(0.5rem, 1.5dvh, 1rem);
 	}
 	.hero-actions {
-		grid-area: 3 / 1;
-		align-self: center;
 		gap: clamp(0.75rem, 2.4dvh, 1.5rem);
 	}
-	@media (max-width: 639px) {
-		.hero-cta {
-			height: 2.75rem;
-			padding-left: 1rem;
-			font-size: 1rem;
-			white-space: nowrap;
-		}
-		.hero-chips li {
-			font-size: 0.8125rem;
-		}
-	}
-	/* the narrowest phones: the button still fits its half */
-	@media (max-width: 359px) {
-		.hero {
-			grid-template-columns: minmax(0, 1fr) 42%;
-		}
-		.hero-cta {
-			gap: 0.5rem;
-			font-size: 0.9375rem;
-		}
-	}
-	/* out to the edge of the screen, past the page's margin */
+	/* after the copy, and out to both edges of the screen, past the page's margin */
 	.hero-globe-box {
-		grid-area: 3 / 2;
-		margin-right: -1rem;
+		order: 1;
+		flex: 1;
+		min-height: 10rem;
+		margin-inline: -1rem;
 	}
 	/* from a tablet up: all the copy in a column on the left, the globe the full height on the right */
 	@media (min-width: 640px) {
 		.hero {
-			display: flex;
+			flex-direction: row;
 			align-items: stretch;
 			padding-top: 0;
 		}
 		/* the copy takes the width its own lines need, and the globe gets all the rest */
 		.hero-copy {
-			display: flex;
 			flex: 0 1 auto;
 			max-width: 62%;
-			flex-direction: column;
 			justify-content: center;
 			min-width: 0;
-			gap: clamp(0.75rem, 2.4dvh, 1.5rem);
 			padding-block: clamp(0.5rem, 1.5dvh, 1rem);
 		}
-		.hero-actions {
-			align-self: flex-start;
-		}
 		.hero-globe-box {
-			order: 1;
-			flex: 1;
 			min-width: 0;
-			margin-right: calc((100% - 100vw) / 2);
+			min-height: 0;
+			margin-inline: 0 calc((100% - 100vw) / 2);
 		}
 	}
 	/* "Hi" and "I'm Ham!" share a line when there is room and stack on phones, where each stays whole down to 320px */
