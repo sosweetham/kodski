@@ -1,9 +1,6 @@
 <script lang="ts">
-	import { Canvas } from '@threlte/core';
-	import ReleaseContext from '../ReleaseContext.svelte';
-	import { ACESFilmicToneMapping } from 'three';
+	import type { Component } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
-	import Scene from './Model.svelte';
 	import { nearViewport } from '../near-viewport';
 
 	let {
@@ -22,6 +19,13 @@
 	let isMouseDown = $state(false);
 	/** the canvas only exists while the tile is on (or right next to) the screen */
 	let near = $state(false);
+	/** three.js and the canvas are fetched when a tile first nears the screen, never with the page */
+	let TechCanvas = $state.raw<Component<{ model: string }>>();
+	$effect(() => {
+		if (near && !TechCanvas) {
+			import('./TechCanvas.svelte').then((m) => (TechCanvas = m.default)).catch(() => {});
+		}
+	});
 
 	const activeModel = $derived(
 		isMouseDown && clickModel ? clickModel : isMouseOver && hoverModel ? hoverModel : model
@@ -41,11 +45,8 @@
 	onmousedown={() => (isMouseDown = true)}
 	onmouseup={() => (isMouseDown = false)}
 >
-	{#if near}
-		<Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
-			<ReleaseContext />
-			<Scene model={activeModel} />
-		</Canvas>
+	{#if near && TechCanvas}
+		<TechCanvas model={activeModel} />
 	{/if}
 </div>
 
