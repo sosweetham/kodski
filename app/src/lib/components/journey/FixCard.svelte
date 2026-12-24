@@ -128,6 +128,8 @@
 	}
 	.hunt {
 		display: grid;
+		/* the diff scrolls inside the card, it does not widen it */
+		grid-template-columns: minmax(0, 1fr);
 		gap: 1rem;
 	}
 	@media (min-width: 1024px) {

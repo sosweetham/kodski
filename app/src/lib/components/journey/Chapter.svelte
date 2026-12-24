@@ -145,6 +145,8 @@
 	.cards > div {
 		container: cell / inline-size;
 		display: grid;
+		/* the card takes the cell's width, never its own widest line */
+		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
 	}
 	.p2 {
