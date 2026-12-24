@@ -8,13 +8,14 @@
 
 	/**
 	 * One published crate: where to get it (crates.io and npm), its downloads, and who owns it.
-	 * `post` is the slug of its write-up.
+	 * `post` is the slug of its write-up. `bare`: no frame of its own, for a row inside a block of crates.
 	 */
 	let {
 		name,
 		post = '',
+		bare = false,
 		agents = false
-	}: { name: string; post?: string; agents?: boolean } = $props();
+	}: { name: string; post?: string; bare?: boolean; agents?: boolean } = $props();
 
 	const crate = $derived(crates.find((c) => c.name === name));
 	const max = Math.max(...crates.map((c) => c.downloads));
@@ -28,7 +29,7 @@
 
 {#if crate}
 	<article
-		class="bg-card/70 rounded-xl border px-4 py-3"
+		class={bare ? '' : 'bg-card/70 rounded-xl border px-4 py-3'}
 		class:armed
 		class:in={seen}
 		use:inview={{ once: true, threshold: 0.15, onchange: (v) => v && (seen = true) }}

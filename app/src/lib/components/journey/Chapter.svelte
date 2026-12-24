@@ -2,6 +2,7 @@
 	import Stylish from '$lib/components/Stylish.svelte';
 	import { accounts, agentsYear, full, years, type Chapter } from '$lib/journey/data';
 	import Card from './Card.svelte';
+	import CrateBlock from './CrateBlock.svelte';
 	import CrateCard from './CrateCard.svelte';
 	import FixCard from './FixCard.svelte';
 	import Handover from './Handover.svelte';
@@ -73,6 +74,14 @@
 							<FixCard pr={item.pr} post={item.post} />
 						{:else if item.kind === 'crate'}
 							<CrateCard name={item.name} post={item.post} agents={chapter.year >= agentsYear} />
+						{:else if item.kind === 'crates'}
+							<CrateBlock
+								names={item.names}
+								title={item.title}
+								when={item.when}
+								post={item.post}
+								agents={chapter.year >= agentsYear}
+							/>
 						{:else if item.kind === 'pace'}
 							<Pace post={item.post} />
 						{:else if item.kind === 'life'}

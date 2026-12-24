@@ -287,6 +287,17 @@ export interface CrateItem {
 	cols?: Card['cols'];
 }
 
+/** a few crates that came out together, as one card with a row each: `names` are from `crates` */
+export interface CratesItem {
+	kind: 'crates';
+	/** the months they came out in: 'May–Jun' */
+	when?: string;
+	title: string;
+	names: string[];
+	post?: string;
+	cols?: Card['cols'];
+}
+
 /** the pace chart: the last year by hand against the first one with agents */
 export interface PaceItem {
 	kind: 'pace';
@@ -300,7 +311,7 @@ export interface LifeItem {
 	cols?: Card['cols'];
 }
 
-export type Item = Card | HandoverItem | FixItem | CrateItem | PaceItem | LifeItem;
+export type Item = Card | HandoverItem | FixItem | CrateItem | CratesItem | PaceItem | LifeItem;
 
 export interface Chapter {
 	kind: 'year';
@@ -624,19 +635,18 @@ export const spine: Stop[] = [
 			},
 			{ kind: 'fix', pr: 8052, post: 'wildcards-the-s3-way', cols: [2, 2] },
 			{
-				kind: 'crate',
-				name: 'tauri-plugin-rekognition-liveness',
+				kind: 'crates',
+				when: 'May–Jun',
+				title: 'Four Tauri plugins',
+				names: [
+					'tauri-plugin-rekognition-liveness',
+					'tauri-plugin-health',
+					'tauri-plugin-system-components',
+					'tauri-plugin-sharehub'
+				],
 				post: 'four-tauri-plugins',
-				cols: [2, 2]
+				cols: [2, 3]
 			},
-			{ kind: 'crate', name: 'tauri-plugin-health', post: 'four-tauri-plugins', cols: [2, 2] },
-			{
-				kind: 'crate',
-				name: 'tauri-plugin-system-components',
-				post: 'four-tauri-plugins',
-				cols: [2, 2]
-			},
-			{ kind: 'crate', name: 'tauri-plugin-sharehub', post: 'four-tauri-plugins', cols: [2, 2] },
 			{
 				kind: 'card',
 				when: 'Jul',
