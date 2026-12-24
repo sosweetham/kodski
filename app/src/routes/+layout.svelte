@@ -68,7 +68,7 @@
 	<main
 		id="page"
 		tabindex="-1"
-		class="flex flex-1 flex-col overflow-x-hidden overflow-y-auto scroll-smooth outline-none"
+		class="flex flex-1 flex-col overflow-x-hidden overflow-y-auto outline-none motion-safe:scroll-smooth"
 	>
 		<div class="container mx-auto mt-24 flex-1 px-4">
 			<Transition url={data.url}>
