@@ -55,6 +55,8 @@ var rehypeCustomEmoji = function (options) {
 					src: path,
 					className: opts.className,
 					alt: opts.alt ? emoji : undefined,
+					loading: "lazy",
+					decoding: "async",
 			};
 			var inlineProperties = {...commonProperties, style: "display: inline; aspect-ratio: 1; width: 1.75em; margin: 0 0.2em"};
 			// factories, not shared nodes: mdsvex mutates the hast it gets, and a node reused across

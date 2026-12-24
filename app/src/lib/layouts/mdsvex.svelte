@@ -15,6 +15,9 @@
 		document.querySelectorAll('.random-emoji').forEach((el) => {
 			const path = emojiPaths[Math.floor(Math.random() * emojiPaths.length)];
 			const img = document.createElement('img');
+			// lazy before src: otherwise every pick on a long page is fetched at once (the style below holds its box)
+			img.loading = 'lazy';
+			img.decoding = 'async';
 			img.src = path;
 			img.className = 'custom-emoji';
 			img.alt = 'random';
