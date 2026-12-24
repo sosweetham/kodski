@@ -18,10 +18,11 @@
 		{ href: '/', label: 'Home', emoji: '🏡' },
 		{ href: '/journey', label: 'Journey', emoji: '📈' },
 		{ href: '/stuff', label: 'Stuff', emoji: '🪀' },
-		{ href: '/about', label: 'About', emoji: '🎨' },
 		{ href: '/achievements', label: 'Achievements', emoji: '🏆' },
 		{ href: '/publications', label: 'Publications', emoji: '📄' }
 	];
+	/** the two that sit on the right, beside the theme menu: who I am and what I write */
+	const about = { href: '/about', label: 'About', emoji: '🎨' };
 	const blog = { href: '/blog', label: 'Blog', emoji: '📜' };
 
 	let sheetOpen = $state(false);
@@ -82,7 +83,7 @@
 				</Sheet.Title>
 			</Sheet.Header>
 			<div class="mt-8 mb-4 flex flex-col items-stretch gap-2">
-				{#each [...links, blog] as link (link.href)}
+				{#each [...links, about, blog] as link (link.href)}
 					<a
 						href={link.href}
 						class={cn(pill(link.href), 'h-11 justify-center text-base')}
@@ -104,7 +105,7 @@
 
 	<!-- the same links with no script at all: plain HTML that CSS shows while the address ends in #menu -->
 	<div id="menu" class="plain-menu bg-popover text-popover-foreground rounded-xl border p-3 shadow-lg">
-		{#each [...links, blog] as link (link.href)}
+		{#each [...links, about, blog] as link (link.href)}
 			<a href={link.href} class={cn(pill(link.href), 'h-11 px-4 text-base')}>
 				<span>{link.emoji}</span>{link.label}
 			</a>
@@ -156,9 +157,11 @@
 					</DropdownMenu.RadioGroup>
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
-			<a href={blog.href} class={cn(pill(blog.href), tight)}>
-				<span class="hidden md:inline">{blog.emoji}</span>{blog.label}
-			</a>
+			{#each [about, blog] as link (link.href)}
+				<a href={link.href} class={cn(pill(link.href), tight)}>
+					<span class="hidden md:inline">{link.emoji}</span>{link.label}
+				</a>
+			{/each}
 		</div>
 	</div>
 </nav>
