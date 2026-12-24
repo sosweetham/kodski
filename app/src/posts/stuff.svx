@@ -124,6 +124,11 @@ Secure Enclave and StrongBox keys. A property of Auvo OÜ. :$random$:
 My most downloaded crate turns a light on. :$random$:
 
 </Project>
+<Project wide name="godot-4-3pp-demo" year="2025" icon="Godot" themed github="https://github.com/sohamjaiswal/godot-4-3pp-demo" post="a-camera-for-a-plane-i-never-built" stack="Godot 4, GDScript">
+
+A third-person camera for a plane simulator I still haven't built. :$random$:
+
+</Project>
 <Project name="yourname-dots" year="2021–2022" shot="yourname-dots-terminal" github="https://github.com/sohamjaiswal/yourname-dots" stack="i3, Arch">
 
 My first rice, Your Name on the wallpaper. :$random$:

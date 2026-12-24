@@ -611,6 +611,18 @@ export const spine: Stop[] = [
 		items: [
 			{
 				kind: 'card',
+				when: 'Jan',
+				title: 'A third-person camera',
+				links: [{ label: 'Write-up', href: '/blog/a-camera-for-a-plane-i-never-built' }],
+				href: 'https://github.com/sohamjaiswal/godot-4-3pp-demo',
+				line: 'I wanted a plane simulator, so I built its camera first. Still no plane.',
+				icon: 'Godot',
+				themed: true,
+				chips: ['Godot 4', 'GDScript', 'spring arm'],
+				cols: [2, 4]
+			},
+			{
+				kind: 'card',
 				when: 'Mar',
 				title: 'MetaState',
 				href: 'https://github.com/MetaState-Prototype-Project/prototype',
