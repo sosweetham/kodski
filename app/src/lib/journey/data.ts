@@ -543,6 +543,7 @@ export const spine: Stop[] = [
 				title: 'Intern at Auvo',
 				line: 'Two or three months at Auvo Digital OÜ, paid. My college summer training too.',
 				tile: 'Auvo',
+				chips: ['now defunct'],
 				cols: [2, 2]
 			},
 			{
@@ -614,6 +615,7 @@ export const spine: Stop[] = [
 				title: 'Lead engineer at Auvo',
 				line: 'Auvo OÜ, Estonia: March 2024 to October 2025. My last semester was an internship, so I spent it here.',
 				big: { value: '5', unit: 'engineers, at the most' },
+				chips: ['now defunct'],
 				cols: [2, 1]
 			},
 			{
@@ -742,7 +744,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Oct',
 				title: 'Launched Ensombl',
-				line: 'A company of my own, in Singapore.',
+				line: 'A company of my own, in Singapore. Auvo went defunct, and MetaState moved over with me.',
 				emoji: 'blobfoxdealwithit.png',
 				cols: [2, 1]
 			}
