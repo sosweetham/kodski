@@ -29,8 +29,11 @@
 		if (root && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
 	});
 
-	// pages set their own "X | Kodski". A page's title is only written when it mounts, so one that
-	// sets none would keep the last page's: every client navigation starts from the default instead
+	// pages set their own "X | Kodski"; this is for a page that sets none. Read once, on purpose: a
+	// title that followed the page state could overwrite the one the next page has just set
+	const firstTitle = page.error ? `${page.status} | Kodski` : 'Kodski';
+	// a page's title is only written when it mounts, so a page without one would keep the last
+	// page's: every client navigation starts from the default instead
 	onNavigate(() => {
 		document.title = 'Kodski';
 	});
@@ -52,7 +55,7 @@
 </script>
 
 <svelte:head>
-	<title>Kodski</title>
+	<title>{firstTitle}</title>
 </svelte:head>
 
 <ModeWatcher disableTransitions={false} />
