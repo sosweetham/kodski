@@ -14,13 +14,31 @@
 	/** the meme costs nothing until a pointer or a finger first reaches the word: only then is it fetched */
 	let seen = $state(false);
 
+	/**
+	 * A finger has no hover: a tap shows the meme smaller, whole and just above the finger, and it leaves by
+	 * itself (it used to stay pinned over the text until the next tap).
+	 */
+	let touch = $state(false);
+	let lastPointer = '';
+	let timer: ReturnType<typeof setTimeout> | undefined;
+
 	let x = 0;
 	let y = 0;
 	const place = () => {
-		bannerImage?.style.setProperty('--mouse-x', `${x}px`);
-		bannerImage?.style.setProperty('--mouse-y', `${y}px`);
+		if (!bannerImage) return;
+		let cx = x;
+		let cy = y;
+		if (touch) {
+			const w = bannerImage.offsetWidth;
+			const h = bannerImage.offsetHeight;
+			cx = Math.min(Math.max(x, 8 + w / 2), window.innerWidth - 8 - w / 2);
+			cy = Math.max(y - h / 2 - 28, 8 + h / 2);
+		}
+		bannerImage.style.setProperty('--mouse-x', `${cx}px`);
+		bannerImage.style.setProperty('--mouse-y', `${cy}px`);
 	};
 	const handleMouseMove = (e: MouseEvent) => {
+		if (touch && bannerActive) return;
 		x = e.clientX;
 		y = e.clientY;
 		place();
@@ -29,19 +47,50 @@
 		seen = true;
 		bannerActive = true;
 	};
+	const hover = (e: PointerEvent) => {
+		if (e.pointerType === 'touch') return;
+		touch = false;
+		show();
+	};
+	const tap = (e: MouseEvent) => {
+		if (lastPointer !== 'touch') return;
+		touch = true;
+		x = e.clientX;
+		y = e.clientY;
+		show();
+		clearTimeout(timer);
+		timer = setTimeout(() => (bannerActive = false), 2200);
+	};
 	// the image mounts on the first hover, after the pointer was already tracked
-	$effect(place);
+	$effect(() => {
+		void touch;
+		place();
+	});
+	$effect(() => () => clearTimeout(timer));
 </script>
 
 {#if banner.length > 0}
 	{#if seen}
-		<img class="span-image" class:active={bannerActive} src={banner} alt="" bind:this={bannerImage} />
+		<img
+			class="span-image"
+			class:active={bannerActive}
+			class:touch
+			src={banner}
+			alt=""
+			bind:this={bannerImage}
+			onload={place}
+		/>
 	{/if}
-	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<!-- the meme is decoration: nothing here for a keyboard -->
+	<!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
 	<span
-		onmouseenter={show}
-		onmousedown={show}
-		onmouseleave={() => (bannerActive = false)}
+		onpointerenter={hover}
+		onpointerdown={(e) => {
+			lastPointer = e.pointerType;
+			hover(e);
+		}}
+		onpointerleave={(e) => e.pointerType !== 'touch' && (bannerActive = false)}
+		onclick={tap}
 		{...rest}
 		class="custom-span stylish relative {className}"
 	>
@@ -69,6 +118,11 @@
 		&.active {
 			display: block;
 			opacity: 100%;
+		}
+		&.touch {
+			height: min(160px, 42vw);
+			max-width: calc(100vw - 16px);
+			object-fit: contain;
 		}
 	}
 	.stylish {
