@@ -14,9 +14,12 @@ published: true
 
 <script>
   import RtSwingGrace from '$lib/components/blog/RtSwingGrace.svelte';
+  import Video from '$lib/components/blog/Video.svelte';
 </script>
 
 [Kenbu](https://github.com/sosweetham/kenbu) is a VR rhythm game in Godot. Blocks fly at you, you cut them with two blades, and the maps are the ones the community publishes on BeatSaver. :catrave:
+
+<Video id="i1q-N5V0iQs" title="Kenbu: almost a full combo on Take Me to The Beach" poster="/images/journey/kenbu.webp" caption="Almost a full combo on Take Me to The Beach." />
 
 I play it from a Mac on a Quest 3, through [OpenLoop](/blog/openloop-mac-to-quest). So the picture in the headset is behind my hands. About 56 ms behind. At a note speed of 18 that is a whole metre of flight.
 
