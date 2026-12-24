@@ -326,6 +326,10 @@
 		font-size: 0.8rem;
 		text-align: center;
 	}
+	/* a narrow tile (half a phone row, a quarter row on a small laptop): the word shrinks with the cell, so "r/place" is not cut */
+	:global(.p1) > .card .tile {
+		font-size: clamp(1.25rem, 16cqw, 2.5rem);
+	}
 	/* a card that takes the whole row on phones gets a banner, not a wall */
 	:global(.p2) > .card .tile {
 		aspect-ratio: 32 / 9;
@@ -333,6 +337,9 @@
 	@media (min-width: 1024px) {
 		:global(.p2) > .card .tile {
 			aspect-ratio: 16 / 10;
+		}
+		:global(.d1) > .card .tile {
+			font-size: clamp(1.25rem, 16cqw, 2.5rem);
 		}
 		/* one card beside a three-column block: its tile grows with the block, so no hole is left under it */
 		:global(.d3 + .d1) > .card .tile,
