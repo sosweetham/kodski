@@ -444,11 +444,12 @@ export const spine: Stop[] = [
 			},
 			{
 				kind: 'card',
-				title: 'Guilded bots',
-				href: 'https://github.com/sosweetham/maya-dash',
-				line: 'A handful of them, and later a dashboard.',
-				shots: ['maya-dash'],
-				step: 'Bots'
+				when: 'Mar',
+				title: 'PP',
+				href: 'https://github.com/sohamjaiswal/pp',
+				line: 'My first portfolio: React pieces and a template, built in Storybook.',
+				icon: 'React',
+				themed: true
 			},
 			{
 				kind: 'card',
@@ -461,10 +462,41 @@ export const spine: Stop[] = [
 			},
 			{
 				kind: 'card',
+				when: 'May',
+				title: 'A component library',
+				href: 'https://github.com/sohamjaiswal/CommonComponentsLib',
+				line: 'My first. The internship taught me to build a piece once and reuse it.',
+				icon: 'MaterialUI',
+				themed: true,
+				cols: [2, 1]
+			},
+			{
+				kind: 'card',
+				title: 'Guilded bots',
+				href: 'https://github.com/sosweetham/maya-dash',
+				line: 'A handful of them, and later a dashboard.',
+				shots: ['maya-dash'],
+				chips: ['villain-bot', 'a captcha bot', 'a profile cleaner'],
+				step: 'Bots',
+				cols: [2, 1]
+			},
+			{
+				kind: 'card',
+				when: 'Sep',
 				title: '@sosweetham',
 				line: 'A second GitHub account. Barely touched until 2024.',
 				emoji: 'blobfoxnerd.png',
 				cols: [2, 1]
+			},
+			{
+				kind: 'card',
+				when: 'Oct',
+				title: 'Dashy',
+				href: 'https://github.com/sohamjaiswal/dashy',
+				line: 'A moderation bot for Guilded that came with its own API, dashboard and component library.',
+				code: 'nx serve dashy-bot',
+				chips: ['Nx monorepo', 'React', 'Express', 'MongoDB', 'guilded.js'],
+				cols: [2, 2]
 			}
 		]
 	},
