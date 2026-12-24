@@ -61,8 +61,10 @@
 			font-size: 7.5rem;
 		}
 	}
+	/* `backwards`, not `both`: an animation that keeps filling after it ends keeps a transform on the line, and
+	   that pins the hover meme inside "deep." to the line instead of the pointer */
 	.rise {
-		animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 		animation-delay: calc(var(--i) * 80ms);
 	}
 	@keyframes rise {
