@@ -1,3 +1,6 @@
+<!-- also used inside posts, which load on demand: the styles go out inside the page -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { full, pulse } from '$lib/journey/data';
