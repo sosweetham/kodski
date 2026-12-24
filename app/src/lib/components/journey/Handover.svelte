@@ -1,9 +1,17 @@
 <script lang="ts">
 	import Stylish from '$lib/components/Stylish.svelte';
 	import { accounts, handover, years } from '$lib/journey/data';
+	import PostLink from './PostLink.svelte';
 
-	/** Why there are two GitHub accounts: the old name, the nickname, and the year the commits moved over. */
-	let { year, class: className = '' }: { year: number; class?: string } = $props();
+	/**
+	 * Why there are two GitHub accounts: the old name, the nickname, and the year the commits moved over.
+	 * `post` is the slug of its write-up.
+	 */
+	let {
+		year,
+		post = '',
+		class: className = ''
+	}: { year: number; post?: string; class?: string } = $props();
 
 	const [old, current] = accounts;
 	const row = $derived(years.find((y) => y.year === year));
@@ -37,6 +45,7 @@
 			{#each handover.lines as line, i (i)}
 				<p>{line}</p>
 			{/each}
+			{#if post}<PostLink slug={post} class="mt-1" />{/if}
 		</div>
 	</div>
 

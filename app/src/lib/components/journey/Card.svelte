@@ -105,7 +105,8 @@
 				class:term={!!card.code}
 			>
 				{#if card.model}
-					<Lazy class="aspect-square h-full">
+					<!-- capped, so in a wide tile the logo makes a banner, not a wall -->
+					<Lazy class="aspect-square h-full max-h-40">
 						<Tech model={card.model} class="size-full" />
 					</Lazy>
 				{:else if card.big}
@@ -152,12 +153,22 @@
 		margin-top: 0.5rem;
 	}
 	.title-link {
+		position: relative;
+		display: inline-block;
 		text-decoration: underline;
 		text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
 		text-underline-offset: 0.2em;
 	}
 	.title-link:hover {
 		text-decoration-color: currentColor;
+	}
+	/* a thumb-sized target (40px) without pushing the line under it down */
+	@media (pointer: coarse) {
+		.title-link::after {
+			content: '';
+			position: absolute;
+			inset: -0.7rem 0;
+		}
 	}
 	.title-link :global(.arrow) {
 		display: inline;
@@ -222,6 +233,17 @@
 		align-items: center;
 		gap: 0.75rem;
 		align-self: start;
+	}
+	.note h3 {
+		overflow-wrap: anywhere;
+	}
+	/* a quarter-row cell on a small laptop: the emote goes on top, so the title keeps its line */
+	@container cell (max-width: 13.5rem) {
+		.note {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.5rem;
+		}
 	}
 	.when {
 		font-size: 0.75rem;
@@ -304,6 +326,10 @@
 		font-size: 0.8rem;
 		text-align: center;
 	}
+	/* a narrow tile (half a phone row, a quarter row on a small laptop): the word shrinks with the cell, so "r/place" is not cut */
+	:global(.p1) > .card .tile {
+		font-size: clamp(1.25rem, 16cqw, 2.5rem);
+	}
 	/* a card that takes the whole row on phones gets a banner, not a wall */
 	:global(.p2) > .card .tile {
 		aspect-ratio: 32 / 9;
@@ -311,6 +337,15 @@
 	@media (min-width: 1024px) {
 		:global(.p2) > .card .tile {
 			aspect-ratio: 16 / 10;
+		}
+		:global(.d1) > .card .tile {
+			font-size: clamp(1.25rem, 16cqw, 2.5rem);
+		}
+		/* one card beside a three-column block: its tile grows with the block, so no hole is left under it */
+		:global(.d3 + .d1) > .card .tile,
+		:global(.d1:has(+ .d3)) > .card .tile {
+			flex: 1 0 auto;
+			max-height: 15rem;
 		}
 		/* a wide tile is as tall as the pictures beside it */
 		:global(:is(.d2, .d3, .d4)) > .card .tile {

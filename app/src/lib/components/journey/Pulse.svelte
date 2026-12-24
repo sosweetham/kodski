@@ -39,7 +39,7 @@
 					<span class="bar" style="height: {Math.max(2, (m.total / max) * 100)}%"></span>
 				</span>
 				<b class="tabular-nums">{full(m.total)}</b>
-				<span class="name">{m.name}</span>
+				<span class="name">{m.name[0]}<span class="rest">{m.name.slice(1)}</span></span>
 			</li>
 		{/each}
 	</ol>
@@ -47,6 +47,9 @@
 </figure>
 
 <style>
+	.pulse {
+		container-type: inline-size;
+	}
 	.bars {
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -98,9 +101,21 @@
 		line-height: 1;
 	}
 	.name {
+		position: relative;
 		font-size: 0.75rem;
 		line-height: 1;
 		color: var(--muted-foreground);
+	}
+	/* twelve names in under 288px would touch: first letters only, the rest stays for screen readers */
+	@container (max-width: 17.99rem) {
+		.rest {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
 	}
 	/* twelve columns on a phone: the counts would collide, the bars say it */
 	@media (max-width: 639px) {

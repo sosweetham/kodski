@@ -90,6 +90,7 @@ export const eraSplit: Record<EraId, { label: string; span: string; total: numbe
 			label: 'Typed by hand',
 			span: '2020 to late 2025',
 			total: sum(handYears),
+			// 2020 to 2025 is six years: `now.lines` below says it in words
 			over: `in ${handYears.length} years`
 		},
 		agents: {
@@ -259,9 +260,14 @@ export interface Card {
 	tall?: boolean;
 }
 
+/** the pill from a card to its post on the blog */
+export const writeUp = { label: 'Write-up' };
+
 /** the "Same dev, new name" card: sits in the year the commits moved to the second account */
 export interface HandoverItem {
 	kind: 'handover';
+	/** its write-up: the slug of a post in src/posts (the same on the items below) */
+	post?: string;
 	cols?: Card['cols'];
 }
 
@@ -269,6 +275,7 @@ export interface HandoverItem {
 export interface FixItem {
 	kind: 'fix';
 	pr: number;
+	post?: string;
 	cols?: Card['cols'];
 }
 
@@ -276,12 +283,25 @@ export interface FixItem {
 export interface CrateItem {
 	kind: 'crate';
 	name: string;
+	post?: string;
+	cols?: Card['cols'];
+}
+
+/** a few crates that came out together, as one card with a row each: `names` are from `crates` */
+export interface CratesItem {
+	kind: 'crates';
+	/** the months they came out in: 'May–Jun' */
+	when?: string;
+	title: string;
+	names: string[];
+	post?: string;
 	cols?: Card['cols'];
 }
 
 /** the pace chart: the last year by hand against the first one with agents */
 export interface PaceItem {
 	kind: 'pace';
+	post?: string;
 	cols?: Card['cols'];
 }
 
@@ -291,7 +311,7 @@ export interface LifeItem {
 	cols?: Card['cols'];
 }
 
-export type Item = Card | HandoverItem | FixItem | CrateItem | PaceItem | LifeItem;
+export type Item = Card | HandoverItem | FixItem | CrateItem | CratesItem | PaceItem | LifeItem;
 
 export interface Chapter {
 	kind: 'year';
@@ -334,14 +354,16 @@ export const spine: Stop[] = [
 				title: 'A Discord bot',
 				href: 'https://github.com/sohamjaiswal/vella',
 				line: 'In Python. My first repo.',
-				model: '/models/PythonLogo.glb'
+				model: '/models/PythonLogo.glb',
+				cols: [1, 2]
 			},
 			{
 				kind: 'card',
 				title: 'A Raspberry Pi',
 				line: 'Something to poke at.',
 				icon: 'RaspberryPi',
-				themed: true
+				themed: true,
+				cols: [1, 2]
 			}
 		]
 	},
@@ -450,6 +472,7 @@ export const spine: Stop[] = [
 				title: 'Built this site',
 				href: 'https://github.com/sosweetham/kodski',
 				line: 'How it looked until 2026.',
+				links: [{ label: writeUp.label, href: '/blog/this-site-rebuilt' }],
 				shots: ['kodski-2023', 'kodski-2023-phone'],
 				cols: [2, 2]
 			},
@@ -521,7 +544,7 @@ export const spine: Stop[] = [
 				line: 'gRPC, Fiber, an events API.',
 				model: '/models/goLogo.glb'
 			},
-			{ kind: 'handover', cols: [2, 4] }
+			{ kind: 'handover', post: 'same-dev-new-name', cols: [2, 4] }
 		]
 	},
 	{ kind: 'fact' },
@@ -561,13 +584,18 @@ export const spine: Stop[] = [
 				kind: 'card',
 				title: 'orobo',
 				href: 'https://www.orobo.tech/',
-				line: 'Digital product passports, on IOTA.',
+				line: 'Client work at Auvo: digital product passports, on IOTA.',
 				shots: ['orobo'],
 				step: 'Identity platforms'
 			},
-			{ kind: 'fix', pr: 2083, cols: [2, 4] },
-			{ kind: 'crate', name: 'tauri-plugin-torch', cols: [2, 2] },
-			{ kind: 'crate', name: 'tauri-plugin-crypto-hw', cols: [2, 2] },
+			{ kind: 'fix', pr: 2083, post: 'the-password-that-never-changed', cols: [2, 4] },
+			{ kind: 'crate', name: 'tauri-plugin-torch', post: 'a-flashlight-plugin', cols: [2, 2] },
+			{
+				kind: 'crate',
+				name: 'tauri-plugin-crypto-hw',
+				post: 'keys-that-never-leave-the-phone',
+				cols: [2, 2]
+			},
 			{
 				kind: 'card',
 				when: 'Jun',
@@ -576,7 +604,7 @@ export const spine: Stop[] = [
 				emoji: 'jumpingblob.gif',
 				cols: [2, 1]
 			},
-			{ kind: 'fix', pr: 2870, cols: [2, 2] },
+			{ kind: 'fix', pr: 2870, post: 'deep-links-without-a-host', cols: [2, 2] },
 			{
 				kind: 'card',
 				when: 'Nov',
@@ -607,11 +635,20 @@ export const spine: Stop[] = [
 				boxed: true,
 				cols: [2, 2]
 			},
-			{ kind: 'fix', pr: 8052, cols: [2, 2] },
-			{ kind: 'crate', name: 'tauri-plugin-rekognition-liveness', cols: [2, 2] },
-			{ kind: 'crate', name: 'tauri-plugin-health', cols: [2, 2] },
-			{ kind: 'crate', name: 'tauri-plugin-system-components', cols: [2, 2] },
-			{ kind: 'crate', name: 'tauri-plugin-sharehub', cols: [2, 2] },
+			{ kind: 'fix', pr: 8052, post: 'wildcards-the-s3-way', cols: [2, 2] },
+			{
+				kind: 'crates',
+				when: 'May–Jun',
+				title: 'Four Tauri plugins',
+				names: [
+					'tauri-plugin-rekognition-liveness',
+					'tauri-plugin-health',
+					'tauri-plugin-system-components',
+					'tauri-plugin-sharehub'
+				],
+				post: 'four-tauri-plugins',
+				cols: [2, 3]
+			},
 			{
 				kind: 'card',
 				when: 'Jul',
@@ -645,7 +682,7 @@ export const spine: Stop[] = [
 				title: 'Kenbu',
 				links: [{ label: 'Write-up', href: '/blog/kenbu-beat-maps-in-godot' }],
 				href: 'https://github.com/sosweetham/kenbu',
-				line: 'A BeatSaver map client in Godot.',
+				line: 'A VR rhythm game in Godot that plays BeatSaver maps.',
 				shots: ['kenbu'],
 				step: ''
 			},
@@ -656,7 +693,7 @@ export const spine: Stop[] = [
 				tile: '$$$',
 				step: ''
 			},
-			{ kind: 'pace', cols: [2, 3] }
+			{ kind: 'pace', post: 'how-i-build-now', cols: [2, 4] }
 		]
 	}
 ];
@@ -919,12 +956,16 @@ export const now = {
 	emoji: 'emojis.gif',
 	/** a few short lines, the last one is the one to leave on */
 	lines: [
-		'Five years of typing every line came first.',
+		'Six years of typing every line came first.',
 		'Since late 2025 agents do most of the typing. Architecture, specs, taste and review stay with me.',
 		'Same bar, bigger ideas, a lot more of them shipped. Tests are the guard rails.',
 		'This life is precious, and there is a lot to do.'
 	],
+	/** the long version of those lines */
+	post: 'how-i-build-now',
 	paceCaption: 'GitHub contributions a month',
+	/** under the pace chart on the journey, so the number is not the boast: one dry line */
+	paceLine: 'Cute, but not the point.',
 	/** the numbers under the lines: what is out there for anyone to install or read */
 	rails: [
 		{ value: String(crates.length), label: registries.crates.label, href: registries.crates.href },
@@ -947,6 +988,7 @@ export const teaser = {
 	from: 'Discord bots',
 	fromBanner: '/emojis/pikahi.gif',
 	to: 'a VR runtime',
-	toBanner: '/images/journey/kenbu.webp',
+	/** the runtime is OpenLoop, in Rust: no screenshot of it yet, so the crab stands in */
+	toBanner: '/emojis/ferris.png',
 	cta: 'See how it grew'
 };

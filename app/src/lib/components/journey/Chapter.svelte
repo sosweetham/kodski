@@ -2,6 +2,7 @@
 	import Stylish from '$lib/components/Stylish.svelte';
 	import { accounts, agentsYear, full, years, type Chapter } from '$lib/journey/data';
 	import Card from './Card.svelte';
+	import CrateBlock from './CrateBlock.svelte';
 	import CrateCard from './CrateCard.svelte';
 	import FixCard from './FixCard.svelte';
 	import Handover from './Handover.svelte';
@@ -70,15 +71,23 @@
 						{#if item.kind === 'card'}
 							<Card card={item} agents={chapter.year >= agentsYear} />
 						{:else if item.kind === 'fix'}
-							<FixCard pr={item.pr} />
+							<FixCard pr={item.pr} post={item.post} />
 						{:else if item.kind === 'crate'}
-							<CrateCard name={item.name} agents={chapter.year >= agentsYear} />
+							<CrateCard name={item.name} post={item.post} agents={chapter.year >= agentsYear} />
+						{:else if item.kind === 'crates'}
+							<CrateBlock
+								names={item.names}
+								title={item.title}
+								when={item.when}
+								post={item.post}
+								agents={chapter.year >= agentsYear}
+							/>
 						{:else if item.kind === 'pace'}
-							<Pace />
+							<Pace post={item.post} />
 						{:else if item.kind === 'life'}
 							<Life />
 						{:else if item.kind === 'handover'}
-							<Handover year={chapter.year} />
+							<Handover year={chapter.year} post={item.post} />
 						{/if}
 					</div>
 				{/each}
@@ -145,6 +154,8 @@
 	.cards > div {
 		container: cell / inline-size;
 		display: grid;
+		/* the card takes the cell's width, never its own widest line */
+		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
 	}
 	.p2 {

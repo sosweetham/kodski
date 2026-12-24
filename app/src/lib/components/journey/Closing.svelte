@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { now } from '$lib/journey/data';
+	import PostLink from './PostLink.svelte';
 
 	/** Where the trip ends: a few lines on how I build now, and what is out there to install. */
 	let { class: className = '' }: { class?: string } = $props();
@@ -20,6 +21,7 @@
 		</p>
 	{/each}
 </div>
+<PostLink slug={now.post} class="mt-6" />
 
 <dl class="mt-8 grid max-w-3xl grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-4">
 	{#each now.rails as rail (rail.label)}
