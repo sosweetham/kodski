@@ -92,13 +92,13 @@
 		{#each key as b, i (i)}<span class="byte">{hex(b)}</span>{/each}
 	</div>
 	<div class="text-muted-foreground mt-1.5 font-mono text-xs">
-		<span class="text-primary font-bold">ed 01</span> + 32 key bytes → base58 ↓
+		<span class="text-link font-bold">ed 01</span> + 32 key bytes → base58 ↓
 	</div>
 	<div
 		class="mt-1 rounded font-mono text-xs leading-snug break-all sm:text-sm"
 		class:same={step === 3}
 	>
-		did:syr:<b class="text-primary">{id.slice(0, 4)}</b>{id.slice(4)}
+		did:syr:<b class="text-link">{id.slice(0, 4)}</b>{id.slice(4)}
 	</div>
 
 	<!-- two hosts, one of them is home -->

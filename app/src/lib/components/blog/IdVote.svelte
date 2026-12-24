@@ -160,7 +160,7 @@
 		background: color-mix(in oklab, var(--destructive) 12%, transparent);
 	}
 	.sig.real {
-		color: var(--primary);
+		color: var(--link);
 		background: color-mix(in oklab, var(--primary) 14%, transparent);
 	}
 </style>

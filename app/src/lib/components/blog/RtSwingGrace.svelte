@@ -114,7 +114,7 @@
 		{#if shown !== null}
 			<span
 				class="gotham-ultra absolute right-3 bottom-2 text-3xl leading-none sm:text-4xl {shown >= 0
-					? 'text-primary'
+					? 'text-link'
 					: 'text-destructive'}">{shown >= 0 ? 'CUT' : 'MISS'}</span
 			>
 		{/if}

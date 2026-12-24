@@ -89,7 +89,7 @@
 			<span class="step">2 · build → html</span>
 			<div class="font-mono text-xs leading-relaxed break-all">
 				{#each parts as part, i (i)}
-					{#if part.kind === 'emoji'}<span class="text-primary"
+					{#if part.kind === 'emoji'}<span class="text-link"
 							>&lt;img src="{short(emojisMap[part.value.slice(1, -1)])}"&gt;</span
 						>{:else if part.kind === 'random'}<span class="text-tertiary"
 							>&lt;span class="random-emoji"&gt;</span
@@ -105,11 +105,12 @@
 					{#if part.kind === 'emoji'}<img
 							class="emoji"
 							src={emojisMap[part.value.slice(1, -1)]}
-							alt={part.value}
+							alt=""
+							loading="lazy"
 						/>{:else if part.kind === 'random'}{#if mounted && rolls[part.index]}{#key rolls[part.index]}<img
 									class="emoji pop"
 									src={rolls[part.index]}
-									alt="random"
+									alt=""
 								/>{/key}{:else}<span class="emoji placeholder"></span>{/if}{:else}{part.value}{/if}
 				{/each}
 			</div>
@@ -143,7 +144,7 @@
 			>
 			{#each names as name (name)}
 				<button type="button" class="wall-btn" title=":{name}:" onclick={() => insert(name)}>
-					<img src={emojisMap[name]} alt=":{name}:" loading="lazy" class="size-8 object-contain" />
+					<img src={emojisMap[name]} alt="" title=":{name}:" loading="lazy" class="size-8 object-contain" />
 				</button>
 			{/each}
 		</div>
@@ -217,7 +218,7 @@
 			left: -0.55rem;
 			top: 50%;
 			transform: translateY(-50%);
-			color: var(--primary);
+			color: var(--link);
 			background: var(--card);
 			font-size: 12px;
 			line-height: 1;
@@ -230,7 +231,7 @@
 			top: -0.55rem;
 			left: 50%;
 			transform: translateX(-50%);
-			color: var(--primary);
+			color: var(--link);
 			background: var(--card);
 			font-size: 12px;
 			line-height: 1;

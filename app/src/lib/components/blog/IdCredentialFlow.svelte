@@ -121,7 +121,7 @@
 			{:else}
 				<div class="flex flex-1 flex-col items-center justify-center gap-2 p-3 text-center">
 					{#if step === 'in'}
-						<BadgeCheck class="text-primary size-12" aria-hidden="true" />
+						<BadgeCheck class="text-link size-12" aria-hidden="true" />
 						<b class="text-base">Signed in</b>
 						<span class="text-muted-foreground text-xs">Passwords typed: 0</span>
 						<button

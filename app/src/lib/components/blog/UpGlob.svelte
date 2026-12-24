@@ -168,7 +168,7 @@
 			<div class="flex min-w-0 items-start gap-2">
 				<span
 					class="mt-0.5 shrink-0"
-					class:text-primary={row.open}
+					class:text-link={row.open}
 					class:text-muted-foreground={!row.open}
 					title={row.open === undefined
 						? 'your file'

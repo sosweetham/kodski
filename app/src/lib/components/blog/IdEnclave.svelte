@@ -208,7 +208,7 @@
 		display: grid;
 		justify-items: center;
 		gap: 0.1rem;
-		color: var(--primary);
+		color: var(--link);
 	}
 	.pop {
 		animation: pop 320ms cubic-bezier(0.2, 0.8, 0.2, 1);

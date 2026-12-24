@@ -167,7 +167,7 @@
 	</div>
 
 	<div class="mt-2 min-h-12 font-mono text-xs leading-snug" aria-live="polite">
-		{#if frame}<div class="text-primary wrap-anywhere">{frame}</div>{/if}
+		{#if frame}<div class="text-link wrap-anywhere">{frame}</div>{/if}
 		<div class="text-muted-foreground">{note}</div>
 	</div>
 

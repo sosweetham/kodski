@@ -186,7 +186,7 @@
 		font-family: var(--font-mono, ui-monospace, monospace);
 		font-size: 0.75rem;
 		font-weight: 700;
-		color: var(--primary);
+		color: var(--link);
 	}
 	code {
 		font-family: var(--font-mono, ui-monospace, monospace);
@@ -247,7 +247,7 @@
 		animation: drop 350ms ease-out;
 	}
 	.new {
-		color: var(--primary);
+		color: var(--link);
 	}
 	.result {
 		font-size: 0.875rem;
@@ -258,7 +258,7 @@
 		opacity: 1;
 	}
 	.result b {
-		color: var(--primary);
+		color: var(--link);
 	}
 	.result.bad b {
 		color: var(--destructive);
