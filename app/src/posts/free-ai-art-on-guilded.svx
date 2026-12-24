@@ -1,0 +1,46 @@
+---
+title: Free AI art on Guilded, drawn by strangers' GPUs
+description: ghorde, April 2023. One of the first bots to bring AI image generation to Guilded, and it never cost anyone a cent.
+date: '2023-4-13'
+written: '2026-12-24'
+categories:
+  - project
+  - typescript
+  - guilded
+repo: https://github.com/ghorde/ghorde
+published: true
+---
+
+<script>
+  import GhordeQueue from '$lib/components/blog/GhordeQueue.svelte';
+</script>
+
+April 2023. Discord had Midjourney. Guilded had nothing like it. :pensiveanimated: So I built [ghorde](https://github.com/ghorde/ghorde): type a prompt, get a picture, pay nothing. One of the first bots on Guilded to do it.
+
+## Where the pictures came from
+
+Not from me, I had no GPUs. :kekw: Stable Horde is a crowd of volunteers lending theirs: you join a queue, someone's machine draws your picture, you get it back.
+
+A queue means waiting, and a silent bot looks broken. So ghorde answers at once, then keeps editing that one message with where you are:
+
+<GhordeQueue />
+
+Every five seconds: queue position, wait time, whether a machine has picked you up. If an edit fails it tries again, up to five times.
+
+## Three small programs
+
+- **the bot**, which only talks to Guilded
+- **an API**, which talks to the horde and remembers each server's settings
+- **a web client**, which by the end of May signed in with [Cardboard](https://github.com/cardboard-ink/cardboard), my sign-in server for Guilded
+
+Options ride along in the message, like `-model 'Deliberate'` or `--karras`. The file that picks them out opens with my favourite comment in the repo:
+
+```ts
+// Real programming happens here, in regex
+```
+
+Adding a command was meant to be easy for anyone: write one function, list it in one file.
+
+## Who typed it
+
+Mostly me, by hand: 107 commits to the main repo in that first month, with a friend pitching in. Later that year I wrote [horde.js](https://github.com/sohamjaiswal/horde.js), a typed wrapper for the horde's API. Guilded is gone now, and ghorde with it. :paimonshock:
