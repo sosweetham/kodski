@@ -139,7 +139,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'aneurysm-angiogram',
 		src: '/images/journey/aneurysm-angiogram.webp',
-		alt: 'An angiogram of the arteries at the base of my brain, with the aneurysm: a dark round bulge on one of them',
+		alt: 'A scan of my brain, with the aneurysm',
 		year: 2026,
 		project: 'The scan',
 		source: 'local',
@@ -148,7 +148,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'surgery-hand',
 		src: '/images/journey/surgery-hand.webp',
-		alt: 'My open hand in a hospital bed after the surgery, a bandage around the wrist',
+		alt: 'My hand in a hospital bed after the surgery',
 		year: 2026,
 		project: 'After the surgery',
 		source: 'local',
@@ -157,7 +157,7 @@ export const shots: Shot[] = [
 	{
 		slug: 'surgery-wrist',
 		src: '/images/journey/surgery-wrist.webp',
-		alt: 'My wrist after the surgery, with a clear pressure band over the spot the catheter went in',
+		alt: 'My wrist after the surgery',
 		year: 2026,
 		project: 'After the surgery',
 		source: 'local',
