@@ -153,12 +153,22 @@
 		margin-top: 0.5rem;
 	}
 	.title-link {
+		position: relative;
+		display: inline-block;
 		text-decoration: underline;
 		text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
 		text-underline-offset: 0.2em;
 	}
 	.title-link:hover {
 		text-decoration-color: currentColor;
+	}
+	/* a thumb-sized target (40px) without pushing the line under it down */
+	@media (pointer: coarse) {
+		.title-link::after {
+			content: '';
+			position: absolute;
+			inset: -0.7rem 0;
+		}
 	}
 	.title-link :global(.arrow) {
 		display: inline;
