@@ -49,4 +49,4 @@ First push was 11 October 2025, by hand: auth, database, Docker. Most of what yo
 
 My calls: the name is the key, the registry stays dumb on purpose, and all crypto lives in Rust and ships as WASM, never rewritten in TypeScript. Review stayed with me too.
 
-The blog keeps its files in SeaweedFS, which is how I ended up [patching SeaweedFS](https://github.com/seaweedfs/seaweedfs/pull/8052). Landlords. :kekw: :$random$:
+The blog keeps its files in SeaweedFS, which is how I ended up [patching SeaweedFS](/blog/wildcards-the-s3-way). Landlords. :kekw: :$random$:

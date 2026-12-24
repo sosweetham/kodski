@@ -16,7 +16,7 @@ published: true
   import UpMerged from '$lib/components/blog/UpMerged.svelte';
 </script>
 
-[Syr](https://github.com/syr-is/syr) keeps its uploads in SeaweedFS. When its posts got pictures, strangers had to be able to read exactly one kind of file: whatever sits in somebody's `public` folder. One rule, two stars. Every picture came back 403. :confuseddog:
+[Syr](/blog/syr-self-yield-representations) keeps its uploads in SeaweedFS. When its posts got pictures, strangers had to be able to read exactly one kind of file: whatever sits in somebody's `public` folder. One rule, two stars. Every picture came back 403. :confuseddog:
 
 Same rule, same files, old check next to the new one:
 

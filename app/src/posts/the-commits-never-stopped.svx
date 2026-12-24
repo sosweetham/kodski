@@ -35,7 +35,7 @@ Before that, in May, I left Ensombl, the company I founded: operational disagree
 
 291 contributions in the month of the surgery. 1,047 the month after. 1,087 in November, follow-ups included. And that was me working on the projects on the side. That's my LOVVEEEE for this GAMEEEEE. :catrave:
 
-Fair disclosure: since late 2025 agents do most of my typing, which is how the bars get that tall. What gets built, how it fits together and whether it's good enough to ship stayed with me the whole time.
+Fair disclosure: since late 2025 [agents do most of my typing](/blog/how-i-build-now), which is how the bars get that tall. What gets built, how it fits together and whether it's good enough to ship stayed with me the whole time.
 
 ## New tickets
 

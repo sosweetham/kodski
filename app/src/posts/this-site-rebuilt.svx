@@ -29,6 +29,6 @@ Tap one. The whole site follows :$random$:
 
 I didn't type this one. Agents did, in parallel, a branch each.
 
-Mine: the stack, the list of things that must survive (the dog, the memes, the 3D, every theme) and one rule: one visible thing per commit, so whatever I don't like is a single revert. Then I looked at it and sent things back. The globe came home cut in half. Cards opened pictures instead of repos. Two crates turned grey for no reason.
+Mine: the stack, the list of things that must survive (the dog, the memes, the 3D, every theme) and one rule: one visible thing per commit, so whatever I don't like is a single revert. Then I looked at it and sent things back. [The globe](/blog/an-ascii-globe) came home cut in half. Cards opened pictures instead of repos. Two crates turned grey for no reason.
 
-More than 140 commits later the dog has five friends and still zero thoughts. :earperk:
+More than 140 commits later [the dog](/blog/dog-state-machine) has five friends and still zero thoughts. :earperk:
