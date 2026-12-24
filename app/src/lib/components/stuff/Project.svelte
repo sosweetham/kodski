@@ -22,6 +22,7 @@
 		stack = '',
 		github = '',
 		docs = '',
+		devpost = '',
 		npm = '',
 		crate = '',
 		gone = '',
@@ -50,6 +51,8 @@
 		github?: string;
 		/** a documentation site */
 		docs?: string;
+		/** its Devpost page, for a hackathon entry */
+		devpost?: string;
 		npm?: string;
 		/** crate name on crates.io: only for crates that are really published there */
 		crate?: string;
@@ -160,7 +163,7 @@
 					</ul>
 				{/if}
 			</div>
-			{#if post || github || docs || npm || crate || gone}
+			{#if post || github || docs || devpost || npm || crate || gone}
 				<div class="links">
 					{#if post}
 						<a class={link} href="/blog/{post}">
@@ -175,6 +178,11 @@
 					{#if docs}
 						<a class={link} href={docs} target="_blank" rel="noopener noreferrer">
 							Docs <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
+						</a>
+					{/if}
+					{#if devpost}
+						<a class={link} href={devpost} target="_blank" rel="noopener noreferrer">
+							Devpost <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
 						</a>
 					{/if}
 					{#if crate}

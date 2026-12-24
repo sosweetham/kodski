@@ -17,7 +17,7 @@ published: true
 
 Anyone can type "Senior Engineer, 2019–2023" into a CV. :pepehmm: [VCV](https://github.com/auvoid/vcv) is Auvo's answer: a CV where every claim is signed. A colleague confirms your job from their company email, and certificates arrive as verifiable credentials.
 
-It took first place at the Decentralized Identity Foundation hackathon in 2024. :gigachad:
+It took [first place](https://devpost.com/software/vcv-jev1yt) in the Future of Education and the Workforce track of the Decentralized Identity Foundation hackathon, 2024. :gigachad:
 
 The signing side was my teammates'. Mine was the last metre: getting that proof out of the app and into the thing people actually send. A PDF.
 

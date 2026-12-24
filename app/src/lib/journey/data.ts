@@ -548,7 +548,10 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Nov',
 				title: 'VCV',
-				links: [{ label: 'Write-up', href: '/blog/vcv-a-cv-you-can-check' }],
+				links: [
+					{ label: 'Write-up', href: '/blog/vcv-a-cv-you-can-check' },
+					{ label: 'Devpost', href: 'https://devpost.com/software/vcv-jev1yt' }
+				],
 				href: 'https://github.com/auvoid/vcv',
 				line: 'A CV whose claims are signed. Auvo won the DIF hackathon with it.',
 				big: { value: '1st', unit: 'DIF hackathon' },
