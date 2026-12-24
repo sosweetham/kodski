@@ -638,10 +638,15 @@ void main() {
 			window.addEventListener('pointercancel', onCancel, { passive: true });
 			document.documentElement.addEventListener('pointerleave', onLeave);
 
-			const io = new IntersectionObserver(([e]) => {
-				onScreen = e?.isIntersecting ?? true;
-				sync();
-			});
+			// a box that only touches the edge of the screen counts as intersecting: ask for a sliver of it,
+			// or the globe keeps turning one screen up from where anyone is looking
+			const io = new IntersectionObserver(
+				([e]) => {
+					onScreen = e ? e.isIntersecting && e.intersectionRatio >= 0.01 : true;
+					sync();
+				},
+				{ threshold: [0, 0.01] }
+			);
 			io.observe(el);
 			const ro = new ResizeObserver(resize);
 			ro.observe(el);
