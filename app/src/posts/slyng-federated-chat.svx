@@ -2,6 +2,7 @@
 title: The chat server doesn't know your name
 description: Slyng is chat on top of Syr. It keeps a key and a URL per person and asks your own server for the rest.
 date: '2026-7-14'
+written: '2026-12-24'
 categories:
   - project
   - websockets

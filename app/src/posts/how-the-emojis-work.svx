@@ -2,6 +2,7 @@
 title: How the emojis work
 description: Colons in, cursed gifs out. Some at build time, some on every load.
 date: '2023-9-16'
+written: '2026-12-23'
 categories:
   - internals
   - mdsvex

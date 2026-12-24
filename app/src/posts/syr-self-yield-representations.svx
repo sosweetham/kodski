@@ -2,6 +2,7 @@
 title: Your account is a key. The server is a landlord.
 description: Syr is self-hosted identity where your name is a public key, so you can change servers and keep it.
 date: '2026-3-9'
+written: '2026-12-24'
 categories:
   - project
   - identity

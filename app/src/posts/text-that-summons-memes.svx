@@ -2,6 +2,7 @@
 title: Text that summons memes
 description: The rainbow headings on the home page, and the gif that follows your cursor.
 date: '2023-9-16'
+written: '2026-12-23'
 categories:
   - internals
   - css

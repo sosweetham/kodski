@@ -2,6 +2,7 @@
 title: w3ds:// has no host. Tauri wanted one.
 description: A wallet that opens from a QR code, a plugin that insisted on a domain, and the fix upstream.
 date: '2025-8-19'
+written: '2026-12-24'
 categories:
   - upstream
   - tauri

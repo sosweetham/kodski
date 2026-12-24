@@ -2,6 +2,7 @@
 title: My rhythm game forgives you for living in the past
 description: Kenbu plays BeatSaver maps in Godot. Over a streamed headset a perfect swing used to miss.
 date: '2026-11-25'
+written: '2026-12-24'
 categories:
   - project
   - godot

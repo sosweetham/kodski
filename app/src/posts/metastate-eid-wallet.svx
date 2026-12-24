@@ -2,6 +2,7 @@
 title: The vote signature was a timestamp
 description: MetaState's eID wallet signed votes with Date.now() for a day. Then I gave it a real key.
 date: '2025-8-13'
+written: '2026-12-24'
 categories:
   - project
   - tauri

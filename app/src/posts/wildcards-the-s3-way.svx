@@ -2,6 +2,7 @@
 title: SeaweedFS read my wildcard literally
 description: One rule for public files, a check that took the star as plain text, and the fix upstream.
 date: '2026-1-18'
+written: '2026-12-24'
 categories:
   - upstream
   - go

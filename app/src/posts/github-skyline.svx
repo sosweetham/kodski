@@ -2,6 +2,7 @@
 title: The GitHub skyline is scraped HTML
 description: How the 3D city on the home page gets built from my contribution graph.
 date: '2023-11-12'
+written: '2026-12-23'
 categories:
   - internals
   - threlte

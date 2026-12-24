@@ -2,6 +2,7 @@
 title: The dog is a dice-rolling state machine
 description: The navbar pup has six moods, one lookup table and zero thoughts.
 date: '2023-9-16'
+written: '2026-12-23'
 categories:
   - internals
   - svelte

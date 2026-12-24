@@ -8,7 +8,7 @@
 	import FolderGit from '@lucide/svelte/icons/folder-git-2';
 	import GitPullRequest from '@lucide/svelte/icons/git-pull-request';
 	import Globe from '@lucide/svelte/icons/globe';
-	import { coverOf, isoDate, longDate, repoLabel, shortDate, tagsOf } from '$lib/blog';
+	import { coverOf, isoDate, longDate, monthYear, repoLabel, shortDate, tagsOf } from '$lib/blog';
 	import * as config from '$lib/config';
 
 	let { data } = $props();
@@ -76,6 +76,12 @@
 			<time datetime={isoDate(meta.date)}>{longDate(meta.date)}</time>
 			{#if meta.readingTime}
 				<span class="after-dot">{meta.readingTime}</span>
+			{/if}
+			{#if meta.written}
+				<!-- the date above is when it happened: this is when the story was told -->
+				<span class="after-dot text-xs sm:text-sm">
+					written <time datetime={isoDate(meta.written)}>{monthYear(meta.written)}</time>
+				</span>
 			{/if}
 		</p>
 		<h1 class="h1 mt-1 text-balance">{meta.title}</h1>

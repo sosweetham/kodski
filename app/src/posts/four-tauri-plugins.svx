@@ -2,6 +2,7 @@
 title: Four Tauri plugins, one sandwich
 description: A JS call on top, a Rust core, Swift and Kotlin underneath. Plus the odd native thing each one needed.
 date: '2026-6-30'
+written: '2026-12-24'
 categories:
   - project
   - tauri
