@@ -20,7 +20,8 @@
 			img.decoding = 'async';
 			img.src = path;
 			img.className = 'custom-emoji';
-			img.alt = 'random';
+			// decoration: a screen reader skips it instead of reading "random" mid-sentence
+			img.alt = '';
 			img.style.cssText = 'display: inline; aspect-ratio: 1; width: 1.75em; margin: 0 0.2em';
 			el.replaceWith(img);
 		});

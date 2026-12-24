@@ -40,7 +40,6 @@ var defaultOptions = {
 	emojis: {},
 	className: "emoji",
 	ignore: "code",
-	alt: true,
 };
 
 var rehypeCustomEmoji = function (options) {
@@ -54,15 +53,17 @@ var rehypeCustomEmoji = function (options) {
 			var commonProperties = {
 					src: path,
 					className: opts.className,
-					alt: opts.alt ? emoji : undefined,
+					// decoration: an empty alt, so a screen reader does not read ":kekw:" mid-sentence
+					alt: "",
 					loading: "lazy",
 					decoding: "async",
 			};
 			var inlineProperties = {...commonProperties, style: "display: inline; aspect-ratio: 1; width: 1.75em; margin: 0 0.2em"};
 			// factories, not shared nodes: mdsvex mutates the hast it gets, and a node reused across
 			// documents made the output depend on compile order (server/client hydration mismatch)
-			replace_maps["\n".concat(emoji)] = function () { return h("img", commonProperties); };
-			replace_maps[emoji] = function () { return h("img", inlineProperties); };
+			// raw html rather than an element: the stringifier writes an empty alt as a bare `alt`, which Svelte reads as alt="true"
+			replace_maps["\n".concat(emoji)] = function () { return { type: "raw", value: imgHtml(commonProperties) }; };
+			replace_maps[emoji] = function () { return { type: "raw", value: imgHtml(inlineProperties) }; };
 			raw_maps["\n".concat(emoji)] = imgHtml(commonProperties);
 			raw_maps[emoji] = imgHtml(inlineProperties);
 	});
