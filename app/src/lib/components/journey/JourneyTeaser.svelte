@@ -32,13 +32,13 @@
 	class="flex min-h-[calc(100dvh-6rem)] w-full snap-start flex-col justify-center pt-4 pb-16 max-sm:[@media(max-height:760px)]:pb-12 lg:py-16"
 >
 	<div bind:clientHeight={content}>
-		<div class="flex w-full flex-wrap justify-center gap-x-3 gap-y-0 text-center">
+		<h2 class="flex w-full flex-wrap justify-center gap-x-3 gap-y-0 text-center">
 			<span class="gotham-ultra text-4xl sm:text-5xl">{teaser.before}</span>
 			<Stylish class="gotham-ultra text-4xl sm:text-5xl" banner={teaser.banner}
 				>{teaser.hot}</Stylish
 			>
 			<span class="gotham-ultra text-4xl sm:text-5xl">{teaser.after}</span>
-		</div>
+		</h2>
 
 		<YearBars
 			class="mx-auto mt-8 max-sm:[@media(max-height:760px)]:mt-4 w-full max-w-4xl"

@@ -103,6 +103,10 @@
 		`Webpack-${v}`
 	]);
 	const picks = $derived(data.picks);
+	/** the icon file names as words, for the hidden list beside the wall */
+	const otherNames = $derived(
+		otherStuff.map((icon) => icon.replace(/-(Light|Dark)$/, '').replace(/^CS$/, 'C#'))
+	);
 
 	// the hero line: [bracketed] parts are the gradient words, each with its meme; hyphens do not break ("text-first")
 	const heroLine = hero.line
@@ -119,7 +123,7 @@
 	const logo = 'w-1/2 [@media(max-height:739px)]:w-1/3 sm:w-1/3 sm:max-lg:max-w-[min(33.333%,34dvh)]';
 
 	let iconsContainer = $state<HTMLDivElement>();
-	let iconsTitle = $state<HTMLDivElement>();
+	let iconsTitle = $state<HTMLHeadingElement>();
 	/** the icon wall is the last screen: its 84 icons are fetched once it is one screen away, not with the page */
 	let iconsNear = $state(false);
 	let scrollContainer = $state<HTMLDivElement>();
@@ -295,7 +299,7 @@
 	<!-- below lg Tech and Langs are one snap screen each; from lg they share one -->
 	<section class="contents lg:flex lg:min-h-[calc(100dvh-6rem)] lg:snap-start lg:items-center lg:gap-16 lg:py-16">
 		<div class={half}>
-			<div class={halfTitle}>
+			<h2 class={halfTitle}>
 				<Stylish
 					class="gotham-ultra text-4xl sm:text-5xl"
 					banner={`/images/technology_memes/${picks.tech}`}
@@ -303,7 +307,7 @@
 					Tech
 				</Stylish>
 				<span class="gotham-ultra text-4xl sm:text-5xl"> I Like to Use...</span>
-			</div>
+			</h2>
 			<div class="relative mt-4 flex flex-wrap justify-center sm:mt-8">
 				<Tech class={logo} model="/models/svelteLogo.glb" />
 				<Tech class={logo} model="/models/tauriLogo.glb" />
@@ -319,7 +323,7 @@
 			</div>
 		</div>
 		<div class={half}>
-			<div class={halfTitle}>
+			<h2 class={halfTitle}>
 				<Stylish
 					class="gotham-ultra text-4xl sm:text-5xl"
 					banner={`/images/programming_memes/${picks.langs}`}
@@ -327,7 +331,7 @@
 					Langs
 				</Stylish>
 				<span class="gotham-ultra text-4xl sm:text-5xl"> I Like to Use...</span>
-			</div>
+			</h2>
 			<div class="relative mt-4 flex flex-wrap justify-center sm:mt-8">
 				<Tech class={logo} model="/models/rustLogo.glb" />
 				<Tech class={logo} model="/models/TSLogo.glb" />
@@ -344,7 +348,7 @@
 		{@attach nearViewport((near) => near && (iconsNear = true), '100%', '100%')}
 	>
 		<div class="flex flex-col justify-center items-center w-full">
-			<div bind:this={iconsTitle} class="flex gap-x-2 justify-center w-full flex-wrap text-center">
+			<h2 bind:this={iconsTitle} class="flex gap-x-2 justify-center w-full flex-wrap text-center">
 				<span class="gotham-ultra text-4xl sm:text-5xl">Some other </span>
 				<Stylish
 					class="gotham-ultra text-4xl sm:text-5xl"
@@ -353,8 +357,16 @@
 					Things
 				</Stylish>
 				<span class="gotham-ultra text-4xl sm:text-5xl"> I have used... </span>
-			</div>
-			<div class="relative mt-4 w-full custom-stagger sm:mt-6" bind:this={iconsContainer}></div>
+			</h2>
+			<!-- the wall is pictures only (tiles with a background): the names are here for screen readers -->
+			<ul class="sr-only">
+				{#each otherNames as name (name)}<li>{name}</li>{/each}
+			</ul>
+			<div
+				class="relative mt-4 w-full custom-stagger sm:mt-6"
+				bind:this={iconsContainer}
+				aria-hidden="true"
+			></div>
 		</div>
 	</section>
 </div>

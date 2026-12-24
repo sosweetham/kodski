@@ -36,8 +36,11 @@
 	);
 </script>
 
-<!-- svelte-ignore a11y_no_static_element_interactions -->
+<!-- the canvas says nothing to a screen reader: the box is a picture with the logo's name -->
+<!-- svelte-ignore a11y_no_static_element_interactions, a11y_no_noninteractive_element_interactions -->
 <div
+	role={logo ? 'img' : undefined}
+	aria-label={logo?.name}
 	{...rest}
 	class="scene {className}"
 	{@attach nearViewport((v) => {
