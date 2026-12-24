@@ -48,11 +48,23 @@
 
 	<!-- phone: hamburger + sheet -->
 	<Sheet.Root bind:open={sheetOpen}>
-		<Sheet.Trigger
-			class="focus-visible:ring-ring flex size-full items-center justify-center rounded-lg outline-none focus-visible:ring-2 sm:hidden"
-			aria-label="Open menu"
-		>
-			<MenuIcon class="size-5" />
+		<!-- a link under the button: until the scripts run (or if they never do) it opens #menu below -->
+		<Sheet.Trigger>
+			{#snippet child({ props })}
+				<a
+					{...props}
+					href="#menu"
+					role="button"
+					aria-label="Open menu"
+					class="focus-visible:ring-ring flex size-full items-center justify-center rounded-lg outline-none focus-visible:ring-2 sm:hidden"
+					onclick={(event) => {
+						event.preventDefault();
+						(props.onclick as ((e: MouseEvent) => void) | undefined)?.(event);
+					}}
+				>
+					<MenuIcon class="size-5" />
+				</a>
+			{/snippet}
 		</Sheet.Trigger>
 		<!-- short phones: the sheet scrolls, so the palettes at its bottom stay in reach -->
 		<Sheet.Content
@@ -88,6 +100,16 @@
 			</div>
 		</Sheet.Content>
 	</Sheet.Root>
+
+	<!-- the same links with no script at all: plain HTML that CSS shows while the address ends in #menu -->
+	<div id="menu" class="plain-menu bg-popover text-popover-foreground rounded-xl border p-3 shadow-lg">
+		{#each [...links, blog] as link (link.href)}
+			<a href={link.href} class={cn(pill(link.href), 'h-11 px-4 text-base')}>
+				<span>{link.emoji}</span>{link.label}
+			</a>
+		{/each}
+		<a href="#page" class={cn(pill('#'), 'h-11 px-4 text-base')} aria-label="Close menu">✕</a>
+	</div>
 
 	<!-- tablet / desktop -->
 	<div class="hidden w-full items-center justify-between gap-2 sm:flex md:gap-4">
@@ -154,7 +176,24 @@
 		width: calc(100% - 16px);
 		transform: translate(0, -135%);
 	}
+	/* hangs under the button, as wide as the screen minus the 16px margins (the nav's blur makes it the
+	   containing block, so fixed would not reach the viewport) */
+	.plain-menu {
+		position: absolute;
+		top: calc(100% + 0.75rem);
+		left: 0;
+		width: calc(100vw - 2rem);
+		display: none;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.plain-menu:target {
+		display: flex;
+	}
 	@media (min-width: 640px) {
+		.plain-menu:target {
+			display: none;
+		}
 		.nav {
 			right: 16px;
 			width: calc(100% - 32px);
