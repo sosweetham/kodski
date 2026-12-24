@@ -882,7 +882,7 @@ export const spine: Stop[] = [
 				title: 'Purrse',
 				links: [{ label: 'Write-up', href: '/blog/purrse-fell-out-of-hazyquill' }],
 				line: 'Creator payments, spun out of HazyQuill. Private for now.',
-				tile: '$$$',
+				shots: ['purrse'],
 				step: '',
 				cols: [2, 2]
 			},

@@ -6,6 +6,7 @@ written: '2026-12-24'
 categories:
   - project
   - payments
+cover: purrse
 published: true
 ---
 

@@ -50,7 +50,7 @@ A quiet reading room for serial fiction, from WhiffTech. Private for now. :$rand
 
 </Project>
 
-<Project wide name="Purrse" year="2026" tile="$$$" post="purrse-fell-out-of-hazyquill">
+<Project wide name="Purrse" year="2026" shot="purrse" post="purrse-fell-out-of-hazyquill">
 
 Creator payments, spun out of HazyQuill. Private for now. :$random$:
 

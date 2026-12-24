@@ -151,6 +151,17 @@ export const shots: Shot[] = [
 		source: 'local'
 	},
 	{
+		slug: 'purrse',
+		src: '/images/journey/purrse.webp',
+		w: 1280,
+		ratio: '20 / 11',
+		focus: 'left top',
+		alt: 'The Purrse landing page: "Built it? Go global." beside a globe drawn in text characters',
+		year: 2026,
+		project: 'purrse',
+		source: 'local'
+	},
+	{
 		slug: 'openloop',
 		src: '/images/journey/openloop.webp',
 		w: 1280,
