@@ -803,7 +803,7 @@ export const spine: Stop[] = [
 				when: 'Jun',
 				title: 'Pendi',
 				links: [{ label: 'Write-up', href: '/blog/pendi-the-model-never-does-the-math' }],
-				line: 'An AI day planner, built at Altruoso. The model picks the words, never the math.',
+				line: 'An AI day planner, built with a friend. The model picks the words, never the math.',
 				shots: ['pendi'],
 				boxed: true,
 				chips: ['Altruoso', 'NestJS', 'SvelteKit', 'Tauri', 'Claude API'],

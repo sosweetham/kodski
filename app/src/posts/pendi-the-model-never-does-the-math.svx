@@ -17,7 +17,7 @@ published: true
 
 Early in the afternoon you get sleepy and blame lunch. :kekw: It isn't lunch. Your body clock has a second, 12-hour wave in it, and it dips right there whether you ate or not.
 
-I learned that building Pendi, an AI day-planning companion, at Altruoso with two teammates. It learns your energy and your rhythm, then proposes a day around them. First commit: 9 June 2026.
+I learned that building Pendi, an AI day-planning companion, with a friend. We call ourselves Altruoso. It learns your energy and your rhythm, then proposes a day around them. First commit: 9 June 2026.
 
 ## The curve
 

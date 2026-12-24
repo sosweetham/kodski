@@ -46,7 +46,7 @@ A VR rhythm game that plays BeatSaver maps. :$random$:
 
 <Project name="Pendi" year="2026" shot="pendi" post="pendi-the-model-never-does-the-math" stack="NestJS, SvelteKit, Tauri, Claude API">
 
-An AI day planner, built at Altruoso. The model picks the words, never the math. :$random$:
+An AI day planner, built with a friend. The model picks the words, never the math. :$random$:
 
 </Project>
 
