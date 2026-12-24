@@ -421,10 +421,11 @@ export const spine: Stop[] = [
 			},
 			{
 				kind: 'card',
-				title: 'Frontend intern',
-				line: 'React components for Inspyrd, an NFT marketplace, and Tixit, a ticketing platform. Both on IOTA.',
+				title: 'Intern at Tangle Labs',
+				line: 'Paid, and for the love of the game. React components for Inspyrd, an NFT marketplace, and Tixit, a ticketing platform.',
 				icon: 'React',
 				themed: true,
+				chips: ['IOTA', 'now defunct'],
 				cols: [2, 1]
 			}
 		]
@@ -472,6 +473,14 @@ export const spine: Stop[] = [
 			},
 			{
 				kind: 'card',
+				when: 'Summer',
+				title: 'Trainee at Seasia',
+				line: 'Fullstack. It was my college summer training too.',
+				tile: 'Seasia',
+				cols: [2, 1]
+			},
+			{
+				kind: 'card',
 				title: 'Guilded bots',
 				href: 'https://github.com/sosweetham/maya-dash',
 				line: 'A handful of them, and later a dashboard.',
@@ -495,8 +504,8 @@ export const spine: Stop[] = [
 				href: 'https://github.com/sohamjaiswal/dashy',
 				line: 'A moderation bot for Guilded that came with its own API, dashboard and component library.',
 				code: 'nx serve dashy-bot',
-				chips: ['Nx monorepo', 'React', 'Express', 'MongoDB', 'guilded.js'],
-				cols: [2, 2]
+				chips: ['Nx monorepo', 'React', 'MongoDB'],
+				cols: [2, 1]
 			}
 		]
 	},
@@ -518,6 +527,14 @@ export const spine: Stop[] = [
 				prompt: '›',
 				chips: ['TypeScript', 'Stable Horde', 'guilded.js', 'Docker'],
 				cols: [2, 4]
+			},
+			{
+				kind: 'card',
+				when: 'Summer',
+				title: 'Intern at Auvo',
+				line: 'Two or three months at Auvo Digital OÜ, paid. My college summer training too.',
+				tile: 'Auvo',
+				cols: [2, 2]
 			},
 			{
 				kind: 'card',
@@ -586,7 +603,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Mar',
 				title: 'Lead engineer at Auvo',
-				line: 'My first organisation: Auvo OÜ, Estonia.',
+				line: 'Auvo OÜ, Estonia: March 2024 to October 2025. My last semester was an internship, so I spent it here.',
 				big: { value: '5', unit: 'engineers, at the most' },
 				cols: [2, 1]
 			},
@@ -713,8 +730,8 @@ export const spine: Stop[] = [
 			{ kind: 'fix', pr: 2870, post: 'deep-links-without-a-host', cols: [2, 2] },
 			{
 				kind: 'card',
-				when: 'Nov',
-				title: 'Founded Ensombl',
+				when: 'Oct',
+				title: 'Launched Ensombl',
 				line: 'A company of my own, in Singapore.',
 				emoji: 'blobfoxdealwithit.png',
 				cols: [2, 1]
