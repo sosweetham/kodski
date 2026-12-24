@@ -2,7 +2,7 @@
 title: A PDF that knows where to be checked
 description: VCV is a CV whose claims are signed. It won the DIF hackathon in 2024. This is how the proof gets into the PDF.
 date: '2024-11-4'
-written: '2026-12-25'
+written: '2026-12-24'
 categories:
   - project
   - sveltekit

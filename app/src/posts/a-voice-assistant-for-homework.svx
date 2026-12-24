@@ -2,7 +2,7 @@
 title: Everyone handed in accounting software. We handed in a voice assistant.
 description: A Grade 11 group project from 2020. Python that listens for its name, then searches, defines, plays music and casts YouTube to the TV.
 date: '2020-11-27'
-written: '2026-12-25'
+written: '2026-12-24'
 categories:
   - project
   - python
