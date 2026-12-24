@@ -120,7 +120,7 @@
 							<i class="size-1.5 rounded-full {dot}"></i>
 						{/each}
 					</span>
-					<code><span class="text-muted-foreground">$</span> {card.code}</code>
+					<code><span class="text-muted-foreground">{card.prompt ?? '$'}</span> {card.code}</code>
 				{:else}
 					{#if card.icon}
 						{#if card.themed}

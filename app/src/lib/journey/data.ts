@@ -238,6 +238,8 @@ export interface Card {
 	model?: string;
 	/** ... a shell one-liner ... */
 	code?: string;
+	/** ... the mark before `code`: '$' for a shell unless said, '›' for something typed into a chat ... */
+	prompt?: string;
 	/** ... a big word on a tile, with an optional icon from /static/icons (`themed` = -Light / -Dark pair) ... */
 	tile?: string;
 	icon?: string;
@@ -386,6 +388,18 @@ export const spine: Stop[] = [
 		title: 'Riced my desktop',
 		emoji: 'catrave.gif',
 		items: [
+			{
+				kind: 'card',
+				when: 'May',
+				title: 'Guilded music bot',
+				links: [{ label: 'Write-up', href: '/blog/music-on-guilded-through-the-mic' }],
+				href: 'https://github.com/sohamjaiswal/guilded-music-bot',
+				line: 'The first music bot on Guilded. It played songs into its own mic.',
+				code: '^play lofi beats',
+				prompt: '›',
+				chips: ['Python', 'a virtual audio cable', 'user API'],
+				cols: [2, 4]
+			},
 			{
 				kind: 'card',
 				when: 'Oct',

@@ -175,6 +175,11 @@ An OAuth 2.0 server that signed Guilded users in. :$random$:
 My r/place clone, signed in with Cardboard. :$random$:
 
 </Project>
+<Project old wide name="guilded-music-bot" year="2021" icon="Python" themed github="https://github.com/sohamjaiswal/guilded-music-bot" post="music-on-guilded-through-the-mic" stack="Python, virtual audio cable">
+
+The first music bot on Guilded. It played songs into its own mic. :$random$:
+
+</Project>
 <Project old name="cardboard.js" year="2023–2024" icon="TypeScript" npm="https://www.npmjs.com/package/cardboard.js" github="https://github.com/cardboard-ink/cardboard.js" stack="TypeScript, OAuth 2.0">
 
 Cardboard's JS/TS wrapper, on npm. :$random$:
