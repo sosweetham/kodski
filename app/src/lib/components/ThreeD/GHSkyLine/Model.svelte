@@ -3,8 +3,9 @@
 	import type { Contributions } from '$lib/types';
 	import { Tween } from 'svelte/motion';
 	import { quadInOut } from 'svelte/easing';
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { T } from '@threlte/core';
+	import { BoxGeometry, Color, InstancedMesh, MeshStandardMaterial, Object3D } from 'three';
 	import { Align, OrbitControls } from '@threlte/extras';
 	import { mode } from 'mode-watcher';
 	import { years } from '$lib/journey/data';
@@ -31,6 +32,40 @@
 		if (count > 40) return count;
 		return count * (base * offset);
 	};
+	const box = new BoxGeometry(1, 1, 1);
+	const material = new MeshStandardMaterial();
+	/** the year as one instanced mesh: a box a day, placed and coloured per instance */
+	const towers = $derived.by(() => {
+		const days = contributions.flatMap((row, i) =>
+			row.flatMap((day, j) => (day ? [{ day, i, j }] : []))
+		);
+		if (!days.length) return undefined;
+		const mesh = new InstancedMesh(box, material, days.length);
+		const at = new Object3D();
+		const color = new Color();
+		days.forEach(({ day, i, j }, n) => {
+			const y = normalize(day.count);
+			at.position.set(12 * j, y / 2 - 250, 12 * i);
+			at.scale.set(10, y, 10);
+			at.updateMatrix();
+			mesh.setMatrixAt(n, at.matrix);
+			mesh.setColorAt(n, color.set(getColor(day.level)));
+		});
+		mesh.instanceMatrix.needsUpdate = true;
+		if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+		mesh.computeBoundingBox();
+		mesh.computeBoundingSphere();
+		return mesh;
+	});
+	$effect(() => {
+		const mesh = towers;
+		return () => mesh?.dispose();
+	});
+	onDestroy(() => {
+		box.dispose();
+		material.dispose();
+	});
+
 	/** reduced motion: no turning, and the towers are there at once instead of growing */
 	const still = browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const scaleY = new Tween(still ? 1 : 0, { duration: 2000, easing: quadInOut });
@@ -79,20 +114,13 @@
 <T.AmbientLight intensity={1} color="#fff" />
 <T.DirectionalLight position={[0, 200, 200]} intensity={1.5} color="#fff" />
 <T.DirectionalLight position={[0, 200, -200]} intensity={1.5} color="#fff" />
-{#key contributions}
+<!-- every day is one instance of the same box: one draw call for the whole year instead of one a day -->
+{#key towers}
 	<Align auto>
-		{#each contributions as row, i (i)}
-			{#each row as day, j (j)}
-				{#if day}
-					{@const y = normalize(day.count)}
-					<T.Group position={[0, 0, 12 * i]} scale.y={scaleY.current}>
-						<T.Mesh position={[12 * j, y / 2 - 250, 0]}>
-							<T.BoxGeometry args={[10, y, 10]} />
-							<T.MeshStandardMaterial color={getColor(day.level)} />
-						</T.Mesh>
-					</T.Group>
-				{/if}
-			{/each}
-		{/each}
+		{#if towers}
+			<T.Group scale.y={scaleY.current}>
+				<T is={towers} />
+			</T.Group>
+		{/if}
 	</Align>
 {/key}
