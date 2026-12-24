@@ -35,6 +35,11 @@ Self-hosted identity, did:syr. Begun in October 2025. :$random$:
 An OpenXR runtime: VR from a Mac to a Quest 3. :$random$:
 
 </Project>
+<Project name="Sloppy" year="2026" shot="sloppy-graph" github="https://github.com/sloppy-sh/sloppy" post="sloppy-why-beside-the-code" stack="Tauri, Svelte, Godot, iroh">
+
+Notes that keep the why beside the code, for people and agents. :$random$:
+
+</Project>
 <Project name="Kenbu" year="2026" shot="kenbu" github="https://github.com/sosweetham/kenbu" post="kenbu-beat-maps-in-godot" stack="Godot, GDScript">
 
 A VR rhythm game that plays BeatSaver maps. :$random$:
