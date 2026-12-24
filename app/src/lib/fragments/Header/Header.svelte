@@ -18,6 +18,7 @@
 		{ href: '/', label: 'Home', emoji: '🏡' },
 		{ href: '/journey', label: 'Journey', emoji: '📈' },
 		{ href: '/stuff', label: 'Stuff', emoji: '🪀' },
+		{ href: '/about', label: 'About', emoji: '🎨' },
 		{ href: '/achievements', label: 'Achievements', emoji: '🏆' },
 		{ href: '/publications', label: 'Publications', emoji: '📄' }
 	];
@@ -37,8 +38,8 @@
 				? 'border-transparent bg-primary text-primary-foreground'
 				: 'border-foreground/20 bg-foreground/5 hover:bg-foreground/10'
 		);
-	/** between 640 and 768px five pills plus theme and blog only fit on one row when they are a bit smaller */
-	const tight = 'max-md:px-2.5 max-md:text-[13px]';
+	/** six pills plus theme and blog only fit on one row below 1024px when they are a bit smaller, and smaller again below 768px */
+	const tight = 'max-lg:px-2.5 max-lg:text-[13px] max-md:px-2 max-md:text-xs';
 </script>
 
 <nav class="glass nav fixed top-7 z-40 container mx-auto rounded-xl p-2">
@@ -112,8 +113,8 @@
 	</div>
 
 	<!-- tablet / desktop -->
-	<div class="hidden w-full items-center justify-between gap-2 sm:flex md:gap-4">
-		<div class="flex flex-wrap gap-1.5 md:gap-2 lg:gap-4">
+	<div class="hidden w-full items-center justify-between gap-2 sm:flex lg:gap-4">
+		<div class="flex flex-wrap gap-1 md:gap-1.5 lg:gap-4">
 			{#each links as link (link.href)}
 				<a href={link.href} class={cn(pill(link.href), tight)}>{link.label}</a>
 			{/each}
