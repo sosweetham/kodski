@@ -3,7 +3,7 @@
 	import { GLTF, OrbitControls, interactivity } from '@threlte/extras';
 	import { Spring } from 'svelte/motion';
 
-	let { model }: { model: string } = $props();
+	let { model, onready }: { model: string; onready?: () => void } = $props();
 
 	interactivity();
 	const scale = new Spring(1);
@@ -24,6 +24,7 @@
 <T.DirectionalLight position={[0, 200, -200]} intensity={1.5} color="#fff" />
 <GLTF
 	url={model}
+	onload={() => onready?.()}
 	rotation.z={0.5 * Math.sin(rotation / 1.35)}
 	position.z={bob}
 	receiveShadow

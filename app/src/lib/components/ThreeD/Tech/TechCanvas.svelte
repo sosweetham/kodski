@@ -5,10 +5,10 @@
 	import ReleaseContext from '../ReleaseContext.svelte';
 	import Scene from './Model.svelte';
 
-	let { model }: { model: string } = $props();
+	let { model, onready }: { model: string; onready?: () => void } = $props();
 </script>
 
 <Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
 	<ReleaseContext />
-	<Scene {model} />
+	<Scene {model} {onready} />
 </Canvas>
