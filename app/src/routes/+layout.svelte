@@ -10,10 +10,23 @@
 
 	let { data, children } = $props();
 
-	// #page is the scroll root, so SvelteKit's own scroll reset never reaches it
+	/** what scrolls: #page, or on home its snap container once that can take focus */
+	const scrollRoot = () => {
+		const main = document.getElementById('page');
+		return main?.querySelector<HTMLElement>('.snap-y[tabindex]') ?? main;
+	};
+
 	afterNavigate(({ type, to }) => {
-		if (type === 'popstate' || type === 'enter' || to?.url.hash) return;
-		document.getElementById('page')?.scrollTo({ top: 0, behavior: 'instant' });
+		// a hash link: the browser scrolls to and focuses its target
+		if (to?.url.hash) return;
+		// #page is the scroll root, so SvelteKit's own scroll reset never reaches it
+		if (type !== 'popstate' && type !== 'enter') {
+			document.getElementById('page')?.scrollTo({ top: 0, behavior: 'instant' });
+		}
+		// and the keyboard only scrolls what has focus: without this PageDown, Space and the arrows do
+		// nothing until you click the page. Left alone when something inside already has it
+		const root = scrollRoot();
+		if (root && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
 	});
 
 	// pages set their own "X | Kodski". A page's title is only written when it mounts, so one that
@@ -31,12 +44,6 @@
 		window.addEventListener('vite:preloadError', onPreloadError);
 		return () => window.removeEventListener('vite:preloadError', onPreloadError);
 	});
-
-	/** what scrolls: #page, or on home its snap container once that can take focus */
-	const scrollRoot = () => {
-		const main = document.getElementById('page');
-		return main?.querySelector<HTMLElement>('.snap-y[tabindex]') ?? main;
-	};
 
 	function skipToContent(event: MouseEvent) {
 		event.preventDefault();
