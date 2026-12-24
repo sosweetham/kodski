@@ -65,7 +65,7 @@ Activity, sleep and heart rate, from HealthKit and Health Connect. :$random$:
 AWS face liveness with native UI. A property of Ensombl, Singapore. :$random$:
 
 </Project>
-<Project compact name="Purrse" year="2026">
+<Project name="Purrse" year="2026" tile="$$$">
 
 Creator payments. Private for now. :$random$:
 
@@ -89,12 +89,12 @@ Wildcards in access rules now match anywhere in the path, the way S3 does it. :$
 ## Noteworthy
 
 <Projects>
-<Project name="Kodski" year="2023–2026" shot="kodski-2023" github="https://github.com/sosweetham/kodski" post="this-site-rebuilt" stack="Svelte 4, Skeleton, Threlte, mdsvex">
+<Project wide name="Kodski" year="2023–2026" shot="kodski-2023" github="https://github.com/sosweetham/kodski" post="this-site-rebuilt" stack="Svelte 4, Skeleton, Threlte, mdsvex">
 
 This very site! How it looked until 2026. :$random$:
 
 </Project>
-<Project name="AuvoID" year="2024" shot="auvoid-template" post="auvoid-no-code-credentials" stack="SvelteKit, NestJS, Stripe, GitHub Actions">
+<Project wide name="AuvoID" year="2024" shot="auvoid-template" post="auvoid-no-code-credentials" stack="SvelteKit, NestJS, Stripe, GitHub Actions">
 
 No-code digital identity at Auvo OÜ, where I was lead engineer. :$random$:
 
@@ -145,9 +145,24 @@ Custom URL schemes no longer need a host. :$random$:
 These projects were built for Guilded and are no longer available after Guilded's shutdown. :paimonshock: Links to live sites are struck (cuz they dont work anymore BUT, GitHubs are still linked lol). :confuseddog:
 
 <Projects>
+<Project old wide name="Cardboard" year="2023–2024" shot="cardboard" gone="Cardboard.ink" github="https://github.com/cardboard-ink/cardboard" npm="https://www.npmjs.com/package/cardboard.js" stack="SvelteKit, Prisma, PostgreSQL">
+
+An OAuth 2.0 server that signed Guilded users in. :$random$:
+
+</Project>
+<Project old wide name="GPlace" year="2023–2024" icon="Svelte" gone="GPlace.ink" github="https://github.com/sohamjaiswal/sveltekit-place" stack="SvelteKit, Redis, SSE">
+
+My r/place clone, signed in with Cardboard. :$random$:
+
+</Project>
 <Project old name="cardboard.js" year="2023–2024" icon="TypeScript" npm="https://www.npmjs.com/package/cardboard.js" github="https://github.com/cardboard-ink/cardboard.js" stack="TypeScript, OAuth 2.0">
 
 Cardboard's JS/TS wrapper, on npm. :$random$:
+
+</Project>
+<Project old name="GRASS" year="2023" icon="Tauri" themed github="https://github.com/sohamjaiswal/grass" stack="Tauri, SvelteKit, Rust">
+
+My first Tauri app: your Spotify song as your Guilded status. :$random$:
 
 </Project>
 <Project old name="ghorde" year="2023" icon="TypeScript" github="https://github.com/ghorde/ghorde" stack="TypeScript, Horde API">
@@ -158,21 +173,6 @@ Guilded fun bot with FREE image generation. :$random$:
 <Project old name="Grimoire" year="2024" icon="Python" themed github="https://github.com/sosweetham/Grimoire" stack="Python, guilded.py, SurrealDB">
 
 A Guilded bot: a handy spell book of unlimited secrets. :$random$:
-
-</Project>
-<Project old name="GPlace" year="2023–2024" icon="Svelte" gone="GPlace.ink" github="https://github.com/sohamjaiswal/sveltekit-place" stack="SvelteKit, Redis, SSE">
-
-My r/place clone, signed in with Cardboard. :$random$:
-
-</Project>
-<Project old name="Cardboard" year="2023–2024" shot="cardboard" gone="Cardboard.ink" github="https://github.com/cardboard-ink/cardboard" npm="https://www.npmjs.com/package/cardboard.js" stack="SvelteKit, Prisma, PostgreSQL">
-
-An OAuth 2.0 server that signed Guilded users in. :$random$:
-
-</Project>
-<Project old name="GRASS" year="2023" icon="Tauri" themed github="https://github.com/sohamjaiswal/grass" stack="Tauri, SvelteKit, Rust">
-
-My first Tauri app: your Spotify song as your Guilded status. :$random$:
 
 </Project>
 </Projects>

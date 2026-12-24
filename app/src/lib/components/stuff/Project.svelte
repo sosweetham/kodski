@@ -15,6 +15,7 @@
 		shot = '',
 		icon = '',
 		themed = false,
+		tile = '',
 		href = '',
 		post = '',
 		stack = '',
@@ -24,6 +25,7 @@
 		crate = '',
 		gone = '',
 		featured = false,
+		wide = false,
 		compact = false,
 		old = false,
 		children
@@ -36,6 +38,8 @@
 		icon?: string;
 		/** the icon comes as <icon>-Light.svg and <icon>-Dark.svg */
 		themed?: boolean;
+		/** a big word on the tile, with or without an icon: '$$$' */
+		tile?: string;
 		/** makes the name a link (used for pull requests) */
 		href?: string;
 		/** the write-up on this site: a file name in src/posts, without .svx */
@@ -50,8 +54,10 @@
 		crate?: string;
 		/** a site that is no longer up: shown struck through */
 		gone?: string;
-		/** full-width card with the picture on the side */
+		/** takes the whole row, with the picture on the side */
 		featured?: boolean;
+		/** takes two places in a row of four, with the picture on the side */
+		wide?: boolean;
 		/** one-liner: no picture area */
 		compact?: boolean;
 		/** muted year badge */
@@ -83,120 +89,160 @@
 	{/if}
 {/snippet}
 
-<article class="project bg-card text-card-foreground rounded-xl border" class:featured>
-	{#if picture}
-		<!-- a device mock-up or a portrait phone shot sits whole on the tile instead of being cropped -->
-		<a
-			class="media"
-			class:mock={picture.framed || picture.ratio === '10 / 16'}
-			href={main || picture.src}
-			target="_blank"
-			rel="noopener noreferrer"
-			title={picture.project}
-		>
-			<img
-				src={picture.src}
-				alt={picture.alt}
-				loading="lazy"
-				decoding="async"
-				style:object-position={picture.focus}
-			/>
-		</a>
-	{:else if icon && !compact}
-		<!-- phones skip the big tile: the icon sits beside the name instead -->
-		<svelte:element
-			this={main ? 'a' : 'div'}
-			href={main || undefined}
-			target={main ? '_blank' : undefined}
-			rel={main ? 'noopener noreferrer' : undefined}
-			tabindex={main ? -1 : undefined}
-			class="media tile"
-			aria-hidden="true"
-		>
-			{@render techIcon('size-16')}
-		</svelte:element>
-	{/if}
-	<div class="flex flex-1 flex-col gap-2 p-4">
-		<!-- one run of text, so a long name wraps at its hyphens and the year follows the last word -->
-		<h3 class="name text-lg leading-snug font-bold">
-			{#if icon && !picture}
-				<span class="mr-1 inline-block align-middle {compact ? '' : 'sm:hidden'}"
-					>{@render techIcon('size-6')}</span
-				>
-			{/if}
-			{#if href}
-				<a {href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4"
-					>{name}</a
-				>
-			{:else}
-				<span>{name}</span>
-			{/if}
-			{#if year}{' '}<span class="badge ml-0.5 whitespace-nowrap {old ? 'badge-muted' : ''}"
-					>{year}</span
-				>{/if}
-		</h3>
-		<div class="text text-muted-foreground text-sm leading-relaxed">
-			{@render children?.()}
-		</div>
-		{#if chips.length}
-			<ul class="flex flex-wrap gap-1">
-				{#each chips as chip (chip)}
-					<li class="border-foreground/20 bg-foreground/5 rounded-full border px-2 text-xs">
-						{chip}
-					</li>
-				{/each}
-			</ul>
+<article class="project bg-card text-card-foreground rounded-xl border" class:featured class:wide>
+	<div class="inner" class:compact>
+		{#if picture}
+			<!-- a device mock-up or a portrait phone shot sits whole on the tile instead of being cropped -->
+			<a
+				class="media"
+				class:mock={picture.framed || picture.ratio === '10 / 16'}
+				href={main || picture.src}
+				target="_blank"
+				rel="noopener noreferrer"
+				title={picture.project}
+			>
+				<img
+					src={picture.src}
+					alt={picture.alt}
+					loading="lazy"
+					decoding="async"
+					style:object-position={picture.focus}
+				/>
+			</a>
+		{:else if (icon || tile) && !compact}
+			<!-- phones skip the big tile: the icon sits beside the name instead -->
+			<svelte:element
+				this={main ? 'a' : 'div'}
+				href={main || undefined}
+				target={main ? '_blank' : undefined}
+				rel={main ? 'noopener noreferrer' : undefined}
+				tabindex={main ? -1 : undefined}
+				class="media tile"
+				aria-hidden="true"
+			>
+				{#if icon}{@render techIcon('size-16')}{/if}
+				{#if tile}<span class="gotham-ultra word">{tile}</span>{/if}
+			</svelte:element>
 		{/if}
-		{#if post || github || docs || npm || crate || gone}
-			<div class="mt-auto flex flex-wrap items-center gap-2 pt-1">
-				{#if post}
-					<a class={link} href="/blog/{post}">
-						Write-up <ArrowRight class="size-3.5 opacity-60" aria-hidden="true" />
-					</a>
+		<div class="body">
+			<div class="flex min-w-0 flex-col gap-2">
+				<!-- one run of text, so a long name wraps at its hyphens and the year follows the last word -->
+				<h3 class="name text-lg leading-snug font-bold">
+					{#if icon && !picture}
+						<span class="mr-1 inline-block align-middle {compact ? '' : 'sm:hidden'}"
+							>{@render techIcon('size-6')}</span
+						>
+					{/if}
+					{#if href}
+						<a {href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4"
+							>{name}</a
+						>
+					{:else}
+						<span>{name}</span>
+					{/if}
+					{#if year}{' '}<span class="badge ml-0.5 whitespace-nowrap {old ? 'badge-muted' : ''}"
+							>{year}</span
+						>{/if}
+				</h3>
+				<div class="text text-muted-foreground text-sm leading-relaxed">
+					{@render children?.()}
+				</div>
+				{#if chips.length}
+					<ul class="flex flex-wrap gap-1">
+						{#each chips as chip (chip)}
+							<li class="border-foreground/20 bg-foreground/5 rounded-full border px-2 text-xs">
+								{chip}
+							</li>
+						{/each}
+					</ul>
 				{/if}
-				{#if github}
-					<a class={link} href={github} target="_blank" rel="noopener noreferrer">
-						Github <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
-					</a>
-				{/if}
-				{#if docs}
-					<a class={link} href={docs} target="_blank" rel="noopener noreferrer">
-						Docs <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
-					</a>
-				{/if}
-				{#if crate}
-					<a
-						class={link}
-						href="https://crates.io/crates/{crate}"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						crates.io <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
-					</a>
-				{/if}
-				{#if npm}
-					<a class={link} href={npm} target="_blank" rel="noopener noreferrer">
-						npm.js <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
-					</a>
-				{/if}
-				{#if gone}<s class="text-muted-foreground px-1 text-sm">{gone}</s>{/if}
 			</div>
-		{/if}
+			{#if post || github || docs || npm || crate || gone}
+				<div class="links">
+					{#if post}
+						<a class={link} href="/blog/{post}">
+							Write-up <ArrowRight class="size-3.5 opacity-60" aria-hidden="true" />
+						</a>
+					{/if}
+					{#if github}
+						<a class={link} href={github} target="_blank" rel="noopener noreferrer">
+							Github <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
+						</a>
+					{/if}
+					{#if docs}
+						<a class={link} href={docs} target="_blank" rel="noopener noreferrer">
+							Docs <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
+						</a>
+					{/if}
+					{#if crate}
+						<a
+							class={link}
+							href="https://crates.io/crates/{crate}"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							crates.io <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
+						</a>
+					{/if}
+					{#if npm}
+						<a class={link} href={npm} target="_blank" rel="noopener noreferrer">
+							npm.js <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
+						</a>
+					{/if}
+					{#if gone}<s class="text-muted-foreground px-1 text-sm">{gone}</s>{/if}
+				</div>
+			{/if}
+		</div>
 	</div>
 </article>
 
 <style>
+	/* a place in the row (Projects.svelte says how many there are); what is left of a row is shared out */
 	.project {
+		container: card / inline-size;
+		flex: 1 1
+			calc(
+				(100% - (var(--n, 1) - 1) * var(--gap, 1rem)) / var(--n, 1) * var(--span, 1) +
+					(var(--span, 1) - 1) * var(--gap, 1rem) - 0.1px
+			);
+		min-width: 0;
 		display: flex;
-		flex-direction: column;
 		overflow: hidden;
 		transition:
 			transform 200ms ease,
 			box-shadow 200ms ease;
 	}
+	.project.wide {
+		--span: var(--wide, 1);
+	}
+	.project.featured {
+		flex-basis: 100%;
+	}
 	.project:hover {
 		transform: translateY(-2px);
 		box-shadow: 0 14px 30px -18px color-mix(in oklab, var(--primary) 60%, transparent);
+	}
+	.inner {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+	}
+	.body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 0.5rem;
+		min-width: 0;
+		padding: 1rem;
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: auto;
+		padding-top: 0.25rem;
 	}
 	.media {
 		display: block;
@@ -227,13 +273,20 @@
 	}
 	.tile {
 		display: flex;
+		flex-direction: column;
 		align-items: center;
 		justify-content: center;
+		gap: 0.5rem;
+		color: inherit;
 	}
 	.tile :global(img) {
 		width: 4rem;
 		height: 4rem;
 		object-fit: contain;
+	}
+	.word {
+		font-size: 2.25rem;
+		line-height: 1;
 	}
 	@media (max-width: 639px) {
 		.tile {
@@ -245,31 +298,46 @@
 		overflow-wrap: anywhere;
 	}
 	/* the markdown between the tags arrives as paragraphs with post spacing */
+	.text {
+		max-width: 70ch;
+	}
 	.text :global(p) {
 		margin: 0 !important;
 	}
 	.text :global(p + p) {
 		margin-top: 0.5rem !important;
 	}
-	@media (min-width: 640px) {
-		.featured {
-			grid-column: 1 / -1;
+	/* a card with room to spare puts the picture beside the words */
+	@container card (min-width: 34rem) {
+		.inner {
 			flex-direction: row;
 		}
-		.featured .media img {
-			object-position: left top;
-		}
-		.featured .media {
-			flex: 0 0 min(50%, 28rem);
+		.media {
+			flex: 0 0 min(45%, 28rem);
 			border-bottom: 0;
 			border-right: 1px solid var(--border);
 		}
-		.featured :global(h3) {
-			font-size: 1.5rem;
+		.media img {
+			object-position: left top;
 		}
-		.featured .text {
-			font-size: 1rem;
+		/* a one-liner becomes a row: the words, then where they lead */
+		.compact .body {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.75rem 1.5rem;
 		}
+		.compact .links {
+			flex: none;
+			margin-top: 0;
+			padding-top: 0;
+		}
+	}
+	.featured :global(h3) {
+		font-size: 1.5rem;
+	}
+	.featured .text {
+		font-size: 1rem;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.project {
