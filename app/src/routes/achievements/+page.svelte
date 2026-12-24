@@ -73,7 +73,13 @@
 				{/if}
 				{#if item.url}
 					<p class="mt-2">
-						<a href={item.url} target="_blank" rel="noopener noreferrer" class="anchor text-sm">
+						<!-- the ::after pads the one-line link out to a 40px tap target -->
+						<a
+							href={item.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="anchor relative text-sm after:absolute after:-inset-x-2 after:-inset-y-3"
+						>
 							View details →
 						</a>
 					</p>

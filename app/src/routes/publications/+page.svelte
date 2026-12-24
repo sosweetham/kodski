@@ -43,7 +43,12 @@
 					{/if}
 					{#if work.doiUrl}
 						<p>
-							<a href={work.doiUrl} target="_blank" rel="noopener noreferrer" class="anchor">
+							<a
+								href={work.doiUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="anchor relative after:absolute after:-inset-x-2 after:-inset-y-3"
+							>
 								DOI: {toStr(work.doi) || 'Link'}
 							</a>
 						</p>

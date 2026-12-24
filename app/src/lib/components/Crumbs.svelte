@@ -11,7 +11,10 @@
 			{#if i > 0}<Breadcrumb.Separator />{/if}
 			<Breadcrumb.Item>
 				{#if item.href}
-					<Breadcrumb.Link href={item.href} class="text-link underline underline-offset-2"
+					<!-- 24px of text, 40px to hit: the ::after pads it out without moving the title -->
+					<Breadcrumb.Link
+						href={item.href}
+						class="text-link relative underline underline-offset-2 after:absolute after:-inset-x-2 after:-inset-y-2"
 						>{item.label}</Breadcrumb.Link
 					>
 				{:else}
