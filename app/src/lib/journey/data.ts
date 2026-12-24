@@ -530,6 +530,15 @@ export const spine: Stop[] = [
 			},
 			{
 				kind: 'card',
+				when: 'May',
+				title: 'A Japanese lesson a day',
+				links: [{ label: 'About me', href: '/about' }],
+				line: 'A streak that started on 13 May 2023 and is still going.',
+				big: { value: '1,321', unit: 'days in a row, by Dec 2026' },
+				cols: [2, 2]
+			},
+			{
+				kind: 'card',
 				when: 'Summer',
 				title: 'Intern at Auvo',
 				line: 'Two or three months at Auvo Digital OÜ, paid. My college summer training too.',
