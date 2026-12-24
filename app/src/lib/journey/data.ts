@@ -90,6 +90,7 @@ export const eraSplit: Record<EraId, { label: string; span: string; total: numbe
 			label: 'Typed by hand',
 			span: '2020 to late 2025',
 			total: sum(handYears),
+			// 2020 to 2025 is six years: `now.lines` below says it in words
 			over: `in ${handYears.length} years`
 		},
 		agents: {
@@ -919,7 +920,7 @@ export const now = {
 	emoji: 'emojis.gif',
 	/** a few short lines, the last one is the one to leave on */
 	lines: [
-		'Five years of typing every line came first.',
+		'Six years of typing every line came first.',
 		'Since late 2025 agents do most of the typing. Architecture, specs, taste and review stay with me.',
 		'Same bar, bigger ideas, a lot more of them shipped. Tests are the guard rails.',
 		'This life is precious, and there is a lot to do.'
