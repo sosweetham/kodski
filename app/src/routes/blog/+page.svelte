@@ -69,7 +69,7 @@
 </script>
 
 <svelte:head>
-	<title>Blog</title>
+	<title>Blog | Kodski</title>
 </svelte:head>
 
 <PageHeader title="Blog" class="mb-4!" />

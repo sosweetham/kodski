@@ -38,7 +38,7 @@
 </script>
 
 <svelte:head>
-	<title>{meta.title}</title>
+	<title>{meta.title} | Kodski</title>
 	<meta name="description" content={meta.description} />
 	<meta property="og:type" content="article" />
 	<meta property="og:title" content={meta.title} />
