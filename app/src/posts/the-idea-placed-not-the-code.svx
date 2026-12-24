@@ -1,0 +1,32 @@
+---
+title: The hackathon where the idea did all the work
+description: FarmFair was runner-up at the Tangle Labs hackathon in 2021. The smart contract at the centre of it was an empty function.
+date: '2021-11-7'
+written: '2026-12-24'
+categories:
+  - project
+  - hackathon
+repo: https://github.com/sohamjaiswal/fair-food
+published: true
+---
+
+November 2021, the Tangle Labs hackathon. The entry, FarmFair, came runner-up. :gigachad:
+
+The pitch: a farmer sells a harvest once and sees none of what it earns later. So give every batch its own identity, let the buyer scan a freshness certificate, and send the farmer a share of every sale down the line.
+
+Here is the smart contract that was going to do it:
+
+```ts
+export function funcTransact(ctx: wasmlib.ScFuncContext, f: sc.TransactContext): void {
+}
+```
+
+That is all of it. :kekw: There is a schema saying a sale has a buyer, a farmer, a retailer and an amount. There is a shop page selling "Fresh Bread" and a certificate page with a QR code. The function in the middle is empty.
+
+## What I took from it
+
+Nothing about IOTA, honestly. :pepelaugh:
+
+What placed was the idea: who gets paid, and why that is fair. The code had almost nothing to do with it. I have been trying to make the code deserve the idea ever since. :blobfoxnerd:
+
+Two commits. Not my finest code.
