@@ -1,6 +1,6 @@
 ---
 title: A PDF that knows where to be checked
-description: VCV is a CV whose claims are signed. It won the DIF hackathon in 2024. My part was getting the proof into the PDF.
+description: VCV is a CV whose claims are signed. It won the DIF hackathon in 2024. This is how the proof gets into the PDF.
 date: '2024-11-4'
 written: '2026-12-25'
 categories:
@@ -19,7 +19,7 @@ Anyone can type "Senior Engineer, 2019–2023" into a CV. :pepehmm: [VCV](https:
 
 It took [first place](https://devpost.com/software/vcv-jev1yt) in the Future of Education and the Workforce track of the Decentralized Identity Foundation hackathon, 2024. :gigachad:
 
-The signing side was my teammates'. Mine was the last metre: getting that proof out of the app and into the thing people actually send. A PDF.
+This post is about the last metre: getting that proof out of the app and into the thing people actually send. A PDF.
 
 <IdVcvCheck />
 
@@ -46,6 +46,8 @@ if (metadata['jspdf:metadata']) goto(`/verify/${metadata['jspdf:metadata']}`);
 - Rename the file, forward it ten times: the id travels inside.
 - Print it and the notes are gone, so the page also carries a QR code to the same address.
 
-## What I typed
+## Who typed it
 
-Four commits over the last two days of the hackathon, all by hand: the PDF export, the id in the metadata, the verify page, and a login check on the dashboard. The whole repo went from first commit to last in eight days. :$random$:
+The commit log is a poor witness here. Most of VCV was written pair programming over VS Code Live Share, a few of us in one file, saved under whoever was hosting. The four commits that carry my name are the PDF export, the id in the metadata, the verify page and a login check on the dashboard. Plenty of my work sits in other people's commits, and some of theirs in mine.
+
+All of it by hand, in eight days from the first commit to the last. :$random$:

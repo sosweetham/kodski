@@ -566,7 +566,7 @@ export const spine: Stop[] = [
 				href: 'https://github.com/auvoid/vcv',
 				line: 'A CV whose claims are signed. Auvo won the DIF hackathon with it.',
 				big: { value: '1st', unit: 'DIF hackathon' },
-				chipsLabel: 'I built',
+				chipsLabel: 'Pair-programmed',
 				chips: ['the PDF export', 'the id inside the PDF', 'drop-to-verify'],
 				cols: [2, 4]
 			},
