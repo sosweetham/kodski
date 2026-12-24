@@ -134,6 +134,11 @@ My first rice, Your Name on the wallpaper. :$random$:
 A Grade 11 group project: a voice assistant that casts YouTube to the TV. :$random$:
 
 </Project>
+<Project name="vella" year="2020" icon="Python" themed github="https://github.com/sohamjaiswal/vella" post="a-bot-because-nobody-was-talking" stack="Python, discord.py">
+
+My first repo: a Discord bot that paid a point for every message. :$random$:
+
+</Project>
 </Projects>
 
 ## Earlier contributions

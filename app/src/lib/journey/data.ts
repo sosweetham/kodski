@@ -352,8 +352,9 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Aug',
 				title: 'A Discord bot',
+				links: [{ label: 'Write-up', href: '/blog/a-bot-because-nobody-was-talking' }],
 				href: 'https://github.com/sohamjaiswal/vella',
-				line: 'In Python. My first repo.',
+				line: 'My first repo. It paid a point a message, because nobody was talking.',
 				model: '/models/PythonLogo.glb',
 				cols: [1, 2]
 			},
