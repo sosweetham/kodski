@@ -7,6 +7,7 @@ categories:
   - project
   - rust
   - openxr
+  - iroh
 repo: https://github.com/sosweetham/openloop
 published: true
 ---
@@ -15,7 +16,7 @@ published: true
   import RtReproject from '$lib/components/blog/RtReproject.svelte';
 </script>
 
-Apple ships no OpenXR runtime for macOS, so I made one. :ferris: [OpenLoop](https://github.com/sosweetham/openloop) is a Rust runtime that convinces the apps on a Mac that a Quest 3 is plugged in. The app renders on the Mac, HEVC goes down the USB-C cable, tracking comes back up.
+Apple ships no OpenXR runtime for macOS, so I made one. :ferris: [OpenLoop](https://github.com/sosweetham/openloop) is a Rust runtime that convinces the apps on a Mac that a Quest 3 is plugged in. The app renders on the Mac, HEVC goes down the USB-C cable (or, since December, the Wi-Fi), tracking comes back up.
 
 One problem. Encode, cable, decode: by the time a picture hits your eyes it is old. On my Quest 3 at 90 Hz that settles near 64 ms. Turn your head in that time and the world shows up where your face used to be. :monkamega:
 
@@ -45,6 +46,10 @@ Turn the tag off and watch the world swim:
 - The headset already has the best reprojection in the building. OpenLoop feeds it instead of competing with it.
 - A stalled Mac is survivable. The Quest keeps the last frame pinned to the world, then fades it after a second. Hit the stall button.
 - The lag is not a number I made up. The headset reports how late pictures land, and the Mac folds half of that into its next guess.
+
+## Cutting the cable
+
+The cable became optional on 8 December. An [iroh](https://github.com/n0-computer/iroh) node sits at each end and speaks QUIC on the local network, with no relay or server beyond it. Each end is known by its key, and the Mac serves only the headsets it has paired. One stream carries the same frames as USB, so nothing above the link can tell which one it got. :earperk:
 
 ## Who typed it
 

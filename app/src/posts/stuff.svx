@@ -30,7 +30,7 @@ I have been developing since high school and I'll take this opportunity to showc
 Self-hosted identity, did:syr. Begun in October 2025. :$random$:
 
 </Project>
-<Project name="OpenLoop" year="2026" icon="Rust" github="https://github.com/sosweetham/openloop" post="openloop-mac-to-quest" stack="Rust, 15 in-house crates, ~700 tests">
+<Project name="OpenLoop" year="2026" icon="Rust" github="https://github.com/sosweetham/openloop" post="openloop-mac-to-quest" stack="Rust, iroh, 15 in-house crates">
 
 An OpenXR runtime: VR from a Mac to a Quest 3. :$random$:
 

@@ -686,7 +686,7 @@ export const spine: Stop[] = [
 				line: 'An OpenXR runtime: VR from a Mac to a Quest 3.',
 				tile: 'Mac → Quest',
 				icon: 'Rust',
-				chips: ['Rust', '15 in-house crates', '~700 tests'],
+				chips: ['Rust', 'iroh', '15 in-house crates', '~700 tests'],
 				step: '',
 				cols: [2, 2]
 			},
