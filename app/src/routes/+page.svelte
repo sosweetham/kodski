@@ -534,9 +534,11 @@
 			align-items: stretch;
 			padding-top: 0;
 		}
+		/* the copy takes the width its own lines need, and the globe gets all the rest */
 		.hero-copy {
 			display: flex;
-			flex: 0 0 56%;
+			flex: 0 1 auto;
+			max-width: 62%;
 			flex-direction: column;
 			justify-content: center;
 			min-width: 0;

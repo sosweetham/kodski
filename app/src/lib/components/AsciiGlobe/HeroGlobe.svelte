@@ -4,28 +4,32 @@
 	// section with `relative isolate`.
 	import AsciiGlobe from './AsciiGlobe.svelte';
 
-	/** room kept clear above and under the ball, for its glow (the same numbers are in the .disc rule) */
-	const PAD = 16;
-	const MAX = 900;
+	/** the ball may be this much taller than its box: its top and bottom then run off, and fade out as they go */
+	const TALL = 1.45;
+	const MAX = 1400;
 	/** room kept clear between the copy and the ball's rim (twice this is in the .disc rule) */
 	const GAP = 24;
+	/** how far in from the box's top and bottom the fade runs (the same length is in the .rim rule) */
+	const FADE = 48;
 
 	let boxW = $state(0);
 	let boxH = $state(0);
-	/** as tall as the room allows, and never so big that the half on screen is wider than the box */
+	/** as wide as the room beside the copy allows: the half on screen fills the box */
 	const diameter = $derived(
-		Math.max(120, Math.round(Math.min(boxH - PAD * 2, boxW * 2 - GAP * 2, MAX)))
+		Math.max(120, Math.round(Math.min(boxW * 2 - GAP * 2, boxH * TALL, MAX)))
 	);
-	const top = $derived(Math.max(PAD, Math.round((boxH - diameter) / 2)));
+	/** centred on the box's height; above the box's top edge when the ball is the taller of the two */
+	const top = $derived(Math.round((boxH - diameter) / 2));
 	/** a small ball gets a smaller character cell so the continents still read */
-	const cell = $derived(diameter < 340 ? 4 : diameter < 520 ? 5 : 6);
+	const cell = $derived(diameter < 340 ? 4 : diameter < 520 ? 5 : diameter < 1000 ? 6 : 7);
 	const sized = $derived(boxH > 0);
-	/** the characters thin out towards the ball's own rim, wherever the ball sits in the box */
+	/** the characters thin out towards the ball's own rim, and towards the box's top and bottom where it is cut */
 	const fade = $derived(
-		`radial-gradient(circle at 100% ${top + diameter / 2}px, black ${Math.round(diameter * 0.39)}px, transparent ${Math.round(diameter / 2)}px)`
+		`radial-gradient(circle at 100% ${top + diameter / 2}px, black ${Math.round(diameter * 0.42)}px, transparent ${Math.round(diameter / 2)}px), ` +
+			`linear-gradient(transparent, black ${FADE}px, black calc(100% - ${FADE}px), transparent)`
 	);
-	/** an empty 900px square (the biggest the ball gets) for the disc to take its shape from */
-	const SQUARE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'/%3E`;
+	/** an empty 1400px square (the biggest the ball gets) for the disc to take its shape from */
+	const SQUARE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1400'/%3E`;
 </script>
 
 <div
@@ -63,29 +67,30 @@
 		inset: 0;
 		pointer-events: none;
 	}
-	/* bigger than the globe's box by --halo on three sides, so the glow has room round the ball. Its right edge
-	   is the page's, and it cuts there: the far half adds nothing to scroll to */
+	/* the globe's box, with --halo more on the left for the glow. It cuts at the page's edge on the right, so the
+	   far half adds nothing to scroll to, and fades out at its own top and bottom, where a tall ball runs off */
 	.rim {
 		--halo: 6rem;
 		position: absolute;
-		inset: calc(var(--halo) * -1) 0 calc(var(--halo) * -1) calc(var(--halo) * -1);
+		inset: 0 0 0 calc(var(--halo) * -1);
 		z-index: -1;
 		overflow: clip;
+		mask-image: linear-gradient(transparent, black 48px, black calc(100% - 48px), transparent);
 	}
-	/* twice the box's width, so its middle is the box's right edge: the page's edge */
+	/* twice the box's width, so its middle is the box's right edge: the page's edge. And 1.45 times its height */
 	.span {
 		position: absolute;
-		inset: 0 auto 0 var(--halo);
+		inset: -22.5% auto -22.5% var(--halo);
 		width: calc((100% - var(--halo)) * 2);
 	}
 	/* an empty square picture: it takes the biggest size that fits both limits and stays square, which a plain box
 	   cannot do without a script. Centred on the page's edge. */
 	.disc {
 		position: absolute;
-		inset: calc(var(--halo) + 16px) 0;
+		inset: 0;
 		margin: auto;
-		max-width: min(100% - 48px, 900px);
-		max-height: calc(100% - var(--halo) * 2 - 32px);
+		max-width: min(100% - 48px, 1400px);
+		max-height: 100%;
 		min-width: 120px;
 		min-height: 120px;
 		border-radius: 50%;
