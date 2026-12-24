@@ -75,9 +75,9 @@ AWS face liveness with native UI. A property of Ensombl, Singapore. :$random$:
 A quiet reading room for serial fiction, from WhiffTech. Private for now. :$random$:
 
 </Project>
-<Project name="Purrse" year="2026" tile="$$$">
+<Project name="Purrse" year="2026" tile="$$$" post="purrse-fell-out-of-hazyquill">
 
-Creator payments. Private for now. :$random$:
+Creator payments, spun out of HazyQuill. Private for now. :$random$:
 
 </Project>
 </Projects>

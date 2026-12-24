@@ -775,14 +775,30 @@ export const spine: Stop[] = [
 				href: 'https://github.com/sosweetham/kenbu',
 				line: 'A VR rhythm game in Godot that plays BeatSaver maps.',
 				shots: ['kenbu'],
-				step: ''
+				step: '',
+				cols: [2, 2]
 			},
 			{
 				kind: 'card',
+				when: 'Nov',
+				title: 'tauri-community',
+				links: [{ label: 'Write-up', href: '/blog/first-into-tauri-community' }],
+				href: 'https://github.com/tauri-community',
+				line: 'Tauri’s maintainers asked my plugins in first. Torch and health live there now.',
+				icon: 'Tauri',
+				themed: true,
+				chips: ['Tauri working group'],
+				cols: [2, 2]
+			},
+			{
+				kind: 'card',
+				when: 'Dec',
 				title: 'Purrse',
-				line: 'Creator payments. Private for now.',
+				links: [{ label: 'Write-up', href: '/blog/purrse-fell-out-of-hazyquill' }],
+				line: 'Creator payments, spun out of HazyQuill. Private for now.',
 				tile: '$$$',
-				step: ''
+				step: '',
+				cols: [2, 2]
 			},
 			{ kind: 'pace', post: 'how-i-build-now', cols: [2, 4] }
 		]
