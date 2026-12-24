@@ -16,11 +16,12 @@
 
 	const links = [
 		{ href: '/', label: 'Home', emoji: '🏡' },
-		{ href: '/journey', label: 'Journey', emoji: '📈' },
+		{ href: '/showcase', label: 'Showcase', emoji: '✨' },
 		{ href: '/achievements', label: 'Achievements', emoji: '🏆' },
 		{ href: '/publications', label: 'Publications', emoji: '📄' }
 	];
-	/** the two that sit on the right, beside the theme menu: who I am and what I write */
+	/** the three that sit on the right, beside the theme menu: the whole story, who I am and what I write */
+	const journey = { href: '/journey', label: 'Journey', emoji: '📈' };
 	const about = { href: '/about', label: 'About', emoji: '🎨' };
 	const blog = { href: '/blog', label: 'Blog', emoji: '📜' };
 
@@ -82,7 +83,7 @@
 				</Sheet.Title>
 			</Sheet.Header>
 			<div class="mt-8 mb-4 flex flex-col items-stretch gap-2">
-				{#each [...links, about, blog] as link (link.href)}
+				{#each [...links, journey, about, blog] as link (link.href)}
 					<a
 						href={link.href}
 						class={cn(pill(link.href), 'h-11 justify-center text-base')}
@@ -104,7 +105,7 @@
 
 	<!-- the same links with no script at all: plain HTML that CSS shows while the address ends in #menu -->
 	<div id="menu" class="plain-menu bg-popover text-popover-foreground rounded-xl border p-3 shadow-lg">
-		{#each [...links, about, blog] as link (link.href)}
+		{#each [...links, journey, about, blog] as link (link.href)}
 			<a href={link.href} class={cn(pill(link.href), 'h-11 px-4 text-base')}>
 				<span>{link.emoji}</span>{link.label}
 			</a>
@@ -125,7 +126,7 @@
 					class="hover:bg-primary/15 data-open:bg-primary/15 focus-visible:ring-ring relative inline-flex h-9 items-center gap-2 rounded-full px-3 text-base transition-colors outline-none after:absolute after:-inset-y-1 after:inset-x-0 focus-visible:ring-2"
 				>
 					<Palette class="size-[1.1em]" />
-					<span class="hidden md:inline">Theme</span>
+					<span class="hidden lg:inline">Theme</span>
 					<ChevronDown class="size-4 opacity-50" />
 				</DropdownMenu.Trigger>
 				<!-- Tab leaves a menu: close it, so focus never sits outside an open one -->
@@ -156,9 +157,9 @@
 					</DropdownMenu.RadioGroup>
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
-			{#each [about, blog] as link (link.href)}
+			{#each [journey, about, blog] as link (link.href)}
 				<a href={link.href} class={cn(pill(link.href), tight)}>
-					<span class="hidden md:inline">{link.emoji}</span>{link.label}
+					<span class="hidden lg:inline">{link.emoji}</span>{link.label}
 				</a>
 			{/each}
 		</div>
