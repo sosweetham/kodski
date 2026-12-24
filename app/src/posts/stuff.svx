@@ -195,7 +195,7 @@ Cardboard's JS/TS wrapper, on npm. :$random$:
 My first Tauri app: your Spotify song as your Guilded status. :$random$:
 
 </Project>
-<Project old name="ghorde" year="2023" icon="TypeScript" github="https://github.com/ghorde/ghorde" stack="TypeScript, Horde API">
+<Project old name="ghorde" year="2023" icon="TypeScript" github="https://github.com/ghorde/ghorde" post="free-ai-art-on-guilded" stack="TypeScript, Horde API">
 
 Guilded fun bot with FREE image generation. :$random$:
 

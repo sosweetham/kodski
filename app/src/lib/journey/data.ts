@@ -469,6 +469,18 @@ export const spine: Stop[] = [
 		items: [
 			{
 				kind: 'card',
+				when: 'Apr',
+				title: 'ghorde',
+				links: [{ label: 'Write-up', href: '/blog/free-ai-art-on-guilded' }],
+				href: 'https://github.com/ghorde/ghorde',
+				line: 'Free AI images on Guilded, drawn by volunteers’ GPUs.',
+				code: 'diff a corgi in a spacesuit',
+				prompt: '›',
+				chips: ['TypeScript', 'Stable Horde', 'guilded.js', 'Docker'],
+				cols: [2, 4]
+			},
+			{
+				kind: 'card',
 				title: 'Won Apratim',
 				href: 'https://github.com/sohamjaiswal/apratim',
 				line: 'First place at the Panjab University hackathon.',
