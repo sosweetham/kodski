@@ -87,21 +87,22 @@ function parseActivities(data: unknown): ActivityItem[] {
 	});
 }
 
-export const GET: RequestHandler = async ({ setHeaders }) => {
-	setHeaders({
-		'Cache-Control': 'public, s-maxage=86400',
-		'Access-Control-Allow-Origin': '*'
-	});
+/** a day at the edge when ORCID answered; a failure is never cached */
+const cached = { 'Cache-Control': 'public, s-maxage=86400', 'Access-Control-Allow-Origin': '*' };
+const uncached = { 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' };
 
+export const GET: RequestHandler = async () => {
 	try {
+		// the page waits on this, so a hung ORCID gets 5 seconds and then an empty list
 		const res = await fetch(ORCID_RECORD_URL, {
-			headers: { Accept: 'application/vnd.orcid+json' }
+			headers: { Accept: 'application/vnd.orcid+json' },
+			signal: AbortSignal.timeout(5000)
 		});
+		if (!res.ok) throw new Error(`ORCID answered ${res.status}`);
 		const data = await res.json();
-		const activities = parseActivities(data);
-		return json(activities);
+		return json(parseActivities(data), { headers: cached });
 	} catch (e) {
 		console.error('ORCID activities fetch failed:', e);
-		return json([]);
+		return json([], { headers: uncached });
 	}
 };

@@ -3,11 +3,12 @@ import { json } from '@sveltejs/kit';
 import type { Contributions } from '$lib/types';
 
 export const GET = async ({ params, setHeaders }) => {
+	const { html, from, to } = await getContributions(params);
+	// only a real answer is cached for a day
 	setHeaders({
 		'Cache-Control': `public, s-maxage=${60 * 60 * 24}`,
 		'Access-Control-Allow-Origin': '*'
 	});
-	const { html, from, to } = await getContributions(params);
 	return json(parseContributions(html, from, to));
 };
 function getContributionDateRange() {
@@ -22,7 +23,8 @@ function getContributionDateRange() {
 const getContributions = async ({ user }: { user: string }) => {
 	const { from, to } = getContributionDateRange();
 	const url = `https://github.com/users/${user}/contributions?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
-	const res = await fetch(url);
+	// a hung github.com fails after 4 seconds; the skylines then draw their fallback
+	const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
 	if (!res.ok) {
 		throw new Error(`${res.status}:Failed to fetch contributions for ${user}`);
 	}
