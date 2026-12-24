@@ -143,6 +143,34 @@
 		lastScrollTop = scrollTop;
 		footer.visible = !(scrollingUp || !nearBottom);
 	};
+	/**
+	 * The page scrolls inside the snap container, which has no focus on a fresh load (or after a click in the
+	 * margin), so the scroll keys did nothing. Pressed "on the page", they now turn its screens.
+	 */
+	const handleKeys = (e: KeyboardEvent) => {
+		if (!scrollContainer || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+		const at = document.activeElement;
+		// focus is inside the container: the browser scrolls it by itself
+		if (at && scrollContainer.contains(at)) return;
+		const onPage = !at || at === document.body || at.id === 'page';
+		const paging = ['PageDown', 'PageUp', 'Home', 'End'].includes(e.key);
+		// on a nav link or button only the paging keys scroll (space and the arrows belong to the control)
+		const busy = 'input, textarea, select, [contenteditable], [role="menu"], [role="dialog"]';
+		if (!onPage && (!paging || at?.closest(busy))) return;
+		const screen = scrollContainer.clientHeight;
+		const turn: Record<string, number> = {
+			PageDown: screen,
+			ArrowDown: screen,
+			' ': e.shiftKey ? -screen : screen,
+			PageUp: -screen,
+			ArrowUp: -screen
+		};
+		if (e.key === 'Home') scrollContainer.scrollTo({ top: 0 });
+		else if (e.key === 'End') scrollContainer.scrollTo({ top: scrollContainer.scrollHeight });
+		else if (e.key in turn) scrollContainer.scrollBy({ top: turn[e.key] });
+		else return;
+		e.preventDefault();
+	};
 	let createGrid = () => {};
 	let handleTileClick = (index: number, tile: HTMLDivElement) => {};
 
@@ -383,7 +411,7 @@
 	</div>
 {/if}
 
-<svelte:window onresize={() => handleResize()} />
+<svelte:window onresize={() => handleResize()} onkeydown={handleKeys} />
 
 <style>
 	/* the hero's copy: gaps that give way on short screens, so the globe keeps its share */
