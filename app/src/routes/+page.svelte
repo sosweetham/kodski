@@ -514,6 +514,10 @@
 		.code-intro :global(.twoslash-popup-container) {
 			text-indent: 0;
 		}
+		/* a type popup that is not open takes no room: closed ones gave the block 70px of sideways scroll into nothing */
+		.code-intro :global(pre.twoslash :not(:hover) > .twoslash-popup-container) {
+			display: none;
+		}
 		/* a comment that is only an emote moves down whole, the emote does not leave its slashes behind */
 		.code-intro :global(pre.twoslash .line span:has(> .custom-emoji)) {
 			white-space: nowrap;
