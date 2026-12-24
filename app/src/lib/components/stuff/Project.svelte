@@ -103,18 +103,23 @@
 		</svelte:element>
 	{/if}
 	<div class="flex flex-1 flex-col gap-2 p-4">
-		<h3 class="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg leading-tight font-bold">
+		<!-- one run of text, so a long name wraps at its hyphens and the year follows the last word -->
+		<h3 class="name text-lg leading-snug font-bold">
 			{#if icon && !picture}
-				<span class="shrink-0 {compact ? '' : 'sm:hidden'}">{@render techIcon('size-6')}</span>
+				<span class="mr-1 inline-block align-middle {compact ? '' : 'sm:hidden'}"
+					>{@render techIcon('size-6')}</span
+				>
 			{/if}
 			{#if href}
 				<a {href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4"
 					>{name}</a
 				>
 			{:else}
-				<span class="break-all">{name}</span>
+				<span>{name}</span>
 			{/if}
-			{#if year}<span class="badge {old ? 'badge-muted' : ''}">{year}</span>{/if}
+			{#if year}{' '}<span class="badge ml-0.5 whitespace-nowrap {old ? 'badge-muted' : ''}"
+					>{year}</span
+				>{/if}
 		</h3>
 		<div class="text text-muted-foreground text-sm leading-relaxed">
 			{@render children?.()}
@@ -206,6 +211,10 @@
 		.tile {
 			display: none;
 		}
+	}
+	/* break at a hyphen or a slash first, inside a word only when nothing else fits */
+	.name {
+		overflow-wrap: anywhere;
 	}
 	/* the markdown between the tags arrives as paragraphs with post spacing */
 	.text :global(p) {
