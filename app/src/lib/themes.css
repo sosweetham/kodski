@@ -35,7 +35,9 @@
 	--link-dark: 40%;
 	--link: color-mix(in oklab, var(--primary) var(--link-light), var(--foreground));
 	--destructive: #e11d48;
-	--glass: color-mix(in oklab, var(--surface) 30%, transparent);
+	/* the nav's frosted fill: see-through enough to stay glass, solid enough that its labels still read
+	   at 4.5:1 when a black screenshot (light mode) or a white one (dark mode) scrolls under it */
+	--glass: color-mix(in oklab, var(--card) 78%, transparent);
 	--chart-1: var(--primary);
 	--chart-2: var(--secondary);
 	--chart-3: var(--tertiary);
@@ -53,7 +55,7 @@
 	--muted: color-mix(in oklab, var(--surface) 66%, #05060a);
 	--muted-foreground: color-mix(in oklab, var(--surface) 30%, #e5e7eb);
 	--border: color-mix(in oklab, var(--surface) 80%, #ffffff);
-	--glass: color-mix(in oklab, var(--surface) 30%, transparent);
+	--glass: color-mix(in oklab, var(--background) 82%, transparent);
 	--destructive: #fb7185;
 	--link: color-mix(in oklab, var(--primary) var(--link-dark), var(--foreground));
 }
