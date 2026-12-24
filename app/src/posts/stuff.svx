@@ -25,47 +25,47 @@ I have been developing since high school and I'll take this opportunity to showc
 ## Building now
 
 <Projects>
-<Project name="SYR" year="2025–2026" shot="syr" featured github="https://github.com/syr-is/syr">
+<Project name="Syr" year="2025–2026" shot="syr" featured github="https://github.com/syr-is/syr" post="syr-self-yield-representations" stack="SvelteKit, SurrealDB, SeaweedFS">
 
-A self-hosted multi-tenant self-sovereign identity manager built with SvelteKit. :$random$: Manages cryptographic identities, posts, and federated activity across SYR instances. Powered by a pnpm workspace monorepo with Turborepo, SurrealDB, SeaweedFS (S3-compatible), W3C VC 2.0, and Identity-Based Auth. Implements Self-Sovereign Identity with the did:syr DID method and Ed25519. :$random$:
-
-</Project>
-<Project name="OpenLoop" year="2026" icon="Rust" github="https://github.com/sosweetham/openloop">
-
-An OpenXR runtime in Rust that takes VR from a Mac to a Quest 3. :$random$: An in-house workspace of 15 crates (not on crates.io) with around 700 tests. :$random$:
+Self-hosted identity, did:syr. Begun in October 2025. :$random$:
 
 </Project>
-<Project name="Kenbu" year="2026" shot="kenbu" github="https://github.com/sosweetham/kenbu">
+<Project name="OpenLoop" year="2026" icon="Rust" github="https://github.com/sosweetham/openloop" post="openloop-mac-to-quest" stack="Rust, 15 in-house crates, ~700 tests">
 
-A BeatSaver map client with BeatMods integrations, built in Godot. :$random$:
-
-</Project>
-<Project name="Slyng" year="2026" icon="Fediverse" themed github="https://github.com/syr-is/slyng">
-
-A federated identity and communication ecosystem: real-time chat on top of SYR. :$random$:
+An OpenXR runtime: VR from a Mac to a Quest 3. :$random$:
 
 </Project>
-<Project name="tauri-plugin-sharehub" year="2026" icon="Tauri" themed crate="tauri-plugin-sharehub" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-sharehub-api" github="https://github.com/sosweetham/tauri-plugin-sharehub">
+<Project name="Kenbu" year="2026" shot="kenbu" github="https://github.com/sosweetham/kenbu" post="kenbu-beat-maps-in-godot" stack="Godot, GDScript">
 
-Share to and from Tauri 2 apps through the native OS share sheet. :$random$:
-
-</Project>
-<Project name="tauri-plugin-system-components" year="2026" icon="Tauri" themed crate="tauri-plugin-system-components" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-system-components-api" github="https://github.com/sosweetham/tauri-plugin-system-components">
-
-Native system UI for Tauri 2: an iOS tab bar over the webview and other system components. :$random$:
+A VR rhythm game that plays BeatSaver maps. :$random$:
 
 </Project>
-<Project name="tauri-plugin-health" year="2026" icon="Tauri" themed crate="tauri-plugin-health" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-health-api" github="https://github.com/sosweetham/tauri-plugin-health">
+<Project name="Slyng" year="2026" icon="Fediverse" themed github="https://github.com/syr-is/slyng" post="slyng-federated-chat" stack="Svelte, SurrealDB, LiveKit">
 
-Activity, sleep, heart-rate and workout data for Tauri 2 apps, through Apple HealthKit. :$random$:
-
-</Project>
-<Project name="tauri-plugin-rekognition-liveness" year="2026" icon="Tauri" themed crate="tauri-plugin-rekognition-liveness" npm="https://www.npmjs.com/package/@ensombl/tauri-plugin-rekognition-liveness-api" github="https://github.com/ensombl/tauri-plugin-rekognition-liveness">
-
-AWS Rekognition Face Liveness for Tauri 2, with native Android and iOS UI. Property of Ensombl, Singapore. :$random$:
+Federated real-time chat on top of Syr. :$random$:
 
 </Project>
-<Project compact name="Purrse" year="2026">
+<Project name="tauri-plugin-sharehub" year="2026" icon="Tauri" themed crate="tauri-plugin-sharehub" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-sharehub-api" github="https://github.com/sosweetham/tauri-plugin-sharehub" post="four-tauri-plugins" stack="Rust, Swift, Kotlin">
+
+The native share sheet, in and out. :$random$:
+
+</Project>
+<Project name="tauri-plugin-system-components" year="2026" icon="Tauri" themed crate="tauri-plugin-system-components" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-system-components-api" github="https://github.com/sosweetham/tauri-plugin-system-components" post="four-tauri-plugins" stack="Rust, Swift, Kotlin">
+
+A native iOS tab bar and system UI, over the webview. :$random$:
+
+</Project>
+<Project name="tauri-plugin-health" year="2026" icon="Tauri" themed crate="tauri-plugin-health" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-health-api" github="https://github.com/sosweetham/tauri-plugin-health" post="four-tauri-plugins" stack="Rust, Swift, Kotlin">
+
+Activity, sleep and heart rate, from HealthKit and Health Connect. :$random$:
+
+</Project>
+<Project name="tauri-plugin-rekognition-liveness" year="2026" icon="Tauri" themed crate="tauri-plugin-rekognition-liveness" npm="https://www.npmjs.com/package/@ensombl/tauri-plugin-rekognition-liveness-api" github="https://github.com/ensombl/tauri-plugin-rekognition-liveness" post="four-tauri-plugins" stack="Rust, Swift, Kotlin">
+
+AWS face liveness with native UI. A property of Ensombl, Singapore. :$random$:
+
+</Project>
+<Project name="Purrse" year="2026" tile="$$$">
 
 Creator payments. Private for now. :$random$:
 
@@ -75,9 +75,9 @@ Creator payments. Private for now. :$random$:
 ## Contributions
 
 <Projects>
-<Project compact old name="seaweedfs" year="2026" icon="GoLang" href="https://github.com/seaweedfs/seaweedfs/pull/8052">
+<Project compact old name="seaweedfs" year="2026" icon="GoLang" href="https://github.com/seaweedfs/seaweedfs/pull/8052" post="wildcards-the-s3-way" stack="Go, S3 API">
 
-Fix S3 API wildcard matching for IAM-compliant resource policies
+Wildcards in access rules now match anywhere in the path, the way S3 does it. :$random$:
 
 </Project>
 </Projects>
@@ -89,34 +89,34 @@ Fix S3 API wildcard matching for IAM-compliant resource policies
 ## Noteworthy
 
 <Projects>
-<Project name="Kodski" year="2024" shot="kodski-2023" github="https://github.com/sosweetham/kodski">
+<Project wide name="Kodski" year="2023–2026" shot="kodski-2023" github="https://github.com/sosweetham/kodski" post="this-site-rebuilt" stack="Svelte 4, Skeleton, Threlte, mdsvex">
 
-This very site! :$random$: Built with SvelteKit, shadcn-svelte, Threlte for 3D, and mdsvex for content. :$random$:
-
-</Project>
-<Project name="AuvoID" year="2024" shot="auvoid-template">
-
-The no-code digital identity platform of Auvo OÜ, my first organisation, where I was lead engineer. :$random$: An organisation designs credential templates and issues verifiable credentials from a dashboard. My part: the SvelteKit dashboard, a mail verification API, Stripe payment flows, tests and CI. :$random$:
+This very site! How it looked until 2026. :$random$:
 
 </Project>
-<Project name="Vira wallet" year="2024" shot="vira-wallet-phone">
+<Project wide name="AuvoID" year="2024" shot="auvoid-template" post="auvoid-no-code-credentials" stack="SvelteKit, NestJS, Stripe, GitHub Actions">
 
-Auvo's wallet for digital credentials. :$random$: Keeps your credentials on your phone. Scan a QR code to sign in. :$random$:
-
-</Project>
-<Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed crate="tauri-plugin-crypto-hw" npm="https://www.npmjs.com/package/@auvo/tauri-plugin-crypto-hw-api" github="https://github.com/auvoid/tauri-plugin-crypto-hw">
-
-Android/iOS StrongBox and Secure Enclave bindings and wrapper for Tauri. :$random$: Enables hardware-backed cryptography in cross-platform desktop and mobile apps. Property of Auvo OÜ. :$random$:
+No-code digital identity at Auvo OÜ, where I was lead engineer. :$random$:
 
 </Project>
-<Project name="tauri-plugin-torch" year="2025" icon="Tauri" themed crate="tauri-plugin-torch" npm="https://www.npmjs.com/package/@tauri-community/plugin-torch" github="https://github.com/tauri-community/tauri-plugin-torch">
+<Project name="Vira wallet" year="2024" shot="vira-wallet-phone" post="auvoid-no-code-credentials">
 
-A Tauri plugin that enables use of the device torch (flashlight) on Android and iOS. :$random$:
+Auvo's wallet: your credentials on your phone, scan a QR code to sign in. :$random$:
 
 </Project>
-<Project name="yourname-dots" year="2021–2022" shot="yourname-dots-terminal" github="https://github.com/sohamjaiswal/yourname-dots">
+<Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed crate="tauri-plugin-crypto-hw" npm="https://www.npmjs.com/package/@auvo/tauri-plugin-crypto-hw-api" github="https://github.com/auvoid/tauri-plugin-crypto-hw" post="keys-that-never-leave-the-phone" stack="Rust, Swift, Kotlin">
 
-i3WM rice with a Kimi no Nawa theme, nordish aesthetic. :$random$: A dotfiles configuration for a clean, themed Linux desktop. :$random$:
+Secure Enclave and StrongBox keys. A property of Auvo OÜ. :$random$:
+
+</Project>
+<Project name="tauri-plugin-torch" year="2025" icon="Tauri" themed crate="tauri-plugin-torch" npm="https://www.npmjs.com/package/@tauri-community/plugin-torch" github="https://github.com/tauri-community/tauri-plugin-torch" post="a-flashlight-plugin" stack="Rust, Swift, Kotlin">
+
+My most downloaded crate turns a light on. :$random$:
+
+</Project>
+<Project name="yourname-dots" year="2021–2022" shot="yourname-dots-terminal" github="https://github.com/sohamjaiswal/yourname-dots" stack="i3, Arch">
+
+My first rice, Your Name on the wallpaper. :$random$:
 
 </Project>
 </Projects>
@@ -124,19 +124,19 @@ i3WM rice with a Kimi no Nawa theme, nordish aesthetic. :$random$: A dotfiles co
 ## Earlier contributions
 
 <Projects>
-<Project compact old name="better-auth" year="2025" icon="TypeScript" href="https://github.com/better-auth/better-auth/pull/2083">
+<Project compact old name="better-auth" year="2025" icon="TypeScript" href="https://github.com/better-auth/better-auth/pull/2083" post="the-password-that-never-changed" stack="TypeScript, SurrealDB">
 
-Fix forget password flow
-
-</Project>
-<Project compact old name="tauri-apps/plugins-workspace" year="2025" icon="Tauri" themed href="https://github.com/tauri-apps/plugins-workspace/pull/2870">
-
-Fix mobile deeplinks (custom URL schemes, AppLink/UniversalLink)
+Reset password said OK. The password never changed. :$random$:
 
 </Project>
-<Project compact old name="MetaState Prototype" year="2025–2026" icon="Github" themed github="https://github.com/MetaState-Prototype-Project/prototype" docs="https://docs.w3ds.metastate.foundation/">
+<Project compact old name="tauri-apps/plugins-workspace" year="2025" icon="Tauri" themed href="https://github.com/tauri-apps/plugins-workspace/pull/2870" post="deep-links-without-a-host" stack="Rust, Android, iOS">
 
-79 merged pull requests in an open-source client project: a W3DS prototype and its eID wallet. :$random$:
+Custom URL schemes no longer need a host. :$random$:
+
+</Project>
+<Project compact old name="MetaState Prototype" year="2025–2026" icon="Github" themed github="https://github.com/MetaState-Prototype-Project/prototype" docs="https://docs.w3ds.metastate.foundation/" post="metastate-eid-wallet" stack="Tauri, w3id, eVault">
+
+79 pull requests merged into an open-source client project: a W3DS prototype and its eID wallet. :$random$:
 
 </Project>
 </Projects>
@@ -145,39 +145,34 @@ Fix mobile deeplinks (custom URL schemes, AppLink/UniversalLink)
 These projects were built for Guilded and are no longer available after Guilded's shutdown. :paimonshock: Links to live sites are struck (cuz they dont work anymore BUT, GitHubs are still linked lol). :confuseddog:
 
 <Projects>
-<Project old name="cardboard.js" year="2023–2024" icon="TypeScript" npm="https://www.npmjs.com/package/cardboard.js" github="https://github.com/cardboard-ink/cardboard.js">
+<Project old wide name="Cardboard" year="2023–2024" shot="cardboard" gone="Cardboard.ink" github="https://github.com/cardboard-ink/cardboard" npm="https://www.npmjs.com/package/cardboard.js" stack="SvelteKit, Prisma, PostgreSQL">
 
-JS/TS wrapper for the CardBoard API. :$random$: Provided a clean interface for integrating with the CardBoard OAuth ecosystem. :$random$:
-
-</Project>
-<Project old name="sveltekit-place" year="2023–2024" icon="Svelte" github="https://github.com/sohamjaiswal/sveltekit-place">
-
-A r/place clone made in SvelteKit with Cardboard OAuth integration. :$random$: Collaborative pixel canvas experience. :$random$:
+An OAuth 2.0 server that signed Guilded users in. :$random$:
 
 </Project>
-<Project old name="ghorde" year="2023" icon="TypeScript" github="https://github.com/ghorde/ghorde">
+<Project old wide name="GPlace" year="2023–2024" icon="Svelte" gone="GPlace.ink" github="https://github.com/sohamjaiswal/sveltekit-place" stack="SvelteKit, Redis, SSE">
 
-Guilded fun bot with FREE Image Generation using the Horde API. :$random$:
-
-</Project>
-<Project old name="Grimoire" year="2024" icon="Python" themed github="https://github.com/sosweetham/Grimoire">
-
-A handy spell book of unlimited secrets for lands unencountered. :$random$: A Python project for managing and discovering content. :$random$:
+My r/place clone, signed in with Cardboard. :$random$:
 
 </Project>
-<Project old name="GPlace" year="2023–2024" icon="Svelte" gone="GPlace.ink" github="https://github.com/sohamjaiswal/sveltekit-place">
+<Project old name="cardboard.js" year="2023–2024" icon="TypeScript" npm="https://www.npmjs.com/package/cardboard.js" github="https://github.com/cardboard-ink/cardboard.js" stack="TypeScript, OAuth 2.0">
 
-GPlace was my reddit.com/r/place reverse engineering project where I tried to recreate r/place in SvelteKit. :$random$: I linked its auth with my existing cardboard project and managed to gain noticeable user traction on Guilded. :$random$:
-
-</Project>
-<Project old name="Cardboard" year="2023–2024" shot="cardboard" gone="Cardboard.ink" github="https://github.com/cardboard-ink/cardboard" npm="https://www.npmjs.com/package/cardboard.js">
-
-Cardboard was my rfc6749/OAuth2.0 compliant third party OpenID provider for the Guilded platform, with a fully functional admin panel and user dashboard. :$random$: It had wrapper libs for NodeJS and NextAuthJS, plus a popular Python wrapper from its developer community. :$random$:
+Cardboard's JS/TS wrapper, on npm. :$random$:
 
 </Project>
-<Project old name="GRASS" year="2023" icon="Rust" github="https://github.com/sohamjaiswal/grass">
+<Project old name="GRASS" year="2023" icon="Tauri" themed github="https://github.com/sohamjaiswal/grass" stack="Tauri, SvelteKit, Rust">
 
-My first app in Tauri and introduction to Rust. :$random$: GRASS allowed you to set your Guilded **✨RICH✨** status to the song you were listening to on Spotify. Open source and made for myself, but available for others too. :$random$:
+My first Tauri app: your Spotify song as your Guilded status. :$random$:
+
+</Project>
+<Project old name="ghorde" year="2023" icon="TypeScript" github="https://github.com/ghorde/ghorde" stack="TypeScript, Horde API">
+
+Guilded fun bot with FREE image generation. :$random$:
+
+</Project>
+<Project old name="Grimoire" year="2024" icon="Python" themed github="https://github.com/sosweetham/Grimoire" stack="Python, guilded.py, SurrealDB">
+
+A Guilded bot: a handy spell book of unlimited secrets. :$random$:
 
 </Project>
 </Projects>
