@@ -6,7 +6,8 @@
 
 	/**
 	 * One project card for the stuff post. The picture is a screenshot from $lib/journey/shots.ts when
-	 * `shot` names one, otherwise the tech icon. The description is the markdown between the tags.
+	 * `shot` names one, otherwise the tech icon. The one line about it is the markdown between the tags;
+	 * what it is made of goes in `stack` and shows as chips.
 	 */
 	let {
 		name,
@@ -16,6 +17,7 @@
 		themed = false,
 		href = '',
 		post = '',
+		stack = '',
 		github = '',
 		docs = '',
 		npm = '',
@@ -38,6 +40,8 @@
 		href?: string;
 		/** the write-up on this site: a file name in src/posts, without .svx */
 		post?: string;
+		/** what it is made of, two to four things: 'Rust, Swift, Kotlin' */
+		stack?: string;
 		github?: string;
 		/** a documentation site */
 		docs?: string;
@@ -56,6 +60,12 @@
 	} = $props();
 
 	const picture = $derived(shot ? findShot(shot) : undefined);
+	const chips = $derived(
+		stack
+			.split(',')
+			.map((chip) => chip.trim())
+			.filter(Boolean)
+	);
 	/** where the picture and the icon tile go: the pull request, the repo, the registry, the docs */
 	const main = $derived(
 		href || github || (crate ? `https://crates.io/crates/${crate}` : '') || npm || docs
@@ -128,6 +138,15 @@
 		<div class="text text-muted-foreground text-sm leading-relaxed">
 			{@render children?.()}
 		</div>
+		{#if chips.length}
+			<ul class="flex flex-wrap gap-1">
+				{#each chips as chip (chip)}
+					<li class="border-foreground/20 bg-foreground/5 rounded-full border px-2 text-xs">
+						{chip}
+					</li>
+				{/each}
+			</ul>
+		{/if}
 		{#if post || github || docs || npm || crate || gone}
 			<div class="mt-auto flex flex-wrap items-center gap-2 pt-1">
 				{#if post}
