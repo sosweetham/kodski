@@ -779,7 +779,7 @@ export const crates: Crate[] = [
 		version: '0.1.0',
 		downloads: 123,
 		when: 'Jun 2026',
-		does: 'HealthKit activity, sleep and heart rate',
+		does: 'Activity, sleep and heart rate: HealthKit and Health Connect',
 		npm: '@sosweetham/tauri-plugin-health-api'
 	},
 	{
