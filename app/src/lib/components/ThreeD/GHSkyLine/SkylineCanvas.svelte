@@ -4,9 +4,12 @@
 	import { ACESFilmicToneMapping } from 'three';
 	import ReleaseContext from '../ReleaseContext.svelte';
 	import Scene from './Model.svelte';
+
+	let { paused = false }: { paused?: boolean } = $props();
 </script>
 
-<Canvas toneMapping={ACESFilmicToneMapping}>
+<!-- paused (off screen on a desktop): the canvas stays, nothing is drawn -->
+<Canvas toneMapping={ACESFilmicToneMapping} autoRender={!paused}>
 	<ReleaseContext />
 	<Scene />
 </Canvas>

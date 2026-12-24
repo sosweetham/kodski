@@ -2,6 +2,7 @@
 	import type { Component } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { nearViewport } from '../near-viewport';
+	import { keepsCanvases, oneAFrame } from '../queue';
 	import { logos } from './logos';
 
 	let {
@@ -21,7 +22,22 @@
 	/** the canvas only exists while the tile is on (or right next to) the screen */
 	let near = $state(false);
 	/** three.js and the canvas are fetched when a tile first nears the screen, never with the page */
-	let TechCanvas = $state.raw<Component<{ model: string; onready?: () => void }>>();
+	let TechCanvas = $state.raw<
+		Component<{ model: string; onready?: () => void; paused?: boolean }>
+	>();
+	/**
+	 * The canvas is on the page. Tiles take their turn, one a frame, so a screen of twelve does not set up
+	 * twelve WebGL contexts in the same frame; a desktop then keeps the canvas and only pauses it off screen.
+	 */
+	let shown = $state(false);
+	$effect(() => {
+		if (near) {
+			if (!shown) return oneAFrame(() => (shown = true));
+		} else if (!keepsCanvases()) {
+			shown = false;
+			ready = false;
+		}
+	});
 	/** the flat icon and the name hold the box until the model is drawn (and for good without JS or a network) */
 	const logo = $derived(logos[model]);
 	let ready = $state(false);
@@ -45,7 +61,6 @@
 	class="scene {className}"
 	{@attach nearViewport((v) => {
 		near = v;
-		if (!v) ready = false;
 	})}
 	onmouseenter={() => (isMouseOver = true)}
 	onmouseleave={() => {
@@ -71,8 +86,8 @@
 			<span>{logo.name}</span>
 		</div>
 	{/if}
-	{#if near && TechCanvas}
-		<TechCanvas model={activeModel} onready={() => (ready = true)} />
+	{#if shown && TechCanvas}
+		<TechCanvas model={activeModel} paused={!near} onready={() => (ready = true)} />
 	{/if}
 </div>
 

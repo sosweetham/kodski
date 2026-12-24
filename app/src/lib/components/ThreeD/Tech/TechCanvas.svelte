@@ -5,10 +5,19 @@
 	import ReleaseContext from '../ReleaseContext.svelte';
 	import Scene from './Model.svelte';
 
-	let { model, onready }: { model: string; onready?: () => void } = $props();
+	let {
+		model,
+		onready,
+		paused = false
+	}: { model: string; onready?: () => void; paused?: boolean } = $props();
 </script>
 
-<Canvas toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
+<!-- paused (off screen on a desktop): the canvas stays, nothing is drawn -->
+<Canvas
+	toneMapping={ACESFilmicToneMapping}
+	dpr={[1, 2]}
+	autoRender={!paused}
+>
 	<ReleaseContext />
-	<Scene {model} {onready} />
+	<Scene {model} {onready} {paused} />
 </Canvas>
