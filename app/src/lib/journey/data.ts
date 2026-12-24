@@ -588,8 +588,7 @@ export const spine: Stop[] = [
 				title: 'GPlace',
 				href: 'https://github.com/sohamjaiswal/sveltekit-place',
 				line: 'An r/place clone, signed in with Cardboard.',
-				tile: 'r/place',
-				icon: 'Svelte'
+				shots: ['gplace']
 			},
 			{
 				kind: 'card',

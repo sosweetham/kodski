@@ -133,6 +133,14 @@ export const shots: Shot[] = [
 		source: 'readme'
 	},
 	{
+		slug: 'gplace',
+		src: '/images/journey/gplace.webp',
+		alt: 'Pixel art drawn on GPlace: two chibi characters, one with flowers in green hair and teal overalls, one with a pink bow and a blue dress',
+		year: 2023,
+		project: 'sveltekit-place',
+		source: 'local'
+	},
+	{
 		slug: 'openloop',
 		src: '/images/journey/openloop.webp',
 		w: 1280,
