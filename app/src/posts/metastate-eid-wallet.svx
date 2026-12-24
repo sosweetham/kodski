@@ -17,7 +17,7 @@ published: true
 
 For about a day, the eID wallet in the [MetaState prototype](https://github.com/MetaState-Prototype-Project/prototype) signed your vote with the word "simulated" and the current time. :kekw: Honest, at least.
 
-MetaState is open-source client work: a W3DS reference implementation with an eVault for your data, a w3id for your identity and an eID wallet, built on Tauri, that holds your keys. I have 79 pull requests merged there. This one is [number 295](https://github.com/MetaState-Prototype-Project/prototype/pull/295) and it's 81 lines.
+[MetaState](https://metastate.foundation) is open-source client work: a W3DS reference implementation with an eVault for your data, a w3id for your identity and an eID wallet, built on Tauri, that holds your keys. I have 79 pull requests merged there. This one is [number 295](https://github.com/MetaState-Prototype-Project/prototype/pull/295) and it's 81 lines.
 
 Flip it, vote, sign:
 

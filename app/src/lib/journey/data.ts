@@ -698,6 +698,7 @@ export const spine: Stop[] = [
 				chips: ['w3id', 'the eID wallet', 'Storybook', 'CI'],
 				links: [
 					{ label: 'Write-up', href: '/blog/metastate-eid-wallet' },
+					{ label: 'Site', href: 'https://metastate.foundation' },
 					{ label: 'Repo', href: 'https://github.com/MetaState-Prototype-Project/prototype' },
 					{ label: 'Docs', href: 'https://docs.w3ds.metastate.foundation/' }
 				],

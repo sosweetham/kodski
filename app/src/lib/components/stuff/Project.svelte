@@ -22,6 +22,7 @@
 		stack = '',
 		github = '',
 		docs = '',
+		site = '',
 		devpost = '',
 		npm = '',
 		crate = '',
@@ -51,6 +52,8 @@
 		github?: string;
 		/** a documentation site */
 		docs?: string;
+		/** the project's own website, when it is still up */
+		site?: string;
 		/** its Devpost page, for a hackathon entry */
 		devpost?: string;
 		npm?: string;
@@ -163,11 +166,16 @@
 					</ul>
 				{/if}
 			</div>
-			{#if post || github || docs || devpost || npm || crate || gone}
+			{#if post || site || github || docs || devpost || npm || crate || gone}
 				<div class="links">
 					{#if post}
 						<a class={link} href="/blog/{post}">
 							Write-up <ArrowRight class="size-3.5 opacity-60" aria-hidden="true" />
+						</a>
+					{/if}
+					{#if site}
+						<a class={link} href={site} target="_blank" rel="noopener noreferrer">
+							Site <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
 						</a>
 					{/if}
 					{#if github}
