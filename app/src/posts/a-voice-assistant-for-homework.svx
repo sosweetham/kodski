@@ -1,0 +1,51 @@
+---
+title: Everyone handed in accounting software. We handed in a voice assistant.
+description: A Grade 11 group project from 2020. Python that listens for its name, then searches, defines, plays music and casts YouTube to the TV.
+date: '2020-11-27'
+written: '2026-12-25'
+categories:
+  - project
+  - python
+repo: https://github.com/coodos/ProjectOVA
+published: true
+---
+
+<script>
+  import OvaEars from '$lib/components/blog/OvaEars.svelte';
+</script>
+
+Grade 11, 2020. Group project time, and most groups built accounting software on basic SQL. :pepesip: We built something you talk to.
+
+[OpenVoiceAssistant](https://github.com/coodos/ProjectOVA) waits for a name you pick, then does what you asked: define a word, search the web, read the news, play a song, open an app, or cast a YouTube video to the TV. Fourteen commands by the end.
+
+Here are its ears, redone in your browser:
+
+<OvaEars />
+
+## How it listens
+
+The whole brain is one loop, comment included:
+
+```python
+# { mic ---> sphinx ---> text } ==> STONKS
+audio = recognizer.listen(source)
+MyText = recognizer.recognize_google(audio).lower()
+if triggerWord in MyText:
+    naturalLanguage(MyText, triggerWord)
+```
+
+No machine learning of our own. A command is a list of phrases. If one is inside what you said, the rest of the sentence is what you meant. :blobfoxnerd:
+
+Names needed more. Speech recognition mangles them, so the TV is never called what you called it. Whatever it heard is scored against every Chromecast on the network, and the closest one wins:
+
+```python
+ratio = difflib.SequenceMatcher(None, word, string).ratio()
+```
+
+Try the third button above. "livng room" still finds the living room.
+
+## Who typed it
+
+The commit log can't tell you. :kekw: 77 commits in eight days, 44 of them on one Saturday, and most of it written pair programming over VS Code Live Share: a few of us in one file, saved under whoever was hosting. The commits that carry my name are the YouTube lookup and the Chromecast link.
+
+The dependencies are years out of date and it may not even start today. In 2020 it felt like magic. :zerotwo_hype:
