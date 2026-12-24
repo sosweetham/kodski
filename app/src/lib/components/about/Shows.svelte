@@ -1,13 +1,21 @@
 <script lang="ts">
-	/** Shows I keep going back to, as a wall of posters. */
+	/** Shows and films I keep going back to, as a wall of posters. */
 	const shows = [
 		{ slug: 'arcane', name: 'Arcane' },
 		{ slug: 'frieren', name: 'Frieren' },
 		{ slug: 'fma', name: 'Fullmetal Alchemist' },
 		{ slug: 'apothecary', name: 'The Apothecary Diaries' },
-		{ slug: 'scooby', name: 'Scooby-Doo' },
+		{ slug: 'star-wars', name: 'Star Wars' },
+		{ slug: 'into-the-spider-verse', name: 'Into the Spider-Verse' },
+		{ slug: 'across-the-spider-verse', name: 'Across the Spider-Verse' },
+		{ slug: 'lotr', name: 'The Lord of the Rings' },
+		{ slug: 'hobbit', name: 'The Hobbit' },
+		{ slug: 'harry-potter', name: 'Harry Potter' },
 		{ slug: 'atla', name: 'Avatar: The Last Airbender' },
 		{ slug: 'korra', name: 'The Legend of Korra' },
+		{ slug: 'looney-tunes', name: 'Looney Tunes' },
+		{ slug: 'scooby', name: 'Scooby-Doo' },
+		{ slug: 'hotel-transylvania', name: 'Hotel Transylvania' },
 		{ slug: 'suits', name: 'Suits' },
 		{ slug: 'lucifer', name: 'Lucifer' }
 	];
@@ -39,7 +47,7 @@
 	}
 	@media (min-width: 40rem) {
 		.shows {
-			grid-template-columns: repeat(5, minmax(0, 1fr));
+			grid-template-columns: repeat(6, minmax(0, 1fr));
 		}
 	}
 	@media (min-width: 64rem) {
