@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { DropdownMenu as MenuPrimitive } from 'bits-ui';
+	import { mode, toggleMode } from 'mode-watcher';
 	import NavPets from '$lib/components/pets/NavPets.svelte';
 	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
 	import * as Sheet from '$lib/components/ui/sheet';
@@ -22,6 +24,7 @@
 	const blog = { href: '/blog', label: 'Blog', emoji: '📜' };
 
 	let sheetOpen = $state(false);
+	let themeOpen = $state(false);
 
 	const isActive = (href: string) =>
 		href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href);
@@ -45,13 +48,29 @@
 
 	<!-- phone: hamburger + sheet -->
 	<Sheet.Root bind:open={sheetOpen}>
-		<Sheet.Trigger
-			class="focus-visible:ring-ring flex size-full items-center justify-center rounded-lg outline-none focus-visible:ring-2 sm:hidden"
-			aria-label="Open menu"
-		>
-			<MenuIcon class="size-5" />
+		<!-- a link under the button: until the scripts run (or if they never do) it opens #menu below -->
+		<Sheet.Trigger>
+			{#snippet child({ props })}
+				<a
+					{...props}
+					href="#menu"
+					role="button"
+					aria-label="Open menu"
+					class="focus-visible:ring-ring flex size-full items-center justify-center rounded-lg outline-none focus-visible:ring-2 sm:hidden"
+					onclick={(event) => {
+						event.preventDefault();
+						(props.onclick as ((e: MouseEvent) => void) | undefined)?.(event);
+					}}
+				>
+					<MenuIcon class="size-5" />
+				</a>
+			{/snippet}
 		</Sheet.Trigger>
-		<Sheet.Content side="left" class="w-[280px] gap-0 p-4 md:w-[480px]">
+		<!-- short phones: the sheet scrolls, so the palettes at its bottom stay in reach -->
+		<Sheet.Content
+			side="left"
+			class="gap-0 overflow-y-auto overscroll-contain p-4 data-[side=left]:w-[min(19rem,calc(100vw-2.5rem))]"
+		>
 			<Sheet.Header class="items-center p-0 pt-4">
 				<Sheet.Title class="gotham-ultra text-2xl">
 					<a
@@ -61,7 +80,7 @@
 					>
 				</Sheet.Title>
 			</Sheet.Header>
-			<div class="mt-8 flex flex-col items-stretch gap-2">
+			<div class="mt-8 mb-4 flex flex-col items-stretch gap-2">
 				{#each [...links, blog] as link (link.href)}
 					<a
 						href={link.href}
@@ -82,6 +101,16 @@
 		</Sheet.Content>
 	</Sheet.Root>
 
+	<!-- the same links with no script at all: plain HTML that CSS shows while the address ends in #menu -->
+	<div id="menu" class="plain-menu bg-popover text-popover-foreground rounded-xl border p-3 shadow-lg">
+		{#each [...links, blog] as link (link.href)}
+			<a href={link.href} class={cn(pill(link.href), 'h-11 px-4 text-base')}>
+				<span>{link.emoji}</span>{link.label}
+			</a>
+		{/each}
+		<a href="#page" class={cn(pill('#'), 'h-11 px-4 text-base')} aria-label="Close menu">✕</a>
+	</div>
+
 	<!-- tablet / desktop -->
 	<div class="hidden w-full items-center justify-between gap-2 sm:flex md:gap-4">
 		<div class="flex flex-wrap gap-1.5 md:gap-2 lg:gap-4">
@@ -90,7 +119,7 @@
 			{/each}
 		</div>
 		<div class="flex items-center gap-2 lg:gap-4">
-			<DropdownMenu.Root>
+			<DropdownMenu.Root bind:open={themeOpen}>
 				<DropdownMenu.Trigger
 					class="hover:bg-primary/15 data-open:bg-primary/15 focus-visible:ring-ring relative inline-flex h-9 items-center gap-2 rounded-full px-3 text-base transition-colors outline-none after:absolute after:-inset-y-1 after:inset-x-0 focus-visible:ring-2"
 				>
@@ -98,11 +127,24 @@
 					<span class="hidden md:inline">Theme</span>
 					<ChevronDown class="size-4 opacity-50" />
 				</DropdownMenu.Trigger>
-				<DropdownMenu.Content align="end" class="w-60 p-2">
-					<div class="flex items-center justify-between px-1.5 py-1">
-						<span class="text-sm font-semibold">Mode</span>
-						<ModeSwitch />
-					</div>
+				<!-- Tab leaves a menu: close it, so focus never sits outside an open one -->
+				<DropdownMenu.Content
+					align="end"
+					class="w-60 p-2"
+					onkeydown={(e) => {
+						if (e.key === 'Tab') themeOpen = false;
+					}}
+				>
+					<!-- a menu item like the palettes under it, so the arrow keys reach it too -->
+					<MenuPrimitive.CheckboxItem
+						checked={mode.current === 'dark'}
+						onCheckedChange={toggleMode}
+						closeOnSelect={false}
+						class="focus:bg-accent focus:text-accent-foreground flex cursor-default items-center justify-between rounded-md px-1.5 py-1 text-sm font-semibold outline-hidden select-none"
+					>
+						Dark mode
+						<ModeSwitch decorative />
+					</MenuPrimitive.CheckboxItem>
 					<DropdownMenu.Separator class="my-2" />
 					<DropdownMenu.RadioGroup value={theme.current} onValueChange={setTheme}>
 						{#each themes as t (t.type)}
@@ -134,7 +176,24 @@
 		width: calc(100% - 16px);
 		transform: translate(0, -135%);
 	}
+	/* hangs under the button, as wide as the screen minus the 16px margins (the nav's blur makes it the
+	   containing block, so fixed would not reach the viewport) */
+	.plain-menu {
+		position: absolute;
+		top: calc(100% + 0.75rem);
+		left: 0;
+		width: calc(100vw - 2rem);
+		display: none;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.plain-menu:target {
+		display: flex;
+	}
 	@media (min-width: 640px) {
+		.plain-menu:target {
+			display: none;
+		}
 		.nav {
 			right: 16px;
 			width: calc(100% - 32px);

@@ -14,9 +14,13 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Publications | Kodski</title>
+</svelte:head>
+
 <PageHeader title="Publications">
 	Research and academic publications. Full record at
-	<a class="orcid-link underline underline-offset-2" href="https://orcid.org/0000-0002-7870-6367" target="_blank" rel="noopener noreferrer">ORCID</a>.
+	<a class="anchor orcid-link" href="https://orcid.org/0000-0002-7870-6367" target="_blank" rel="noopener noreferrer">ORCID</a>.
 </PageHeader>
 
 {#if data.works?.length > 0}
@@ -39,7 +43,12 @@
 					{/if}
 					{#if work.doiUrl}
 						<p>
-							<a href={work.doiUrl} target="_blank" rel="noopener noreferrer" class="anchor">
+							<a
+								href={work.doiUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="anchor relative after:absolute after:-inset-x-2 after:-inset-y-3"
+							>
 								DOI: {toStr(work.doi) || 'Link'}
 							</a>
 						</p>

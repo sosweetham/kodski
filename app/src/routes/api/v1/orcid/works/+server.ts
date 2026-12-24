@@ -4,28 +4,27 @@ import type { RequestHandler } from './$types';
 const ORCID_ID = '0000-0002-7870-6367';
 const ORCID_WORKS_URL = `https://pub.orcid.org/v3.0/${ORCID_ID}/works`;
 
-export const GET: RequestHandler = async ({ setHeaders }) => {
-	setHeaders({
-		'Cache-Control': 'public, s-maxage=86400',
-		'Access-Control-Allow-Origin': '*'
-	});
+/** a day at the edge when ORCID answered; a failure is never cached */
+const cached = { 'Cache-Control': 'public, s-maxage=86400', 'Access-Control-Allow-Origin': '*' };
+const uncached = { 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' };
 
+export const GET: RequestHandler = async () => {
 	try {
+		// the page waits on this, so a hung ORCID gets 5 seconds and then an empty list
 		const res = await fetch(ORCID_WORKS_URL, {
-			headers: { Accept: 'application/vnd.orcid+json' }
+			headers: { Accept: 'application/vnd.orcid+json' },
+			signal: AbortSignal.timeout(5000)
 		});
+		if (!res.ok) throw new Error(`ORCID answered ${res.status}`);
 		const text = await res.text();
 
-		if (text.trim().startsWith('{')) {
-			const data = JSON.parse(text);
-			const works = parseOrcidJson(data);
-			return json(works);
-		}
-		const works = parseOrcidXml(text);
-		return json(works);
+		const works = text.trim().startsWith('{')
+			? parseOrcidJson(JSON.parse(text))
+			: parseOrcidXml(text);
+		return json(works, { headers: cached });
 	} catch (e) {
 		console.error('ORCID fetch failed:', e);
-		return json([]);
+		return json([], { headers: uncached });
 	}
 };
 
@@ -58,7 +57,8 @@ function parseOrcidJson(data: unknown): OrcidWork[] {
 		const summaries = Array.isArray(summary) ? summary : summary ? [summary] : [];
 		return summaries.map((s) => {
 			const work = s as Record<string, unknown>;
-			const title = extractStr(work.title);
+			// ORCID nests it: title.title.value
+			const title = extractStr((work.title as { title?: unknown } | undefined)?.title);
 			const type = extractStr(work.type);
 			const journal = extractStr(work['journal-title']);
 			const pubDate = work['publication-date'] as Record<string, unknown> | undefined;

@@ -244,6 +244,11 @@ hgroup {
 .prose .shiki code {
 	font-size: 0.875em;
 }
+/* a hover type is see-through until hovered, but its <pre> could still take keyboard focus: an
+   invisible tab stop. Hidden for real, it leaves the tab order too */
+.twoslash .twoslash-hover:not(:hover) .twoslash-popup-container {
+	visibility: hidden;
+}
 
 .hide-scrollbar {
 	-ms-overflow-style: none;
@@ -253,12 +258,10 @@ hgroup {
 	display: none;
 }
 
-/* ORCID brand green #A6CE39 */
-a.orcid-link {
-	color: #a6ce39 !important;
-}
-a.orcid-link:hover {
-	color: #8fb82e !important;
+/* ORCID brand green #A6CE39: only readable on the dark pages (a touch lighter there, for the paler
+   palettes), so in light mode it stays a plain link */
+.dark a.orcid-link {
+	color: color-mix(in oklab, #a6ce39 70%, var(--foreground));
 }
 
 @media (prefers-reduced-motion: reduce) {

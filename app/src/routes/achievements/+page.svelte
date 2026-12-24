@@ -42,9 +42,13 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Achievements | Kodski</title>
+</svelte:head>
+
 <PageHeader title="Achievements">
 	Professional activities from
-	<a class="orcid-link underline underline-offset-2" href="https://orcid.org/0000-0002-7870-6367" target="_blank" rel="noopener noreferrer">ORCID</a>.
+	<a class="anchor orcid-link" href="https://orcid.org/0000-0002-7870-6367" target="_blank" rel="noopener noreferrer">ORCID</a>.
 </PageHeader>
 
 {#if data.activities?.length > 0}
@@ -69,7 +73,13 @@
 				{/if}
 				{#if item.url}
 					<p class="mt-2">
-						<a href={item.url} target="_blank" rel="noopener noreferrer" class="anchor text-sm">
+						<!-- the ::after pads the one-line link out to a 40px tap target -->
+						<a
+							href={item.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="anchor relative text-sm after:absolute after:-inset-x-2 after:-inset-y-3"
+						>
 							View details →
 						</a>
 					</p>
