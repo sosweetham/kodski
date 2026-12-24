@@ -1,0 +1,38 @@
+---
+title: Tauri's maintainers asked my plugins to move in
+description: November 2026. Tauri opened an organisation for community plugins, and my flashlight and health plugins were the first ones invited in.
+date: '2026-11-18'
+written: '2026-12-24'
+categories:
+  - upstream
+  - tauri
+  - rust
+repo: https://github.com/tauri-community
+published: true
+---
+
+I have [fixes merged upstream](/blog/deep-links-without-a-host) in Tauri. This one is upstream in a different way. :earperk:
+
+In November 2026 two of Tauri's maintainers, [Fabian-Lars](https://github.com/FabianLars) and [Lucas Nogueira](https://github.com/lucasfernog), got in touch. Tauri was opening [tauri-community](https://github.com/tauri-community): a home for plugins the community makes, which the Tauri team endorses and supports. They asked if mine could be the first ones in.
+
+So two plugins moved house:
+
+- **[tauri-plugin-torch](https://github.com/tauri-community/tauri-plugin-torch)**, [the flashlight](/blog/a-flashlight-plugin)
+- **[tauri-plugin-health](https://github.com/tauri-community/tauri-plugin-health)**, which reads Apple's HealthKit and Android's Health Connect
+
+## What changed
+
+The address, mostly. The same crates, now under Tauri's roof:
+
+```bash
+cargo add tauri-plugin-torch
+npm i @tauri-community/plugin-torch
+```
+
+Then the fun part: Lucas [ported Tauri's own torch code](https://github.com/tauri-community/tauri-plugin-torch/pull/2) into my plugin. A maintainer sending a pull request to my flashlight. :gigachad: It reached 1.0 in December, with a beam-strength control on top.
+
+## What it made me
+
+It also made me a member of the Tauri working group. :zerotwo_hype:
+
+A plugin I typed by hand in 2025 is why. The [later ones](/blog/four-tauri-plugins) were built with agents; the door was opened by 301 lines and a flashlight.
