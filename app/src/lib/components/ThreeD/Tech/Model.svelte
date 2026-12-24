@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { browser } from '$app/environment';
 	import { T, useTask } from '@threlte/core';
 	import { GLTF, OrbitControls, interactivity } from '@threlte/extras';
 	import { Spring } from 'svelte/motion';
@@ -9,10 +10,15 @@
 	const scale = new Spring(1);
 	let rotation = $state(0);
 	let bob = $state(0);
-	useTask((delta) => {
-		rotation += delta;
-		bob = Math.sin(Date.now() / 1000) / 10;
-	});
+	/** reduced motion: the logo holds still (it can still be dragged round) */
+	const still = browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	useTask(
+		(delta) => {
+			rotation += delta;
+			bob = Math.sin(Date.now() / 1000) / 10;
+		},
+		{ autoStart: !still }
+	);
 </script>
 
 <T.PerspectiveCamera makeDefault position={[0, 10, 0]}>

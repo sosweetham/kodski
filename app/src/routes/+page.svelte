@@ -231,7 +231,7 @@
 <div
 	bind:this={scrollContainer}
 	onscroll={handleScroll}
-	class="container mx-auto snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar scroll-smooth"
+	class="container mx-auto snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar motion-safe:scroll-smooth"
 	style="height: calc(100dvh - 6rem)"
 >
 	<!-- screen one: who I am, and the whole globe under it. Nothing else goes on top of the globe -->

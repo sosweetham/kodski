@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { browser } from '$app/environment';
 	import type { Contributions } from '$lib/types';
 	import { Tween } from 'svelte/motion';
 	import { quadInOut } from 'svelte/easing';
@@ -30,7 +31,9 @@
 		if (count > 40) return count;
 		return count * (base * offset);
 	};
-	const scaleY = new Tween(0, { duration: 2000, easing: quadInOut });
+	/** reduced motion: no turning, and the towers are there at once instead of growing */
+	const still = browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const scaleY = new Tween(still ? 1 : 0, { duration: 2000, easing: quadInOut });
 
 	/**
 	 * GitHub did not answer: the last year of the saved monthly totals instead, each month spread evenly over
@@ -71,7 +74,7 @@
 </script>
 
 <T.PerspectiveCamera makeDefault position={[100, 200, 400]} fov={75}>
-	<OrbitControls enableDamping autoRotate />
+	<OrbitControls enableDamping autoRotate={!still} />
 </T.PerspectiveCamera>
 <T.AmbientLight intensity={1} color="#fff" />
 <T.DirectionalLight position={[0, 200, 200]} intensity={1.5} color="#fff" />
