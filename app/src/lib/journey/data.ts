@@ -364,6 +364,17 @@ export const spine: Stop[] = [
 				icon: 'RaspberryPi',
 				themed: true,
 				cols: [1, 2]
+			},
+			{
+				kind: 'card',
+				when: 'Nov',
+				title: 'OpenVoiceAssistant',
+				links: [{ label: 'Write-up', href: '/blog/a-voice-assistant-for-homework' }],
+				href: 'https://github.com/coodos/ProjectOVA',
+				line: 'A Grade 11 group project. The other groups built accounting software.',
+				code: 'python main.py',
+				chips: ['Python', 'speech recognition', 'Chromecast', 'pair-programmed'],
+				cols: [2, 4]
 			}
 		]
 	},
