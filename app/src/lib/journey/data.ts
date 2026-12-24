@@ -544,6 +544,18 @@ export const spine: Stop[] = [
 				line: 'gRPC, Fiber, an events API.',
 				model: '/models/goLogo.glb'
 			},
+			{
+				kind: 'card',
+				when: 'Nov',
+				title: 'VCV',
+				links: [{ label: 'Write-up', href: '/blog/vcv-a-cv-you-can-check' }],
+				href: 'https://github.com/auvoid/vcv',
+				line: 'A CV whose claims are signed. Auvo won the DIF hackathon with it.',
+				big: { value: '1st', unit: 'DIF hackathon' },
+				chipsLabel: 'I built',
+				chips: ['the PDF export', 'the id inside the PDF', 'drop-to-verify'],
+				cols: [2, 4]
+			},
 			{ kind: 'handover', post: 'same-dev-new-name', cols: [2, 4] }
 		]
 	},
