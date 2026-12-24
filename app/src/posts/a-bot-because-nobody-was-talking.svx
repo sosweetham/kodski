@@ -1,0 +1,45 @@
+---
+title: My first repo was a bot, because nobody was talking
+description: August 2020, lockdown, a quiet Discord server. So I wrote a bot that paid people a point for every message.
+date: '2020-8-17'
+written: '2026-12-24'
+categories:
+  - project
+  - python
+repo: https://github.com/sohamjaiswal/vella
+published: true
+---
+
+<script>
+  import VellaPoints from '$lib/components/blog/VellaPoints.svelte';
+</script>
+
+August 2020. Lockdown, and a Discord server where nobody said anything. :pensiveanimated: The bot explains itself better than I can. This is its own help text:
+
+> I was made cuz' he was feeling socially distanced and nobody was talking. But yours truly knew everybody loved bots, so he made me!
+
+So [vella](https://github.com/sohamjaiswal/vella) bribed people. Every message is a point. Points buy meme templates.
+
+<VellaPoints />
+
+## How it worked
+
+One file, 518 lines, one very long `if / elif`. Eighteen commands by the end: weather, Wikipedia, word definitions, maths, a link shortener.
+
+The database was a JSON file. Every message wrote the whole table again, as a new line at the bottom, and start-up read the last one:
+
+```python
+def saveup():
+    saves = open("register.json", "a+")
+    saves.write('\n')
+    save = json.dumps(register)
+    saves.write(save)
+```
+
+The repo still has 2,766 lines of it. I had built an append-only log by accident. :kekw:
+
+Reading it again for this post I found a bug: the point is counted before the bot checks who is talking, so vella was earning points from its own replies. :pepelaugh:
+
+## Who typed it
+
+Me, alone, by hand, with no idea what I was doing. Nine commits, named "0", "1", "2" and "3". It is where all of this started. :zerotwo_hype:
