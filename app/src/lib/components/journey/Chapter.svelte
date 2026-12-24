@@ -5,6 +5,7 @@
 	import CrateBlock from './CrateBlock.svelte';
 	import CrateCard from './CrateCard.svelte';
 	import FixCard from './FixCard.svelte';
+	import FunFact from './FunFact.svelte';
 	import Handover from './Handover.svelte';
 	import Pace from './Pace.svelte';
 	import Life from './Life.svelte';
@@ -86,6 +87,8 @@
 							<Pace post={item.post} />
 						{:else if item.kind === 'life'}
 							<Life />
+						{:else if item.kind === 'fact'}
+							<FunFact />
 						{:else if item.kind === 'handover'}
 							<Handover year={chapter.year} post={item.post} />
 						{/if}

@@ -313,7 +313,21 @@ export interface LifeItem {
 	cols?: Card['cols'];
 }
 
-export type Item = Card | HandoverItem | FixItem | CrateItem | CratesItem | PaceItem | LifeItem;
+/** the sticky note: sits right after the thing it is about (`funFact`, further down) */
+export interface FactItem {
+	kind: 'fact';
+	cols?: Card['cols'];
+}
+
+export type Item =
+	| Card
+	| HandoverItem
+	| FixItem
+	| CrateItem
+	| CratesItem
+	| PaceItem
+	| LifeItem
+	| FactItem;
 
 export interface Chapter {
 	kind: 'year';
@@ -329,8 +343,8 @@ export interface Chapter {
 	items: Item[];
 }
 
-/** between two chapters: the marker where an era starts, or the sticky note (it has no date) */
-export type Stop = Chapter | { kind: 'era'; era: EraId } | { kind: 'fact' };
+/** between two chapters: the marker where an era starts */
+export type Stop = Chapter | { kind: 'era'; era: EraId };
 
 export const spine: Stop[] = [
 	{ kind: 'era', era: 'hand' },
@@ -668,7 +682,6 @@ export const spine: Stop[] = [
 			{ kind: 'handover', post: 'same-dev-new-name', cols: [2, 4] }
 		]
 	},
-	{ kind: 'fact' },
 	{
 		kind: 'year',
 		year: 2025,
@@ -723,6 +736,8 @@ export const spine: Stop[] = [
 				step: 'Identity platforms'
 			},
 			{ kind: 'fix', pr: 2083, post: 'the-password-that-never-changed', cols: [2, 4] },
+			// what that fix led to
+			{ kind: 'fact', cols: [2, 4] },
 			{ kind: 'crate', name: 'tauri-plugin-torch', post: 'a-flashlight-plugin', cols: [2, 2] },
 			{
 				kind: 'crate',
@@ -1064,7 +1079,7 @@ export const fixes: Fix[] = [
 
 export const funFact = {
 	label: 'Fun fact',
-	line: 'A guy from Thailand once asked me to build the POS for his weed platform. I declined.',
+	line: 'A dev from Thailand with ten years of experience saw that fix and wanted me to build the POS for his weed platform. That meant a lot. My mum would have been sad, so I said no.',
 	emoji: 'kekw.png'
 };
 

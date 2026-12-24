@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { funFact } from '$lib/journey/data';
 
-	/** A sticky note. Delete the tag on the page to drop it. */
+	/** A sticky note, stuck right under the card it is about. Drop its `fact` item from the spine to remove it. */
 	let { class: className = '' }: { class?: string } = $props();
 
 	// the last word and the emote wrap together
@@ -27,7 +27,7 @@
 <style>
 	.note {
 		width: fit-content;
-		max-width: min(calc(100% - 2rem), 24rem);
+		max-width: min(calc(100% - 2rem), 31rem);
 		margin-inline: auto;
 		padding: 1rem 1.25rem 1.1rem;
 		border-radius: 0.3rem 0.3rem 1.4rem 0.3rem;
