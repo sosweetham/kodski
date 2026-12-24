@@ -11,27 +11,27 @@ import { hiBanners } from '$lib/emojis';
  */
 export const hero = {
 	line: "I'm a [Platform & Backend Engineer] and [founder], navigating the agentic, text-first era of UI/UX by building in it.",
-	memes: ['/images/dev.gif', '/images/pfps/real-giga-chad.gif'],
+	memes: ['/images/dev.gif', '/images/pfps/real-giga-chad.webp'],
 	/** small pills under the line, each with its hover meme */
 	chips: [
 		{ label: 'Based in India', meme: '/images/auto.gif' },
-		{ label: 'Tauri working group', meme: '/images/technology_memes/technology.gif' }
+		{ label: 'Tauri working group', meme: '/images/technology_memes/technology.webp' }
 	],
 	/** the pill button (the journey section further down says "See how it grew") */
 	cta: { label: 'How I got here', href: '/journey' }
 };
 
 export const cannonBanners = [
-	'giga-chad.gif',
+	'giga-chad.webp',
 	'pfp.webp',
-	'real-giga-chad.gif',
+	'real-giga-chad.webp',
 	'kasumi.jpeg',
 	'ren.png',
-	'rimuru.gif'
+	'rimuru.webp'
 ];
 export { hiBanners };
 export const technologyBanners = [
-	'technology.gif',
+	'technology.webp',
 	'Erintegration-Technology-Memes-for-Teachers-27.jpg',
 	'to-the-tv-it-will-damage-your-eyes-2017-above-a-pic-of-a-guy-wearing-a-virtual-reality-simulator.jpeg',
 	'c6gpmznwmaqhwi.jpg',
