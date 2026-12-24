@@ -703,6 +703,17 @@ export const spine: Stop[] = [
 			},
 			{ kind: 'fix', pr: 8052, post: 'wildcards-the-s3-way', cols: [2, 2] },
 			{
+				kind: 'card',
+				when: 'May',
+				title: 'HazyQuill',
+				links: [{ label: 'Write-up', href: '/blog/hazyquill-a-reading-room' }],
+				line: 'A quiet reading room for serial fiction. I got into books, then built a place to read them.',
+				big: { value: 'Aa', unit: 'the page bends to the reader' },
+				chips: ['WhiffTech', 'SvelteKit', 'Tauri', 'FastAPI'],
+				step: '',
+				cols: [2, 4]
+			},
+			{
 				kind: 'crates',
 				when: 'May–Jun',
 				title: 'Four Tauri plugins',

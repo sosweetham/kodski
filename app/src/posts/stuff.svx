@@ -70,6 +70,11 @@ Activity, sleep and heart rate, from HealthKit and Health Connect. :$random$:
 AWS face liveness with native UI. A property of Ensombl, Singapore. :$random$:
 
 </Project>
+<Project name="HazyQuill" year="2026" tile="Aa" post="hazyquill-a-reading-room" stack="SvelteKit, Tauri, FastAPI">
+
+A quiet reading room for serial fiction, from WhiffTech. Private for now. :$random$:
+
+</Project>
 <Project name="Purrse" year="2026" tile="$$$">
 
 Creator payments. Private for now. :$random$:
