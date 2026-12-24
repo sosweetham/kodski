@@ -5,6 +5,7 @@
 	import Tech from '$lib/components/ThreeD/Tech/Tech.svelte';
 	import GhSkyLine from '$lib/components/ThreeD/GHSkyLine/GHSkyLine.svelte';
 	import HeroGlobe from '$lib/components/AsciiGlobe/HeroGlobe.svelte';
+	import { nearViewport } from '$lib/components/ThreeD/near-viewport';
 	import { footer } from '$lib/stores/footer.svelte';
 	import { hero } from './data';
 	import { mode } from 'mode-watcher';
@@ -119,6 +120,8 @@
 
 	let iconsContainer = $state<HTMLDivElement>();
 	let iconsTitle = $state<HTMLDivElement>();
+	/** the icon wall is the last screen: its 84 icons are fetched once it is one screen away, not with the page */
+	let iconsNear = $state(false);
 	let scrollContainer = $state<HTMLDivElement>();
 	let showScrollIndicator = $state(true);
 
@@ -153,6 +156,7 @@
 	// rebuild the icon grid when light/dark changes (icons have -Light / -Dark variants)
 	$effect(() => {
 		void otherStuff;
+		void iconsNear;
 		createGrid();
 	});
 
@@ -195,7 +199,7 @@
 			});
 		};
 		createGrid = () => {
-			if (!iconsContainer) return;
+			if (!iconsContainer || !iconsNear) return;
 			iconsContainer.innerHTML = '';
 			const minTiles = otherStuff.length;
 			const icoWidth = iconsContainer.offsetWidth || iconsContainer.parentElement?.clientWidth || 800;
@@ -335,7 +339,10 @@
 		</div>
 	</section>
 	<JourneyTeaser />
-	<section class="min-h-[calc(100dvh-6rem)] w-full snap-start flex flex-col justify-center py-4 lg:py-8">
+	<section
+		class="min-h-[calc(100dvh-6rem)] w-full snap-start flex flex-col justify-center py-4 lg:py-8"
+		{@attach nearViewport((near) => near && (iconsNear = true), '100%', '100%')}
+	>
 		<div class="flex flex-col justify-center items-center w-full">
 			<div bind:this={iconsTitle} class="flex gap-x-2 justify-center w-full flex-wrap text-center">
 				<span class="gotham-ultra text-4xl sm:text-5xl">Some other </span>
