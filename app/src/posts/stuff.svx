@@ -129,6 +129,11 @@ My most downloaded crate turns a light on. :$random$:
 My first rice, Your Name on the wallpaper. :$random$:
 
 </Project>
+<Project name="OpenVoiceAssistant" year="2020" icon="Python" themed github="https://github.com/coodos/ProjectOVA" post="a-voice-assistant-for-homework" stack="Python, speech recognition, Chromecast">
+
+A Grade 11 group project: a voice assistant that casts YouTube to the TV. :$random$:
+
+</Project>
 </Projects>
 
 ## Earlier contributions
