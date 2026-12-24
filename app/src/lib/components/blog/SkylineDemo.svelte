@@ -73,7 +73,10 @@
 	const load = async () => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		try {
-			const res = await fetch('/api/v1/ghStats/sosweetham');
+			// a slow GitHub gets four seconds, then the made-up weeks take over
+			const res = await fetch('/api/v1/ghStats/sosweetham', {
+				signal: AbortSignal.timeout(4000)
+			});
 			if (!res.ok) throw new Error(String(res.status));
 			const rows: Day[][] = await res.json();
 			// GitHub pads the grid to full columns: stop at the last week that has a day in it (the current one)
