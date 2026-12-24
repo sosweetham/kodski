@@ -22,9 +22,9 @@
 	</a>
 </div>
 
-<main class="stuff prose text-inherit mt-6 mb-2 max-w-none">
+<div class="stuff prose text-inherit mt-6 mb-2 max-w-none">
 	<data.content />
-</main>
+</div>
 
 <style>
 	/* the cards use the full width; loose sentences keep a readable measure */
