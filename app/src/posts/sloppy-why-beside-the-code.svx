@@ -1,0 +1,48 @@
+---
+title: The code says what. The notes say why.
+description: Sloppy keeps the reasons behind code beside it, as a graph of notes that people and agents both read.
+date: '2026-8-26'
+written: '2026-12-24'
+categories:
+  - project
+  - agents
+  - tauri
+  - iroh
+cover: sloppy-graph
+repo: https://github.com/sloppy-sh/sloppy
+published: true
+---
+
+<script>
+  import BldSloppyWhy from '$lib/components/blog/BldSloppyWhy.svelte';
+  import BldSloppyLink from '$lib/components/blog/BldSloppyLink.svelte';
+</script>
+
+[Sloppy](https://github.com/sloppy-sh/sloppy) began as my notebook for books and papers. :blobfoxnerd: Then I pointed it at a repository, and it found its real job.
+
+Code says what it does. It never says why. The why lives in somebody's head, in a closed pull request, or in a chat an agent forgot an hour ago. Sloppy keeps it beside the code: short notes in a `.sloppy/` folder, plain markdown, committed like everything else.
+
+Each note has an address that says what it sprang out of. That is the old Zettelkasten trick. Pick a file:
+
+<BldSloppyWhy />
+
+An agent reads the same graph before it touches anything:
+
+```sh
+sloppy init   # start a graph in this repo
+sloppy mcp    # what an agent runs to read it
+```
+
+Does it help? I measured before believing it. :pepehmm: Across seven large codebases, Claude Code with Sloppy scored higher than with the docs alone, cost 18% less and read 22% less new text. The whole table is in the README.
+
+## Standing in the notes
+
+The desk app is Tauri. There is also a Quest app in Godot, so you can walk around the graph. The two find each other with [iroh](https://github.com/n0-computer/iroh):
+
+<BldSloppyLink />
+
+Each end holds an iroh endpoint, and its address is a public key. The headset dials the desk's key and they talk QUIC on the local network, one JSON message a line. On the Godot side iroh is wrapped as a class in a small Rust extension. The same crate carries [OpenLoop](/blog/openloop-mac-to-quest)'s Wi-Fi link.
+
+## Who typed it
+
+Agents typed most of it: more than 2,400 commits since the first one on 26 August 2026. What a note is, what an address means and what never leaves the device are mine. Sloppy's own repo carries 97 notes, so it has to follow its own advice. :kekw:

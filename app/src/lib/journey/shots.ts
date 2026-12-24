@@ -114,6 +114,15 @@ export const shots: Shot[] = [
 		source: 'live'
 	},
 	{
+		slug: 'sloppy-graph',
+		src: '/images/journey/sloppy-graph.webp',
+		w: 1280,
+		alt: 'Sloppy: a made-up project drawn as a graph of coloured notes, with one note open beside it and a chat answering from the notes',
+		year: 2026,
+		project: 'sloppy',
+		source: 'readme'
+	},
+	{
 		slug: 'kenbu',
 		src: '/images/journey/kenbu.webp',
 		w: 1000,
