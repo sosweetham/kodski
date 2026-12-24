@@ -417,7 +417,15 @@ export const spine: Stop[] = [
 				href: 'https://github.com/sohamjaiswal/fair-food',
 				line: 'Runner-up. The idea placed, not the code.',
 				tile: 'FarmFair',
-				cols: [2, 2]
+				cols: [2, 1]
+			},
+			{
+				kind: 'card',
+				title: 'Frontend intern',
+				line: 'React components for Inspyrd, an NFT marketplace, and Tixit, a ticketing platform. Both on IOTA.',
+				icon: 'React',
+				themed: true,
+				cols: [2, 1]
 			}
 		]
 	},
