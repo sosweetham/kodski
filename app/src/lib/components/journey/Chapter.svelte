@@ -70,15 +70,15 @@
 						{#if item.kind === 'card'}
 							<Card card={item} agents={chapter.year >= agentsYear} />
 						{:else if item.kind === 'fix'}
-							<FixCard pr={item.pr} />
+							<FixCard pr={item.pr} post={item.post} />
 						{:else if item.kind === 'crate'}
-							<CrateCard name={item.name} agents={chapter.year >= agentsYear} />
+							<CrateCard name={item.name} post={item.post} agents={chapter.year >= agentsYear} />
 						{:else if item.kind === 'pace'}
 							<Pace />
 						{:else if item.kind === 'life'}
 							<Life />
 						{:else if item.kind === 'handover'}
-							<Handover year={chapter.year} />
+							<Handover year={chapter.year} post={item.post} />
 						{/if}
 					</div>
 				{/each}

@@ -3,10 +3,18 @@
 	import { onMount } from 'svelte';
 	import { crates, crateUnit, full } from '$lib/journey/data';
 	import { inview } from '$lib/journey/inview';
+	import PostLink from './PostLink.svelte';
 	import RegistryBadges from './RegistryBadges.svelte';
 
-	/** One published crate: where to get it (crates.io and npm), its downloads, and who owns it. */
-	let { name, agents = false }: { name: string; agents?: boolean } = $props();
+	/**
+	 * One published crate: where to get it (crates.io and npm), its downloads, and who owns it.
+	 * `post` is the slug of its write-up.
+	 */
+	let {
+		name,
+		post = '',
+		agents = false
+	}: { name: string; post?: string; agents?: boolean } = $props();
 
 	const crate = $derived(crates.find((c) => c.name === name));
 	const max = Math.max(...crates.map((c) => c.downloads));
@@ -47,11 +55,14 @@
 			<b class="shrink-0 text-right text-sm tabular-nums">{full(crate.downloads)}</b>
 			<span class="text-muted-foreground shrink-0 text-xs">{crateUnit}</span>
 		</div>
-		<p class="text-muted-foreground mt-1 text-sm">
-			{crate.does}{#if crate.owner}<span class="text-foreground/80"
-					>{' · '}property of {crate.owner}</span
-				>{/if}
-		</p>
+		<div class="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+			<p class="text-muted-foreground text-sm">
+				{crate.does}{#if crate.owner}<span class="text-foreground/80"
+						>{' · '}property of {crate.owner}</span
+					>{/if}
+			</p>
+			{#if post}<PostLink slug={post} class="ml-auto" />{/if}
+		</div>
 	</article>
 {/if}
 

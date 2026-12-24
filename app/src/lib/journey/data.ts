@@ -260,9 +260,14 @@ export interface Card {
 	tall?: boolean;
 }
 
+/** the pill from a card to its post on the blog */
+export const writeUp = { label: 'Write-up' };
+
 /** the "Same dev, new name" card: sits in the year the commits moved to the second account */
 export interface HandoverItem {
 	kind: 'handover';
+	/** its write-up: the slug of a post in src/posts (the same on the items below) */
+	post?: string;
 	cols?: Card['cols'];
 }
 
@@ -270,6 +275,7 @@ export interface HandoverItem {
 export interface FixItem {
 	kind: 'fix';
 	pr: number;
+	post?: string;
 	cols?: Card['cols'];
 }
 
@@ -277,6 +283,7 @@ export interface FixItem {
 export interface CrateItem {
 	kind: 'crate';
 	name: string;
+	post?: string;
 	cols?: Card['cols'];
 }
 
@@ -451,6 +458,7 @@ export const spine: Stop[] = [
 				title: 'Built this site',
 				href: 'https://github.com/sosweetham/kodski',
 				line: 'How it looked until 2026.',
+				links: [{ label: writeUp.label, href: '/blog/this-site-rebuilt' }],
 				shots: ['kodski-2023', 'kodski-2023-phone'],
 				cols: [2, 2]
 			},
@@ -522,7 +530,7 @@ export const spine: Stop[] = [
 				line: 'gRPC, Fiber, an events API.',
 				model: '/models/goLogo.glb'
 			},
-			{ kind: 'handover', cols: [2, 4] }
+			{ kind: 'handover', post: 'same-dev-new-name', cols: [2, 4] }
 		]
 	},
 	{ kind: 'fact' },
@@ -566,9 +574,14 @@ export const spine: Stop[] = [
 				shots: ['orobo'],
 				step: 'Identity platforms'
 			},
-			{ kind: 'fix', pr: 2083, cols: [2, 4] },
-			{ kind: 'crate', name: 'tauri-plugin-torch', cols: [2, 2] },
-			{ kind: 'crate', name: 'tauri-plugin-crypto-hw', cols: [2, 2] },
+			{ kind: 'fix', pr: 2083, post: 'the-password-that-never-changed', cols: [2, 4] },
+			{ kind: 'crate', name: 'tauri-plugin-torch', post: 'a-flashlight-plugin', cols: [2, 2] },
+			{
+				kind: 'crate',
+				name: 'tauri-plugin-crypto-hw',
+				post: 'keys-that-never-leave-the-phone',
+				cols: [2, 2]
+			},
 			{
 				kind: 'card',
 				when: 'Jun',
@@ -577,7 +590,7 @@ export const spine: Stop[] = [
 				emoji: 'jumpingblob.gif',
 				cols: [2, 1]
 			},
-			{ kind: 'fix', pr: 2870, cols: [2, 2] },
+			{ kind: 'fix', pr: 2870, post: 'deep-links-without-a-host', cols: [2, 2] },
 			{
 				kind: 'card',
 				when: 'Nov',
@@ -608,11 +621,21 @@ export const spine: Stop[] = [
 				boxed: true,
 				cols: [2, 2]
 			},
-			{ kind: 'fix', pr: 8052, cols: [2, 2] },
-			{ kind: 'crate', name: 'tauri-plugin-rekognition-liveness', cols: [2, 2] },
-			{ kind: 'crate', name: 'tauri-plugin-health', cols: [2, 2] },
-			{ kind: 'crate', name: 'tauri-plugin-system-components', cols: [2, 2] },
-			{ kind: 'crate', name: 'tauri-plugin-sharehub', cols: [2, 2] },
+			{ kind: 'fix', pr: 8052, post: 'wildcards-the-s3-way', cols: [2, 2] },
+			{
+				kind: 'crate',
+				name: 'tauri-plugin-rekognition-liveness',
+				post: 'four-tauri-plugins',
+				cols: [2, 2]
+			},
+			{ kind: 'crate', name: 'tauri-plugin-health', post: 'four-tauri-plugins', cols: [2, 2] },
+			{
+				kind: 'crate',
+				name: 'tauri-plugin-system-components',
+				post: 'four-tauri-plugins',
+				cols: [2, 2]
+			},
+			{ kind: 'crate', name: 'tauri-plugin-sharehub', post: 'four-tauri-plugins', cols: [2, 2] },
 			{
 				kind: 'card',
 				when: 'Jul',
@@ -925,6 +948,8 @@ export const now = {
 		'Same bar, bigger ideas, a lot more of them shipped. Tests are the guard rails.',
 		'This life is precious, and there is a lot to do.'
 	],
+	/** the long version of those lines */
+	post: 'how-i-build-now',
 	paceCaption: 'GitHub contributions a month',
 	/** the numbers under the lines: what is out there for anyone to install or read */
 	rails: [

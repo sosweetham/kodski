@@ -3,12 +3,14 @@
 	import GitMerge from '@lucide/svelte/icons/git-merge';
 	import Star from '@lucide/svelte/icons/star';
 	import { fixes, hunt, type Fix } from '$lib/journey/data';
+	import PostLink from './PostLink.svelte';
 
 	/**
 	 * A pull request merged into someone else's project.
 	 * `pr` picks one from `fixes`; the Better Auth bug hunt is the featured one and gets the whole story.
+	 * `post` is the slug of its write-up.
 	 */
-	let { pr }: { pr: number } = $props();
+	let { pr, post = '' }: { pr: number; post?: string } = $props();
 
 	const featured = $derived(pr === hunt.fix.pr);
 	const fix = $derived<Fix | undefined>(featured ? hunt.fix : fixes.find((f) => f.pr === pr));
@@ -78,9 +80,12 @@
 						></code
 					></pre>
 			</figure>
-			<div class="space-y-2">
-				<p class="font-bold">{hunt.took}</p>
-				{@render foot(fix)}
+			<div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+				<div class="space-y-2">
+					<p class="font-bold">{hunt.took}</p>
+					{@render foot(fix)}
+				</div>
+				{#if post}<PostLink slug={post} />{/if}
 			</div>
 		</div>
 	</article>
@@ -96,7 +101,10 @@
 			<span class="plus-bg" style="flex: {fix.added}"></span>
 			<span class="minus-bg" style="flex: {fix.removed}"></span>
 		</div>
-		<div class="mt-auto">{@render foot(fix)}</div>
+		<div class="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+			{@render foot(fix)}
+			{#if post}<PostLink slug={post} />{/if}
+		</div>
 	</article>
 {/if}
 
