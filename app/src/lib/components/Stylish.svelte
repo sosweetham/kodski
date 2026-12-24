@@ -80,10 +80,11 @@
 		animation: hue 15s infinite linear;
 	}
 
-	/* on the light page the bright stops wash out: deeper ones, same cycle */
+	/* on the light page the bright stops wash out: deeper ones, same cycle. These two keep small text at 4.5:1 or
+	   better against the page all the way round the hue lap, in every theme (the lightest point of the lap decides) */
 	:global(html:not(.dark)) .stylish {
-		color: #a82f08;
-		background-image: linear-gradient(92deg, #a82f08, #b45309);
+		color: #7f2305;
+		background-image: linear-gradient(92deg, #7f2305, #853d06);
 	}
 
 	@keyframes hue {
