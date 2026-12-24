@@ -9,7 +9,6 @@
 	import { footer } from '$lib/stores/footer.svelte';
 	import { hero } from './data';
 	import { mode } from 'mode-watcher';
-	import anime from 'animejs';
 	import { onMount, tick } from 'svelte';
 
 	let { data } = $props();
@@ -17,8 +16,8 @@
 	/** icon variant suffix: the old site used the "-Light" icons in light mode */
 	const v = $derived(mode.current === 'dark' ? 'Dark' : 'Light');
 	const otherStuff = $derived([
-		`AndroidStudio-${v}`,
 		`AlpineJS-${v}`,
+		`AndroidStudio-${v}`,
 		`Arduino`,
 		`Astro`,
 		`AutoCAD-${v}`,
@@ -34,8 +33,8 @@
 		`CodePen-${v}`,
 		`CS`,
 		`CSS`,
-		`Dart-${v}`,
 		`D3-${v}`,
+		`Dart-${v}`,
 		`Discord`,
 		`DiscordBots`,
 		`Django`,
@@ -49,8 +48,8 @@
 		`Git`,
 		`Github-${v}`,
 		`GithubActions-${v}`,
-		`GoLang`,
 		`GitLab-${v}`,
+		`GoLang`,
 		`Godot-${v}`,
 		`Grafana-${v}`,
 		`GraphQL-${v}`,
@@ -58,8 +57,8 @@
 		`HTML`,
 		`Illustrator`,
 		`JavaScript`,
-		`Kotlin-${v}`,
 		`Kafka`,
+		`Kotlin-${v}`,
 		`Kubernetes`,
 		`LaTeX-${v}`,
 		`Linux-${v}`,
@@ -88,18 +87,18 @@
 		`Redis-${v}`,
 		`Redux`,
 		`Remix-${v}`,
-		`Rust`,
 		`Replit-${v}`,
+		`Rust`,
 		`Sass`,
 		`Sequelize-${v}`,
 		`SQLite`,
 		`StyledComponents`,
 		`Supabase-${v}`,
 		`Svelte`,
-		`Swift`,
 		`SVG-${v}`,
-		`Tauri-${v}`,
+		`Swift`,
 		`TailwindCSS-${v}`,
+		`Tauri-${v}`,
 		`ThreeJS-${v}`,
 		`TypeScript`,
 		`Vercel-${v}`,
@@ -178,13 +177,52 @@
 		else return;
 		e.preventDefault();
 	};
+	/**
+	 * The ripple of the icon wall. It used to be an anime.js timeline that set every tile's transform from
+	 * script on every frame, so its first run (and any busy moment) stuttered. Now the same movement is
+	 * sampled once into plain keyframes and handed to the browser, which plays transforms off the main thread.
+	 * Each tile leans 1px a column towards the click (100 ms), is pushed 2px a column away and swells (225 ms),
+	 * then springs back (1200 ms), every step with anime's default springy easing.
+	 */
+	const elastic = (t: number) => {
+		if (t <= 0 || t >= 1) return Math.min(1, Math.max(0, t));
+		const u = -t;
+		return 1 + Math.pow(2, 10 * u) * Math.sin(((u - 0.125) * (Math.PI * 2)) / 0.5);
+	};
+	const RIPPLE_MS = 1525;
+	const RIPPLE = (() => {
+		const steps: { offset: number; push: number; grow: number }[] = [{ offset: 0, push: 0, grow: 0 }];
+		// [start ms, length ms, push from, push to, swell from, swell to]
+		const parts = [
+			[0, 100, 0, -1, 0, 0],
+			[100, 225, -1, 2, 0, 1],
+			[325, 1200, 2, 0, 1, 0]
+		];
+		for (const [start, length, p0, p1, g0, g1] of parts) {
+			// a sample every 16 ms while the spring is moving, every 50 ms once it has settled (past 60%)
+			for (let t = 16; ; t += t < length * 0.6 ? 16 : 50) {
+				const at = Math.min(t, length);
+				const e = elastic(at / length);
+				steps.push({
+					offset: (start + at) / RIPPLE_MS,
+					push: p0 + (p1 - p0) * e,
+					grow: g0 + (g1 - g0) * e
+				});
+				if (at === length) break;
+			}
+		}
+		return steps;
+	})();
+	/** the running ripple, a tile each: a new click replaces it */
+	const rippling: (Animation | undefined)[] = [];
+	let rippleFrame = 0;
 	let createGrid = () => {};
-	let handleTileClick = (index: number, tile: HTMLDivElement) => {};
+	let handleTileClick = (index: number) => {};
 
 	const createTile = (index: number) => {
 		const tile = document.createElement('div');
 		tile.classList.add('stagger-tile');
-		tile.onclick = () => handleTileClick(index, tile);
+		tile.onclick = () => handleTileClick(index);
 		// the last row can have spare tiles: they stay empty
 		if (otherStuff[index]) {
 			tile.style.setProperty('background-image', `url(/icons/${otherStuff[index]}.svg)`);
@@ -210,36 +248,52 @@
 		let columns = 0;
 		let rows = 0;
 		let count = -1;
-		handleTileClick = (index: number, tile: HTMLDivElement) => {
-			const grid = [columns, rows];
-			count += 1;
-			anime({
-				targets: '.stagger-tile',
-				keyframes: [
-					{
-						translateX: anime.stagger('-1px', { grid: grid, from: index, axis: 'x' }),
-						translateY: anime.stagger('-1px', { grid: grid, from: index, axis: 'y' }),
-						duration: 100
-					},
-					{
-						translateX: anime.stagger('2px', { grid: grid, from: index, axis: 'x' }),
-						translateY: anime.stagger('2px', { grid: grid, from: index, axis: 'y' }),
-						scale: anime.stagger([1.1, 1], { grid: grid, from: index }),
-						duration: 225
-					},
-					{
-						translateX: 0,
-						translateY: 0,
-						scale: 1,
-						duration: 1200
-					}
-				],
-				delay: anime.stagger(80, { grid: grid, from: index })
-			});
+		handleTileClick = (index: number) => {
+			if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+			const tiles = iconsContainer?.querySelectorAll<HTMLElement>('.stagger-tile');
+			if (!tiles?.length || !columns) return;
+			const fromX = index % columns;
+			const fromY = Math.floor(index / columns);
+			const far = Math.max(
+				...[0, columns - 1].flatMap((x) => [0, rows - 1].map((y) => Math.hypot(x - fromX, y - fromY)))
+			);
+			rippling.length = tiles.length;
+			// nearest first: a tile only has to be ready by the time the wave reaches it (80 ms a tile away),
+			// so the set-up is spread over a few frames, a handful of tiles each, instead of all in the click
+			const order = Array.from(tiles, (tile, i) => {
+				const dx = (i % columns) - fromX;
+				const dy = Math.floor(i / columns) - fromY;
+				return { tile, i, dx, dy, dist: Math.hypot(dx, dy) };
+			}).sort((a, b) => a.dist - b.dist);
+			const began = Number(document.timeline.currentTime ?? performance.now());
+			cancelAnimationFrame(rippleFrame);
+			let next = 0;
+			const batch = () => {
+				for (const stop = Math.min(next + 8, order.length); next < stop; next++) {
+					const { tile, i, dx, dy, dist } = order[next];
+					// the nearest tile swells the most
+					const swell = 0.1 * (1 - dist / (far || 1));
+					rippling[i]?.cancel();
+					const run = tile.animate(
+						RIPPLE.map(({ offset, push, grow }) => ({
+							offset,
+							transform: `translate(${(dx * push).toFixed(2)}px, ${(dy * push).toFixed(2)}px) scale(${(1 + swell * grow).toFixed(4)})`
+						})),
+						{ duration: RIPPLE_MS }
+					);
+					// every tile runs off the click's clock, whichever frame it was set up in
+					run.startTime = began + 80 * dist;
+					rippling[i] = run;
+				}
+				if (next < order.length) rippleFrame = requestAnimationFrame(batch);
+			};
+			batch();
 		};
 		createGrid = () => {
 			if (!iconsContainer || !iconsNear) return;
 			iconsContainer.innerHTML = '';
+			cancelAnimationFrame(rippleFrame);
+			rippling.length = 0;
 			const minTiles = otherStuff.length;
 			const icoWidth = iconsContainer.offsetWidth || iconsContainer.parentElement?.clientWidth || 800;
 			// biggest tile (100px down to 40px, 28px on short phones) that lets the whole wall fit on one screen under its heading
@@ -561,5 +615,7 @@
 		background-size: contain;
 		background-repeat: no-repeat;
 		background-position: center;
+		/* its own layer, drawn once: the ripple then only moves layers, nothing is redrawn while it runs */
+		will-change: transform;
 	}
 </style>
