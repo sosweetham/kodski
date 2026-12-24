@@ -12,7 +12,7 @@ import type { PageLoad } from './$types';
 const modules = import.meta.glob<{ default: Component; metadata: PostMeta }>('/src/posts/*.svx');
 
 export const load: PageLoad = async ({ params, fetch }) => {
-	// the home and stuff pages are written as posts: send their old blog links to the real page
+	// the home and about pages are written as posts, and the stuff page is gone: send their old blog links to the real page
 	if (params.slug in pages) redirect(308, pages[params.slug]);
 	const missing = `Could not find post with slug, ${params.slug}`;
 	const loader = modules[`/src/posts/${params.slug}.svx`];

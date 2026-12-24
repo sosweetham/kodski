@@ -14,7 +14,7 @@ const modules = import.meta.glob<{ metadata?: PostMeta }>('/src/posts/*.svx', { 
 const prose = (source = '') =>
 	source.replace(/^---[\s\S]*?\n---/, '').replace(/<script[\s\S]*?<\/script>/g, '');
 
-/** Published posts, newest first. The pages written as posts (home, stuff) are not blog posts. */
+/** Published posts, newest first. The pages written as posts (home, about) are not blog posts. */
 const getPosts = () => {
 	const posts: Post[] = [];
 	for (const path in modules) {

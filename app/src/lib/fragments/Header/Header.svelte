@@ -17,7 +17,6 @@
 	const links = [
 		{ href: '/', label: 'Home', emoji: '🏡' },
 		{ href: '/journey', label: 'Journey', emoji: '📈' },
-		{ href: '/stuff', label: 'Stuff', emoji: '🪀' },
 		{ href: '/achievements', label: 'Achievements', emoji: '🏆' },
 		{ href: '/publications', label: 'Publications', emoji: '📄' }
 	];
