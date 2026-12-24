@@ -44,7 +44,7 @@ A VR rhythm game that plays BeatSaver maps. :$random$:
 
 </Project>
 
-<Project wide name="HazyQuill" year="2026" tile="Aa" post="hazyquill-a-reading-room" stack="SvelteKit, Tauri, FastAPI">
+<Project wide name="HazyQuill" year="2026" shot="hazyquill" post="hazyquill-a-reading-room" stack="SvelteKit, Tauri, FastAPI">
 
 A quiet reading room for serial fiction, from WhiffTech. Private for now. :$random$:
 

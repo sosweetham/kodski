@@ -151,6 +151,17 @@ export const shots: Shot[] = [
 		source: 'local'
 	},
 	{
+		slug: 'hazyquill',
+		src: '/images/journey/hazyquill.webp',
+		w: 1280,
+		ratio: '29 / 20',
+		focus: 'right top',
+		alt: 'HazyQuill with its Appearance panel open: nine page themes, accent colours and a choice of reading fonts',
+		year: 2026,
+		project: 'hazyquill',
+		source: 'local'
+	},
+	{
 		slug: 'purrse',
 		src: '/images/journey/purrse.webp',
 		w: 1280,

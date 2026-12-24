@@ -792,7 +792,8 @@ export const spine: Stop[] = [
 				title: 'HazyQuill',
 				links: [{ label: 'Write-up', href: '/blog/hazyquill-a-reading-room' }],
 				line: 'A quiet reading room for serial fiction. I got into books, then built a place to read them.',
-				big: { value: 'Aa', unit: 'the page bends to the reader' },
+				shots: ['hazyquill'],
+				boxed: true,
 				chips: ['WhiffTech', 'SvelteKit', 'Tauri', 'FastAPI'],
 				step: '',
 				cols: [2, 4]

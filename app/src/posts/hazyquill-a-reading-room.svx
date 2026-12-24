@@ -7,6 +7,7 @@ categories:
   - project
   - sveltekit
   - tauri
+cover: hazyquill
 published: true
 ---
 
