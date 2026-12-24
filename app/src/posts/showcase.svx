@@ -106,7 +106,7 @@ Auvo's wallet: your credentials on your phone, scan a QR code to sign in. :$rand
 
 </Project>
 
-<Project name="VCV" year="2024" tile="1st" github="https://github.com/auvoid/vcv" devpost="https://devpost.com/software/vcv-jev1yt" post="vcv-a-cv-you-can-check" stack="SvelteKit, NestJS">
+<Project name="VCV" year="2024" shot="vcv" github="https://github.com/auvoid/vcv" devpost="https://devpost.com/software/vcv-jev1yt" post="vcv-a-cv-you-can-check" stack="SvelteKit, NestJS">
 
 A CV whose claims are signed. First place, DIF hackathon 2024. :$random$:
 

@@ -133,6 +133,16 @@ export const shots: Shot[] = [
 		source: 'readme'
 	},
 	{
+		slug: 'vcv',
+		src: '/images/journey/vcv.webp',
+		w: 1280,
+		ratio: '9 / 5',
+		alt: 'VCV: the credentials page, with a QR code to scan with a wallet and share the credentials that go into the CV',
+		year: 2024,
+		project: 'vcv',
+		source: 'local'
+	},
+	{
 		slug: 'gplace',
 		src: '/images/journey/gplace.webp',
 		alt: 'Pixel art drawn on GPlace: two chibi characters, one with flowers in green hair and teal overalls, one with a pink bow and a blue dress',
