@@ -134,6 +134,8 @@
 	let iconsNear = $state(false);
 	let scrollContainer = $state<HTMLDivElement>();
 	let showScrollIndicator = $state(true);
+	/** phones: how far the hero's copy has been scrolled off towards the whole globe, 0 to 1 */
+	let heroAway = $state(0);
 
 	let handleResize = () => {};
 	let lastScrollTop = 0;
@@ -142,6 +144,7 @@
 		const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
 		const atEnd = scrollTop + clientHeight >= scrollHeight - 10;
 		showScrollIndicator = !atEnd;
+		heroAway = Math.min(1, scrollTop / (clientHeight * 0.4));
 
 		// Footer: show when near bottom (150px threshold), hide as soon as user scrolls up
 		const nearBottom = scrollTop + clientHeight >= scrollHeight - 150;
@@ -328,8 +331,13 @@
 	style="height: calc(100dvh - 6rem)"
 >
 	<!-- screen one: who I am on the left; on the right the globe, half of it past the edge of the page.
-	     On phones the copy is on top and the globe rises from the bottom edge -->
-	<section class="hero relative isolate min-h-[calc(100dvh-6rem)] w-full snap-start text-left">
+	     On phones the copy is on top with the top half of the globe under it, and the page stops once more
+	     with the whole globe in the middle of the screen -->
+	<section
+		class="hero relative isolate min-h-[calc(100dvh-6rem)] w-full snap-start text-left"
+		class:away={heroAway >= 1}
+		style:--away={heroAway}
+	>
 		<!-- first in the markup so the hover memes paint over it, last on screen -->
 		<div class="hero-globe-box relative"><HeroGlobe /></div>
 		<div class="hero-copy">
@@ -480,17 +488,28 @@
 		margin-inline: calc((100% - 100vw) / 2);
 		padding-inline: calc((100vw - 100%) / 2);
 	}
-	/* phones: the copy on top, and the globe rising from the bottom edge of the screen under it */
+	/* phones: a screen and a half. The first screen is the copy with the top half of the globe under it; the
+	   half screen after it is room for the rest of the globe */
 	.hero {
+		--screen: calc(100dvh - 6rem);
 		display: flex;
 		flex-direction: column;
+		height: calc(var(--screen) * 1.5);
 		padding-top: clamp(0.25rem, 4dvh - 1rem, 2.5rem);
+		padding-bottom: calc(var(--screen) / 2);
+		/* nothing of the globe runs into the next screen; sideways it reaches the screen's edges */
+		overflow-y: clip;
 	}
+	/* the copy fades as the page moves on to the globe, so nothing of it is left under the nav */
 	.hero-copy {
 		display: flex;
 		flex-direction: column;
 		gap: clamp(0.75rem, 2.4dvh, 1.5rem);
 		padding-bottom: clamp(0.5rem, 1.5dvh, 1rem);
+		opacity: calc(1 - var(--away, 0));
+	}
+	.hero.away .hero-copy {
+		visibility: hidden;
 	}
 	.hero-actions {
 		gap: clamp(0.75rem, 2.4dvh, 1.5rem);
@@ -507,13 +526,17 @@
 		.hero {
 			flex-direction: row;
 			align-items: stretch;
-			padding-top: 0;
+			height: auto;
+			padding-block: 0;
+			overflow-y: visible;
 		}
 		/* the copy takes the width its own lines need, and the globe gets all the rest */
 		.hero-copy {
 			flex: 0 1 auto;
 			max-width: 62%;
 			justify-content: center;
+			opacity: 1;
+			visibility: visible;
 			min-width: 0;
 			padding-block: clamp(0.5rem, 1.5dvh, 1rem);
 		}

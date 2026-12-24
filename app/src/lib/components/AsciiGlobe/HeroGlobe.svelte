@@ -1,7 +1,8 @@
 <script lang="ts">
-	// The ASCII globe as the home hero's edge: a big ball centred on the edge of the page, so the near half shows
-	// and the far half runs off the screen. The right edge from a tablet up, the bottom edge on phones. It fills
-	// its parent, whose right (or bottom) edge must be the page's, in a section with `relative isolate`.
+	// The ASCII globe of the home hero. From a tablet up it is a big ball centred on the right edge of the page:
+	// the near half shows and the far half runs off the screen. On phones it is the whole ball, centred on the
+	// bottom edge of its parent: the first screen shows its top half, and the page stops again on all of it.
+	// It fills its parent, whose right (or bottom) edge must be the screen's, in a section with `relative isolate`.
 	import AsciiGlobe from './AsciiGlobe.svelte';
 
 	/** the ball may be this much longer than its box along the edge: its ends then run off, and fade out as they go */
@@ -9,35 +10,39 @@
 	const MAX = 1400;
 	/** room kept clear between the copy and the ball's rim (twice this is in the .disc rule) */
 	const GAP = 24;
+	/** phones: room kept clear on each side of the whole ball (twice this is in the .disc rule) */
+	const SIDE = 12;
 	/** how far in from the box's two ends the fade runs (the same length is in the .rim rule) */
 	const FADE = 48;
 
 	let boxW = $state(0);
 	let boxH = $state(0);
 	let screenW = $state(0);
-	/** phones (the same 640px as the page and the rules below): the ball rises from the bottom edge */
+	/** phones (the same 640px as the page and the rules below): the whole ball, in a box twice its parent's height */
 	const low = $derived(screenW > 0 && screenW < 640);
-	/** as big as the room allows: the half on screen fills the box, out from the edge it sits on */
+	/** phones: all of it fits the screen's width. Wider: the half on screen fills the box, out from the right edge */
 	const diameter = $derived(
 		Math.max(
 			120,
 			Math.round(
 				low
-					? Math.min(boxH * 2 - GAP * 2, boxW * TALL, MAX)
+					? Math.min(boxH - GAP * 2, boxW - SIDE * 2, MAX)
 					: Math.min(boxW * 2 - GAP * 2, boxH * TALL, MAX)
 			)
 		)
 	);
-	/** the ball's centre: on the box's bottom edge, or on its right edge */
+	/** the ball's centre: the middle of the box, or its right edge */
 	const centre = $derived(low ? boxW / 2 : boxW);
-	const top = $derived(Math.round(low ? boxH - diameter / 2 : (boxH - diameter) / 2));
+	const top = $derived(Math.round((boxH - diameter) / 2));
 	/** a small ball gets a smaller character cell so the continents still read */
 	const cell = $derived(diameter < 340 ? 4 : diameter < 520 ? 5 : diameter < 1000 ? 6 : 7);
 	const sized = $derived(boxH > 0);
-	/** the characters thin out towards the ball's own rim, and towards the box's two ends where it is cut */
+	/** the characters thin out towards the ball's own rim, and towards the box's top and bottom where a tall ball is cut */
 	const fade = $derived(
 		`radial-gradient(circle at ${centre}px ${top + diameter / 2}px, black ${Math.round(diameter * 0.42)}px, transparent ${Math.round(diameter / 2)}px), ` +
-			`linear-gradient(${low ? 'to right, ' : ''}transparent, black ${FADE}px, black calc(100% - ${FADE}px), transparent)`
+			(low
+				? 'linear-gradient(black, black)'
+				: `linear-gradient(transparent, black ${FADE}px, black calc(100% - ${FADE}px), transparent)`)
 	);
 	/** an empty 1400px square (the biggest the ball gets) for the disc to take its shape from */
 	const SQUARE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1400'/%3E`;
@@ -113,26 +118,26 @@
 			0 0 1rem color-mix(in oklab, var(--primary) 38%, transparent),
 			inset 0 0.5rem 3.5rem color-mix(in oklab, var(--primary) 26%, transparent);
 	}
-	/* phones: the same, turned a quarter. The ball sits on the bottom edge and its sides run off and fade */
+	/* phones: the whole ball. The box reaches as far under its parent as the parent is tall, so the ball's middle
+	   is the parent's bottom edge: the first screen ends there, and the page stops next with the ball centred */
 	@media (max-width: 639px) {
+		.hero-globe {
+			inset: 0 0 -100%;
+			scroll-snap-align: center;
+			scroll-snap-stop: always;
+		}
 		.rim {
-			inset: calc(var(--halo) * -1) 0 0;
-			mask-image: linear-gradient(
-				to right,
-				transparent,
-				black 48px,
-				black calc(100% - 48px),
-				transparent
-			);
+			--halo: 4rem;
+			inset: calc(var(--halo) * -1) 0;
+			mask-image: none;
 		}
 		.span {
-			inset: var(--halo) -22.5% auto;
+			inset: var(--halo) 0;
 			width: auto;
-			height: calc((100% - var(--halo)) * 2);
 		}
 		.disc {
-			max-width: 100%;
-			max-height: min(100% - 48px, 1400px);
+			max-width: calc(100% - 24px);
+			max-height: calc(100% - 48px);
 		}
 	}
 </style>
