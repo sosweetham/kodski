@@ -57,7 +57,7 @@ Native system UI for Tauri 2: an iOS tab bar over the webview and other system c
 </Project>
 <Project name="tauri-plugin-health" year="2026" icon="Tauri" themed crate="tauri-plugin-health" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-health-api" github="https://github.com/sosweetham/tauri-plugin-health" post="four-tauri-plugins">
 
-Activity, sleep, heart-rate and workout data for Tauri 2 apps, through Apple HealthKit. :$random$:
+Activity, sleep, heart-rate and workout data for Tauri 2 apps, through HealthKit and Health Connect. :$random$:
 
 </Project>
 <Project name="tauri-plugin-rekognition-liveness" year="2026" icon="Tauri" themed crate="tauri-plugin-rekognition-liveness" npm="https://www.npmjs.com/package/@ensombl/tauri-plugin-rekognition-liveness-api" github="https://github.com/ensombl/tauri-plugin-rekognition-liveness" post="four-tauri-plugins">
@@ -89,9 +89,9 @@ Fix S3 API wildcard matching for IAM-compliant resource policies
 ## Noteworthy
 
 <Projects>
-<Project name="Kodski" year="2024" shot="kodski-2023" github="https://github.com/sosweetham/kodski" post="this-site-rebuilt">
+<Project name="Kodski" year="2023–2026" shot="kodski-2023" github="https://github.com/sosweetham/kodski" post="this-site-rebuilt">
 
-This very site! :$random$: Built with SvelteKit, shadcn-svelte, Threlte for 3D, and mdsvex for content. :$random$:
+This very site! :$random$: Svelte 4 and Skeleton in 2023, rebuilt in 2026.
 
 </Project>
 <Project name="AuvoID" year="2024" shot="auvoid-template" post="auvoid-no-code-credentials">
@@ -106,7 +106,7 @@ Auvo's wallet for digital credentials. :$random$: Keeps your credentials on your
 </Project>
 <Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed crate="tauri-plugin-crypto-hw" npm="https://www.npmjs.com/package/@auvo/tauri-plugin-crypto-hw-api" github="https://github.com/auvoid/tauri-plugin-crypto-hw" post="keys-that-never-leave-the-phone">
 
-Android/iOS StrongBox and Secure Enclave bindings and wrapper for Tauri. :$random$: Enables hardware-backed cryptography in cross-platform desktop and mobile apps. Property of Auvo OÜ. :$random$:
+Android/iOS StrongBox and Secure Enclave bindings and wrapper for Tauri. :$random$: Enables hardware-backed cryptography in mobile apps. Property of Auvo OÜ. :$random$:
 
 </Project>
 <Project name="tauri-plugin-torch" year="2025" icon="Tauri" themed crate="tauri-plugin-torch" npm="https://www.npmjs.com/package/@tauri-community/plugin-torch" github="https://github.com/tauri-community/tauri-plugin-torch" post="a-flashlight-plugin">
@@ -150,11 +150,6 @@ These projects were built for Guilded and are no longer available after Guilded'
 JS/TS wrapper for the CardBoard API. :$random$: Provided a clean interface for integrating with the CardBoard OAuth ecosystem. :$random$:
 
 </Project>
-<Project old name="sveltekit-place" year="2023–2024" icon="Svelte" github="https://github.com/sohamjaiswal/sveltekit-place">
-
-A r/place clone made in SvelteKit with Cardboard OAuth integration. :$random$: Collaborative pixel canvas experience. :$random$:
-
-</Project>
 <Project old name="ghorde" year="2023" icon="TypeScript" github="https://github.com/ghorde/ghorde">
 
 Guilded fun bot with FREE Image Generation using the Horde API. :$random$:
@@ -162,7 +157,7 @@ Guilded fun bot with FREE Image Generation using the Horde API. :$random$:
 </Project>
 <Project old name="Grimoire" year="2024" icon="Python" themed github="https://github.com/sosweetham/Grimoire">
 
-A handy spell book of unlimited secrets for lands unencountered. :$random$: A Python project for managing and discovering content. :$random$:
+A Guilded bot in Python: a handy spell book of unlimited secrets for lands unencountered. :$random$:
 
 </Project>
 <Project old name="GPlace" year="2023–2024" icon="Svelte" gone="GPlace.ink" github="https://github.com/sohamjaiswal/sveltekit-place">
@@ -175,9 +170,9 @@ GPlace was my reddit.com/r/place reverse engineering project where I tried to re
 Cardboard was my rfc6749/OAuth2.0 compliant third party OpenID provider for the Guilded platform, with a fully functional admin panel and user dashboard. :$random$: It had wrapper libs for NodeJS and NextAuthJS, plus a popular Python wrapper from its developer community. :$random$:
 
 </Project>
-<Project old name="GRASS" year="2023" icon="Rust" github="https://github.com/sohamjaiswal/grass">
+<Project old name="GRASS" year="2023" icon="Tauri" themed github="https://github.com/sohamjaiswal/grass">
 
-My first app in Tauri and introduction to Rust. :$random$: GRASS allowed you to set your Guilded **✨RICH✨** status to the song you were listening to on Spotify. Open source and made for myself, but available for others too. :$random$:
+My first Tauri app. :$random$: GRASS allowed you to set your Guilded **✨RICH✨** status to the song you were listening to on Spotify. Open source and made for myself, but available for others too. :$random$:
 
 </Project>
 </Projects>
