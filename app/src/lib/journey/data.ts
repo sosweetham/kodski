@@ -665,6 +665,20 @@ export const spine: Stop[] = [
 			{ kind: 'life', cols: [2, 4] },
 			{
 				kind: 'card',
+				when: 'Aug',
+				title: 'Sloppy',
+				links: [{ label: 'Write-up', href: '/blog/sloppy-why-beside-the-code' }],
+				href: 'https://github.com/sloppy-sh/sloppy',
+				line: 'Notes that keep the why beside the code, for people and agents.',
+				shots: ['sloppy-graph'],
+				then: 'Read it at the desk, or in a headset that finds the desk over iroh.',
+				chips: ['Tauri', 'Godot', 'iroh', 'MCP'],
+				step: '',
+				boxed: true,
+				cols: [2, 4]
+			},
+			{
+				kind: 'card',
 				when: 'Nov',
 				title: 'OpenLoop',
 				links: [{ label: 'Write-up', href: '/blog/openloop-mac-to-quest' }],
