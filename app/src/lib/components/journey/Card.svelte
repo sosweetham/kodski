@@ -223,6 +223,17 @@
 		gap: 0.75rem;
 		align-self: start;
 	}
+	.note h3 {
+		overflow-wrap: anywhere;
+	}
+	/* a quarter-row cell on a small laptop: the emote goes on top, so the title keeps its line */
+	@container cell (max-width: 13.5rem) {
+		.note {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.5rem;
+		}
+	}
 	.when {
 		font-size: 0.75rem;
 		font-weight: 700;
