@@ -3,6 +3,7 @@
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import { shot as findShot } from '$lib/journey/data';
+	import { shotSrcset } from '$lib/journey/shots';
 
 	/**
 	 * One project card for the stuff post. The picture is a screenshot from $lib/journey/shots.ts when
@@ -103,6 +104,8 @@
 			>
 				<img
 					src={picture.src}
+					srcset={shotSrcset(picture)}
+					sizes={shotSrcset(picture) ? 'auto, (max-width: 640px) 90vw, 400px' : undefined}
 					alt={picture.alt}
 					loading="lazy"
 					decoding="async"
