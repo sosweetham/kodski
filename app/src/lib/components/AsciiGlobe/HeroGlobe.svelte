@@ -3,7 +3,7 @@
 	// It fills its parent, which must be positioned and sit in a section with `relative isolate`.
 	import AsciiGlobe from './AsciiGlobe.svelte';
 
-	/** room left clear under the ball for the "Scroll for more" pill, and above it for the glow */
+	/** room left clear under the ball for the "Scroll for more" pill, and above it for the glow (the same two numbers are in the .disc rule) */
 	const FOOT = 52;
 	const HEAD = 12;
 
@@ -13,22 +13,18 @@
 	const diameter = $derived(
 		Math.max(120, Math.round(Math.min(boxH - FOOT - HEAD, boxW - 32, 760)))
 	);
-	const top = $derived(Math.max(HEAD, Math.round((boxH - FOOT - diameter) / 2)));
+	const top = $derived(HEAD + Math.max(0, Math.round((boxH - FOOT - HEAD - diameter) / 2)));
 	/** a small ball gets a smaller character cell so the continents still read */
 	const cell = $derived(diameter < 340 ? 4 : diameter < 520 ? 5 : 6);
 	const sized = $derived(boxH > 0);
+	/** an empty 760px square (the biggest the ball gets) for the disc to take its shape from */
+	const SQUARE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='760'/%3E`;
 </script>
 
-<div
-	class="hero-globe"
-	style:--d="{diameter}px"
-	style:--top="{top}px"
-	bind:clientWidth={boxW}
-	bind:clientHeight={boxH}
-	aria-hidden="true"
->
-	<!-- the ball's body and the glow along its rim, under the characters -->
-	<div class="rim" class:sized><span></span></div>
+<div class="hero-globe" bind:clientWidth={boxW} bind:clientHeight={boxH} aria-hidden="true">
+	<!-- the ball's body and the glow along its rim, under the characters. Sized by CSS alone (the same sums as
+	     `diameter` and `top`), so it is in the first paint: before the script, and with no script at all -->
+	<div class="rim"><img class="disc" src={SQUARE} alt="" /></div>
 	<!-- held so India, Estonia and Singapore are on the near side at load. One cell smaller than the rim all
 	     round: the characters on its edge stay inside the disc -->
 	{#if sized}
@@ -60,23 +56,17 @@
 		position: absolute;
 		inset: calc(var(--halo) * -1) 0 0;
 		z-index: -1;
-		opacity: 0;
-		transition: opacity 900ms ease-out;
 	}
-	.rim.sized {
-		opacity: 1;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.rim {
-			transition: none;
-		}
-	}
-	.rim span {
+	/* an empty square picture: it takes the biggest size that fits both limits and stays square, which a plain box
+	   cannot do without a script. Centred in the room between the head and the foot. */
+	.disc {
 		position: absolute;
-		top: calc(var(--halo) + var(--top));
-		left: calc(50% - var(--d) / 2);
-		width: var(--d);
-		height: var(--d);
+		inset: calc(var(--halo) + 12px) 16px 52px;
+		margin: auto;
+		max-width: min(100% - 32px, 760px);
+		max-height: calc(100% - var(--halo) - 64px);
+		min-width: 120px;
+		min-height: 120px;
 		border-radius: 50%;
 		background: color-mix(in oklab, var(--background) 45%, transparent);
 		box-shadow:
