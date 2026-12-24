@@ -60,14 +60,15 @@
 	<!-- the ball's body and the glow along its rim, under the characters. Sized by CSS alone (the same sums as
 	     `diameter` and `top`), so it is in the first paint: before the script, and with no script at all -->
 	<div class="rim"><div class="span"><img class="disc" src={SQUARE} alt="" /></div></div>
-	<!-- held so India is on the half that shows at load. One cell smaller than the rim all round: the characters
+	<!-- upright on phones, north at the top; leaning a little on wider screens. Held so India is on the half
+	     that shows at load. One cell smaller than the rim all round: the characters
 	     on its edge stay inside the disc -->
 	{#if sized}
 		<AsciiGlobe
 			rise={{ diameter: diameter - cell * 2, top: top + cell, centre }}
-			tilt={low ? [-0.2, 0.42] : [0.3, 0.2]}
+			tilt={low ? [0, 0] : [0.3, 0.2]}
 			sun={[-0.1, 0.25, 0.96]}
-			lng={low ? 62 : 112}
+			lng={low ? 78 : 112}
 			period={200}
 			{cell}
 			accent="--pin"
