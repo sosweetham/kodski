@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import { shot as findShot } from '$lib/journey/data';
 
@@ -14,6 +15,7 @@
 		icon = '',
 		themed = false,
 		href = '',
+		post = '',
 		github = '',
 		docs = '',
 		npm = '',
@@ -34,6 +36,8 @@
 		themed?: boolean;
 		/** makes the name a link (used for pull requests) */
 		href?: string;
+		/** the write-up on this site: a file name in src/posts, without .svx */
+		post?: string;
 		github?: string;
 		/** a documentation site */
 		docs?: string;
@@ -124,8 +128,13 @@
 		<div class="text text-muted-foreground text-sm leading-relaxed">
 			{@render children?.()}
 		</div>
-		{#if github || docs || npm || crate || gone}
+		{#if post || github || docs || npm || crate || gone}
 			<div class="mt-auto flex flex-wrap items-center gap-2 pt-1">
+				{#if post}
+					<a class={link} href="/blog/{post}">
+						Write-up <ArrowRight class="size-3.5 opacity-60" aria-hidden="true" />
+					</a>
+				{/if}
 				{#if github}
 					<a class={link} href={github} target="_blank" rel="noopener noreferrer">
 						Github <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
