@@ -21,6 +21,8 @@ The best feature of this plugin is a function it doesn't have. :pepeevilthink: T
 
 `tauri-plugin-crypto-hw` gives a Tauri app a signing key that sits in the Secure Enclave on iOS and in StrongBox on Android. I wrote it at Auvo OÜ (it's theirs, and it's public) in one week of May 2025: first commit on the 5th, on crates.io on the 12th.
 
+It was built for the eID wallet in the [MetaState prototype](/blog/metastate-eid-wallet), back when MetaState was Auvo's client. Auvo has since gone defunct, and MetaState moved over to Ensombl.
+
 The whole API is five commands. Try them, then try the red one:
 
 <IdEnclave />
