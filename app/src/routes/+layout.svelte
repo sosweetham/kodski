@@ -100,4 +100,13 @@
 	.skip-link:focus {
 		transform: none;
 	}
+
+	/* phones: the menu button and its pet float over the text column, so the page fades out before it
+	   reaches them. Solid again from 92px, and a page starts at 96px: nothing is eaten at its top */
+	@media (max-width: 639.98px) {
+		#page {
+			-webkit-mask-image: linear-gradient(to bottom, transparent 2rem, #000 5.75rem);
+			mask-image: linear-gradient(to bottom, transparent 2rem, #000 5.75rem);
+		}
+	}
 </style>
