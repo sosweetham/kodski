@@ -244,6 +244,11 @@ hgroup {
 .prose .shiki code {
 	font-size: 0.875em;
 }
+/* a hover type is see-through until hovered, but its <pre> could still take keyboard focus: an
+   invisible tab stop. Hidden for real, it leaves the tab order too */
+.twoslash .twoslash-hover:not(:hover) .twoslash-popup-container {
+	visibility: hidden;
+}
 
 .hide-scrollbar {
 	-ms-overflow-style: none;

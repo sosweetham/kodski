@@ -31,6 +31,17 @@
 		window.addEventListener('vite:preloadError', onPreloadError);
 		return () => window.removeEventListener('vite:preloadError', onPreloadError);
 	});
+
+	/** what scrolls: #page, or on home its snap container once that can take focus */
+	const scrollRoot = () => {
+		const main = document.getElementById('page');
+		return main?.querySelector<HTMLElement>('.snap-y[tabindex]') ?? main;
+	};
+
+	function skipToContent(event: MouseEvent) {
+		event.preventDefault();
+		scrollRoot()?.focus({ preventScroll: true });
+	}
 </script>
 
 <svelte:head>
@@ -40,9 +51,15 @@
 <ModeWatcher disableTransitions={false} />
 
 <div class="flex h-full flex-col overflow-hidden">
+	<!-- first tab stop: jumps over the pets and the nav. Without scripts it is a plain #page link -->
+	<a href="#page" class="skip-link" onclick={skipToContent}>Skip to content</a>
 	<Header />
 	<!-- #page is the scroll root of every route except home (home scrolls inside its own .snap-y) -->
-	<main id="page" class="flex flex-1 flex-col overflow-x-hidden overflow-y-auto scroll-smooth">
+	<main
+		id="page"
+		tabindex="-1"
+		class="flex flex-1 flex-col overflow-x-hidden overflow-y-auto scroll-smooth outline-none"
+	>
 		<div class="container mx-auto mt-24 flex-1 px-4">
 			<Transition url={data.url}>
 				{@render children()}
@@ -58,3 +75,22 @@
 		{/if}
 	</main>
 </div>
+
+<style>
+	/* parked above the screen until it takes focus */
+	.skip-link {
+		position: fixed;
+		top: 0.5rem;
+		left: 0.5rem;
+		z-index: 60;
+		transform: translateY(-300%);
+		border-radius: 9999px;
+		background: var(--primary);
+		padding: 0.5rem 1rem;
+		font-weight: 700;
+		color: var(--primary-foreground);
+	}
+	.skip-link:focus {
+		transform: none;
+	}
+</style>

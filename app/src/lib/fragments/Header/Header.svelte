@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { DropdownMenu as MenuPrimitive } from 'bits-ui';
+	import { mode, toggleMode } from 'mode-watcher';
 	import NavPets from '$lib/components/pets/NavPets.svelte';
 	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
 	import * as Sheet from '$lib/components/ui/sheet';
@@ -22,6 +24,7 @@
 	const blog = { href: '/blog', label: 'Blog', emoji: '📜' };
 
 	let sheetOpen = $state(false);
+	let themeOpen = $state(false);
 
 	const isActive = (href: string) =>
 		href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href);
@@ -90,7 +93,7 @@
 			{/each}
 		</div>
 		<div class="flex items-center gap-2 lg:gap-4">
-			<DropdownMenu.Root>
+			<DropdownMenu.Root bind:open={themeOpen}>
 				<DropdownMenu.Trigger
 					class="hover:bg-primary/15 data-open:bg-primary/15 focus-visible:ring-ring relative inline-flex h-9 items-center gap-2 rounded-full px-3 text-base transition-colors outline-none after:absolute after:-inset-y-1 after:inset-x-0 focus-visible:ring-2"
 				>
@@ -98,11 +101,24 @@
 					<span class="hidden md:inline">Theme</span>
 					<ChevronDown class="size-4 opacity-50" />
 				</DropdownMenu.Trigger>
-				<DropdownMenu.Content align="end" class="w-60 p-2">
-					<div class="flex items-center justify-between px-1.5 py-1">
-						<span class="text-sm font-semibold">Mode</span>
-						<ModeSwitch />
-					</div>
+				<!-- Tab leaves a menu: close it, so focus never sits outside an open one -->
+				<DropdownMenu.Content
+					align="end"
+					class="w-60 p-2"
+					onkeydown={(e) => {
+						if (e.key === 'Tab') themeOpen = false;
+					}}
+				>
+					<!-- a menu item like the palettes under it, so the arrow keys reach it too -->
+					<MenuPrimitive.CheckboxItem
+						checked={mode.current === 'dark'}
+						onCheckedChange={toggleMode}
+						closeOnSelect={false}
+						class="focus:bg-accent focus:text-accent-foreground flex cursor-default items-center justify-between rounded-md px-1.5 py-1 text-sm font-semibold outline-hidden select-none"
+					>
+						Dark mode
+						<ModeSwitch decorative />
+					</MenuPrimitive.CheckboxItem>
 					<DropdownMenu.Separator class="my-2" />
 					<DropdownMenu.RadioGroup value={theme.current} onValueChange={setTheme}>
 						{#each themes as t (t.type)}
