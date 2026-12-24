@@ -1,0 +1,39 @@
+---
+title: Purrse fell out of HazyQuill
+description: December 2026. A fiction site needs to pay its authors. Working out how turned into a second product.
+date: '2026-12-1'
+written: '2026-12-24'
+categories:
+  - project
+  - payments
+published: true
+---
+
+<script>
+  import PurrseSplit from '$lib/components/blog/PurrseSplit.svelte';
+</script>
+
+[HazyQuill](/blog/hazyquill-a-reading-room) lets readers pay authors. That sentence hides a whole company. :pepehmm:
+
+When you sell to people around the world, somebody has to be the **merchant of record**: the name on the receipt, the one who answers for tax, refunds and chargebacks. The usual move is to rent one and hand it a slice of every sale.
+
+Then we realised we didn't have to. With our own company, [WhiffTech](https://whifftech.com), and Stripe Connect underneath, we could be our own. :gigachad:
+
+## So the money moved out
+
+Once the money code was ours, it had no business living inside a fiction site:
+
+<PurrseSplit />
+
+On 1 December 2026 it became its own service, Purrse. HazyQuill is its first customer and talks to it like any other would.
+
+Two rules came with the move:
+
+- **No fiction words in Purrse.** It knows sellers, products and payouts. It has never heard of a chapter.
+- **Money code fails closed.** Nothing moves without a record written first, and anything uncertain waits for a person.
+
+## What it is now
+
+Payments for independent creators: sell something, get paid. Bigger than the feature it started as.
+
+It is private for now. :pepesip:
