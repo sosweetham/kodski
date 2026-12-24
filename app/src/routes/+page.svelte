@@ -311,16 +311,16 @@
 			</div>
 		</div>
 	</section>
-	<!-- screen two: the code intro, with the skyline beside it from lg -->
+	<!-- screen two: the code intro, with the skyline beside it from lg, and under it on a tall tablet -->
 	<section
 		class="flex min-h-[calc(100dvh-6rem)] w-full snap-start flex-col justify-center pt-4 pb-16 lg:flex-row lg:items-center lg:gap-16 lg:py-8"
 	>
 		<div class="prose code-intro mx-auto w-full text-inherit lg:mx-0 lg:w-1/2 lg:max-w-none">
 			<data.content />
 		</div>
-		<div class="hidden flex-col justify-center gap-4 lg:flex lg:w-1/2">
+		<div class="skyline hidden flex-col justify-center gap-4 lg:flex lg:w-1/2">
 			<!-- the skyline is a square: on short screens it is capped by height so its label stays on screen -->
-			<div class="mx-auto w-full max-w-[calc(100dvh-15rem)]"><GhSkyLine /></div>
+			<div class="skyline-box mx-auto w-full max-w-[calc(100dvh-15rem)]"><GhSkyLine /></div>
 			<h2 class="h1 w-full text-center">GitHub SkyLine</h2>
 		</div>
 	</section>
@@ -474,6 +474,25 @@
 	}
 	.code-intro :global(pre) {
 		margin-block: 0;
+	}
+	/* from lg the code grows with the screen: it owns half of it */
+	@media (min-width: 1024px) {
+		.code-intro :global(p) {
+			font-size: clamp(1rem, 1.15vw, 1.375rem);
+		}
+		.code-intro :global(pre code) {
+			font-size: clamp(0.8rem, 0.95vw, 1.05rem);
+		}
+	}
+	/* a tall tablet (portrait): room for the skyline under the code, sized by the height the code leaves */
+	@media (min-width: 768px) and (max-width: 1023px) and (min-height: 900px) {
+		.skyline {
+			display: flex;
+			margin-top: 1.5rem;
+		}
+		.skyline-box {
+			max-width: calc(100dvh - 38rem);
+		}
 	}
 	@media (max-width: 639px) {
 		.code-intro :global(pre code) {
