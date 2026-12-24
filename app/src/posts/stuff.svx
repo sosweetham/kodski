@@ -154,6 +154,16 @@ My first repo: a Discord bot that paid a point for every message. :$random$:
 Runner-up at the Tangle Labs hackathon. The idea placed, not the code. :$random$:
 
 </Project>
+<Project name="PP" year="2022" icon="React" themed github="https://github.com/sohamjaiswal/pp" stack="React, Storybook, Sass">
+
+My first portfolio: React pieces and a template to build one from. :$random$:
+
+</Project>
+<Project name="CommonComponentsLib" year="2022" icon="MaterialUI" themed github="https://github.com/sohamjaiswal/CommonComponentsLib" stack="React, Material UI, Storybook">
+
+My first component library, after a frontend internship. :$random$:
+
+</Project>
 </Projects>
 
 ## Earlier contributions
@@ -213,6 +223,11 @@ Guilded fun bot with FREE image generation. :$random$:
 <Project old name="Grimoire" year="2024" icon="Python" themed github="https://github.com/sosweetham/Grimoire" stack="Python, guilded.py, SurrealDB">
 
 A Guilded bot: a handy spell book of unlimited secrets. :$random$:
+
+</Project>
+<Project old name="Dashy" year="2022" icon="TypeScript" github="https://github.com/sohamjaiswal/dashy" stack="Nx, React, Express, MongoDB">
+
+A moderation bot for Guilded, with its own API and dashboard. :$random$:
 
 </Project>
 </Projects>
