@@ -1,4 +1,15 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
-	"framework": "sveltekit"
+	"framework": "sveltekit",
+	"headers": [
+		{
+			"source": "/(fonts|models|icons|emojis|images)/(.*)",
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=604800, stale-while-revalidate=2592000"
+				}
+			]
+		}
+	]
 }
