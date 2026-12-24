@@ -17,6 +17,7 @@
 	/** icon variant suffix: the old site used the "-Light" icons in light mode */
 	const v = $derived(mode.current === 'dark' ? 'Dark' : 'Light');
 	const otherStuff = $derived([
+		`AndroidStudio-${v}`,
 		`AlpineJS-${v}`,
 		`Arduino`,
 		`Astro`,
@@ -33,6 +34,7 @@
 		`CodePen-${v}`,
 		`CS`,
 		`CSS`,
+		`Dart-${v}`,
 		`D3-${v}`,
 		`Discord`,
 		`DiscordBots`,
@@ -47,6 +49,7 @@
 		`Git`,
 		`Github-${v}`,
 		`GithubActions-${v}`,
+		`GoLang`,
 		`GitLab-${v}`,
 		`Godot-${v}`,
 		`Grafana-${v}`,
@@ -55,6 +58,7 @@
 		`HTML`,
 		`Illustrator`,
 		`JavaScript`,
+		`Kotlin-${v}`,
 		`Kafka`,
 		`Kubernetes`,
 		`LaTeX-${v}`,
@@ -84,6 +88,7 @@
 		`Redis-${v}`,
 		`Redux`,
 		`Remix-${v}`,
+		`Rust`,
 		`Replit-${v}`,
 		`Sass`,
 		`Sequelize-${v}`,
@@ -91,7 +96,9 @@
 		`StyledComponents`,
 		`Supabase-${v}`,
 		`Svelte`,
+		`Swift`,
 		`SVG-${v}`,
+		`Tauri-${v}`,
 		`TailwindCSS-${v}`,
 		`ThreeJS-${v}`,
 		`TypeScript`,
@@ -105,7 +112,7 @@
 	const picks = $derived(data.picks);
 	/** the icon file names as words, for the hidden list beside the wall */
 	const otherNames = $derived(
-		otherStuff.map((icon) => icon.replace(/-(Light|Dark)$/, '').replace(/^CS$/, 'C#'))
+		otherStuff.map((icon) => icon.replace(/-(Light|Dark)$/, '').replace(/^CS$/, 'C#').replace(/^GoLang$/, 'Go'))
 	);
 
 	// the hero line: [bracketed] parts are the gradient words, each with its meme; hyphens do not break ("text-first")
