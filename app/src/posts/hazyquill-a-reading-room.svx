@@ -1,0 +1,39 @@
+---
+title: I started reading books. Then I built a place to read them.
+description: HazyQuill, May 2026. Serial fiction, on a page that bends to whoever is reading it.
+date: '2026-5-22'
+written: '2026-12-24'
+categories:
+  - project
+  - sveltekit
+  - tauri
+published: true
+---
+
+<script>
+  import HqReader from '$lib/components/blog/HqReader.svelte';
+</script>
+
+Somewhere along the way I became a person who reads books. :blobfoxnerd: Long ones, on my phone, at night.
+
+And the places you read serial fiction online are loud: ads, coins, streaks, widgets fighting the story for the page. So in May 2026 we started HazyQuill, the flagship of my company, [WhiffTech](https://whifftech.com). A quiet reading room.
+
+## The page belongs to the reader
+
+Everyone's eyes are different, so the page should bend:
+
+<HqReader />
+
+That is the whole idea, as a toy. In HazyQuill the paper, the typeface, the size and the width are meant to be yours, even before you make an account, with typefaces made for dyslexic readers and bionic reading for people it helps.
+
+The rule we wrote down first: **the story is the protagonist**. Anything on screen that isn't the story has to earn its place.
+
+## The other half
+
+Readers need writers. Authors get a calm studio, publish chapter by chapter, and can be paid for it. That last part turned out to be [a company of its own](/blog/purrse-fell-out-of-hazyquill). :kekw:
+
+## How it's built
+
+One set of pages, two shells: a SvelteKit site for the browser, and the same site inside Tauri for phones and desktops. Built with a partner, and with agents, the way [I build now](/blog/how-i-build-now).
+
+It is private for now. :pepesip:
