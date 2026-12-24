@@ -7,6 +7,7 @@
 	import Header from '$lib/fragments/Header/Header.svelte';
 	import Transition from '$lib/components/Transition.svelte';
 	import { footer } from '$lib/stores/footer.svelte';
+	import Contact from '$lib/components/Contact.svelte';
 
 	let { data, children } = $props();
 
@@ -75,11 +76,22 @@
 				{@render children()}
 			</Transition>
 		</div>
+		<!-- every page but home and /contact itself ends on the way to reach me -->
+		{#if page.url.pathname !== '/' && page.url.pathname !== '/contact'}
+			<div class="container mx-auto mt-16 px-4">
+				<Contact />
+			</div>
+		{/if}
 		{#if page.url.pathname !== '/' || footer.visible}
 			<footer class="container mx-auto mt-12 px-4 pb-4">
 				<hr class="mb-3" />
 				<p class="text-muted-foreground text-center text-sm text-balance">
 					I enjoyed making this, I hope you enjoyed reading it :D
+					<a
+						href="/contact"
+						class="text-foreground ml-1 inline-flex min-h-10 items-center font-medium underline underline-offset-4"
+						>Hit me up</a
+					>
 				</p>
 			</footer>
 		{/if}
