@@ -29,3 +29,5 @@ A polyglot in progress: three languages from home, two I'm still chasing. :blobf
 ## I watch
 
 <Shows />
+
+<small>Covers and posters belong to their publishers and studios. The drawings are mine.</small>
