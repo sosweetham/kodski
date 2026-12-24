@@ -3,7 +3,8 @@
  * (see hooks.server.ts); dark mode is the `.dark` class on <html> (mode-watcher).
  *
  * Each palette only sets a few seeds (light + dark): --surface (the tint of the page and cards), --primary,
- * --secondary, --tertiary, their *-foreground colours and the three page-gradient spots --g1/--g2/--g3.
+ * --secondary, --tertiary, their *-foreground colours, the three page-gradient spots --g1/--g2/--g3 and how
+ * much of the primary its links keep (--link-light / --link-dark, see --link below).
  * Everything shadcn needs (background, card, muted, border, …) is derived from the seeds below, so a new
  * palette is ~10 lines. Names and seeds follow the Skeleton UI themes the site used before.
  */
@@ -25,8 +26,14 @@
 	--border: color-mix(in oklab, var(--surface) 38%, #ffffff);
 	--input: var(--border);
 	--ring: var(--primary);
-	/* --primary is a fill colour: too pale for text on the light palettes, so links get a darker mix */
-	--link: color-mix(in oklab, var(--primary) 55%, var(--foreground));
+	/*
+	 * --primary is a fill colour, not a text colour: links mix it towards the foreground until they read at
+	 * 4.5:1 on the page, on a card and under the gradient spots. How much primary a palette can keep is its
+	 * own seed, --link-light and --link-dark; the two below are the shares that are safe for any palette.
+	 */
+	--link-light: 35%;
+	--link-dark: 40%;
+	--link: color-mix(in oklab, var(--primary) var(--link-light), var(--foreground));
 	--destructive: #e11d48;
 	--glass: color-mix(in oklab, var(--surface) 30%, transparent);
 	--chart-1: var(--primary);
@@ -48,7 +55,7 @@
 	--border: color-mix(in oklab, var(--surface) 80%, #ffffff);
 	--glass: color-mix(in oklab, var(--surface) 30%, transparent);
 	--destructive: #fb7185;
-	--link: var(--primary);
+	--link: color-mix(in oklab, var(--primary) var(--link-dark), var(--foreground));
 }
 
 /* the soft gradient page backdrop */
@@ -67,6 +74,8 @@ body[data-theme] {
 	--surface: #495a8f;
 	--primary: #0fba81;
 	--primary-foreground: #04130d;
+	--link-light: 40%;
+	--link-dark: 90%;
 	--secondary: #4f46e5;
 	--secondary-foreground: #ffffff;
 	--tertiary: #0ea5e9;
@@ -80,6 +89,7 @@ body[data-theme] {
 	--surface: #475b80;
 	--primary: #3b82f6;
 	--primary-foreground: #ffffff;
+	--link-light: 55%;
 	--secondary: #38bdf8;
 	--secondary-foreground: #04131c;
 	--tertiary: #6366f1;
@@ -94,6 +104,8 @@ body[data-theme] {
 	--surface: #6366f1;
 	--primary: #ec4899;
 	--primary-foreground: #ffffff;
+	--link-light: 65%;
+	--link-dark: 45%;
 	--secondary: #06b6d4;
 	--secondary-foreground: #03161a;
 	--tertiary: #22c55e;
@@ -108,6 +120,8 @@ body[data-theme] {
 	--surface: #6b7280;
 	--primary: #06b6d4;
 	--primary-foreground: #03161a;
+	--link-light: 50%;
+	--link-dark: 70%;
 	--secondary: #3b82f6;
 	--secondary-foreground: #ffffff;
 	--tertiary: #a855f7;
@@ -123,6 +137,8 @@ body[data-theme] {
 	--surface: #1f7a85;
 	--primary: #5fd4c8;
 	--primary-foreground: #04201d;
+	--link-light: 45%;
+	--link-dark: 55%;
 	--secondary: #1d5a79;
 	--secondary-foreground: #ffffff;
 	--tertiary: #f2c14e;
@@ -136,6 +152,8 @@ body[data-theme] {
 	--surface: #8a7660;
 	--primary: #ea580c;
 	--primary-foreground: #ffffff;
+	--link-light: 60%;
+	--link-dark: 45%;
 	--secondary: #14b8a6;
 	--secondary-foreground: #04201d;
 	--tertiary: #22c55e;
@@ -150,6 +168,7 @@ body[data-theme] {
 	--surface: #b08b5e;
 	--primary: #f59e0b;
 	--primary-foreground: #1f1300;
+	--link-light: 50%;
 	--secondary: #14b8a6;
 	--secondary-foreground: #04201d;
 	--tertiary: #f87171;
@@ -164,6 +183,8 @@ body[data-theme] {
 	--surface: #4a5a82;
 	--primary: #7c9ce0;
 	--primary-foreground: #0a1022;
+	--link-light: 55%;
+	--link-dark: 70%;
 	--secondary: #c99a2e;
 	--secondary-foreground: #1a1200;
 	--tertiary: #e0b98a;
@@ -178,6 +199,7 @@ body[data-theme] {
 	--surface: #5b3f9e;
 	--primary: #ffc700;
 	--primary-foreground: #1d1300;
+	--link-dark: 100%;
 	--secondary: #7c5cf0;
 	--secondary-foreground: #ffffff;
 	--tertiary: #38bdf8;
@@ -191,6 +213,7 @@ body[data-theme] {
 	--surface: #4b5563;
 	--primary: #d4163c;
 	--primary-foreground: #ffffff;
+	--link-light: 70%;
 	--secondary: #84cdda;
 	--secondary-foreground: #06191d;
 	--tertiary: #eab308;

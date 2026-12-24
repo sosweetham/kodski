@@ -48,7 +48,7 @@
 
 <PageHeader title="Achievements">
 	Professional activities from
-	<a class="orcid-link underline underline-offset-2" href="https://orcid.org/0000-0002-7870-6367" target="_blank" rel="noopener noreferrer">ORCID</a>.
+	<a class="anchor orcid-link" href="https://orcid.org/0000-0002-7870-6367" target="_blank" rel="noopener noreferrer">ORCID</a>.
 </PageHeader>
 
 {#if data.activities?.length > 0}
