@@ -120,7 +120,7 @@
 	<hr class="rule my-2" />
 	<div class="main mt-2 min-w-0">
 		{#if cover}
-				<!-- the box has the picture's shape before the picture arrives, so nothing below it jumps -->
+			<!-- the box has the picture's shape before the picture arrives, so nothing below it jumps -->
 			<figure
 				class="cover measure mt-4 mb-2 overflow-hidden rounded-lg {cover.framed
 					? ''

@@ -120,9 +120,7 @@
 		{/if}
 	</div>
 
-	<div
-		class="text-muted-foreground mt-2 flex flex-wrap justify-between gap-x-4 font-mono text-xs"
-	>
+	<div class="text-muted-foreground mt-2 flex flex-wrap justify-between gap-x-4 font-mono text-xs">
 		<span
 			>{lag} ms late = <b class="text-foreground">{lagM.toFixed(1)} m</b> of flight{copies
 				? `, ${copies} copies`
