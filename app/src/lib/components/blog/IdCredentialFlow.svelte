@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * A toy of the AuvoID + Vira wallet loop: name a credential template, issue it into the wallet,

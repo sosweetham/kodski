@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * A self-contained copy of the Stylish trick (gradient-clipped text + a meme that follows the pointer),

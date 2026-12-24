@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * The receipt under an upstream post: which pull request, how big, when it merged.

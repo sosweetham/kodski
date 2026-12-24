@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * Which GitHub account the contributions landed on, month by month: every column is one month, split by

@@ -1,3 +1,6 @@
+<!-- posts load on demand: the styles go out inside the page, not as a stylesheet that lands after it -->
+<svelte:options css="injected" />
+
 <script lang="ts">
 	/**
 	 * tauri-apps/plugins-workspace #2870 as a toy: type a link, see what the deep-link plugin's build

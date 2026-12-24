@@ -4,6 +4,11 @@ import { error, redirect } from '@sveltejs/kit';
 import type { Component } from 'svelte';
 import type { PageLoad } from './$types';
 
+/**
+ * One chunk a post, loaded on demand, so a post never pays for another post's demo. SvelteKit links no
+ * stylesheet for a module it meets this way: the demos in $lib/components/blog carry their styles
+ * themselves (`css="injected"`), which puts them in the server's HTML.
+ */
 const modules = import.meta.glob<{ default: Component; metadata: PostMeta }>('/src/posts/*.svx');
 
 export const load: PageLoad = async ({ params, fetch }) => {
