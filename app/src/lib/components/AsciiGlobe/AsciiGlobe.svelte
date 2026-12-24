@@ -21,10 +21,11 @@
 		/** Globe diameter as a share of the box's shorter side. */
 		fit?: number;
 		/**
-		 * A rising globe instead: the ball is `diameter` CSS pixels across whatever the box measures, centred
-		 * sideways, its top `top` pixels under the box's top edge. The box shows the part that fits and cuts the rest.
+		 * A rising globe instead: the ball is `diameter` CSS pixels across whatever the box measures, its top `top`
+		 * pixels under the box's top edge, its centre `centre` pixels from the box's left edge (the middle when
+		 * left out). The box shows the part that fits and cuts the rest.
 		 */
-		rise?: { diameter: number; top?: number };
+		rise?: { diameter: number; top?: number; centre?: number };
 		/** How the ball is held, in radians: [nod towards the viewer, lean to the left]. */
 		tilt?: [nod: number, lean: number];
 		/** Where the light comes from, as seen on screen: [right, up, towards the viewer]. The far side thins out. */
@@ -106,7 +107,7 @@
 	});
 
 	$effect(() => {
-		void [cell, boxCell, fit, rise?.diameter, rise?.top, tilt[0], tilt[1], sun[0], sun[1], sun[2]];
+		void [cell, boxCell, fit, rise?.diameter, rise?.top, rise?.centre, tilt[0], tilt[1], sun[0], sun[1], sun[2]];
 		relayout?.();
 	});
 
@@ -303,7 +304,7 @@ void main() {
 				const H = rows * cell * 2;
 				const r = Math.max(1, rise ? rise.diameter / 2 : (Math.min(w, h) * fit) / 2);
 				// the ball's centre in the box: the middle, or hanging from the top edge when it rises
-				const cx = w / 2;
+				const cx = rise?.centre ?? w / 2;
 				const cy = rise ? (rise.top ?? 0) + r : h / 2;
 				axis.rotation.set(tilt[0], 0, tilt[1]);
 				material.uniforms.sun.value.set(...sun).normalize();
