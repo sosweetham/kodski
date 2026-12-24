@@ -139,6 +139,11 @@ A Grade 11 group project: a voice assistant that casts YouTube to the TV. :$rand
 My first repo: a Discord bot that paid a point for every message. :$random$:
 
 </Project>
+<Project name="FarmFair" year="2021" icon="TypeScript" github="https://github.com/sohamjaiswal/fair-food" post="the-idea-placed-not-the-code" stack="IOTA, TypeScript">
+
+Runner-up at the Tangle Labs hackathon. The idea placed, not the code. :$random$:
+
+</Project>
 </Projects>
 
 ## Earlier contributions
