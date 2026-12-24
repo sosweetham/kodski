@@ -1,6 +1,6 @@
 ---
 title: I stopped typing. I did not stop engineering.
-description: Five years by hand, then agents on the keyboard. The loop, where it breaks, and what stays mine.
+description: Six years by hand, then agents on the keyboard. The loop, where it breaks, and what stays mine.
 date: '2026-12-24'
 categories:
   - craft
@@ -16,7 +16,7 @@ published: true
   import { eraSplit, pace, full } from '$lib/journey/data';
 </script>
 
-For five years I typed every line. {full(eraSplit.hand.total)} contributions, 2020 to 2025: bots, an OAuth server, identity platforms, fixes merged into Tauri and better-auth. Since late 2025 agents do most of the typing. 2026 alone: {full(eraSplit.agents.total)}. :thonkspin:
+For six years I typed every line. {full(eraSplit.hand.total)} contributions, 2020 to 2025: bots, an OAuth server, identity platforms, fixes merged into Tauri and better-auth. Since late 2025 agents do most of the typing. 2026 alone: {full(eraSplit.agents.total)}. :thonkspin:
 
 <Pace />
 
