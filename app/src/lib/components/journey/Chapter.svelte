@@ -74,7 +74,7 @@
 						{:else if item.kind === 'crate'}
 							<CrateCard name={item.name} post={item.post} agents={chapter.year >= agentsYear} />
 						{:else if item.kind === 'pace'}
-							<Pace />
+							<Pace post={item.post} />
 						{:else if item.kind === 'life'}
 							<Life />
 						{:else if item.kind === 'handover'}

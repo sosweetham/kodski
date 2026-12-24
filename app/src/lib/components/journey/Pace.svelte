@@ -2,9 +2,13 @@
 	import { onMount } from 'svelte';
 	import { now, pace, paceTimes, type EraId } from '$lib/journey/data';
 	import { inview } from '$lib/journey/inview';
+	import PostLink from './PostLink.svelte';
 
-	/** The pace, before and after: the last year typed by hand against the first one with agents. */
-	let { class: className = '' }: { class?: string } = $props();
+	/**
+	 * The pace, before and after: the last year typed by hand against the first one with agents.
+	 * `post` is the slug of its write-up: with it the card says what the number is worth and links there.
+	 */
+	let { post = '', class: className = '' }: { post?: string; class?: string } = $props();
 
 	const ids: EraId[] = ['hand', 'agents'];
 	const max = Math.max(...ids.map((id) => pace[id].perMonth));
@@ -42,7 +46,15 @@
 			{paceTimes}×
 		</div>
 	</div>
-	<figcaption class="text-muted-foreground mt-2 text-sm">{now.paceCaption}</figcaption>
+	<figcaption class="mt-2">
+		<span class="text-muted-foreground block text-sm">{now.paceCaption}</span>
+		{#if post}
+			<span class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+				<b class="text-lg leading-snug md:text-xl">{now.paceLine}</b>
+				<PostLink slug={post} />
+			</span>
+		{/if}
+	</figcaption>
 </figure>
 
 <style>

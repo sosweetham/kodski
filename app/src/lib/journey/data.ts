@@ -290,6 +290,7 @@ export interface CrateItem {
 /** the pace chart: the last year by hand against the first one with agents */
 export interface PaceItem {
 	kind: 'pace';
+	post?: string;
 	cols?: Card['cols'];
 }
 
@@ -680,7 +681,7 @@ export const spine: Stop[] = [
 				tile: '$$$',
 				step: ''
 			},
-			{ kind: 'pace', cols: [2, 3] }
+			{ kind: 'pace', post: 'how-i-build-now', cols: [2, 3] }
 		]
 	}
 ];
@@ -951,6 +952,8 @@ export const now = {
 	/** the long version of those lines */
 	post: 'how-i-build-now',
 	paceCaption: 'GitHub contributions a month',
+	/** under the pace chart on the journey, so the number is not the boast: one dry line */
+	paceLine: 'Cute, but not the point.',
 	/** the numbers under the lines: what is out there for anyone to install or read */
 	rails: [
 		{ value: String(crates.length), label: registries.crates.label, href: registries.crates.href },
