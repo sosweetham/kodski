@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { ModeWatcher } from 'mode-watcher';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import Header from '$lib/fragments/Header/Header.svelte';
 	import Transition from '$lib/components/Transition.svelte';
@@ -14,7 +14,17 @@
 		if (type === 'popstate' || type === 'enter' || to?.url.hash) return;
 		document.getElementById('page')?.scrollTo({ top: 0, behavior: 'instant' });
 	});
+
+	// pages set their own "X | Kodski". A page's title is only written when it mounts, so one that
+	// sets none would keep the last page's: every client navigation starts from the default instead
+	onNavigate(() => {
+		document.title = 'Kodski';
+	});
 </script>
+
+<svelte:head>
+	<title>Kodski</title>
+</svelte:head>
 
 <ModeWatcher disableTransitions={false} />
 

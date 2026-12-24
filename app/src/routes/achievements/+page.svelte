@@ -42,6 +42,10 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Achievements | Kodski</title>
+</svelte:head>
+
 <PageHeader title="Achievements">
 	Professional activities from
 	<a class="orcid-link underline underline-offset-2" href="https://orcid.org/0000-0002-7870-6367" target="_blank" rel="noopener noreferrer">ORCID</a>.

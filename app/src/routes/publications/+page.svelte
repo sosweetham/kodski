@@ -14,6 +14,10 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Publications | Kodski</title>
+</svelte:head>
+
 <PageHeader title="Publications">
 	Research and academic publications. Full record at
 	<a class="orcid-link underline underline-offset-2" href="https://orcid.org/0000-0002-7870-6367" target="_blank" rel="noopener noreferrer">ORCID</a>.
