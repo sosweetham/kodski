@@ -1,7 +1,7 @@
 /** How to reach me. The contact block, the /contact page and the footer all read from here. */
 export const contact = {
 	title: 'Like what you see?',
-	hot: 'Hit me up.',
+	hot: 'Contact me.',
 	banner: '/emojis/pikahi.gif',
 	line: 'If my work looks like what you need, tell me what you are building.',
 	email: 'ham@kodski.com',

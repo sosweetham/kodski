@@ -90,7 +90,7 @@
 					<a
 						href="/contact"
 						class="text-foreground ml-1 inline-flex min-h-10 items-center font-medium underline underline-offset-4"
-						>Hit me up</a
+						>Contact me</a
 					>
 				</p>
 			</footer>

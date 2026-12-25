@@ -5,7 +5,7 @@
 	import { contact } from '$lib/contact';
 	import Stylish from './Stylish.svelte';
 
-	/** The "hit me up" block: sits at the end of every page, and alone on /contact. Its words are in $lib/contact. */
+	/** The "contact me" block: sits at the end of every page, and alone on /contact. Its words are in $lib/contact. */
 	let { class: className = '' }: { class?: string } = $props();
 
 	let copied = $state(false);
