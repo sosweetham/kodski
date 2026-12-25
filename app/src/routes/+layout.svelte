@@ -7,6 +7,7 @@
 	import Header from '$lib/fragments/Header/Header.svelte';
 	import Transition from '$lib/components/Transition.svelte';
 	import { footer } from '$lib/stores/footer.svelte';
+	import RssLink from '$lib/components/RssLink.svelte';
 	import Contact from '$lib/components/Contact.svelte';
 
 	let { data, children } = $props();
@@ -87,11 +88,13 @@
 				<hr class="mb-3" />
 				<p class="text-muted-foreground text-center text-sm text-balance">
 					I enjoyed making this, I hope you enjoyed reading it :D
-					<a
-						href="/contact"
-						class="text-foreground ml-1 inline-flex min-h-10 items-center font-medium underline underline-offset-4"
-						>Contact me</a
-					>
+					<span class="text-foreground ml-1 inline-flex items-center gap-4 align-middle font-medium">
+						<a
+							href="/contact"
+							class="inline-flex min-h-10 items-center underline underline-offset-4">Contact me</a
+						>
+						<RssLink class="min-h-10 underline underline-offset-4" />
+					</span>
 				</p>
 			</footer>
 		{/if}
