@@ -1,0 +1,106 @@
+---
+title: Tab bar
+description: The bar at the bottom of the screen, floating or docked, with badges and pictures.
+section: Guides
+order: 3
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+`configureTabBar` puts the bar on the screen. Call it again to change the bar in place.
+
+```ts
+import { configureTabBar, onTabSelected } from '@sosweetham/tauri-plugin-system-components-api';
+
+const tabs = [
+	{ id: 'trails', title: 'Trails', sfSymbol: 'map.fill' },
+	{ id: 'saved', title: 'Saved', sfSymbol: 'bookmark.fill', badge: '3' },
+	{ id: 'search', title: 'Search', sfSymbol: 'magnifyingglass' },
+	{ id: 'me', title: 'Me', image: avatar, circular: true }
+];
+
+const listener = await onTabSelected(({ id }) => showPage(id));
+await configureTabBar({ items: tabs, selectedId: 'trails', tint: '#7b4b94' });
+
+// when you no longer need it
+await listener.unregister();
+```
+
+<Phones of="system-components" shot="floating" crop="bottom" alt="a floating tab bar with four tabs, a badge on the second and a round avatar on the last" caption="The floating bar, which is the default." />
+
+Every tab needs its own `id`. Icons are named after Apple's [SF Symbols](https://developer.apple.com/sf-symbols/), and Android swaps in the [matching Material icon](/docs/system-components/icons). An `image` is a base64 string or a `data:` URL, and wins over the symbol. `circular` cuts it into a circle, which is how the avatar above is made.
+
+## Keep the page clear of the bar
+
+The bar floats over the page, so the last bit of content would sit behind it. Ask how much room it takes, safe area included, and pad the page by that:
+
+```ts
+const { bottom } = await getTabBarInsets();
+document.body.style.paddingBottom = `${bottom}px`;
+```
+
+Ask after `configureTabBar`, and again when you change the bar or the phone is turned. [`onSafeAreaChanged`](/docs/system-components/appearance#safe-areas) tells you about the turning.
+
+## Docked
+
+`style: 'docked'` gives a solid bar across the full width of the screen, down to the very edge.
+
+```ts
+await configureTabBar({ items: tabs, style: 'docked' });
+```
+
+<Phones of="system-components" shot="docked" crop="bottom" alt="a solid tab bar across the full width, attached to the bottom edge" />
+
+iOS before 26 has no floating bar. There, the default style is the classic translucent bar along the bottom.
+
+## A button beside the bar
+
+`accessory` is one round button next to the bar, for an account or a search. Taps on it arrive through `onTabSelected` with its own `id`, so that id can't also be a tab's.
+
+```ts
+await configureTabBar({
+	items: tabs.slice(0, 3),
+	accessory: { id: 'me', image: avatar }
+});
+```
+
+<Phones of="system-components" shot="accessory" crop="bottom" alt="a tab bar with three tabs and a separate round avatar button to its right" />
+
+In a docked bar, and in any bar on iOS before 26, it becomes the last item. On iOS that item is always called "Account" and shows `sfSymbol`, not `image`, so for anything else add a normal tab.
+
+## Change it later
+
+| Call | What it does |
+| --- | --- |
+| `selectTab(id)` | Selects a tab. Sends no event, because nobody tapped. |
+| `setBadge(id, '3')` | Shows a badge. An empty string shows a dot. |
+| `setBadge(id)` | Removes the badge. |
+| `hideTabBar()` | Fades the bar out and keeps it ready. |
+| `showTabBar()` | Fades it back in. |
+| `removeTabBar()` | Takes it away for good. |
+
+All of them except `removeTabBar` reject when there's no bar yet. `selectTab` and `setBadge` also reject an id they don't know.
+
+On iOS 26 a floating bar's accessory stays on screen when you hide the bar. If it has to go too, configure the bar without it first.
+
+## Size and spacing
+
+Everything is in CSS pixels, and everything is optional.
+
+| Option | Default | |
+| --- | --- | --- |
+| `itemPositioning` | `automatic` | `fill` spreads the tabs over the bar, `centered` keeps them together in the middle. `automatic` fills on phones and centres on wide screens. |
+| `itemWidth` | 88. Floating on iOS: the system's | Width of a tab when they're centred. |
+| `itemSpacing` | 0 | Gap between tabs. |
+| `height` | docked: 50 on iOS, 80 on Android. Floating: 64 on Android | The floating bar on iOS is the system's own and keeps its height. |
+| `padding.horizontal` | docked: 0. Floating: 16 on Android | Docked, it insets the tabs. Floating, it's the gap to the sides of the screen. |
+| `padding.bottom` | docked: 0. Floating: 8 on Android | Docked, it's space under the tabs. Floating, it lifts the bar. |
+| `padding.top` | 0 | Docked only. |
+| `accessory.size` | the bar's height | |
+| `accessory.gap` | 14 | |
+
+On iOS the floating bar's padding is added to where the system already puts it.
+
+These options are for this bar only. [Adaptive navigation](/docs/system-components/adaptive-navigation) leaves the layout to the platform. It ignores the sizes and spacing, and rejects an `accessory`.

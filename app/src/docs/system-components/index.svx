@@ -1,0 +1,69 @@
+---
+title: Overview
+description: Real native tab bars, sheets and controls, floating over the web page of your Tauri app.
+section: Start
+order: 1
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+[Tauri](https://tauri.app) builds phone and desktop apps out of a web page. The page can imitate a tab bar with HTML, but it can't get the real one, and since iOS 26 you can tell. Apple's Liquid Glass bends whatever is behind it, and CSS has no way to do that.
+
+This plugin puts the platform's own controls on top of your page. You describe them from JavaScript, the phone draws them, and taps come back to you as events.
+
+<Phones of="system-components" shot="overview" alt="a hiking app: the trail cards are a web page, the tab bar at the bottom and the All, Easy, Hard control at the top are native" caption="One app, one set of calls. The cards are HTML; the tab bar and the segmented control are native." />
+
+## What it gives you
+
+- [A tab bar](/docs/system-components/tab-bar), floating or docked, with badges and pictures as icons
+- [Adaptive navigation](/docs/system-components/adaptive-navigation), a bottom bar on phones that moves to the side or the top on wide screens, with native back buttons and menus
+- [Overlay components](/docs/system-components/components): switches, buttons, sliders, progress bars, images and glass panels
+- [A segmented control](/docs/system-components/segmented-control) that scrolls and sticks with the page
+- [Sheets](/docs/system-components/sheets) with native rows and form fields
+- [Light, dark and safe areas](/docs/system-components/appearance), including the insets Android's web view doesn't report
+
+## A first look
+
+```ts
+import {
+	configureTabBar,
+	getTabBarInsets,
+	onTabSelected
+} from '@sosweetham/tauri-plugin-system-components-api';
+
+await onTabSelected(({ id }) => showPage(id));
+
+await configureTabBar({
+	items: [
+		{ id: 'trails', title: 'Trails', sfSymbol: 'map.fill' },
+		{ id: 'saved', title: 'Saved', sfSymbol: 'bookmark.fill', badge: '3' },
+		{ id: 'search', title: 'Search', sfSymbol: 'magnifyingglass' }
+	],
+	tint: '#7b4b94'
+});
+
+const { bottom } = await getTabBarInsets();
+document.body.style.paddingBottom = `${bottom}px`;
+```
+
+`showPage` is yours. The plugin never changes what the page shows, it only says which tab was tapped.
+
+## What works where
+
+| | iOS | Android | macOS | Windows, Linux |
+| --- | --- | --- | --- | --- |
+| Tab bar | yes | yes | yes | no |
+| Badges | yes | yes | no | no |
+| Adaptive navigation | yes | yes | no | no |
+| Switch, button, slider, progress, image, glass | yes | yes | yes | no |
+| Container, tab bar component, segmented control | yes | yes | no | no |
+| Sheets | yes | yes | no | no |
+| Light and dark | yes | yes | yes | yes |
+| Safe area insets | yes | yes | zeros | zeros |
+| Glass behind the window | no | no | yes | no |
+
+Where something isn't supported the call usually rejects, which is your cue to draw it in HTML. macOS has a few exceptions, listed under [Desktop](/docs/system-components/desktop#macos).
+
+Liquid Glass needs iOS 26 or macOS 26. Older versions get a blur, and Android gets a translucent [Material 3](https://m3.material.io) surface.

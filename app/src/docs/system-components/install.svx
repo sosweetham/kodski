@@ -1,0 +1,93 @@
+---
+title: Install
+description: Add the Rust crate, the JavaScript package and one permission.
+section: Start
+order: 2
+---
+
+You need a [Tauri 2](https://v2.tauri.app/start/create-project/) app. The plugin comes in two halves, a Rust crate and a JavaScript package, and you install both.
+
+## 1. The crate
+
+```bash
+cd src-tauri
+cargo add tauri-plugin-system-components
+```
+
+Register it where the app is built, usually `src-tauri/src/lib.rs`:
+
+```rust
+tauri::Builder::default()
+    .plugin(tauri_plugin_system_components::init())
+    .run(tauri::generate_context!())
+    .expect("error while running tauri application");
+```
+
+## 2. The permission
+
+Tauri blocks every plugin command until a capability allows it. Add the default set to `src-tauri/capabilities/default.json`:
+
+```json
+{
+	"identifier": "default",
+	"windows": ["main"],
+	"permissions": ["core:default", "system-components:default"]
+}
+```
+
+`system-components:default` allows every command the plugin has. To allow fewer, list them one by one, like `system-components:allow-configure-tab-bar`. The listeners need `system-components:allow-register-listener` and `system-components:allow-remove-listener`.
+
+## 3. The JavaScript package
+
+```bash
+pnpm add @sosweetham/tauri-plugin-system-components-api
+```
+
+It's typed, so your editor will know every option.
+
+## iOS
+
+The plugin runs on iOS 14 and later. To get Liquid Glass, build with Xcode 26 or newer and run on iOS 26 or newer. The same code on an older system draws the classic translucent bar.
+
+## Android
+
+It runs on Android 7 (API 24) and later. The controls are drawn with [Jetpack Compose](https://developer.android.com/compose), which wants a fairly recent build setup in `src-tauri/gen/android`. A project made with a current Tauri already has it. In an older one, check these:
+
+| Setting | At least |
+| --- | --- |
+| Kotlin Gradle plugin | 2.0 |
+| `compileSdk` | 35 |
+| Android Gradle plugin | 8.8.2 |
+| Repositories | `google()` and `mavenCentral()` |
+
+If your Kotlin compiler and Kotlin Gradle plugin are on different versions, name the compiler's version in `src-tauri/gen/android/gradle.properties`:
+
+```bash
+systemComponents.composeCompilerVersion=2.1.0
+```
+
+## macOS
+
+The tab bar and the components work as they are. Glass behind the whole window needs a see-through window, which is [a few more settings](/docs/system-components/desktop#glass-behind-the-window).
+
+## Check that it works
+
+```ts
+import { configureTabBar } from '@sosweetham/tauri-plugin-system-components-api';
+
+await configureTabBar({
+	items: [
+		{ id: 'home', title: 'Home', sfSymbol: 'house.fill' },
+		{ id: 'settings', title: 'Settings', sfSymbol: 'gearshape.fill' }
+	]
+});
+```
+
+Then run it on a phone or a simulator. The `init` line is only for the first time:
+
+```bash
+pnpm tauri ios init && pnpm tauri ios dev
+pnpm tauri android init && pnpm tauri android dev
+```
+
+A bar shows up at the bottom of the screen. (On a Mac `pnpm tauri dev` shows one too. Windows and Linux have none, so there the call rejects.) If it doesn't, see [Troubleshooting](/docs/system-components/troubleshooting).

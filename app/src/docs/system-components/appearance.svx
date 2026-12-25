@@ -1,0 +1,69 @@
+---
+title: Appearance and safe areas
+description: Force light or dark, and find out which parts of the screen the system covers.
+section: Guides
+order: 8
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+## Light and dark
+
+Native controls follow the system. If your app has its own theme switch, tell them:
+
+```ts
+import { setAppearance } from '@sosweetham/tauri-plugin-system-components-api';
+
+await setAppearance('dark'); // or 'light', or 'system'
+document.documentElement.classList.toggle('dark', true);
+```
+
+<Phones of="system-components" shot="floating-dark" crop="bottom" alt="the tab bar in dark mode over a dark page" />
+
+<Phones of="system-components" shot="sheet-dark" alt="the sheet in dark mode" />
+
+That covers the tab bar, the components, sheets and the icons in the status bar. On Android a sheet that's already open keeps its colours until you open it again.
+
+The colours of your page are still yours to change, as the last line does. On iOS the page's `prefers-color-scheme` follows along. On Android it stays with the system, so switch on a class and not on the media query.
+
+On desktop this sets Tauri's own theme, and works on Windows and Linux too.
+
+## Safe areas
+
+Phones cover parts of the screen with a status bar, a camera cutout and a home indicator. On iOS, CSS tells you how much with `env(safe-area-inset-top)`. In Android's web view those can all be 0 even though the page runs under the bars, so the plugin measures them for you.
+
+First, let the page use the whole screen. This goes in your `index.html`:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+```
+
+Without `viewport-fit=cover`, iOS keeps the page out of those parts by itself, `env()` stays 0, and any inset you add from the plugin counts twice. With it, you take care of the edges:
+
+```ts
+import {
+	getSafeAreaInsets,
+	onSafeAreaChanged,
+	type SafeAreaInsets
+} from '@sosweetham/tauri-plugin-system-components-api';
+
+const apply = (insets: SafeAreaInsets) => {
+	for (const edge of ['top', 'right', 'bottom', 'left'] as const)
+		document.documentElement.style.setProperty(`--safe-${edge}`, `${insets[edge]}px`);
+};
+
+apply(await getSafeAreaInsets());
+await onSafeAreaChanged(apply); // rotation, or bars that come and go
+```
+
+```css
+header {
+	padding-top: var(--safe-top, env(safe-area-inset-top));
+}
+```
+
+`onSafeAreaChanged` is for iOS and Android. On desktop `getSafeAreaInsets` returns zeros.
+
+If you use [adaptive navigation](/docs/system-components/adaptive-navigation#leave-room-on-every-side), its insets already include these.

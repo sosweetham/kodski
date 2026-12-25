@@ -1,0 +1,105 @@
+---
+title: Sheets
+description: A panel that slides up from the bottom, with native rows and form fields.
+section: Guides
+order: 7
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+You describe the rows, and the phone draws them.
+
+```ts
+import {
+	dismissSheet,
+	onSheetRow,
+	onSheetSubmit,
+	presentSheet
+} from '@sosweetham/tauri-plugin-system-components-api';
+
+await onSheetRow(({ rowId }) => {
+	if (rowId === 'share') shareProfile();
+});
+
+await onSheetSubmit(async ({ sheetId, values }) => {
+	await saveProfile(JSON.parse(values)); // { name: 'Ham', alerts: 'true' }
+	await dismissSheet(sheetId);
+});
+
+await presentSheet({
+	id: 'profile',
+	tint: '#7b4b94',
+	rows: [
+		{ id: 'me', kind: 'header', label: 'Ham', detail: '42 trails walked', image: avatar },
+		{ id: 'name', kind: 'textfield', label: 'Name', value: 'Ham' },
+		{ id: 'alerts', kind: 'toggle', label: 'Trail alerts', on: true },
+		{ id: 'share', label: 'Share profile', sfSymbol: 'square.and.arrow.up' },
+		{ id: 'out', label: 'Sign out', destructive: true },
+		{ id: 'save', kind: 'submit', label: 'Save' }
+	]
+});
+```
+
+<Phones of="system-components" shot="sheet-half" alt="a sheet covering the lower half of the screen with a header, a name field, a toggle, a date, two actions and a red Sign out" />
+
+Presenting the same `id` again changes the open sheet in place, and keeps what's been typed.
+
+## Rows
+
+| Kind | Value | |
+| --- | --- | --- |
+| `action` | | The default. Tapping it sends `onSheetRow`. |
+| `header` | | A picture with a name and a line under it. |
+| `text` | | A paragraph. |
+| `textfield` | the text | One line of text, with a `placeholder`. |
+| `toggle` | `'true'`, `'false'` | A switch. `on` is the starting state. |
+| `datetime` | [a date](#dates) | A date and time picker. |
+| `select` | the option's `value` | One of several `options`, each with a `value` and a `label`. |
+| `submit` | | The button that sends the form. |
+
+## Events
+
+| Listener | When |
+| --- | --- |
+| `onSheetRow` | An `action` row was tapped. |
+| `onSheetField` | A field changed. Has the `rowId` and the new `value`. |
+| `onSheetSubmit` | The `submit` row was tapped. `values` is a JSON string with the fields in it. |
+| `onSheetDismissed` | The sheet was swiped away or tapped outside of. |
+
+A field that started without a `value` and wasn't touched can be missing from `values`, so give text fields `value: ''`.
+
+Submitting doesn't close the sheet, so you can check the values first. Call `dismissSheet(id)` when you're happy with them. On Android that also sends `onSheetDismissed`; on iOS it doesn't.
+
+## Height and behaviour
+
+| Option | Default | |
+| --- | --- | --- |
+| `detents` | `['half', 'full']` | The heights it can rest at: `half`, `full`, or a number of pixels. |
+| `grabber` | `true` | The little handle at the top. |
+| `cornerRadius` | 24 on iOS, Material's on Android | |
+| `dismissible` | `true` | `false` keeps it open until you call `dismissSheet`. |
+
+<Phones of="system-components" shot="sheet-full" alt="the sheet with only the full detent: iOS fills the screen almost to the top, Android is as tall as its rows" caption="With detents: ['full']. Android stops where the rows do." />
+
+Android can rest at two heights only, so it takes the smallest and the largest in the list. iOS 15 has no custom heights and uses the nearest of the two named ones. iOS 14 shows a plain modal.
+
+## Dates
+
+The two platforms read the starting `value` of a `datetime` row differently in 0.2.0. iOS wants whole seconds and Android wants milliseconds, and each ignores the other's format. Pick by platform:
+
+```ts
+const iso = date.toISOString(); // 2026-12-27T07:30:00.000Z
+const isAndroid = /Android/.test(navigator.userAgent);
+const value = isAndroid ? iso : iso.replace(/\.\d+Z$/, 'Z');
+```
+
+What comes back has the same difference. `new Date(value)` reads both.
+
+## Other differences in 0.2.0
+
+- On iOS the button of a `select` row doesn't show up. Until that's fixed, use `action` rows or an HTML select there.
+- On Android an `action` row doesn't show `detail` or `image`.
+- Android has icons for just a few symbols in a sheet. [Icons](/docs/system-components/icons#in-sheets) lists them.
+- The header's picture is round on iOS and square on Android.

@@ -1,0 +1,136 @@
+---
+title: Overlay components
+description: Native switches, buttons, sliders, pictures and glass panels, placed anywhere over the page.
+section: Guides
+order: 5
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+`createComponent` puts one native control over the page. You give it an `id`, a `kind` and a place to sit.
+
+```ts
+import {
+	createComponent,
+	onComponentEvent,
+	removeComponent,
+	updateComponent
+} from '@sosweetham/tauri-plugin-system-components-api';
+
+await createComponent({
+	id: 'offline',
+	kind: 'switch',
+	anchor: 'topTrailing',
+	props: { glass: true, on: true }
+});
+
+await createComponent({
+	id: 'zoom',
+	kind: 'slider',
+	anchor: 'bottomLeading',
+	dy: 136,
+	props: { glass: true, min: 0, max: 100, value: 60, width: 220 }
+});
+
+await onComponentEvent(({ id, on, value }) => {
+	if (id === 'offline') setOffline(on);
+	if (id === 'zoom') setZoom(value);
+});
+
+await updateComponent('offline', { on: false });
+await removeComponent('zoom');
+```
+
+<Phones of="system-components" shot="components" alt="a picture filling the page, with a round avatar, a switch, a slider, a progress bar and a wide button drawn natively on top" caption="An image, a switch, a slider, a progress bar and a button." />
+
+Creating a component with an id that's already there replaces it.
+
+## Kinds
+
+| Kind | Events | Props worth knowing |
+| --- | --- | --- |
+| `switch` | `change`, with `on` | `on` |
+| `button` | `click` | `label`, `sfSymbol`, `image`, `prominent` for the filled look |
+| `slider` | `change`, with `value` | `value`, `min` (0), `max` (1). 160 wide unless you set `width` |
+| `progress` | | `value`, from 0 to 1 |
+| `image` | | `image`, `circular`, `width`, `height` |
+| `glass` | | An empty glass panel. `cornerRadius` (18), `glassStyle` |
+| `container` | | Lines up its `children`, see [below](#containers) |
+| `tabBar` | `select`, with `detail` | A tab bar you place yourself: `items`, `selectedId` |
+| `segmented` | `select`, with `detail` | Has [its own page](/docs/system-components/segmented-control) |
+
+`tint` colours a control, as `#RRGGBB` or `#RRGGBBAA`. The segmented control ignores it on iOS.
+
+macOS has six of these kinds and [does a few things differently](/docs/system-components/desktop#macos).
+
+## Where it goes
+
+`anchor` says which part of the screen the component holds on to. `dx` and `dy` push it further in from there.
+
+| Anchor | |
+| --- | --- |
+| `topLeading`, `topTrailing`, `bottomLeading`, `bottomTrailing` | A corner, inside the safe area. `topTrailing` is the default. |
+| `center` | The middle. |
+| `top`, `bottom` | One edge. The component stretches across the full width. |
+| `leading`, `trailing` | One side. The component stretches from top to bottom. |
+| `absolute` | `props.x` and `props.y`, from the top left of the window. Give it a `width` and `height`, or it becomes 200 by 120. |
+| `fill` | The whole window. |
+| `document` | `props.x` and `props.y` on the page, so it scrolls along. Without a size it becomes 200 by 44 on Android. |
+
+The edge anchors are meant for bars, which is why they stretch. For something small near an edge, take a corner and a `dy`. `props.inset` changes the 16px gap to the edge.
+
+Leading is the left side in left-to-right languages, and the right side in the others.
+
+## Glass
+
+`glass: true` wraps a control in a glass capsule. You can shape it with `padding`, `minHeight` (44), `cornerRadius`, and `glassStyle: 'clear'` for a more transparent one. They're read when the component is created, so changing them means creating it again.
+
+## Behind the page
+
+`below: true` puts the component under the web page. The web view turns transparent, so the component shows wherever the page paints nothing. Together with `fill` you get a native backdrop, and a `glass` panel can sit behind an HTML card.
+
+On iOS an `absolute` component under the page counts from the top left of the page and scrolls with it.
+
+## Containers
+
+A `container` arranges its `children` in a row or a column. Each child is a full component with its own id and events, and containers can go inside containers.
+
+```ts
+await createComponent({
+	id: 'tools',
+	kind: 'container',
+	anchor: 'topTrailing',
+	dy: 150,
+	props: { axis: 'vertical', spacing: 10, glass: true, cornerRadius: 32 },
+	children: [
+		{ id: 'locate', kind: 'button', props: { sfSymbol: 'location.fill' } },
+		{ id: 'add', kind: 'button', props: { sfSymbol: 'plus' } },
+		{ id: 'photo', kind: 'button', props: { sfSymbol: 'camera.fill' } },
+		{ id: 'like', kind: 'button', props: { sfSymbol: 'heart.fill' } }
+	]
+});
+```
+
+<Phones of="system-components" shot="container" crop="top" alt="four round icon buttons stacked in a glass capsule at the right edge" />
+
+`axis` is `horizontal` unless you say otherwise. `align` places the children across it: `center`, `leading`, `trailing` or `fill`.
+
+## Many at once
+
+If components have to follow something on the page, move them all in one call with `updateComponents`. It makes one trip to native code instead of one each, and skips ids it doesn't know. `x` and `y` only do something with the `absolute` and `document` anchors.
+
+```ts
+// both were created with anchor: 'absolute'
+await updateComponents([
+	{ id: 'pin-a', props: { x: 40, y: 120 } },
+	{ id: 'pin-b', props: { x: 210, y: 340 } }
+]);
+```
+
+For anything that should simply scroll with the page, use the `document` anchor. It needs no JavaScript while scrolling.
+
+## What you can update
+
+On iOS `updateComponent` changes `on`, `value`, `label`, `image`, `selectedId`, the items and badge colours of a segmented control, and position and size with the `absolute` and `document` anchors. Buttons in the navigation bar also take `sfSymbol`, `tint` and `menu`. Anything else is read once, and the call succeeds without changing it. To change the rest, create the component again with the same `id`.

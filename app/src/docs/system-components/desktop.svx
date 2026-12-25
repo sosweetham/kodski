@@ -1,0 +1,86 @@
+---
+title: Desktop
+description: What you get on macOS, and how to fall back to HTML on Windows and Linux.
+section: Guides
+order: 9
+---
+
+## macOS
+
+`configureTabBar` shows a floating capsule at the bottom centre of the window, with the same events as on a phone. It has no badges, so `setBadge` rejects, and of the options it only uses `items`, `selectedId` and `tint`.
+
+Of the components, `switch`, `button`, `slider`, `progress`, `image` and `glass` work. `container`, `tabBar` and `segmented` do nothing, and they do it quietly: the call succeeds and nothing appears. A `try` won't notice, so check for macOS yourself, for example with Tauri's [OS plugin](https://v2.tauri.app/plugin/os-info/), and draw those in HTML. Sheets reject.
+
+A few more things differ from a phone:
+
+- `navigation` and `menu` are ignored. The button shows up as a normal one in the top right corner, so skip those calls.
+- The `top`, `bottom`, `leading` and `trailing` anchors centre the component on that edge and don't stretch it.
+- `document` acts like `absolute`: the component stays put while the page scrolls.
+- `tint` only colours `prominent` buttons and `glass` panels.
+- Glass capsules have a fixed shape, so `padding`, `minHeight`, `cornerRadius` and `glassStyle` do nothing to them.
+- `below` needs the see-through window from the next section.
+
+## Glass behind the window
+
+`setWindowGlass` puts glass behind the whole page, the way many Mac apps do with their sidebars. macOS 26 gets Liquid Glass, older versions a blur.
+
+```ts
+import { setWindowGlass } from '@sosweetham/tauri-plugin-system-components-api';
+
+await setWindowGlass({ cornerRadius: 16, tintColor: '#7b4b9433' });
+```
+
+You only see it if the window lets it through. That takes three things.
+
+A transparent window, in `src-tauri/tauri.conf.json`:
+
+```json
+{
+	"app": {
+		"macOSPrivateApi": true,
+		"windows": [{ "title": "Trails", "transparent": true }]
+	}
+}
+```
+
+The matching Tauri feature, in `src-tauri/Cargo.toml`:
+
+```toml
+tauri = { version = "2", features = ["macos-private-api"] }
+```
+
+And a page that paints nothing where the glass should show:
+
+```css
+html,
+body {
+	background: transparent;
+}
+```
+
+The transparent window uses a private Apple API, and the App Store doesn't accept apps that do. `clearWindowGlass()` takes the glass away again.
+
+## Windows and Linux
+
+There are no native controls here. Only `setAppearance`, `getSafeAreaInsets` and `isGlassSupported` work, and everything that would draw something rejects. That's on purpose, so you can use it to decide:
+
+```ts
+let nativeTabs = true;
+try {
+	await configureTabBar({ items: tabs });
+} catch {
+	nativeTabs = false; // draw the HTML tab bar
+}
+```
+
+`onTabSelected`, `onComponentEvent` and the sheet listeners are safe to call everywhere; they just never fire. `onSafeAreaChanged` and `onTabBarLayoutChanged` exist only on phones and reject on desktop, macOS included.
+
+## Is there glass?
+
+`isGlassSupported()` answers with two booleans.
+
+| | `supported` | `fallback` |
+| --- | --- | --- |
+| iOS 26, macOS 26 or later | `true` | `false` |
+| Older iOS and macOS | `false` | `true`, you get a blur |
+| Android, Windows, Linux | `false` | `false` |

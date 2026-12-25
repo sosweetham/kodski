@@ -1,0 +1,77 @@
+---
+title: Icons
+description: SF Symbol names work on both platforms. This is what Android shows for each.
+section: Reference
+order: 11
+---
+
+Icons are named after Apple's [SF Symbols](https://developer.apple.com/sf-symbols/). On iOS and macOS any symbol works, as long as the device's version of the system has it.
+
+Android has no SF Symbols, so the plugin swaps in the closest [Material icon](https://fonts.google.com/icons). It knows the 100 names below. For any other name it drops endings like `.fill` and `.circle` and looks again, and if that fails too, you get an empty circle.
+
+Can't find yours? Tabs, buttons and a floating bar's accessory also take a picture as `image`, which looks the same everywhere. Menu items and segments don't.
+
+## Symbols Android knows
+
+| Android icon | Symbol names |
+| --- | --- |
+| Account Circle | `person.crop.circle`, `person.crop.circle.fill`, `person.circle`, `person.circle.fill` |
+| Add | `plus` |
+| Add Circle | `plus.circle`, `plus.circle.fill` |
+| Arrow Back | `chevron.backward`, `arrow.left` |
+| Arrow Downward | `arrow.down` |
+| Arrow Forward | `chevron.forward`, `arrow.right` |
+| Arrow Upward | `arrow.up` |
+| Auto Awesome | `sparkles` |
+| Bookmark | `bookmark`, `bookmark.fill` |
+| Calendar Month | `calendar` |
+| Camera Alt | `camera`, `camera.fill` |
+| Cancel | `xmark.circle`, `xmark.circle.fill` |
+| Check | `checkmark` |
+| Check Circle | `checkmark.circle`, `checkmark.circle.fill` |
+| Close | `xmark` |
+| Delete | `trash`, `trash.fill` |
+| Description | `doc`, `doc.text` |
+| Edit | `pencil`, `square.and.pencil` |
+| Email | `envelope`, `envelope.fill` |
+| Explore | `safari`, `safari.fill`, `compass` |
+| Favorite | `heart.fill`, `heart` |
+| Folder | `folder`, `folder.fill` |
+| Grid View | `square.grid.2x2`, `square.grid.2x2.fill` |
+| Home | `house.fill`, `house` |
+| Image | `photo`, `photo.fill` |
+| Inbox | `tray.fill`, `tray` |
+| Info | `info.circle`, `info.circle.fill` |
+| Keyboard Arrow Down | `chevron.down` |
+| Keyboard Arrow Left | `chevron.left` |
+| Keyboard Arrow Right | `chevron.right` |
+| Keyboard Arrow Up | `chevron.up` |
+| Link | `link` |
+| List | `list.bullet` |
+| Location On | `location`, `location.fill`, `mappin` |
+| Lock | `lock`, `lock.fill` |
+| Map | `map`, `map.fill` |
+| Menu | `line.3.horizontal`, `line.horizontal.3` |
+| Menu Book | `books.vertical`, `books.vertical.fill`, `book`, `book.fill` |
+| More Horiz | `ellipsis.circle`, `ellipsis.circle.fill`, `ellipsis` |
+| Music Note | `music.note` |
+| Notifications | `bell.fill`, `bell` |
+| Pause | `pause.fill`, `pause` |
+| Person | `person.fill`, `person` |
+| Photo Library | `photo.on.rectangle`, `photo.on.rectangle.fill`, `photo.stack` |
+| Play Arrow | `play.fill`, `play` |
+| Public | `globe` |
+| Refresh | `arrow.clockwise`, `arrow.counterclockwise` |
+| Search | `magnifyingglass` |
+| Settings | `gearshape.fill`, `gearshape`, `gear` |
+| Share | `square.and.arrow.up`, `square.and.arrow.up.fill` |
+| Star | `star.fill`, `star` |
+| Text Fields | `textformat`, `textformat.size` |
+| Tune | `slider.horizontal.3` |
+| Warning | `exclamationmark.triangle`, `exclamationmark.triangle.fill` |
+
+Names with `.fill` give the filled icon. Some plain names give an outline, like `house`, `heart` and `bookmark`, and others are filled too, like `map` and `camera`.
+
+## In sheets
+
+Sheets on Android use a different, much shorter list, and draw them as characters: `plus`, `bell`, `bell.fill`, `newspaper`, `newspaper.fill`, `gearshape`, `heart`, `arrow.clockwise`, `rectangle.portrait.and.arrow.right`, `calendar.badge.clock` and `person.crop.circle.fill`. A row with any other symbol shows no icon there.

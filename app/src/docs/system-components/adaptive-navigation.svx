@@ -1,0 +1,108 @@
+---
+title: Adaptive navigation
+description: Tabs, back buttons and menus that the platform moves around to fit the screen.
+section: Guides
+order: 4
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+With `layout: 'adaptive'` you stop placing the bar yourself. The phone or tablet decides where tabs go, and you also get native buttons at the top of the screen. It's for iOS and Android.
+
+<Phones of="system-components" shot="adaptive" alt="tabs at the bottom, a round back button at the top left and a round more button at the top right" />
+
+```ts
+import {
+	configureTabBar,
+	createComponent,
+	onComponentEvent,
+	onTabBarLayoutChanged
+} from '@sosweetham/tauri-plugin-system-components-api';
+
+// before configureTabBar, so the first layout isn't missed
+await onTabBarLayoutChanged((insets) => {
+	for (const edge of ['top', 'right', 'bottom', 'left'] as const)
+		document.documentElement.style.setProperty(`--native-${edge}`, `${insets[edge]}px`);
+});
+
+await configureTabBar({ layout: 'adaptive', items: tabs, selectedId: 'trails' });
+```
+
+It takes one to five tabs, and rejects an `accessory`. Use a button instead. On desktop `onTabBarLayoutChanged` rejects, so catch that if the same code runs there.
+
+## On a wide screen
+
+Android swaps the bottom bar for a rail down the side once the window is 600dp wide. An iPad on iPadOS 18 or later puts the tabs along the top, and keeps them at the bottom in a narrow split-screen window.
+
+<Phones of="system-components" shot="adaptive-wide" wide alt="the same app on a tablet, with the tabs moved off the bottom edge" caption="No extra code: the same call on an iPad Pro and on a tablet-sized Android window." />
+
+Apple's vertical rail for iPhone Duo comes through the same call. It needs iOS 27.1 or later, and the app has to be built with that SDK.
+
+## Leave room on every side
+
+Since the tabs can be on any edge, padding only the bottom isn't enough. `onTabBarLayoutChanged` reports all four edges whenever the layout changes, including on rotation. The numbers already include the safe area, so take the larger of the two and don't add them up. (`env()` needs [one tag](/docs/system-components/appearance#safe-areas) in your HTML.)
+
+```css
+body {
+	padding-top: max(env(safe-area-inset-top), var(--native-top, 0px));
+	padding-right: max(env(safe-area-inset-right), var(--native-right, 0px));
+	padding-bottom: max(env(safe-area-inset-bottom), var(--native-bottom, 0px));
+	padding-left: max(env(safe-area-inset-left), var(--native-left, 0px));
+}
+```
+
+The buttons at the top aren't counted, because the page is meant to scroll under them. If your page starts with a title, give it about 52px more so they don't cover it.
+
+## Buttons at the top
+
+A button with `navigation: 'leading'` or `'trailing'` goes in the navigation bar. Create it after the tab bar, or the call rejects.
+
+```ts
+await createComponent({
+	id: 'back',
+	kind: 'button',
+	navigation: 'leading',
+	props: { label: 'Back', sfSymbol: 'chevron.backward' }
+});
+
+await onComponentEvent(({ id, event }) => {
+	if (id === 'back' && event === 'click') history.back();
+});
+```
+
+Always set `label`. With an icon it isn't shown, but screen readers read it. Call `removeComponent('back')` when there's nothing to go back to. The plugin doesn't know about your router, so when the button shows and what it does are up to you.
+
+## Menus
+
+Give a button a `menu` and tapping it opens a native menu. The choice comes back as a `select` event, with the item's id in `detail`.
+
+```ts
+await createComponent({
+	id: 'more',
+	kind: 'button',
+	navigation: 'trailing',
+	props: {
+		label: 'More',
+		sfSymbol: 'ellipsis.circle',
+		menu: [
+			{ id: 'share', title: 'Share', sfSymbol: 'square.and.arrow.up' },
+			{ id: 'sort', title: 'Sort by length', subtitle: 'Shortest first', sfSymbol: 'arrow.down' },
+			{ id: 'delete', title: 'Delete', sfSymbol: 'trash', destructive: true }
+		]
+	}
+});
+
+await onComponentEvent(({ id, event, detail }) => {
+	if (id === 'more' && event === 'select') runAction(detail);
+});
+```
+
+<Phones of="system-components" shot="adaptive-menu" only="android" alt="the more button's menu is open: Share, Sort by length with a smaller line under it, and a red Delete below a divider" caption="Destructive items go to the bottom, in red." />
+
+On iOS the same items open in the system's own menu. An empty list, `updateComponent('more', { menu: [] })`, turns it back into a plain button.
+
+## Hide it all
+
+`hideTabBar` and `showTabBar` hide and show the tabs together with the buttons, which helps when an HTML dialog should cover the whole screen. While they're hidden every inset is 0.

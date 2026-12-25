@@ -1,0 +1,144 @@
+---
+title: API reference
+description: Every function, event and option in the JavaScript package.
+section: Reference
+order: 10
+---
+
+Everything is exported from `@sosweetham/tauri-plugin-system-components-api`, types included. Every function returns a promise. Sizes are in CSS pixels, and colours are `#RRGGBB` or `#RRGGBBAA`.
+
+## Tab bar
+
+| Function | |
+| --- | --- |
+| `configureTabBar(options)` | Shows the bar, or changes the one that's there. |
+| `removeTabBar()` | Removes it. |
+| `showTabBar()`, `hideTabBar()` | Fades it in or out. |
+| `selectTab(id)` | Selects a tab without an event. |
+| `setBadge(id, value?)` | Sets a badge, or removes it when `value` is left out. iOS and Android. |
+| `getTabBarInsets()` | The space it covers at the bottom, as `bottom`. |
+| `onTabSelected(handler)` | Someone tapped a tab or the accessory. Gets `id`. |
+| `onTabBarLayoutChanged(handler)` | The adaptive layout moved. Gets `top`, `right`, `bottom`, `left`. iOS and Android. |
+
+### ConfigureTabBarOptions
+
+| Option | Type | |
+| --- | --- | --- |
+| `items` | `TabItem[]` | Required, at least one. |
+| `selectedId` | string | The first tab if left out. Always pass it when you change a bar that's already there: some platforms keep the current tab, others go back to the first. |
+| `tint` | colour | The selected tab. |
+| `layout` | `overlay`, `adaptive` | `overlay` is the default, the bar from [Tab bar](/docs/system-components/tab-bar). [`adaptive`](/docs/system-components/adaptive-navigation) lets the platform place the tabs. |
+| `style` | `floating`, `docked` | Only with `overlay`, like everything below. |
+| `padding` | `top`, `bottom`, `horizontal` | |
+| `itemPositioning` | `automatic`, `fill`, `centered` | |
+| `height`, `itemWidth`, `itemSpacing` | number | |
+| `accessory` | `TabBarAccessory` | `id`, `sfSymbol` or `image`, `size`, `gap`. |
+
+### TabItem
+
+| Option | Type | |
+| --- | --- | --- |
+| `id` | string | Required, comes back in events. |
+| `title` | string | Required. |
+| `sfSymbol` | string | See [Icons](/docs/system-components/icons). |
+| `image` | string | Base64 or a `data:` URL. Wins over `sfSymbol`. |
+| `circular` | boolean | Cuts the image into a circle. |
+| `badge` | string | |
+
+## Components
+
+| Function | |
+| --- | --- |
+| `createComponent(options)` | Creates a component, or replaces the one with that `id`. |
+| `updateComponent(id, props)` | Changes some of its props. [Which ones](/docs/system-components/components#what-you-can-update) |
+| `updateComponents(list)` | The same for many, in one go. Skips unknown ids. |
+| `removeComponent(id)` | Removes it. |
+| `onComponentEvent(handler)` | Gets `id` and `event` (`click`, `change` or `select`), plus `on`, `value` or `detail`. |
+
+### CreateComponentOptions
+
+| Option | Type | |
+| --- | --- | --- |
+| `id` | string | Required. |
+| `kind` | `ComponentKind` | Required. The [kinds](/docs/system-components/components#kinds). |
+| `props` | `ComponentProps` | |
+| `anchor` | `ComponentAnchor` | `topTrailing` if left out. The [anchors](/docs/system-components/components#where-it-goes). |
+| `dx`, `dy` | number | Further in from the anchor. |
+| `below` | boolean | Under the page, not over it. |
+| `children` | `CreateComponentOptions[]` | For a `container`. |
+| `navigation` | `leading`, `trailing` | A button in the adaptive navigation bar. |
+
+### ComponentProps
+
+| Option | Used by |
+| --- | --- |
+| `label`, `prominent` | `button` |
+| `sfSymbol` | `button` |
+| `image`, `circular` | `image`, `button` |
+| `menu` | `button` with `navigation`. Items have `id`, `title`, `subtitle`, `sfSymbol`, `destructive`. |
+| `on` | `switch` |
+| `value` | `slider`, `progress` |
+| `min`, `max` | `slider` |
+| `items`, `selectedId` | `tabBar`, `segmented` |
+| `itemPositioning`, `itemWidth`, `itemSpacing` | `tabBar` |
+| `badgeColor`, `badgeTextColor` | `segmented` |
+| `axis`, `align`, `spacing` | `container` |
+| `tint` | all controls, except `segmented` on iOS |
+| `width`, `height` | all |
+| `x`, `y` | anchors `absolute` and `document` |
+| `stickyTop`, `stickyBottom` | anchor `document` |
+| `inset` | the other anchors, except `fill` |
+| `glass`, `padding`, `minHeight`, `cornerRadius`, `glassStyle` | the [glass capsule](/docs/system-components/components#glass) |
+
+## Sheets
+
+| Function | |
+| --- | --- |
+| `presentSheet(options)` | Shows a sheet, or changes the open one with that `id`. |
+| `dismissSheet(id)` | Closes it. |
+| `onSheetRow(handler)` | Gets `sheetId`, `rowId`. |
+| `onSheetField(handler)` | Gets `sheetId`, `rowId`, `value`. |
+| `onSheetSubmit(handler)` | Gets `sheetId`, `rowId`, and `values` as a JSON string. |
+| `onSheetDismissed(handler)` | Gets `sheetId`. |
+
+`presentSheet` takes `id`, `rows`, `tint`, `detents`, `grabber`, `cornerRadius` and `dismissible`. A row has `id`, `label`, `kind`, `detail`, `image`, `sfSymbol`, `badge`, `destructive`, `value`, `on`, `placeholder` and `options`. [Sheets](/docs/system-components/sheets) explains them.
+
+## Appearance
+
+| Function | |
+| --- | --- |
+| `setAppearance(value)` | `light`, `dark` or `system`. |
+| `getSafeAreaInsets()` | `top`, `right`, `bottom`, `left`. |
+| `onSafeAreaChanged(handler)` | The same four, when they change. iOS and Android. |
+| `isGlassSupported()` | `supported` and `fallback`. |
+| `setWindowGlass(options?)` | Glass behind the window: `cornerRadius`, `tintColor`. macOS. |
+| `clearWindowGlass()` | Removes it. macOS. |
+
+## Stop listening
+
+Every `on…` function gives you a listener. Call its `unregister()` when you're done, for instance when a page goes away.
+
+```ts
+const listener = await onTabSelected(({ id }) => showPage(id));
+await listener.unregister();
+```
+
+## Lists of allowed values
+
+Each option with fixed values has a list of them, handy for a settings screen or for checking input.
+
+```ts
+import { APPEARANCES } from '@sosweetham/tauri-plugin-system-components-api';
+
+APPEARANCES; // ['system', 'light', 'dark']
+```
+
+| List | For |
+| --- | --- |
+| `TAB_BAR_LAYOUTS`, `TAB_BAR_STYLES`, `ITEM_POSITIONINGS` | the tab bar |
+| `COMPONENT_KINDS`, `COMPONENT_ANCHORS`, `COMPONENT_EVENTS` | components |
+| `NAVIGATION_PLACEMENTS` | buttons in adaptive navigation |
+| `CONTAINER_AXES`, `CONTAINER_ALIGNMENTS` | containers |
+| `GLASS_STYLES`, `PADDING_EDGES` | glass capsules and padding |
+| `SHEET_HEIGHTS`, `SHEET_ROW_KINDS` | sheets |
+| `APPEARANCES` | `setAppearance` |

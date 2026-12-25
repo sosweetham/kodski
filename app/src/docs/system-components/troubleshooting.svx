@@ -1,0 +1,49 @@
+---
+title: Troubleshooting
+description: The usual reasons something doesn't show up, and a few things that look like bugs.
+section: Reference
+order: 12
+---
+
+## The call rejects
+
+| Message | Why |
+| --- | --- |
+| `not allowed` or `not found` | The [permission](/docs/system-components/install#2-the-permission) is missing, or the plugin isn't registered in Rust. |
+| `unsupported on this platform` | Expected on [desktop](/docs/system-components/desktop). Draw it in HTML. |
+| `tab bar is not configured` | Call `configureTabBar` first. |
+| `tab ids must be unique` | Two tabs have the same `id`. |
+| `unknown component` | There's no component with that id. |
+| `navigation placement requires a button and adaptive tab layout` | Configure the adaptive tab bar before you create its buttons, and use `kind: 'button'`. |
+
+## The bar isn't glass
+
+Three things have to be true: iOS 26 or later, Xcode 26 or later, and something behind the bar to bend. Over a plain white page even real glass looks white.
+
+## Content hides behind the bar
+
+The bar floats, so the page has to leave room. Use `getTabBarInsets`, or `onTabBarLayoutChanged` in the adaptive layout.
+
+If there's too much room on iOS, your page is missing [`viewport-fit=cover`](/docs/system-components/appearance#safe-areas).
+
+## A component stretches across the screen
+
+That's what the `top`, `bottom`, `leading` and `trailing` anchors do. Use a corner and `dx` or `dy`.
+
+## An icon is an empty circle on Android
+
+That symbol has no Material twin in the plugin. Pick one from [the list](/docs/system-components/icons), or pass an `image` if it's a tab or a button.
+
+## The Android build fails
+
+An error about `minCompileSdk`, Kotlin or the Compose compiler means the generated project is older than the plugin needs. The versions are in [Install](/docs/system-components/install#android).
+
+## The keyboard on iOS
+
+After the keyboard closes, iOS sometimes forgets to give the page back a strip of about 50px at the bottom. The plugin repairs that by itself once it's loaded, so you don't have to do anything.
+
+It doesn't hide the tab bar while someone is typing. If you want that, call `hideTabBar` when a field gets focus and `showTabBar` when it loses it.
+
+## Still stuck?
+
+Open an [issue on GitHub](https://github.com/sosweetham/tauri-plugin-system-components/issues) with the platform, its version, and the call you made. The [example app](https://github.com/sosweetham/tauri-plugin-system-components/tree/main/examples/tauri-app) in the same repository shows most of this running.

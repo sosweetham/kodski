@@ -28,7 +28,27 @@ export type DocsPage = {
 	order: number;
 };
 
-export const docsProjects: DocsProject[] = [];
+export const docsProjects: DocsProject[] = [
+	{
+		slug: 'system-components',
+		name: 'System Components',
+		line: 'A Tauri plugin for real native tab bars, sheets and controls over your web page.',
+		version: '0.2.0',
+		icon: 'Tauri',
+		image: {
+			src: '/images/docs/system-components/cover.webp',
+			alt: 'The same app on an iPhone and an Android phone, each with its own native tab bar over the page'
+		},
+		links: [
+			{ label: 'GitHub', href: 'https://github.com/sosweetham/tauri-plugin-system-components' },
+			{ label: 'crates.io', href: 'https://crates.io/crates/tauri-plugin-system-components' },
+			{
+				label: 'npm',
+				href: 'https://www.npmjs.com/package/@sosweetham/tauri-plugin-system-components-api'
+			}
+		]
+	}
+];
 
 export const findProject = (slug: string) => docsProjects.find((project) => project.slug === slug);
 

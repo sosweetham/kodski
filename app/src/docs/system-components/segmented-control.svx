@@ -1,0 +1,89 @@
+---
+title: Segmented control
+description: A native switch between a few views, which scrolls with the page and sticks to the top.
+section: Guides
+order: 6
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+A segmented control belongs in the middle of the content, so it has to scroll with it. The plugin does that natively: you leave a gap in the page, and the control sits in the gap.
+
+<Phones of="system-components" shot="segmented" crop="top" alt="a control with the segments All, Easy and Hard between a picture and a list of cards" caption="Before scrolling, it sits in its gap." />
+
+<Phones of="system-components" shot="segmented-stuck" crop="top" alt="the page has scrolled and the control stays just under the status bar, over the cards" caption="After scrolling, it stays at the top." />
+
+## Leave a gap
+
+Put an empty element where the control should go, and let CSS describe how it sticks:
+
+```css
+#level {
+	position: sticky;
+	top: 8px;
+	height: 44px;
+	visibility: hidden; /* the native control is drawn here */
+}
+```
+
+## Measure it
+
+The `document` anchor takes the position on the page, not on the screen, so this works when the page itself scrolls and not inside an element with its own `overflow: auto`. Measure the gap as if it weren't stuck:
+
+```ts
+const gap = document.querySelector<HTMLElement>('#level')!;
+
+function measure() {
+	const stickyTop = parseFloat(getComputedStyle(gap).top) || 0;
+	gap.style.position = 'static';
+	const box = gap.getBoundingClientRect();
+	gap.style.position = '';
+	const parent = gap.parentElement!.getBoundingClientRect();
+	return {
+		x: box.left + scrollX,
+		y: box.top + scrollY,
+		width: box.width,
+		height: box.height,
+		stickyTop,
+		stickyBottom: parent.bottom + scrollY
+	};
+}
+```
+
+`stickyTop` is how far below the status bar it stops. In adaptive navigation that's below the buttons at the top. `stickyBottom` is where it lets go again, usually the end of the list it belongs to. Leave out both and it scrolls away like anything else.
+
+## Create it
+
+```ts
+await createComponent({
+	id: 'level',
+	kind: 'segmented',
+	anchor: 'document',
+	props: {
+		items: [
+			{ id: 'all', title: 'All', badge: '8' },
+			{ id: 'easy', title: 'Easy' },
+			{ id: 'hard', title: 'Hard' }
+		],
+		selectedId: 'all',
+		badgeColor: '#7b4b94',
+		badgeTextColor: '#ffffff',
+		...measure()
+	}
+});
+
+await onComponentEvent(({ id, event, detail }) => {
+	if (id === 'level' && event === 'select') filterTrails(detail);
+});
+
+// scrolling needs nothing; only a new layout does
+new ResizeObserver(() => updateComponent('level', measure())).observe(document.body);
+```
+
+A segment shows its `title`. To show an icon instead, set `sfSymbol`, leave the title empty and give it no badge.
+
+`updateComponent('level', { selectedId: 'easy' })` changes the selection and sends no event. If you update `items` and the selected one is gone, the first gets selected, and that does send a `select` event.
+
+It works on iOS and Android. On macOS nothing appears.
