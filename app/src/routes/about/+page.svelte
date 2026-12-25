@@ -1,16 +1,16 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+	import * as config from '$lib/config';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 
 	let { data } = $props();
 </script>
 
-<svelte:head>
-	<title>About | Kodski</title>
-	<meta
-		name="description"
-		content="Off the clock: the languages I speak, what I draw, play, read and watch."
-	/>
-</svelte:head>
+<Seo
+	title="About"
+	description="Off the clock: the languages I speak, what I draw, play, read and watch."
+	data={{ '@type': 'ProfilePage', name: 'About', mainEntity: { '@id': `${config.url}/#me` } }}
+/>
 
 <PageHeader title="About me" crumb="About" />
 

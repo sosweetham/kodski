@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import Crumbs from '$lib/components/Crumbs.svelte';
 	import Toc from '$lib/components/Toc.svelte';
 	import ShellKind from '$lib/components/blog/ShellKind.svelte';
@@ -37,22 +38,29 @@
 	);
 </script>
 
-<svelte:head>
-	<title>{meta.title} | Kodski</title>
-	<meta name="description" content={meta.description} />
-	<meta property="og:type" content="article" />
-	<meta property="og:title" content={meta.title} />
-	<meta property="og:description" content={meta.description} />
-	<meta property="article:published_time" content={isoDate(meta.date)} />
-	<meta property="og:url" content="{config.url}/blog/{meta.slug}" />
-	{#if cover}
-		<meta property="og:image" content="{config.url}{cover.src}" />
-		<meta property="og:image:alt" content={cover.alt} />
-		<meta name="twitter:card" content="summary_large_image" />
-	{:else}
-		<meta name="twitter:card" content="summary" />
-	{/if}
-</svelte:head>
+<!-- a new one for each post: going from post to post keeps this page mounted -->
+{#key meta.slug}
+	<Seo
+		title={meta.title}
+		description={meta.description}
+		type="article"
+		image={cover?.src}
+		imageAlt={cover?.alt}
+		data={{
+			'@type': 'BlogPosting',
+			headline: meta.title,
+			description: meta.description,
+			datePublished: isoDate(meta.date),
+			dateModified: isoDate(meta.written ?? meta.date),
+			keywords: tags.join(', '),
+			image: cover ? config.url + cover.src : undefined,
+			isPartOf: { '@id': `${config.url}/#site` }
+		}}
+	>
+		<meta property="article:published_time" content={isoDate(meta.date)} />
+		<link rel="alternate" type="text/markdown" href="/blog/{meta.slug}.md" />
+	</Seo>
+{/key}
 
 <!--
 	Two widths, both centred: the words keep to a reading column (`measure`), demos, code and cards get

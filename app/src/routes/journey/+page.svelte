@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import Crumbs from '$lib/components/Crumbs.svelte';
 	import Closing from '$lib/components/journey/Closing.svelte';
 	import Hero from '$lib/components/journey/Hero.svelte';
@@ -8,13 +9,10 @@
 	import { firstYear, hero, sections } from '$lib/journey/data';
 </script>
 
-<svelte:head>
-	<title>Journey | Kodski</title>
-	<meta
-		name="description"
-		content="{hero.number} years of shipping, in graphs: from Discord bots in {firstYear} to a VR runtime."
-	/>
-</svelte:head>
+<Seo
+	title="Journey"
+	description="{hero.number} years of shipping, in graphs: from Discord bots in {firstYear} to a VR runtime."
+/>
 
 <Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Journey' }]} />
 

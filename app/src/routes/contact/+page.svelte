@@ -1,15 +1,14 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import Contact from '$lib/components/Contact.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 </script>
 
-<svelte:head>
-	<title>Contact | Kodski</title>
-	<meta
-		name="description"
-		content="How to reach me: mail, GitHub, LinkedIn, X and Discord. Tell me what you are building."
-	/>
-</svelte:head>
+<Seo
+	title="Contact"
+	description="How to reach me: mail, GitHub, LinkedIn, X and Discord. Tell me what you are building."
+	data={{ '@type': 'ContactPage', name: 'Contact' }}
+/>
 
 <PageHeader title="Contact" />
 

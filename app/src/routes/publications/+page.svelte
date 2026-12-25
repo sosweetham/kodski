@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 
 	let { data } = $props();
@@ -14,9 +15,7 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Publications | Kodski</title>
-</svelte:head>
+<Seo title="Publications" description="Research and academic publications, from my ORCID record." />
 
 <PageHeader title="Publications">
 	Research and academic publications. Full record at

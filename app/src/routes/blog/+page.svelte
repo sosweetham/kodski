@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+	import RssLink from '$lib/components/RssLink.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import ShellKind from '$lib/components/blog/ShellKind.svelte';
 	import EraMark from '$lib/components/journey/EraMark.svelte';
@@ -68,11 +70,18 @@
 	};
 </script>
 
-<svelte:head>
-	<title>Blog | Kodski</title>
-</svelte:head>
+<Seo
+	title="Blog"
+	description="How the things I build work, mostly with a demo to play with: Tauri plugins, VR streaming, identity, fixes in open source, and this site."
+	data={{ '@type': 'Blog', name: 'Blog' }}
+/>
 
-<PageHeader title="Blog" class="mb-4!" />
+<div class="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+	<PageHeader title="Blog" class="mb-0!" />
+	<RssLink
+		class="bg-card hover:bg-accent focus-visible:ring-ring h-10 rounded-full border px-4 text-sm font-bold transition-colors outline-none focus-visible:ring-2"
+	/>
+</div>
 
 {#if filters.length > 1}
 	<!-- plain links: they work before the page hydrates, and each one is 40px tall for a thumb -->

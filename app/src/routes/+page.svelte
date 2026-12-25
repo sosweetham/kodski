@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Stylish from '$lib/components/Stylish.svelte';
 	import JourneyTeaser from '$lib/components/journey/JourneyTeaser.svelte';
@@ -324,6 +325,10 @@
 		};
 	});
 </script>
+
+<Seo
+	description="Soham Jaiswal, or Ham: a platform and backend engineer and founder. Developer tools, identity, VR streaming, and a blog that shows how it all works."
+/>
 
 <div
 	bind:this={scrollContainer}

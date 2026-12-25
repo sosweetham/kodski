@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import { teaser } from '$lib/journey/data';
@@ -6,9 +7,12 @@
 	let { data } = $props();
 </script>
 
-<svelte:head>
-	<title>Showcase | Kodski</title>
-</svelte:head>
+<Seo
+	title="Showcase"
+	description="What I'm building, what I keep alive, what I'm proud of and what it taught me: Syr, OpenLoop, Sloppy, Kenbu, Pendi, HazyQuill, Purrse and the Tauri plugins."
+	image="/images/journey/openloop.webp"
+	data={{ '@type': 'CollectionPage', name: 'Showcase' }}
+/>
 
 <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
 	<PageHeader title="Showcase" class="mb-0!" />
