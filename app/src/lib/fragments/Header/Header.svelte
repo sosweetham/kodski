@@ -17,6 +17,7 @@
 	const links = [
 		{ href: '/', label: 'Home', emoji: '🏡' },
 		{ href: '/showcase', label: 'Showcase', emoji: '✨' },
+		{ href: '/docs', label: 'Docs', emoji: '📚' },
 		{ href: '/achievements', label: 'Achievements', emoji: '🏆' },
 		{ href: '/publications', label: 'Publications', emoji: '📄' }
 	];
@@ -40,8 +41,8 @@
 				? 'border-transparent bg-primary text-primary-foreground'
 				: 'border-foreground/20 bg-foreground/5 hover:bg-foreground/10'
 		);
-	/** eight pills plus the theme menu only fit on one row below 1120px when they are a bit smaller; below 768px the bar is the menu button */
-	const tight = 'max-[1119px]:px-2.5 max-[1119px]:text-[13px] max-lg:px-2 max-lg:text-xs';
+	/** nine pills plus the theme menu only fit on one row below 1280px when they are a bit smaller; below 768px the bar is the menu button */
+	const tight = 'max-xl:px-2.5 max-xl:text-[13px] max-lg:px-2 max-lg:text-xs';
 </script>
 
 <nav class="glass nav fixed top-7 z-40 container mx-auto rounded-xl p-2">
@@ -115,19 +116,19 @@
 	</div>
 
 	<!-- tablet / desktop -->
-	<div class="hidden w-full items-center justify-between gap-2 md:flex min-[1120px]:gap-4">
-		<div class="flex flex-wrap gap-1.5 min-[1120px]:gap-4">
+	<div class="hidden w-full items-center justify-between gap-2 md:flex xl:gap-4">
+		<div class="flex flex-wrap gap-1.5 xl:gap-4">
 			{#each links as link (link.href)}
 				<a href={link.href} class={cn(pill(link.href), tight)}>{link.label}</a>
 			{/each}
 		</div>
-		<div class="flex items-center gap-1.5 min-[1120px]:gap-4">
+		<div class="flex items-center gap-1.5 xl:gap-4">
 			<DropdownMenu.Root bind:open={themeOpen}>
 				<DropdownMenu.Trigger
 					class="hover:bg-primary/15 data-open:bg-primary/15 focus-visible:ring-ring relative inline-flex h-9 items-center gap-2 rounded-full px-3 text-base transition-colors outline-none after:absolute after:-inset-y-1 after:inset-x-0 focus-visible:ring-2"
 				>
 					<Palette class="size-[1.1em]" />
-					<span class="hidden min-[1120px]:inline">Theme</span>
+					<span class="hidden xl:inline">Theme</span>
 					<ChevronDown class="size-4 opacity-50" />
 				</DropdownMenu.Trigger>
 				<!-- Tab leaves a menu: close it, so focus never sits outside an open one -->
@@ -160,7 +161,7 @@
 			</DropdownMenu.Root>
 			{#each [journey, about, blog, contact] as link (link.href)}
 				<a href={link.href} class={cn(pill(link.href), tight)}>
-					<span class="hidden min-[1120px]:inline">{link.emoji}</span>{link.label}
+					<span class="hidden xl:inline">{link.emoji}</span>{link.label}
 				</a>
 			{/each}
 		</div>
