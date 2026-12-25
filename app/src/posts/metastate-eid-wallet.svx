@@ -1,6 +1,6 @@
 ---
 title: The vote signature was a timestamp
-description: MetaState's eID wallet signed votes with Date.now() for a day. Then I gave it a real key.
+description: For a day, MetaState's eID wallet signed votes with the word simulated and the time. Then I gave it a real key.
 date: '2025-8-13'
 written: '2026-12-24'
 categories:
@@ -15,17 +15,17 @@ published: true
   import IdVote from '$lib/components/blog/IdVote.svelte';
 </script>
 
-For about a day, the eID wallet in the [MetaState prototype](https://github.com/MetaState-Prototype-Project/prototype) signed your vote with the word "simulated" and the current time. :kekw: Honest, at least.
+For about a day, the wallet app I was working on signed your vote with the word "simulated" and the current time. :kekw: Honest, at least.
 
-[MetaState](https://metastate.foundation) is open-source client work: a W3DS reference implementation with an eVault for your data, a w3id for your identity and an eID wallet, built on Tauri, that holds your keys. I have 79 pull requests merged there. This one is [number 295](https://github.com/MetaState-Prototype-Project/prototype/pull/295) and it's 81 lines.
+The app is the eID wallet of [MetaState](https://metastate.foundation), open-source client work around an idea called W3DS: your data lives in a store of your own (an eVault), you have one identity for everything (a w3id), and the wallet on your phone holds your keys. I have 79 pull requests merged in [the prototype](https://github.com/MetaState-Prototype-Project/prototype). This post is about [number 295](https://github.com/MetaState-Prototype-Project/prototype/pull/295), which is 81 lines.
 
-Flip it, vote, sign:
+The demo is a toy copy of the voting screen. Vote and press Sign with "before #295" selected, then do the same with "after #295", and compare the signature that gets sent.
 
 <IdVote />
 
 ## What changed
 
-The placeholder came in with the first e-voting flow, so the screens could exist before the crypto did. Fair enough. A day later I plugged in [the hardware key plugin](/blog/keys-that-never-leave-the-phone) I had written three months before:
+The fake came in with the first version of voting, so that the screens could exist before the cryptography did, which is fair enough. A day later I plugged in the [hardware key plugin](/blog/keys-that-never-leave-the-phone) I had written three months before. The red line is the old signature and the green ones are the new one:
 
 ```diff
 -    signature: "simulated_signature_" + Date.now(),
@@ -37,11 +37,13 @@ The placeholder came in with the first e-voting flow, so the screens could exist
 +signedPayload.signature = signature;
 ```
 
-Onboarding now makes a key inside the phone's chip and sends the public half along when your eVault gets provisioned. Signing a vote asks the chip. The private half never shows up in JavaScript, so there's nothing in the app to steal.
+Now the phone's security chip makes a key when you set the wallet up, and the public half goes along when your eVault is created. When you vote, the chip signs. The private half never reaches the app's code, so there's nothing in there to steal.
 
-The wallet also had to open from `w3ds://` links, which is how I ended up patching Tauri itself. That's [its own post](/blog/deep-links-without-a-host). :pepehmm:
+The wallet also had to open from links that start with `w3ds://`, which is how I ended up [patching Tauri](/blog/deep-links-without-a-host), the toolkit the app is built on. :pepehmm:
 
 ## The bug I shipped with it
+
+Before signing, the app was supposed to check that the phone has a key at all. This is my check:
 
 ```ts
 // check if default key pair exists
@@ -52,8 +54,6 @@ if (!keyExists) {
 }
 ```
 
-No `await`. `exists` hands back a Promise, a Promise is always truthy, so this check passed on every phone on earth, key or no key. Harmless in the end: with no key the very next call fails on its own. It lived until September, when a teammate's key manager replaced the whole block.
+`exists` takes a moment to answer, and I forgot the `await` that waits for it. Without it JavaScript hands you a promise of an answer, and a promise always counts as true, so the check passed on every phone on earth, key or no key. It did no harm in the end, because with no key the very next step fails on its own. It lived until September, when a teammate's rewrite replaced the whole block.
 
-Also still there after my pull request: a two second sleep, commented "Simulate signing delay".
-
-Real signature, fake suspense. :blobfoxdealwithit:
+My pull request also left in a two second pause with the comment "Simulate signing delay". So the signature was real by then, and the suspense was still fake. :blobfoxdealwithit:

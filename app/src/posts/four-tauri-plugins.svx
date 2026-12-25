@@ -1,6 +1,6 @@
 ---
-title: Four Tauri plugins, one sandwich
-description: A JS call on top, a Rust core, Swift and Kotlin underneath. Plus the odd native thing each one needed.
+title: Four Tauri plugins, all built like a sandwich
+description: Four plugins from 2026 that let a web app use what only a phone has, and the odd native thing each one needed.
 date: '2026-6-30'
 written: '2026-12-24'
 categories:
@@ -16,18 +16,21 @@ published: true
   import BldPluginStack from '$lib/components/blog/BldPluginStack.svelte';
 </script>
 
-A Tauri app is a web page in a native window. :blobfoxthinksmart: Lovely, until the page wants something only the phone has: your heart rate, your face, a tab bar made of actual glass.
+[Tauri](https://github.com/tauri-apps/tauri) lets you build a phone or desktop app out of a web page. :blobfoxthinksmart: That's lovely until the page wants something only the phone has, like your heart rate, your face or a tab bar made of actual glass. For that you need a plugin.
 
-So in 2026 I published four plugins, and all four are the same sandwich. A JS function on top, a Rust core in the middle, a Swift half and a Kotlin half underneath. Pick one and follow the call down:
+In 2026 I published four, and they're all the same sandwich. On top is a JavaScript function that the page calls. Rust is in the middle and passes the call on. At the bottom are two native halves, Swift for iPhones and Kotlin for Android. Pick a plugin below and follow one call from top to bottom.
 
 <BldPluginStack />
 
 ## The odd bit in each
 
-- **rekognition-liveness** (a property of Ensombl, Singapore). Tauri's bridge speaks text, so camera frames never cross it. The native AWS screen slides in right above the webview and one `invoke` stays open until your face is done.
-- **health**. "HRV" is SDNN on iOS and RMSSD on Android. Same name, same unit, not comparable. The plugin hands you whichever the phone has and says so.
-- **sharehub**. Receiving a share on iOS runs in another process that can't call your app. It leaves the files and a `manifest.json` in a shared folder, then opens the app with a deep link.
-- **system-components**. A real `UITabBar` floats over the webview so iOS 26's Liquid Glass can refract your page, which CSS can't fake. A see-through view covers the screen and keeps only the taps that land on the bar:
+**[Rekognition liveness](https://github.com/ensombl/tauri-plugin-rekognition-liveness)** checks that there's a real face in front of the camera, using Amazon's Rekognition. It belongs to Ensombl, the company I founded in Singapore and have since left. The bridge between a Tauri page and the phone carries text, so camera pictures never cross it. Amazon's own native screen slides in above the page, and the page simply waits for an answer until your face is done.
+
+**[Health](https://github.com/tauri-community/tauri-plugin-health)** reads things like steps and sleep. Both phones will give you "HRV", heart rate variability, but iOS measures it one way (SDNN) and Android another (RMSSD), so the same name with the same unit can't be compared. The plugin gives you the one the phone has and tells you which it is.
+
+**[Sharehub](https://github.com/sosweetham/tauri-plugin-sharehub)** sends things to other apps and receives them. On iOS, receiving happens in a separate process that isn't allowed to call your app, so it leaves the files in a folder both can open, with a list of what's in there, and then opens your app through a link.
+
+**[System components](https://github.com/sosweetham/tauri-plugin-system-components)** puts the phone's real tab bar on top of your page, because the Liquid Glass look of iOS 26 bends whatever is behind it and CSS can't fake that. The bar lives in a see-through layer that covers the whole screen, which would normally swallow every tap. This bit of Swift is what stops it:
 
 ```swift
 final class PassthroughView: UIView {
@@ -44,6 +47,8 @@ final class PassthroughView: UIView {
 }
 ```
 
-What each one refuses to do is [the part I chose](/blog/how-i-build-now): health only reads, camera frames stay native.
+iOS asks the layer what was hit. If it was the bar, the layer answers with that button. Anything else gets `nil`, which means "not me", and the tap goes through to the page.
 
-On a desktop the liveness plugin answers `success` without looking. Congrats, your laptop is alive. :kekw: :$random$:
+[Agents did most of the typing](/blog/how-i-build-now) on these, and I decided what they refuse to do. Health only ever reads, and the camera pictures stay on the native side.
+
+On a desktop the liveness plugin answers `success` without looking, so congrats, your laptop is alive. :kekw: :$random$:

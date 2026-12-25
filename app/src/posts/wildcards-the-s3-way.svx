@@ -1,6 +1,6 @@
 ---
 title: SeaweedFS read my wildcard literally
-description: One rule for public files, a check that took the star as plain text, and the fix upstream.
+description: My rule for public files had two stars, SeaweedFS only understood a star at the very end, and the fix was merged upstream.
 date: '2026-1-18'
 written: '2026-12-24'
 categories:
@@ -17,15 +17,15 @@ published: true
   import UpMerged from '$lib/components/blog/UpMerged.svelte';
 </script>
 
-[Syr](/blog/syr-self-yield-representations) keeps its uploads in SeaweedFS. When its posts got pictures, strangers had to be able to read exactly one kind of file: whatever sits in somebody's `public` folder. One rule, two stars. Every picture came back 403. :confuseddog:
+[Syr](/blog/syr-self-yield-representations), my self-hosted identity project, keeps its uploads in [SeaweedFS](https://github.com/seaweedfs/seaweedfs), an open-source file store that speaks Amazon's S3 API. When Syr's posts got pictures, strangers had to be able to read exactly one kind of file: whatever sits in somebody's `public` folder. That took one access rule with two stars in it, `Read:syr/uploads/user:*/public/*`, and with it every picture came back 403. :confuseddog:
 
-Same rule, same files, old check next to the new one:
+The demo below runs a rule against a few files, with the old check's verdict next to the new one. Switch between "the rule I wanted" and "the rule that worked", or type your own path in the last row. A 200 means a stranger gets the file.
 
 <UpGlob />
 
-## The old check
+## The old check and the fix
 
-A star only counted as the very last character. Everything in front of it was plain text:
+A star only counted as the very last character of a rule, and everything in front of it was plain text. This is the Go that decided it, where `act` is the rule and `target` is the file somebody asked for:
 
 ```go
 if strings.HasSuffix(act, "*") {
@@ -34,20 +34,18 @@ if strings.HasSuffix(act, "*") {
 	}
 ```
 
-So my rule sat there waiting for a folder literally named `user:*`. The one rule that did work was `Read:syr/*`, which is the whole bucket, taxes included. That is the one I committed first. :pensiveanimated:
+It chops the last star off and asks whether the path starts with what is left. So my rule sat there waiting for a folder literally named `user:*`. The one rule that did work was `Read:syr/*`, which lets strangers read everything and not only the public folders, and that is the one I committed first. :pensiveanimated:
 
-AWS says a star swallows anything, slashes too. The fix is a small loop: walk the rule and the path together, remember the last star, rewind to it when things stop matching.
+[AWS says](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html#reference_policies_elements_resource_wildcards) a star swallows anything, slashes too. The fix is a small loop that walks the rule and the path together, remembers the last star, and rewinds to it when things stop matching.
 
-Regex was on the table. [I said no](/blog/how-i-build-now), and the compiled build ran against Syr's real config before the PR opened.
+Regex was on the table and I said no, since it might be slower. The compiled build ran against Syr's real config before the pull request opened.
 
-## Fun bits
+## How the review went
 
-- The PR template has a section called "Checks for AI generated PRs". First box: "I have reviewed every line of code." Ticked.
-- A review bot asked for `?` as well. It went in eighteen minutes later.
-- One test path is `Bucket////x////uwu////y////admin`. It passed review.
-- Merged in under six hours. The maintainer's entire comment: "Thanks!"
-- My loop had its own bug. A file with a real `*` in its name could miss. The maintainer [swapped two cases](https://github.com/seaweedfs/seaweedfs/pull/12034) nine months later.
+The pull request template has a section called "Checks for AI generated PRs", and its first box says "I have reviewed every line of code." I ticked it. A review bot asked for `?` as a wildcard too, and that went in eighteen minutes later. One of the test paths is `Bucket////x////uwu////y////admin`, and it passed review. It was merged in under six hours, and the maintainer's entire comment was "Thanks!"
+
+My loop had a bug of its own, though. A file with a real `*` in its name could fail to match, and the maintainer [swapped two cases](https://github.com/seaweedfs/seaweedfs/pull/12034) nine months later to fix it.
 
 <UpMerged pr={8052} day="18 Jan 2026" />
 
-Fixed a wildcard bug, shipped a wildcard bug. Balance. :kekw:
+So I fixed a wildcard bug and shipped a wildcard bug. Balance. :kekw:

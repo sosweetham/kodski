@@ -1,6 +1,6 @@
 ---
-title: w3ds:// has no host. Tauri wanted one.
-description: A wallet that opens from a QR code, a plugin that insisted on a domain, and the fix upstream.
+title: w3ds:// has no website, and Tauri wanted one
+description: A wallet that opens from a QR code needed a link with no domain, Tauri's deep-link plugin insisted on one, and the fix was merged upstream.
 date: '2025-8-19'
 written: '2026-12-24'
 categories:
@@ -16,30 +16,26 @@ published: true
   import UpMerged from '$lib/components/blog/UpMerged.svelte';
 </script>
 
-The [MetaState](/blog/metastate-eid-wallet) eID wallet logs you in from a QR code. Scan it and the phone opens `w3ds://auth?session=…`. A made-up scheme with no domain behind it and no website. :pepehmm:
+The eID wallet in [MetaState](/blog/metastate-eid-wallet), an open-source client project, logs you in from a QR code. You scan it and the phone opens `w3ds://auth?session=…`, a made-up scheme. `auth` sits where a domain would go, but there's no domain or website behind it. :pepehmm:
 
-Tauri's deep-link plugin disagreed. On mobile every link needed a `host`, and every host got treated like a website the app owns. Try the wallet's link:
+The wallet is built on [Tauri](https://github.com/tauri-apps/tauri), which turns a web page into a native app, and Tauri's deep-link plugin is what lets a link open that app. On mobile the plugin disagreed with that link: every link needed a `host`, and every host got treated like a website the app owns. Pick the wallet's `w3ds://auth` in the demo below, or type any link, and compare what the build made of it before and after my pull request.
 
 <UpDeepLink />
 
 ## What changed
 
-- `host` is optional. Only `http` and `https` still need one.
-- A new `appLink` flag means "this is a verified website link". Leave it out and the plugin works it out from the scheme.
-- iOS only gets the app-link entitlement when there is an app link.
+`host` is now optional, and only `http` and `https` links still need one. A new `appLink` flag means "this is a verified website link", the kind where the phone checks that the site and the app belong together. Leave it out and the plugin works it out from the scheme. And iOS only gets the app-link entitlement, the permission those verified links need, when there is an app link.
 
-## The part where I was wrong
+## Where I was wrong
 
-My first version made app links opt-in. Clean, explicit, and it would have broken every app that already used them on its next version bump. A maintainer pointed that out. Twenty minutes later the default was flipped. :blobfoxfacepalm:
+My first version made app links opt-in. It was clean and explicit, and it would have broken every app that already used them on its next version bump. A maintainer pointed that out, and twenty minutes later the default was flipped. :blobfoxfacepalm: Explicit beats implicit, unless implicit is what everyone already shipped.
 
-## Fun bits
+## What else happened before the merge
 
-- I tried to give iOS the same native handling as Android. AppDelegate won. That code got reverted.
-- A Tauri maintainer pushed straight onto my branch, including the bit that writes `Info.plist` for you.
-- The wallet did not wait. It ran on a pinned commit of my fork, twelve days before upstream said yes.
-- 21 files changed, but most are the example app regenerating itself. The real change is two Rust files.
-- Open for 27 days, 27 commits. Not planned.
+I tried to give iOS the same native link handling as Android. AppDelegate, the class iOS hands incoming links to, won that fight, and the code got reverted. A Tauri maintainer pushed straight onto my branch, including the bit that writes the scheme into the app's `Info.plist` for you.
+
+The wallet did not wait for any of it. It ran on a pinned commit of my fork, twelve days before upstream said yes.
+
+The pull request shows 21 files changed, but most of them are the example app regenerating itself, and the real change is two Rust files. It was open for 27 days and has 27 commits, which was not planned. :kekw:
 
 <UpMerged pr={2870} day="19 Aug 2025" />
-
-Explicit beats implicit, unless implicit is what everyone already shipped. :kekw:

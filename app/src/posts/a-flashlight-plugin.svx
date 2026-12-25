@@ -1,6 +1,6 @@
 ---
 title: I published a flashlight
-description: Two commands, 301 lines, three of them touch the LED. It's my most downloaded crate.
+description: A Tauri plugin that switches the phone's flash, in two commands and 301 lines, three of which touch the LED. It's my most downloaded crate.
 date: '2025-5-26'
 written: '2026-12-24'
 categories:
@@ -18,30 +18,31 @@ published: true
 
 My most downloaded crate turns a light on. :pepelaugh: Then off again, if you ask nicely.
 
-`tauri-plugin-torch` went up on 26 May 2025 with two commands, `toggle` and `check`. Tauri had nothing for the camera flash back then, so somebody had to cross over into Swift and Kotlin and flip it there. Might as well be a crate.
+[`tauri-plugin-torch`](https://github.com/tauri-community/tauri-plugin-torch) is a plugin for [Tauri](https://github.com/tauri-apps/tauri), which turns a web page into a phone or desktop app. It went up on 26 May 2025 with two commands, `toggle` and `check`. Tauri had nothing for the camera flash back then, so somebody had to cross over into Swift and Kotlin and flip it there, and it might as well be a crate.
 
-This is v0.1.0, return values included:
+The demo below answers the way v0.1.0 did, return values included. Tap the torch, or press `toggle(true)`, `toggle(false)` and `check()`, and read what each call hands back.
 
 <IdTorch />
 
 ## How little it is
 
-Every square is one line of source: 301 in total, blank ones counted. Most of them are the plugin saying hello to Tauri in four languages. The three ringed squares are the lines that actually touch the LED: two in Swift, one in Kotlin.
+Every square under the buttons is one line of source: 301 in total, blank ones counted. Most of them are the plugin saying hello to Tauri in four languages. The three ringed squares are the lines that actually touch the LED, two in Swift and one in Kotlin. This is the Kotlin one, for Android:
 
 ```kotlin
 cameraManager.setTorchMode(id, turnOn)
 ```
 
-That's the Android one. The other 66 lines of Kotlin are imports, error handling and finding out which camera has a flash.
+The other 66 lines of Kotlin are imports, error handling and finding out which camera has a flash.
 
-## Bits I found re-reading it
+## Off answers null
 
-- Turning it off answers `null`, not `false`. The wrapper returns `r.value ? r.value : null`, and `false` loses that fight.
-- `check()` never asks the phone. It reads a boolean the plugin set itself, so the truth is whatever it last believed.
-- The Swift file still ships a `PingArgs` class from the plugin template. Nothing pings.
-- On desktop every call says no. Laptops don't have a torch.
+Turning the light off answers `null`, not `false`. The JS wrapper returns `r.value ? r.value : null`, and `false` loses that fight. `check()` never asks the phone either. It reads a boolean the plugin set itself, so the truth is whatever it last believed.
+
+The Swift file still ships a `PingArgs` class from the plugin template, and nothing pings. On desktop every call says no, because laptops don't have a torch.
 
 ## The scoreboard
+
+These are its downloads next to those of the other crate I published that month:
 
 <div class="not-prose my-6 grid gap-2">
   <CrateCard name="tauri-plugin-torch" />
@@ -50,6 +51,4 @@ That's the Android one. The other 66 lines of Kotlin are imports, error handling
 
 The second one [keeps signing keys inside a security chip](/blog/keys-that-never-leave-the-phone) and took a week. The flashlight is winning. :kekw:
 
-It has since moved to `tauri-community` and reached 1.0, after a Tauri maintainer [ported the official torch code](https://github.com/tauri-community/tauri-plugin-torch/pull/2) into it. The `null` is still in there, deprecated, for old times' sake.
-
-Still a flashlight. :pepesip:
+It has since [moved to `tauri-community`](/blog/first-into-tauri-community), the organisation Tauri opened for community plugins, and reached 1.0 after a Tauri maintainer [ported the official torch code](https://github.com/tauri-community/tauri-plugin-torch/pull/2) into it. The `null` is still in there, deprecated, for old times' sake. It is still a flashlight. :pepesip:

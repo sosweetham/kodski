@@ -1,6 +1,6 @@
 ---
 title: Keys that never leave the phone
-description: A Tauri plugin with five commands, and the sixth one I left out on purpose.
+description: A plugin that lets an app sign things with a key locked inside the phone's security chip, and why nothing can read that key.
 date: '2025-5-12'
 written: '2026-12-24'
 categories:
@@ -17,19 +17,21 @@ published: true
   import CrateCard from '$lib/components/journey/CrateCard.svelte';
 </script>
 
-The best feature of this plugin is a function it doesn't have. :pepeevilthink: There is no way to read the private key. Not for you, not for me, not for the webview your app lives in.
+Phones have a small security chip that can make a key, keep it and sign things with it. On an iPhone it's called the Secure Enclave, and on many Android phones it's StrongBox. `tauri-plugin-crypto-hw` is the plugin I wrote so that apps built with [Tauri](https://github.com/tauri-apps/tauri), which are web pages in a native shell, can use it.
 
-`tauri-plugin-crypto-hw` gives a Tauri app a signing key that sits in the Secure Enclave on iOS and in StrongBox on Android. I wrote it at Auvo OÜ (it's theirs, and it's public) in one week of May 2025: first commit on the 5th, on crates.io on the 12th.
+My favourite feature is a function it doesn't have. :pepeevilthink: There's no way to read the private key, not for you, not for me and not for the app itself.
 
-It was built for the eID wallet in the [MetaState prototype](/blog/metastate-eid-wallet), back when MetaState was Auvo's client. Auvo has since gone defunct, and MetaState moved over to Ensombl.
+I wrote it at Auvo OÜ in one week of May 2025, with the first commit on the 5th and the release on the 12th. The plugin is theirs and [the code is public](https://github.com/auvoid/tauri-plugin-crypto-hw). It was built for the eID wallet in the [MetaState prototype](/blog/metastate-eid-wallet), an app that holds your digital identity, back when MetaState was Auvo's client. Auvo has since gone defunct, and MetaState moved over to Ensombl, the company I founded next.
 
-The whole API is five commands. Try them, then try the red one:
+There are five commands. In the demo your browser plays the chip: press generate to make a key, sign the text, change the text and verify again to see it fail. Then try the red button.
 
 <IdEnclave />
 
 ## Why so little
 
-A wallet has one job: prove it's you without handing over the thing that proves it. So the key is made inside the chip and signs inside the chip. The app only ever sees two strings: a public key as `0x` hex and a signature as `z` plus base58, the way the DID crowd likes it. P-256 on both sides, since that's the only curve the Secure Enclave takes.
+A wallet has to prove it's you without handing over the thing that proves it. So the key is made inside the chip and does its signing inside the chip, and all the app ever sees is the public key and the signatures. Both phones use the same kind of key, P-256, because it's the only one Apple's chip accepts.
+
+Not every Android phone has StrongBox, and this Kotlin runs before a key is made:
 
 ```kotlin
 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P ||
@@ -38,19 +40,15 @@ if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P ||
 }
 ```
 
-That check landed 18 minutes after Android support did. No StrongBox, no key. A quiet fallback to software keys would have made the crate's name a lie.
+If the chip isn't there, the plugin stops with an error. That check landed 18 minutes after Android support did. It could have quietly kept the key in software, but the "hw" in the name stands for hardware, and that would have made it a lie.
 
-## Bits I found re-reading it
+## No delete button
 
-- Swift and Kotlin each carry their own base58 encoder. Same alphabet, two languages, zero shared code.
-- `generate` on a key that's already there doesn't fail. It says "Key already exists" and carries on.
-- No delete command either. Commitment.
-- On desktop it's a stub. The only key that `exists` there is one literally named `exists`.
-
-Rust is the thin part: it forwards every call to Swift or Kotlin and stays out of the way. :ferris:
+- The signatures travel as text in a format called base58, and the Swift half and the Kotlin half each have their own copy of the code for it. Same alphabet, two languages, nothing shared.
+- Asking for a key that's already there doesn't fail. It says "Key already exists" and carries on.
+- There's no command to delete a key. Commitment.
+- On a desktop it only pretends. Ask it whether a key exists and it says yes to exactly one name, which is `exists`.
 
 <div class="not-prose my-6">
   <CrateCard name="tauri-plugin-crypto-hw" />
 </div>
-
-Five commands in, zero keys out. :gigachad:
