@@ -2,7 +2,20 @@ import { dev } from '$app/environment';
 
 export const title = "Ham's Hub";
 export const description = 'A site by a platform & backend engineer who also happens to be a founder.';
-export const url = dev ? 'http://localhost:5173' : 'https://kodski.com';
+/**
+ * The one address search engines, feeds and agents get, whichever domain a page was opened on (kodski.com,
+ * sosweetham.com). Links inside the site are relative, so a visitor stays on the domain they came by.
+ */
+export const url = dev ? 'http://localhost:5173' : 'https://www.kodski.com';
+/** the feed ids posts went out with first: never change these, or every reader shows every post again */
+export const feedIdBase = 'https://kodski.com';
+
+export const person = {
+	name: 'Soham Jaiswal',
+	/** GitHub, the current one first */
+	handles: ['sosweetham', 'sohamjaiswal'],
+	orcid: 'https://orcid.org/0000-0002-7870-6367'
+};
 
 /** Theme palettes (colours live in src/lib/themes.css). */
 export const themes = [

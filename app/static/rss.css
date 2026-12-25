@@ -1,0 +1,74 @@
+/* What a browser shows for /rss.xml: a readable list with a word on what the page is. Feed readers ignore this. */
+rss {
+	display: block;
+	min-height: 100vh;
+	box-sizing: border-box;
+	padding: 2rem 1.25rem 4rem;
+	background: #dfe3f3;
+	color: #14161f;
+	font:
+		1rem/1.5 system-ui,
+		sans-serif;
+}
+channel {
+	display: block;
+	max-width: 42rem;
+	margin: 0 auto;
+}
+channel > title {
+	display: block;
+	font-size: 2.25rem;
+	font-weight: 900;
+	line-height: 1.1;
+}
+channel > description {
+	display: block;
+	margin-top: 0.5rem;
+}
+channel > description::after {
+	content: 'This is an RSS feed. Copy the address of this page into your feed reader and new posts will show up there.';
+	display: block;
+	margin: 1.25rem 0 2rem;
+	padding: 0.9rem 1.1rem;
+	border-radius: 0.75rem;
+	background: #0fb981;
+	font-weight: 600;
+}
+link,
+guid,
+language,
+image,
+category,
+enclosure,
+item > * {
+	display: none;
+}
+item {
+	display: block;
+	padding: 0.9rem 0;
+	border-top: 1px solid #14161f2e;
+}
+item > title {
+	display: block;
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+item > description {
+	display: block;
+	color: #454a5e;
+}
+@media (prefers-color-scheme: dark) {
+	rss {
+		background: #1c2140;
+		color: #f1f3fb;
+	}
+	channel > description::after {
+		color: #08130e;
+	}
+	item {
+		border-color: #f1f3fb33;
+	}
+	item > description {
+		color: #b9bfd6;
+	}
+}
