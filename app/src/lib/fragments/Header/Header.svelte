@@ -20,10 +20,11 @@
 		{ href: '/achievements', label: 'Achievements', emoji: '🏆' },
 		{ href: '/publications', label: 'Publications', emoji: '📄' }
 	];
-	/** the three that sit on the right, beside the theme menu: the whole story, who I am and what I write */
+	/** the four that sit on the right, beside the theme menu: the whole story, who I am, what I write and how to reach me */
 	const journey = { href: '/journey', label: 'Journey', emoji: '📈' };
 	const about = { href: '/about', label: 'About', emoji: '🎨' };
 	const blog = { href: '/blog', label: 'Blog', emoji: '📜' };
+	const contact = { href: '/contact', label: 'Contact', emoji: '💌' };
 
 	let sheetOpen = $state(false);
 	let themeOpen = $state(false);
@@ -39,8 +40,8 @@
 				? 'border-transparent bg-primary text-primary-foreground'
 				: 'border-foreground/20 bg-foreground/5 hover:bg-foreground/10'
 		);
-	/** six pills plus theme and blog only fit on one row below 1024px when they are a bit smaller, and smaller again below 768px */
-	const tight = 'max-lg:px-2.5 max-lg:text-[13px] max-md:px-2 max-md:text-xs';
+	/** eight pills plus the theme menu only fit on one row below 1120px when they are a bit smaller; below 768px the bar is the menu button */
+	const tight = 'max-[1119px]:px-2.5 max-[1119px]:text-[13px] max-lg:px-2 max-lg:text-xs';
 </script>
 
 <nav class="glass nav fixed top-7 z-40 container mx-auto rounded-xl p-2">
@@ -48,7 +49,7 @@
 		<NavPets />
 	</div>
 
-	<!-- phone: hamburger + sheet -->
+	<!-- phone and small tablet: hamburger + sheet -->
 	<Sheet.Root bind:open={sheetOpen}>
 		<!-- a link under the button: until the scripts run (or if they never do) it opens #menu below -->
 		<Sheet.Trigger>
@@ -58,7 +59,7 @@
 					href="#menu"
 					role="button"
 					aria-label="Open menu"
-					class="focus-visible:ring-ring flex size-full items-center justify-center rounded-lg outline-none focus-visible:ring-2 sm:hidden"
+					class="focus-visible:ring-ring flex size-full items-center justify-center rounded-lg outline-none focus-visible:ring-2 md:hidden"
 					onclick={(event) => {
 						event.preventDefault();
 						(props.onclick as ((e: MouseEvent) => void) | undefined)?.(event);
@@ -83,7 +84,7 @@
 				</Sheet.Title>
 			</Sheet.Header>
 			<div class="mt-8 mb-4 flex flex-col items-stretch gap-2">
-				{#each [...links, journey, about, blog] as link (link.href)}
+				{#each [...links, journey, about, blog, contact] as link (link.href)}
 					<a
 						href={link.href}
 						class={cn(pill(link.href), 'h-11 justify-center text-base')}
@@ -105,7 +106,7 @@
 
 	<!-- the same links with no script at all: plain HTML that CSS shows while the address ends in #menu -->
 	<div id="menu" class="plain-menu bg-popover text-popover-foreground rounded-xl border p-3 shadow-lg">
-		{#each [...links, journey, about, blog] as link (link.href)}
+		{#each [...links, journey, about, blog, contact] as link (link.href)}
 			<a href={link.href} class={cn(pill(link.href), 'h-11 px-4 text-base')}>
 				<span>{link.emoji}</span>{link.label}
 			</a>
@@ -114,19 +115,19 @@
 	</div>
 
 	<!-- tablet / desktop -->
-	<div class="hidden w-full items-center justify-between gap-2 sm:flex lg:gap-4">
-		<div class="flex flex-wrap gap-1 md:gap-1.5 lg:gap-4">
+	<div class="hidden w-full items-center justify-between gap-2 md:flex min-[1120px]:gap-4">
+		<div class="flex flex-wrap gap-1.5 min-[1120px]:gap-4">
 			{#each links as link (link.href)}
 				<a href={link.href} class={cn(pill(link.href), tight)}>{link.label}</a>
 			{/each}
 		</div>
-		<div class="flex items-center gap-2 lg:gap-4">
+		<div class="flex items-center gap-1.5 min-[1120px]:gap-4">
 			<DropdownMenu.Root bind:open={themeOpen}>
 				<DropdownMenu.Trigger
 					class="hover:bg-primary/15 data-open:bg-primary/15 focus-visible:ring-ring relative inline-flex h-9 items-center gap-2 rounded-full px-3 text-base transition-colors outline-none after:absolute after:-inset-y-1 after:inset-x-0 focus-visible:ring-2"
 				>
 					<Palette class="size-[1.1em]" />
-					<span class="hidden lg:inline">Theme</span>
+					<span class="hidden min-[1120px]:inline">Theme</span>
 					<ChevronDown class="size-4 opacity-50" />
 				</DropdownMenu.Trigger>
 				<!-- Tab leaves a menu: close it, so focus never sits outside an open one -->
@@ -157,9 +158,9 @@
 					</DropdownMenu.RadioGroup>
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
-			{#each [journey, about, blog] as link (link.href)}
+			{#each [journey, about, blog, contact] as link (link.href)}
 				<a href={link.href} class={cn(pill(link.href), tight)}>
-					<span class="hidden lg:inline">{link.emoji}</span>{link.label}
+					<span class="hidden min-[1120px]:inline">{link.emoji}</span>{link.label}
 				</a>
 			{/each}
 		</div>
@@ -194,7 +195,7 @@
 	.plain-menu:target {
 		display: flex;
 	}
-	@media (min-width: 640px) {
+	@media (min-width: 768px) {
 		.plain-menu:target {
 			display: none;
 		}

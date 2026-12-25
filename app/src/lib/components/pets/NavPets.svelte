@@ -35,7 +35,7 @@
 <!-- every pet shares one lane; only the first one shows on phones -->
 <div class="nav-pets">
 	{#each shown as slot, i (slot.species)}
-		<Pet species={slot.species} start={slot.start} class={i > 0 ? 'hidden sm:block' : ''} />
+		<Pet species={slot.species} start={slot.start} class={i > 0 ? 'hidden md:block' : ''} />
 	{/each}
 </div>
 
