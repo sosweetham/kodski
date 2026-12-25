@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
 	import Crumbs from '$lib/components/Crumbs.svelte';
+	import Reading from '$lib/components/Reading.svelte';
 	import Toc from '$lib/components/Toc.svelte';
 	import ShellKind from '$lib/components/blog/ShellKind.svelte';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
@@ -145,9 +146,9 @@
 				/>
 			</figure>
 		{/if}
-		<div class="prose md:prose-lg body max-w-none text-inherit" bind:this={article}>
+		<Reading bind:element={article}>
 			<data.content />
-		</div>
+		</Reading>
 	</div>
 	<!-- from lg: on a tablet it took a third of the page from the post -->
 	<aside class="toc hidden lg:block">
@@ -217,7 +218,7 @@
 		margin-inline: auto;
 	}
 	.measure,
-	.body > :global(:not(.not-prose, pre)) {
+	.main > :global(.prose > :not(.not-prose, pre)) {
 		max-width: var(--text);
 		margin-inline: auto;
 	}
@@ -281,23 +282,6 @@
 		margin-top: -1px;
 		border-radius: 50%;
 		background: currentColor;
-	}
-	/* a long path in inline code breaks instead of running off a phone */
-	.prose :global(:not(pre) > code) {
-		overflow-wrap: anywhere;
-	}
-	/* inline code is a soft chip: the typography plugin would print the backticks around it */
-	.prose :global(:not(pre) > code:not(.not-prose *)) {
-		border-radius: 0.375em;
-		background: color-mix(in oklab, var(--foreground) 9%, transparent);
-		padding: 0.1em 0.35em;
-		font-weight: 500;
-		-webkit-box-decoration-break: clone;
-		box-decoration-break: clone;
-	}
-	.prose :global(:not(pre) > code:not(.not-prose *))::before,
-	.prose :global(:not(pre) > code:not(.not-prose *))::after {
-		content: none;
 	}
 	.near {
 		transition:
