@@ -1,6 +1,6 @@
 ---
-title: The code says what. The notes say why.
-description: Sloppy keeps the reasons behind code beside it, as a graph of notes that people and agents both read.
+title: Sloppy keeps the why beside the code
+description: Sloppy keeps the reasons behind code next to it, as linked notes that people and coding agents can both read.
 date: '2026-8-26'
 written: '2026-12-24'
 categories:
@@ -18,31 +18,29 @@ published: true
   import BldSloppyLink from '$lib/components/blog/BldSloppyLink.svelte';
 </script>
 
-[Sloppy](https://github.com/sloppy-sh/sloppy) began as my notebook for books and papers. :blobfoxnerd: Then I pointed it at a repository, and it found its real job.
+[Sloppy](https://github.com/sloppy-sh/sloppy) began as my notebook for books and papers. :blobfoxnerd: Then I pointed it at one of my code projects, and that turned out to be what it's good at.
 
-Code says what it does. It never says why. The why lives in somebody's head, in a closed pull request, or in a chat an agent forgot an hour ago. Sloppy keeps it beside the code: short notes in a `.sloppy/` folder, plain markdown, committed like everything else.
+Code tells you what it does, but it can't tell you why somebody did it that way. That usually sits in somebody's head, in an old discussion, or in a chat that a coding agent forgot an hour ago. Sloppy keeps it as short notes in a folder inside the project, in plain Markdown, saved together with the code.
 
-Each note has an address that says what it sprang out of. That is the old Zettelkasten trick. Pick a file:
+Every note has an address that says which note it grew out of, so `1a2` came out of `1a`, which came out of `1`. Together they make a graph. The trick is borrowed from the [Zettelkasten](https://en.wikipedia.org/wiki/Zettelkasten), a way of keeping linked paper cards. Below is a toy version for this website. Pick a file that somebody is about to change, and the notes that explain it light up.
 
 <BldSloppyWhy />
 
-An agent reads the same graph before it touches anything:
+A coding agent can read the same notes before it touches anything. These are the two commands for it:
 
 ```sh
 sloppy init   # start a graph in this repo
 sloppy mcp    # what an agent runs to read it
 ```
 
-Does it help? I measured before believing it. :pepehmm: Across seven large codebases, Claude Code with Sloppy scored higher than with the docs alone, cost 18% less and read 22% less new text. The whole table is in the README.
+I wanted to know if it helps before believing it, so I measured. :pepehmm: Across seven large codebases, Claude Code's answers scored slightly higher with Sloppy than with the project's documentation alone, while it cost 18% less and read 22% less new text. The whole table is in [the README](https://github.com/sloppy-sh/sloppy#readme).
 
-## Standing in the notes
+## Walking around in the notes
 
-The desk app is Tauri. There is also a Quest app in Godot, so you can walk around the graph. The two find each other with [iroh](https://github.com/n0-computer/iroh):
+Sloppy is a desktop app, and there's also one for the Quest headset, made in Godot, so you can stand inside the graph and walk around it. The two find each other through [iroh](https://github.com/n0-computer/iroh), a library that finds a device by its key, whatever its address is. The first time, the desk shows a code and you type it in the headset. Press the button to go through it.
 
 <BldSloppyLink />
 
-Each end holds an iroh endpoint, and its address is a public key. The headset dials the desk's key and they talk QUIC on the local network, one JSON message a line. On the Godot side iroh is wrapped as a class in a small Rust extension. The same crate carries [OpenLoop](/blog/openloop-mac-to-quest)'s Wi-Fi link.
+After that the headset is known by its key, and the two talk directly on the local network. I use the same library for the Wi-Fi link in [OpenLoop](/blog/openloop-mac-to-quest), my project that streams VR from a Mac.
 
-## Who typed it
-
-Agents typed most of it: more than 2,400 commits since the first one on 26 August 2026. What a note is, what an address means and what never leaves the device are mine. Sloppy's own repo carries 97 notes, so it has to follow its own advice. :kekw:
+Agents [typed most of it](/blog/how-i-build-now), in more than 2,400 commits since the first one on 26 August 2026. I decided what a note is, what an address means and what never leaves your device. Sloppy's own code has 97 of these notes, so it has to follow its own advice. :kekw:

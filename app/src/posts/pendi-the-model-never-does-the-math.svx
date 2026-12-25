@@ -1,6 +1,6 @@
 ---
 title: The slump after lunch isn't the lunch
-description: Pendi, June 2026. An AI day planner where the model picks the words and never does the math.
+description: Pendi is an AI day planner I'm building with a friend. The AI picks the words, and plain arithmetic does the planning.
 date: '2026-6-9'
 written: '2026-12-24'
 categories:
@@ -15,27 +15,30 @@ published: true
   import PendiEnergy from '$lib/components/blog/PendiEnergy.svelte';
 </script>
 
-Early in the afternoon you get sleepy and blame lunch. :kekw: It isn't lunch. Your body clock has a second, 12-hour wave in it, and it dips right there whether you ate or not.
+Early in the afternoon you get sleepy and blame lunch. :kekw: But your body clock has a second wave in it, one that takes 12 hours, and it dips right there whether you ate or not.
 
-I learned that building Pendi, an AI day-planning companion, with a friend. We call ourselves Altruoso. It learns your energy and your rhythm, then proposes a day around them. First commit: 9 June 2026.
+I learned that while building Pendi, an AI day planner, with a friend. We call ourselves Altruoso. Pendi learns when you have energy and when you don't, and then proposes a day around it. The first commit was on 9 June 2026.
 
 ## The curve
 
+This is the curve it starts from. Drag the two sliders to when you get up and when you go to bed, and see where your best hour and your slump land.
+
 <PendiEnergy />
 
-Sleep researchers call this the two-process model: a 24-hour wave, a 12-hour wave, minus the sleep pressure that builds every hour you're awake. Untick the 12-hour wave and the slump is gone.
+Sleep researchers call it the two-process model. There's a 24-hour wave and a 12-hour wave, and against them the tiredness that builds up for every hour you're awake. Untick the 12-hour wave and the slump is gone.
 
 ## Who does the math
 
-Not the model. The curve is plain, tested arithmetic: same person, same day, same answer. Claude only gets to word the suggestions on top of it. :blobfoxnerd:
+We don't let the AI anywhere near that curve. It's ordinary arithmetic with tests around it, so the same person on the same day always gets the same answer. The AI, which is Claude, only gets to put the suggestions into words. :blobfoxnerd:
 
-The chat can't do anything you couldn't do by hand either. It has 60 tools, each one filling in a form the app already has, and anything that changes your day waits for a yes. We wrote that down as a rule: **AI is a feature, never a gate**.
+You can also chat with it and ask it to change things, but it can't do anything you couldn't do by hand. It has 60 tools, each of which fills in a form the app already has, and anything that changes your day waits for you to say yes.
 
-## Bits
+## A few more things
 
-- No streaks, no coins, no guilt. Missing a block is a normal part of a human day.
-- It is built to run on our server, on one you host for your friends, or on nothing but your own API key.
-- The Discord bot merged at 05:50 on 18 August 2026. I had [surgery](/blog/the-commits-never-stopped) that day.
-- 917 commits between June and September, 674 of them mine, typed mostly by agents, [the way I build now](/blog/how-i-build-now).
+There are no streaks, no coins and no guilt, because missing something you planned is a normal part of a human day.
 
-It is private for now. :pepesip:
+It's built to run on our server, on one you host for your friends, or with nothing but your own API key.
+
+Between June and September it got 917 commits, 674 of them mine and typed mostly by agents, which is [how I build now](/blog/how-i-build-now). The one that added the Discord bot went in at 05:50 on 18 August 2026, and I had [brain surgery](/blog/the-commits-never-stopped) that day.
+
+It's private for now, so there's nothing to download yet. :pepesip:

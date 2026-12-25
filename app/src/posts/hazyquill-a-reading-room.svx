@@ -1,6 +1,6 @@
 ---
-title: I started reading books. Then I built a place to read them.
-description: HazyQuill, May 2026. Serial fiction, on a page that bends to whoever is reading it.
+title: I got into reading, so we built a place to read
+description: HazyQuill, started in May 2026, is a quiet place to read serial fiction on a page that bends to whoever is reading it.
 date: '2026-5-22'
 written: '2026-12-24'
 categories:
@@ -17,24 +17,22 @@ published: true
 
 Somewhere along the way I became a person who reads books. :blobfoxnerd: Long ones, on my phone, at night.
 
-And the places you read serial fiction online are loud: ads, coins, streaks, widgets fighting the story for the page. So in May 2026 we started HazyQuill, the flagship of my company, [WhiffTech](https://whifftech.com). A quiet reading room.
+Then there's serial fiction, stories that come out online a chapter at a time, and the places you read it are loud. There are ads, coins, streaks and widgets all fighting the story for the page. So in May 2026 a partner and I started HazyQuill, a quiet reading room and the flagship of my company, [WhiffTech](https://whifftech.com).
 
 ## The page belongs to the reader
 
-Everyone's eyes are different, so the page should bend:
+Everyone's eyes are different, so the page should bend to them. Here's the idea as a toy: change the paper, the size and the width until you'd happily read a whole chapter on it.
 
 <HqReader />
 
-That is the whole idea, as a toy. In HazyQuill the paper, the typeface, the size and the width are meant to be yours, even before you make an account, with typefaces made for dyslexic readers and bionic reading for people it helps.
+In HazyQuill all of that is meant to be yours, even before you make an account. There are typefaces made for dyslexic readers, and bionic reading, which makes the start of every word bold, for the people it helps.
 
-The rule we wrote down first: **the story is the protagonist**. Anything on screen that isn't the story has to earn its place.
+The first rule we wrote down was that **the story is the protagonist**, so anything else on the screen has to earn its place.
 
 ## The other half
 
-Readers need writers. Authors get a calm studio, publish chapter by chapter, and can be paid for it. That last part turned out to be [a company of its own](/blog/purrse-fell-out-of-hazyquill). :kekw:
+Readers need writers. Authors get a calm studio where they publish chapter by chapter, and they can be paid for it. The paying turned out to be so much work that it became [a product of its own](/blog/purrse-fell-out-of-hazyquill). :kekw:
 
-## How it's built
+It's a website, and the same site also runs as an app on phones and desktops through [Tauri](https://github.com/tauri-apps/tauri). Coding agents do most of the typing, which is how [I build now](/blog/how-i-build-now).
 
-One set of pages, two shells: a SvelteKit site for the browser, and the same site inside Tauri for phones and desktops. Built with a partner, and with agents, the way [I build now](/blog/how-i-build-now).
-
-It is private for now. :pepesip:
+It's private for now, so I can't link you to it yet. :pepesip:

@@ -1,6 +1,6 @@
 ---
 title: Purrse fell out of HazyQuill
-description: December 2026. A fiction site needs to pay its authors. Working out how turned into a second product.
+description: HazyQuill, our fiction site, needs to pay its authors. Working out how turned into a second product in December 2026.
 date: '2026-12-1'
 written: '2026-12-24'
 categories:
@@ -14,27 +14,22 @@ published: true
   import PurrseSplit from '$lib/components/blog/PurrseSplit.svelte';
 </script>
 
-[HazyQuill](/blog/hazyquill-a-reading-room) lets readers pay authors. That sentence hides a whole company. :pepehmm:
+[HazyQuill](/blog/hazyquill-a-reading-room) is the reading site I'm building with a partner, and on it readers can pay authors. I thought of that as one feature, and it became a second product. :pepehmm:
 
-When you sell to people around the world, somebody has to be the **merchant of record**: the name on the receipt, the one who answers for tax, refunds and chargebacks. The usual move is to rent one and hand it a slice of every sale.
+When you sell to people around the world, somebody has to be the **merchant of record**. That's the name on the receipt, the one who answers for the tax, the refunds and the disputed payments. The usual move is to rent one, a company that does it for you and keeps a slice of every sale.
 
-Then we realised we didn't have to. With our own company, [WhiffTech](https://whifftech.com), and Stripe Connect underneath, we could be our own. :gigachad:
+Then we realised we didn't have to. We had a company of our own, [WhiffTech](https://whifftech.com), and with [Stripe Connect](https://stripe.com/connect) moving the money underneath, we could be our own merchant of record. :gigachad:
 
 ## So the money moved out
 
-Once the money code was ours, it had no business living inside a fiction site:
+Once the money code was ours, it had no business living inside a fiction site. Press Before and After to see what went where.
 
 <PurrseSplit />
 
-On 1 December 2026 it became its own service, Purrse. HazyQuill is its first customer and talks to it like any other would.
+On 1 December 2026 it became a service of its own called Purrse. HazyQuill is its first customer and talks to it the way any other customer would.
 
-Two rules came with the move:
+Two rules came with the move. The first is that Purrse knows nothing about fiction. It knows sellers, products and payouts, and it has never heard of a chapter. The second is that when in doubt, no money moves. Nothing is paid without a record being written first, and anything uncertain waits for a person to look at it.
 
-- **No fiction words in Purrse.** It knows sellers, products and payouts. It has never heard of a chapter.
-- **Money code fails closed.** Nothing moves without a record written first, and anything uncertain waits for a person.
+So Purrse is now payments for independent creators in general, where you sell something and get paid.
 
-## What it is now
-
-Payments for independent creators: sell something, get paid. Bigger than the feature it started as.
-
-It is private for now. :pepesip:
+It's private for now. :pepesip:

@@ -1,6 +1,6 @@
 ---
 title: The chat server doesn't know your name
-description: Slyng is chat on top of Syr. It keeps a key and a URL per person and asks your own server for the rest.
+description: Slyng is a chat app that stores only a key and an address per person, and asks your own server for your name and picture.
 date: '2026-7-14'
 written: '2026-12-24'
 categories:
@@ -16,30 +16,30 @@ published: true
   import BldSlyngHop from '$lib/components/blog/BldSlyngHop.svelte';
 </script>
 
-[Slyng](https://github.com/syr-is/slyng) looks like a Discord: servers, channels, roles, voice. :blobfoxcomputer: Open its database and look for your display name. It isn't there. Neither is your avatar.
+[Slyng](https://github.com/syr-is/slyng), called syren until 14 July 2026, looks a lot like Discord, with servers, channels, roles and voice. :blobfoxcomputer: But if you opened its database and looked for your display name, you wouldn't find it, and you wouldn't find your avatar either.
 
-Per person it keeps two things: a `did:syr` key and the URL of the [Syr](/blog/syr-self-yield-representations) instance you call home. Everything else it asks your home for.
+It's built on [Syr](/blog/syr-self-yield-representations), my project where your identity is a key and lives on a server you choose. For each person Slyng keeps two things, that key and the address of their home server. Whatever else it needs to show you, it asks your home for.
 
-Hit send. Then rename yourself at home and wait for it:
+In the demo, press send to post a message and watch your screen look up who wrote it. Then press "rename at home" and wait a few seconds for the chat to notice.
 
 <BldSlyngHop />
 
-One real line in the message component does the trick:
+In the app itself, one line does this for every message on the screen:
 
 ```ts
 const profile = $derived(resolveProfile(message.sender_id, message.sender_instance_url));
 ```
 
+It takes the sender's key and the address of their home, and gives back the name and picture their home has right now.
+
 ## Why bother
 
-The usual way leaves a copy of you on every server you ever joined, each going stale at its own speed. Here there's one you. Change your face at home and every old message changes with it.
+Usually every server you join keeps its own copy of you, and each copy goes stale at its own speed. Here there's only one of you. Change your picture at home and it changes on every old message too.
 
-The price is a lookup, so three rules keep it cheap and polite:
+The price is all that asking around, so there are a few rules to keep it cheap and polite:
 
-- The watcher polls a tiny hash, not the profile. Every 30 s, 8 requests at a time, and only for people somebody is looking at.
-- Lookups go through the chat server's proxy. A stranger's home server doesn't get your IP because you opened a channel.
-- A changed hash becomes one `PROFILE_UPDATE` on the websocket. Clients drop their cache and ask again.
+- To notice changes, the chat server only asks each home for a tiny fingerprint of the profile. It does that every 30 seconds, 8 homes at a time, and only for people somebody is looking at.
+- The questions go through the chat server, so a stranger's home server doesn't get your IP address just because you opened a channel.
+- When a fingerprint has changed, everybody in the chat gets told once, and their app asks for the new profile.
 
-The whole thing hangs off one [rule of mine](/blog/how-i-build-now): profile data is never stored. It was called syren until 14 July 2026.
-
-Federated chat, where most of the federating is refusing to remember you. :pepelaugh: :$random$:
+It all comes from one rule I set, that Slyng never stores profile data. So it's a federated chat that mostly works by refusing to remember you. :pepelaugh: :$random$:

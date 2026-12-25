@@ -1,6 +1,6 @@
 ---
-title: Every frame reaches the Quest late. On purpose.
-description: OpenLoop streams VR from a Mac to a Quest 3 by admitting each picture is already old.
+title: Streaming VR from a Mac to a Quest 3
+description: OpenLoop makes a Mac run VR apps on a Quest 3. Every picture arrives late, so each one says where your head was.
 date: '2026-11-18'
 written: '2026-12-24'
 categories:
@@ -17,11 +17,11 @@ published: true
   import RtReproject from '$lib/components/blog/RtReproject.svelte';
 </script>
 
-Apple ships no OpenXR runtime for macOS, so I made one. :ferris: [OpenLoop](https://github.com/sosweetham/openloop) is a Rust runtime that convinces the apps on a Mac that a Quest 3 is plugged in. The app renders on the Mac, HEVC goes down the USB-C cable (or, since December, the Wi-Fi), tracking comes back up.
+VR apps talk to a headset through a standard called [OpenXR](https://www.khronos.org/openxr/), and somebody has to supply the piece in the middle, the runtime. Apple doesn't ship one for the Mac, so I made one. :ferris: [OpenLoop](https://github.com/sosweetham/openloop) is written in Rust and convinces the apps on a Mac that a Quest 3 is plugged in. The app draws on the Mac, the picture goes to the headset as compressed video over the USB-C cable (or, since December, the Wi-Fi), and your head and hand movements come back the other way.
 
-One problem. Encode, cable, decode: by the time a picture hits your eyes it is old. On my Quest 3 at 90 Hz that settles near 64 ms. Turn your head in that time and the world shows up where your face used to be. :monkamega:
+The trouble is that compressing, sending and unpacking a picture takes time. On my Quest 3 at 90 Hz it's about 64 ms old when it reaches your eyes. Turn your head in that time and the world shows up where your face used to be. :monkamega:
 
-So no frame travels alone:
+So every picture travels with a note saying where your head was when it was drawn. This is what gets sent for each one:
 
 ```rust
 /// An encoded video frame and the views it was rendered for, in the client's tracking space.
@@ -36,26 +36,28 @@ pub struct VideoFrame {
 }
 ```
 
-`views` is the pose each eye was drawn for. The Quest never pretends the picture is fresh. It hands it to its own compositor with that pose, and the compositor slides it to where your head is now.
+The note is `views`, one position for each eye. The headset hands the old picture and its note to its own display software, which slides the picture over to where your head is now.
 
-Turn the tag off and watch the world swim:
+In the demo a head sways from side to side, and the ticks mark where the world really is. Press "pose tag" to throw the note away and the picture starts to swim. You can also drag the lag up, or stall the Mac for a second.
 
 <RtReproject />
 
-## Why like that
+## Why I did it this way
 
-- The headset already has the best reprojection in the building. OpenLoop feeds it instead of competing with it.
-- A stalled Mac is survivable. The Quest keeps the last frame pinned to the world, then fades it after a second. Hit the stall button.
-- The lag is not a number I made up. The headset reports how late pictures land, and the Mac folds half of that into its next guess.
+Sliding pictures around is something the Quest already does very well, so OpenLoop feeds it what it needs and doesn't try to do it better.
+
+It also means a hiccup on the Mac isn't a disaster. The headset keeps the last picture pinned to the world and only fades it out after a second, so you don't get dragged along with it.
+
+And the lag is measured. The headset reports how late the pictures land, and the Mac adds half of that to its next guess of where your head will be.
 
 ## Cutting the cable
 
-The cable became optional on 8 December. An [iroh](https://github.com/n0-computer/iroh) node sits at each end and speaks QUIC on the local network, with no relay or server beyond it. Each end is known by its key, and the Mac serves only the headsets it has paired. One stream carries the same frames as USB, so nothing above the link can tell which one it got. :earperk:
+Since 8 December the cable is optional. Over Wi-Fi the Mac and the headset talk directly on the local network through [iroh](https://github.com/n0-computer/iroh), a Rust library that finds the other device by its key, with no server anywhere else. The Mac only answers headsets it has been paired with. The same pictures go over it as over USB, so the rest of OpenLoop can't tell which one it got. :earperk:
 
-## Who typed it
+## What's mine
 
-Agents typed most of the Rust. The architecture, the rule that a real-time thread never allocates, locks or blocks, and the pass/fail gates are mine. So is the face inside the headset. 15 crates in one workspace (none on crates.io), about 700 tests, and a scripted fake headset so the tests never touch a real one.
+Agents [typed most of the Rust](/blog/how-i-build-now). The architecture is mine, and so is the rule that the time-critical code may never stop to wait for anything, and the list of measurements a version has to pass. So is the face inside the headset. There are about 700 tests, and they run against a scripted fake headset so they never need a real one.
 
-Tested on exactly one Mac and one Quest 3. Guess whose. :$random$:
+It has been tried on exactly one Mac and one Quest 3. Guess whose. :$random$:
 
-Not to be confused with an open-loop control system: this loop listens to your every move. :gigachad:
+If you came here from control theory, an open loop is one that doesn't listen to feedback. This one listens to your every move. :gigachad:

@@ -1,6 +1,6 @@
 ---
-title: My rhythm game forgives you for living in the past
-description: Kenbu plays BeatSaver maps in Godot. Over a streamed headset a perfect swing used to miss.
+title: My VR rhythm game forgives a late picture
+description: Kenbu plays BeatSaver maps in Godot. Over a streamed headset a perfect swing used to miss, so I rewind the note.
 date: '2026-11-25'
 written: '2026-12-24'
 categories:
@@ -17,21 +17,21 @@ published: true
   import Video from '$lib/components/blog/Video.svelte';
 </script>
 
-[Kenbu](https://github.com/sosweetham/kenbu) is a VR rhythm game in Godot. Blocks fly at you, you cut them with two blades, and the maps are the ones the community publishes on BeatSaver. :catrave:
+[Kenbu](https://github.com/sosweetham/kenbu) is a VR rhythm game I'm making in [Godot](https://godotengine.org). Blocks fly at you in time with the music and you cut them with two blades. The levels are the ones the Beat Saber community publishes on [BeatSaver](https://beatsaver.com). :catrave:
 
 <Video id="i1q-N5V0iQs" title="Kenbu: almost a full combo on Take Me to The Beach" poster="/images/journey/kenbu.webp" caption="Almost a full combo on Take Me to The Beach." />
 
-I play it from a Mac on a Quest 3, through [OpenLoop](/blog/openloop-mac-to-quest). So the picture in the headset is behind my hands. About 56 ms behind. At a note speed of 18 that is a whole metre of flight.
+I play it on a Quest 3, but the game runs on my Mac and gets streamed to the headset by another project of mine, [OpenLoop](/blog/openloop-mac-to-quest). While I'm playing, that puts the picture about 56 ms behind my hands. When a note flies at a speed of 18, which is 18 metres a second, that's a whole metre.
 
-Swing exactly when the note reaches your blade: perfect timing. The game, living in the present, watches you slice the air a metre behind the note. Miss. :blobfoxtableflip:
+So I would swing exactly when the note reached my blade, and the game would count a miss. The note I saw was already old, and the real one was a metre further on. :blobfoxtableflip:
 
-Turn grace off and watch a perfect swing whiff:
+The demo shows it from the side, slowed down. "Seen" is the note in your headset and "real" is where the game has it. Grace is what I call the fix. Turn it off and a perfect swing misses.
 
 <RtSwingGrace />
 
-## The fix: rewind the note
+## Rewinding the note
 
-The cutter does not move the note and does not touch the song clock. When a swing misses a note where it is, it tries the note where it was: copies taken back along its flight, at most a quarter metre apart. First hit wins.
+I didn't want to move the note or touch the music's clock. So when a swing misses a note, the game tries again with the note where it was a moment ago, stepping back along its flight at most a quarter of a metre at a time. The first copy the blade touches counts. This is the function that does it:
 
 ```gdscript
 func _try_cut(id: int, hand: int, ta: float, tb: float) -> void:
@@ -47,12 +47,12 @@ func _try_cut(id: int, hand: int, ta: float, tb: float) -> void:
 	_rewind = 0.0
 ```
 
-## House rules
+`grace` is how late the picture is. If that's zero, or if the note is a bomb, there's one normal check and that's it. Otherwise the loop walks back through the copies until one of them is cut.
 
-- Grace only ever helps. Bad cuts and bombs are judged where things really are.
-- Automatic by default. Kenbu reads the lag OpenLoop measures, from a file that gets rewritten every second. Any other runtime gets zero.
-- Autoplay gets none. It has no hands to be late with.
+## What it won't forgive
 
-How forgiving the game is allowed to be [stays my call](/blog/how-i-build-now). A 347 line test file swings late at notes all day to keep it that way.
+Grace only ever helps. Bombs and bad cuts are judged where things really are, and nothing gets worse because of it.
 
-Late, but officially on time. :gigachad: :$random$:
+It sets itself, too. OpenLoop measures its own lag and writes it to a file every second, and Kenbu reads that. On any other setup it's zero. The game's autoplay gets none either, since it has no hands to be late with.
+
+[Agents did a lot of the typing](/blog/how-i-build-now), but how forgiving the game is allowed to be stays my call, and there's a test that swings late at notes all day to keep it that way. :gigachad: :$random$:

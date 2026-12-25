@@ -1,6 +1,6 @@
 ---
 title: The commits never stopped
-description: 2026 came with a brain aneurysm and a surgery. The graph kept going anyway.
+description: 2026 came with a brain aneurysm and a surgery, and I kept building through it.
 date: '2026-12-24'
 categories:
   - life
@@ -15,9 +15,9 @@ published: true
   import ShotFrame from '$lib/components/journey/ShotFrame.svelte';
 </script>
 
-2026 had a plot twist: a brain aneurysm. :monkamega:
+In 2026 I found out I had a brain aneurysm. :monkamega:
 
-I sat in CT machines and MRI machines for analysis. Pretty wild experience, for sure. Big machines, all taking pictures of the one part of me I use for work.
+I sat in CT machines and MRI machines for the analysis, and it was a pretty wild experience, for sure. Big machines, all taking pictures of the one part of me I use for work.
 
 <LifeFigure class="mx-auto max-w-[14rem]">
   <ShotFrame slug="surgery-hand" />
@@ -25,19 +25,21 @@ I sat in CT machines and MRI machines for analysis. Pretty wild experience, for 
 
 The surgery happened on 18 August, with follow-ups in November too. I've been recovering strong since.
 
-Before that, in May, I left Ensombl, the company I founded: operational disagreements, and my health.
+Before that, in May, I had left Ensombl, the company I founded, because of operational disagreements and my health.
 
 ## The part I'm weirdly proud of
+
+These are my GitHub contributions for each month of the year:
 
 <LifeFigure>
   <Pulse />
 </LifeFigure>
 
-291 contributions in the month of the surgery. 1,047 the month after. 1,087 in November, follow-ups included. And that was me working on the projects on the side. That's my LOVVEEEE for this GAMEEEEE. :catrave:
+There are 291 in the month of the surgery and 1,047 in the month after. November has 1,087, follow-ups included. And that was me working on the projects on the side. That's my LOVVEEEE for this GAMEEEEE. :catrave:
 
-Fair disclosure: since late 2025 [agents do most of my typing](/blog/how-i-build-now), which is how the bars get that tall. What gets built, how it fits together and whether it's good enough to ship stayed with me the whole time.
+To be fair about it, [agents have done most of my typing](/blog/how-i-build-now) since late 2025, which is how the bars get that tall. What gets built, how it fits together and whether it's good enough to ship stayed with me the whole time.
 
-## New tickets
+## What I want to do now
 
 It was an eye-opening experience. This life is precious, and there is a lot to do. So I decided to develop more as a person too:
 
@@ -46,4 +48,4 @@ It was an eye-opening experience. This life is precious, and there is a lot to d
 - learn new languages
 - meet new people
 
-First backlog I've had that a compiler can't check. :zerotwolove:
+It's the first to-do list I've had that a compiler can't check. :zerotwolove:
