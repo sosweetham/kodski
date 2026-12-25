@@ -51,7 +51,7 @@
 		/** what it is made of, two to four things: 'Rust, Swift, Kotlin' */
 		stack?: string;
 		github?: string;
-		/** a documentation site */
+		/** its documentation: a path on this site (/docs/…) or another site */
 		docs?: string;
 		/** the project's own website, when it is still up */
 		site?: string;
@@ -176,6 +176,15 @@
 							Write-up <ArrowRight class="size-3.5 opacity-60" aria-hidden="true" />
 						</a>
 					{/if}
+					{#if docs.startsWith('/')}
+						<a class={link} href={docs}>
+							Docs <ArrowRight class="size-3.5 opacity-60" aria-hidden="true" />
+						</a>
+					{:else if docs}
+						<a class={link} href={docs} target="_blank" rel="noopener noreferrer">
+							Docs <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
+						</a>
+					{/if}
 					{#if site}
 						<a class={link} href={site} target="_blank" rel="noopener noreferrer">
 							Site <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
@@ -184,11 +193,6 @@
 					{#if github}
 						<a class={link} href={github} target="_blank" rel="noopener noreferrer">
 							Github <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
-						</a>
-					{/if}
-					{#if docs}
-						<a class={link} href={docs} target="_blank" rel="noopener noreferrer">
-							Docs <ArrowUpRight class="size-3.5 opacity-60" aria-hidden="true" />
 						</a>
 					{/if}
 					{#if devpost}

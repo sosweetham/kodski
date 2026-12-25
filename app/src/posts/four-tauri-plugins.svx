@@ -49,6 +49,8 @@ final class PassthroughView: UIView {
 
 iOS asks the layer what was hit. If it was the bar, the layer answers with that button. Anything else gets `nil`, which means "not me", and the tap goes through to the page.
 
+This one also has [proper docs](/docs/system-components), with every control pictured on both phones.
+
 [Agents did most of the typing](/blog/how-i-build-now) on these, and I decided what they refuse to do. Health only ever reads, and the camera pictures stay on the native side.
 
 On a desktop the liveness plugin answers `success` without looking, so congrats, your laptop is alive. :kekw: :$random$:

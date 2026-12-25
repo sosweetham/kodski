@@ -88,7 +88,7 @@ The native share sheet, in and out. :$random$:
 
 </Project>
 
-<Project compact name="tauri-plugin-system-components" year="2026" icon="Tauri" themed crate="tauri-plugin-system-components" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-system-components-api" github="https://github.com/sosweetham/tauri-plugin-system-components" post="four-tauri-plugins">
+<Project compact name="tauri-plugin-system-components" year="2026" icon="Tauri" themed crate="tauri-plugin-system-components" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-system-components-api" github="https://github.com/sosweetham/tauri-plugin-system-components" docs="/docs/system-components" post="four-tauri-plugins">
 
 A native iOS tab bar and system UI, over the webview. :$random$:
 
