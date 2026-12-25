@@ -105,6 +105,22 @@ var rehypeCustomEmoji = function (options) {
 	};
 };
 
+/** Headings in the docs get their address (#from-the-page) in the HTML, so a link to one works on arrival. */
+const docsHeadingIds = () => (tree, file) => {
+	if (!file?.filename?.includes('/src/docs/')) return;
+	const used = new Set();
+	visit(tree, 'element', (node) => {
+		if (!/^h[2-4]$/.test(node.tagName)) return;
+		let text = '';
+		visit(node, 'text', (t) => { text += t.value; });
+		// the same recipe as Toc.svelte, which keeps an id that is already there
+		let id = text.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-') || 'section';
+		while (used.has(id)) id += '-';
+		used.add(id);
+		node.properties = { ...node.properties, id };
+	});
+};
+
 // Code blocks: shiki with light + dark themes (switched in app.css via .dark). ```ts twoslash blocks also get
 // TypeScript hover types (rendered at build time, shown with CSS on hover).
 const shikiThemes = { light: 'material-theme-lighter', dark: 'monokai' };
@@ -140,6 +156,7 @@ export const mdsvexOptions = {
 	// remarkgfm, remarkmath, rehypekatex not working
 	remarkPlugins: [remarkGfm, remarkMath, remarkUnwrapImages, remarkEmoji],
 	rehypePlugins: [
+		docsHeadingIds,
 		rehypeKatex,
 		[rehypeCustomEmoji, {
 			emojis: emojisMap,

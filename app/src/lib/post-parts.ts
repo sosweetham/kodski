@@ -5,7 +5,29 @@
  */
 
 /** these come through as words, a picture or a link; anything else is something only the site can run */
-export const plainParts = ['Video', 'IdShot', 'ShotFrame', 'CrateCard', 'UpMerged', 'LifeFigure'];
+export const plainParts = [
+	'Video',
+	'IdShot',
+	'ShotFrame',
+	'CrateCard',
+	'UpMerged',
+	'LifeFigure',
+	'Phones'
+];
+
+/** the same screen on both phones, for <Phones>: /images/docs/<project>/<shot>-ios.webp and -android.webp */
+export const phonePictures = (project: string, shot: string, alt: string, only?: string) =>
+	[
+		{ id: 'ios', label: 'iOS' },
+		{ id: 'android', label: 'Android' }
+	]
+		.filter(({ id }) => !only || only === id)
+		.map(({ id, label }) => ({
+			id,
+			label,
+			src: `/images/docs/${project}/${shot}-${id}.webp`,
+			alt: `${label}: ${alt}`
+		}));
 
 /** what to call a part that only the site can show, when it is not a demo to play with */
 export const partNames: Record<string, string> = {

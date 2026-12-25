@@ -2,6 +2,7 @@
 import { isoDate, kindInfo, kinds, longDate, tagsOf } from '$lib/blog';
 import * as config from '$lib/config';
 import { contact } from '$lib/contact';
+import { docsHref, docsProjects, type DocsProject } from '$lib/docs';
 import {
 	chapters,
 	crates,
@@ -15,7 +16,8 @@ import {
 	type Item
 } from '$lib/journey/data';
 import type { Post } from '$lib/types';
-import { postMarkdown } from './post-text';
+import { getDocs } from './docs';
+import { docMarkdown, postMarkdown } from './post-text';
 import { getPosts, prose, sourceOf } from './posts';
 
 const abs = (path: string) => (path.startsWith('/') ? config.url + path : path);
@@ -48,7 +50,8 @@ const showcase = () => {
 					const href =
 						a.github ?? a.site ?? a.href ?? (a.post ? `/blog/${a.post}.md` : '/showcase');
 					const post = a.post ? ` ${link('Write-up', `/blog/${a.post}.md`)}.` : '';
-					return `- ${link(a.name, href)} (${a.year}): ${line}${post}`;
+					const docs = a.docs ? ` ${link('Docs', a.docs)}.` : '';
+					return `- ${link(a.name, href)} (${a.year}): ${line}${post}${docs}`;
 				}
 			);
 			return rows.length ? `### ${title}\n\n${rows.join('\n')}` : '';
@@ -60,6 +63,14 @@ const showcase = () => {
 const postLine = (post: Post) =>
 	`- ${link(post.title, `/blog/${post.slug}.md`)} (${isoDate(post.date)}): ${post.description}`;
 
+/** the pages of a project's docs, as links to their Markdown */
+const docLines = (project: DocsProject) =>
+	getDocs(project.slug)
+		.map(
+			(doc) => `- ${link(doc.title, `${docsHref(project.slug, doc.slug)}.md`)}: ${doc.description}`
+		)
+		.join('\n');
+
 const contactText = () => `- Email: ${contact.email}
 ${contact.links.map((l) => `- ${link(l.label, l.href)}`).join('\n')}
 - Discord username: ${contact.discord.name}. ${contact.discord.note}`;
@@ -70,12 +81,13 @@ export const llmsTxt = () => {
 
 ${facts()}
 
-Every post is also plain Markdown at the same address with \`.md\` on the end. Everything in one file: ${link('llms-full.txt', '/llms-full.txt')}.
+Every post and every page of the docs is also plain Markdown at the same address with \`.md\` on the end. Everything in one file: ${link('llms-full.txt', '/llms-full.txt')}.
 
 ## Pages
 
 - ${link('Showcase', '/showcase')}: the short list of projects, and what each one taught
 - ${link('Journey', '/journey')}: everything since 2020, year by year
+- ${link('Docs', '/docs')}: how to use the published projects
 - ${link('Blog', '/blog')}: ${posts.length} posts, most with an interactive demo
 - ${link('Achievements', '/achievements')} and ${link('Publications', '/publications')}: from ${link('ORCID', config.person.orcid)}
 - ${link('About', '/about')}: languages, drawings, games, books and shows
@@ -84,6 +96,10 @@ Every post is also plain Markdown at the same address with \`.md\` on the end. E
 ## Projects
 
 ${showcase()}
+
+## Docs
+
+${docsProjects.map((p) => `### ${p.name} ${p.version}\n\n${p.line}\n\n${docLines(p)}`).join('\n\n')}
 
 ## Posts
 
@@ -166,6 +182,23 @@ Page: ${config.url}/blog/${post.slug}${post.repo ? `\nAbout: ${post.repo}` : ''}
 ${postMarkdown(post.slug)}
 `;
 
+/** a page of the docs on its own; the first page also lists the others */
+export const docFile = (project: DocsProject, page: string) => {
+	const doc = getDocs(project.slug).find(({ slug }) => slug === page)!;
+	return `# ${page ? `${doc.title} (${project.name})` : project.name}
+
+> ${doc.description}
+
+Version ${project.version}. ${project.links.map((l) => link(l.label, l.href)).join(', ')}.
+Page: ${config.url}${docsHref(project.slug, page)}
+
+${docMarkdown(project.slug, page)}
+${page ? '' : `\n## Every page\n\n${docLines(project)}\n`}`;
+};
+
+export const markdownFile = (text: string) =>
+	new Response(text, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+
 export const llmsFullTxt = () => `${intro}
 
 ${facts()}
@@ -182,6 +215,9 @@ ${journey()}
 
 ${contactText()}
 
+---
+
+${docsProjects.flatMap((p) => getDocs(p.slug).map((doc) => docFile(p, doc.slug))).join('\n---\n\n')}
 ---
 
 ${getPosts().map(postFile).join('\n---\n\n')}`;
