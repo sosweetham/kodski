@@ -13,16 +13,15 @@ published: true
   import DogStateMachine from '$lib/components/blog/DogStateMachine.svelte';
 </script>
 
-See the little dog on the navbar? :earperk: No AI, no pathfinding, no thoughts. It's a probabilistic state machine that has been looping since the [initial push](https://github.com/sosweetham/kodski/commit/cc5471a62a3dc9a19ed01f64f6aa6c0161af202a).
+See the little dog on the navbar? :earperk: It has no AI, no pathfinding and no thoughts. It's a state machine that rolls dice, and it has been looping since this site's [initial push](https://github.com/sosweetham/kodski/commit/cc5471a62a3dc9a19ed01f64f6aa6c0161af202a).
 
-Six states, one table. Every frame it rolls two dice:
+The dog is always in one of six states: idle, lie, swipe, walk, fast walk or run. On every frame it rolls two dice. One has a 0.125% chance of making it do something new, and a table holds the odds of what comes next. The other has a 0.13% chance of making it turn around.
 
-- **0.125%** chance to pick a new state (row = now, column = next)
-- **0.13%** chance to just turn around
-
-Here's a running copy of the same brain. Crank it to 1000× :$random$:
+Here's a running copy of the same brain. In the table the row is what it's doing now and the column is what it does next, and a cell flashes when a roll lands on it. Crank the speed to 1000× if you don't feel like waiting. :$random$:
 
 <DogStateMachine />
+
+This is the first roll. `row` holds the odds for whatever the dog is doing right now:
 
 ```ts
 // ~once every 13 s
@@ -36,19 +35,18 @@ if (Math.random() > 0.99875) {
 }
 ```
 
-## Stuff I found re-reading it
+It draws a number between 0 and 1 and adds up the odds along the row until the total passes it. If the odds don't add up to 1, the number can land past the end, and then the dog carries on as it was.
 
-- `lie` and `run` don't add up to 1. The leftover (dashed **stay** column) means the roll lands on nothing, so lying down is the stickiest mood: ~32 s before it gets up.
-- It turns around every ~13 s, even mid-nap.
-- Past an edge it flips. Shrink the window while it naps beyond the new edge and it flips every single frame, moonwalking in place basically forever.
-- On phones the pet space is 32 px wide. Anything ≤ 33 px parks it in a random sitting pose and never rolls for a new state again. Hit the 📱 button: your phone dog is stuck in one pose for life, it just spins.
+## Naps, edges and phones
+
+The rows for lying down and running don't add up to 1. The leftover is the dashed stay column in the demo, and it makes lying down the stickiest mood, at about 32 seconds before it gets up.
+
+It turns around about every 13 seconds, even mid-nap. It also turns whenever it's past an edge, so if you shrink the window while it naps beyond the new one, it flips on every single frame and moonwalks in place basically forever.
+
+On a phone it only gets 32 pixels of space, and with 33 or less it's parked in a random sitting pose and never rolls for a new state again. Press the phone button in the demo to see it. Your phone dog is stuck in one pose for life, and all it does is spin.
 
 ## 2026 update: it has friends now
 
-The brain moved out of `Dog.svelte` (now 8 lines) into one `Pet` with a species config. A fox, a crab, a snake, a duck and a turtle run the same table with a few cells nudged: the crab waves more, the turtle basically never sprints.
+When I [rebuilt the site](/blog/this-site-rebuilt), the dog's brain became one that any pet can use. A fox, a crab, a snake, a duck and a turtle run on the same table with a few odds nudged, so the crab waves more and the turtle basically never sprints. The snake, the crab and the duck have no lying-down gif, so they never lie down and stay put a bit more.
 
-- Snake, crab and duck have no `lie` gif, so that column gets deleted and its share becomes more **stay**.
-- Two or three pets share one frame loop, and it stops when the tab is hidden.
-- Tap one: a swipe and a tiny emote. On a phone that swipe is then held forever, see above.
-
-Not a bug, a personality. :kekw: :zerotwo_hype:
+You can tap one too, and you get a swipe and a tiny emote. On a phone that swipe is then held forever, for the reason above. I'm calling that a personality. :kekw: :zerotwo_hype:

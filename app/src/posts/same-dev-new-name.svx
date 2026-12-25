@@ -15,28 +15,24 @@ published: true
   import Handover from '$lib/components/journey/Handover.svelte';
 </script>
 
-I have two GitHub accounts. No secret identity, no ban evasion. People just couldn't say my name. :confuseddog:
+I have two GitHub accounts, [@sohamjaiswal](https://github.com/sohamjaiswal) and [@sosweetham](https://github.com/sosweetham). There's no secret identity behind it. People just couldn't say my name. :confuseddog:
 
 <LifeFigure>
   <Handover year={2024} />
 </LifeFigure>
 
-As I got deeper into work and collaborated more and more, I found myself among an international community of people who could not pronounce "Soham".
+As I got deeper into work and collaborated more and more, I found myself among an international community of people who could not pronounce "Soham". So I took one of my fun nicknames from school, given to me by a junior: **SoSweetHam**. It's easy to pronounce and fun for everyone to use, and it's hard to fumble "Ham".
 
-So I took one of my fun nicknames from school, set by a junior: **SoSweetHam**. Easy to pronounce, fun for everyone to use. It's hard to fumble "Ham".
+## When it flipped
 
-## The receipts
+The second account wasn't new. I made @sosweetham on 3 August 2022 and then mostly ignored it, with 5 contributions that year and 7 the next.
 
-The second account wasn't new. I made @sosweetham on 3 August 2022 and then ignored it: 5 contributions that year, 7 the next.
-
-Then 2024 happened. Pick a year, slide across the months:
+In 2024 that changed. Pick a year below and slide across the months to see which of the two accounts my work landed on.
 
 <LifeSwitch />
 
-March 2024 is the first month the new name wins: 5 to 4. A photo finish. :pepelaugh: It's also the month I started as lead engineer at Auvo, an Estonian company.
+March 2024 is the first month the new name wins, by 5 contributions to 4. :pepelaugh: It's also the month I started as lead engineer at Auvo, an Estonian company where I worked on [digital identity](/blog/auvoid-no-code-credentials).
 
 By December the year stood at 497 to 111, so 82% of 2024 landed on the new name. The year after it was 1,443 to 5.
 
-The old account isn't deleted. It still has the first bot, the i3 rice and the first Rust repo. It just retired.
-
-Same dev. Same bugs. Better name tag. :vibingkirby:
+I never deleted the old account. It still has [my first bot](/blog/a-bot-because-nobody-was-talking), my Linux desktop setup and my first Rust project. It's just retired, and I'm the same dev with the same bugs and a better name tag. :vibingkirby:

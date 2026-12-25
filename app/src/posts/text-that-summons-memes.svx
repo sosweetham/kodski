@@ -1,6 +1,6 @@
 ---
 title: Text that summons memes
-description: The rainbow headings on the home page, and the gif that follows your cursor.
+description: How the rainbow words on this site work, and the meme that follows your cursor when you touch one.
 date: '2023-9-16'
 written: '2026-12-23'
 categories:
@@ -13,24 +13,21 @@ published: true
   import StylishXray from '$lib/components/blog/StylishXray.svelte';
 </script>
 
-Hover my name on the home page and a meme pops up under your cursor. :pepeevilthink: That's a tiny component called `Stylish`, there since the [initial push](https://github.com/sosweetham/kodski/commit/cc5471a62a3dc9a19ed01f64f6aa6c0161af202a). No canvas, no library, just three layers.
+Hover my name on the [home page](/) and a meme pops up under your cursor. :pepeevilthink: The rainbow words all over this site do that, and they have since the [initial push](https://github.com/sosweetham/kodski/commit/cc5471a62a3dc9a19ed01f64f6aa6c0161af202a). It needs no library, only three layers stacked on top of each other. :catrave:
 
-Hover the text, then hit x-ray:
+Hover the text below to summon one, then press x-ray to pull the layers apart. You can type your own words and pick another meme too.
 
 <StylishXray />
 
 ## The trick
 
-The text is transparent. An orange-to-yellow gradient sits behind it and gets clipped to the letter shapes. The meme is a separate image, pinned to the pointer and pushed behind the page.
+The letters themselves are transparent. Behind them sits a gradient from orange to yellow, clipped to the shape of the letters, so the text looks painted with it. The meme is a separate image that is pinned to your pointer and pushed behind the page.
 
-2026 update: on the light page the bright stops washed out, so light mode gets two burnt oranges instead. Same lap, deeper rainbow.
+The gradient never actually changes colour. A CSS filter called `hue-rotate` spins it through the whole rainbow every 15 seconds, and you can do it by hand with the slider in the demo. Every colour theme gets the same rainbow. The bright colours washed out in light mode, so since 2026 it starts from two burnt oranges there.
 
 ## Fun bits
 
-- The gradient never changes colour. A `hue-rotate` filter spins it a full lap every 15 s, so every theme gets the same rainbow.
-- The pointer gets tracked on the whole window, even when you're nowhere near the text. That's why the meme shows up exactly under you instead of sliding in.
-- Every instance brings its own image and its own listener. The home page had six of them. After the 2026 rebuild it has eleven, all listening at once.
-- Phones have no hover, so a tap counts. The meme shows up small, then leaves by itself after about two seconds.
-- No meme is downloaded until you first touch its word. The home page used to ship ten megabytes of them up front.
-
-Small trick, maximum chaos. :catrave:
+- Your pointer is tracked over the whole window, even when it's nowhere near a rainbow word. That way the meme shows up exactly under you and doesn't have to slide in.
+- Every rainbow word does its own tracking. The home page had six of them and has eleven since the 2026 rebuild, all listening at once.
+- Phones can't hover, so a tap counts. The meme shows up small and leaves by itself after about two seconds.
+- A meme is only downloaded once you first touch its word. The home page used to send everybody ten megabytes of them up front.

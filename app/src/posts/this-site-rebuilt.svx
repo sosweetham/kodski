@@ -1,6 +1,6 @@
 ---
 title: I rebuilt this site and kept the dog
-description: Svelte 5, ten themes made of four colours each, and who did what.
+description: In December 2026 this site moved to Svelte 5. The ten themes, the memes and the dog came along.
 date: '2026-12-23'
 categories:
   - internals
@@ -15,20 +15,22 @@ published: true
   import ShellPalettes from '$lib/components/blog/ShellPalettes.svelte';
 </script>
 
-That picture is the old site: built in 2023 on Svelte 4, Skeleton UI and yarn, with a Storybook that still had the example button in it. :pensiveanimated: On 23 December 2026 it moved to Svelte 5 runes, SvelteKit 2, Tailwind 4, shadcn-svelte and Threlte 8. The first commit of the move deletes 10,811 lines.
+The picture at the top is this site as I built it in 2023, on Svelte 4 and a component library called [Skeleton](https://github.com/skeletonlabs/skeleton). It even had a component gallery that still contained the example button it came with. :pensiveanimated:
+
+On 23 December 2026 it moved to Svelte 5, SvelteKit 2, Tailwind 4, Threlte 8 for the 3D and [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) for the buttons and menus. The first commit of the move deletes 10,811 lines.
 
 ## The bit I like
 
-The ten themes came with Skeleton. Skeleton left, the themes stayed, and now a palette is about ten lines: four seed colours, the text that sits on them, three spots for the backdrop. Background, cards, borders, links: all mixed from the seeds, and light and dark come out of the same ten lines.
+The ten colour themes came with Skeleton. Skeleton had to go, but I wanted to keep the themes, so each of them got boiled down to about ten lines: four main colours, the text colours that sit on them and three spots for the glow in the background. Everything else, from the cards to the borders and links, is mixed from those four, and light and dark mode both come out of the same ten lines.
 
-Tap one. The whole site follows :$random$:
+Tap one and the whole site changes with it :$random$:
 
 <ShellPalettes />
 
 ## Who did what
 
-I didn't type this one. Agents did, in parallel, a branch each.
+I didn't type this one. Coding agents did, several at once, each on its own copy of the code.
 
-Mine: the stack, the list of things that must survive (the dog, the memes, the 3D, every theme) and one rule: one visible thing per commit, so whatever I don't like is a single revert. Then I looked at it and sent things back. [The globe](/blog/an-ascii-globe) came home cut in half. Cards opened pictures instead of repos. Two crates turned grey for no reason.
+What I did was pick the tools, write the list of things that had to survive (the dog, the memes, the 3D, every theme) and set one rule: one visible change per commit, so that whatever I don't like can be undone on its own. Then I looked at it and sent things back. [The globe](/blog/an-ascii-globe) came home cut in half, project cards opened a picture when they should have opened the project, and two of my published packages were showing up grey for no reason.
 
-More than 140 commits later [the dog](/blog/dog-state-machine) has five friends and still zero thoughts. :earperk:
+More than 140 commits later, [the dog on the navbar](/blog/dog-state-machine) has five friends and still zero thoughts. :earperk:

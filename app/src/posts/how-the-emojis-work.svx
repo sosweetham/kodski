@@ -1,6 +1,6 @@
 ---
 title: How the emojis work
-description: Colons in, cursed gifs out. Some at build time, some on every load.
+description: Type a name between two colons and a gif appears. How that works on this site, and the one bug it gave me.
 date: '2023-9-16'
 written: '2026-12-23'
 categories:
@@ -13,30 +13,27 @@ published: true
   import EmojiPipeline from '$lib/components/blog/EmojiPipeline.svelte';
 </script>
 
-The posts here are full of emojis :zerotwo_hype: and none of them are unicode. They're gifs and pngs from `/static/emojis`, and the whole trick is a tiny rehype plugin I bolted onto mdsvex in the [initial push](https://github.com/sosweetham/kodski/commit/cc5471a62a3dc9a19ed01f64f6aa6c0161af202a).
+The posts here are full of emojis :zerotwo_hype: and nearly all of them are pictures and gifs I collected in a folder. I write the posts in Markdown with [mdsvex](https://github.com/pngwn/MDsveX), which turns them into HTML, and a tiny plugin I bolted onto it in the site's [initial push](https://github.com/sosweetham/kodski/commit/cc5471a62a3dc9a19ed01f64f6aa6c0161af202a) swaps names for pictures on the way.
 
-Type below, wrap a name in colons, poke the wall:
+The box below runs the same steps on whatever you type. Put a name between two colons, or tap a picture on the wall to add it, and watch it change from text to HTML to emoji.
 
 <EmojiPipeline />
 
-## Two flavours
+## Named and random
 
-**Named** ones get baked in at build. The plugin walks the HTML tree, matches colon names and swaps in an `<img>`. Unknown names stay text, so 10:30:00 survives.
+A named emoji is settled when the site is built. The plugin walks through the page, looks for a word between colons and puts an image there if it knows the name. If it doesn't, the text stays as it is, so a time like 10:30:00 survives.
 
-**Random** ones came way later, in [this commit](https://github.com/sosweetham/kodski/commit/a71d6278a7e416c6670ab8612123e8e45dba2d5a) (Feb 2026). The build only leaves an empty span. After every navigation the layout fills it with a random pick. Reload this page, get a new one :$random$:
+Random ones came much later, in [February 2026](https://github.com/sosweetham/kodski/commit/a71d6278a7e416c6670ab8612123e8e45dba2d5a). For those the build only leaves an empty spot, and your browser fills it with a random pick each time you open a page. Reload this one and you get a new one here :$random$:
 
 ## Bits I forgot I did
 
-- v1 had exactly four emojis hard-coded in the svelte config: earperk, gigachad, aqualove, zerotwo_hype. Now one list of 67 files feeds the posts, the random rolls and the hi banners on the home page.
-- It only touches paragraphs and spans. Headings and list items are left alone.
-- Raw HTML gets a plain regex replace, so it even fires inside highlighted code blocks.
-- `anime` and `emoji` each exist twice, as a gif and a jpeg. Names are keys, so the later file wins and the other one only ever shows up as a home page banner.
-- Classic ones like :smile: are remark-emoji's job, one step earlier.
+- The first version knew exactly four emojis: earperk, gigachad, aqualove and zerotwo_hype. Now there are 67 files, and the same list feeds the posts, the random picks and the picture next to "Hi" on the home page.
+- It only looks inside paragraphs, so headings and list items like this one never get an emoji.
+- Two names, `anime` and `emoji`, exist both as a gif and as a jpeg. A name can only point at one file, so the later one wins and the other only ever turns up on the home page.
+- Classic ones like :smile: are handled one step earlier by [remark-emoji](https://github.com/rhysd/remark-emoji), which somebody else wrote.
 
-## 2026 update: one cursed bug
+## The cursed bug
 
-The Svelte 5 rebuild made posts complain about hydration. The plugin had been handing the same `<img>` node to every post, mdsvex scribbles on the tree it gets, so the HTML depended on which post compiled first. Now every use builds a fresh node. :ferrishmm:
+When I [rebuilt the site](/blog/this-site-rebuilt) in 2026, the posts started complaining that the HTML from the server didn't match what the browser expected. My plugin had been handing the very same image object to every post, and mdsvex scribbles on the objects it gets, so a page could come out different depending on which post was built first. Now every emoji gets its own fresh object. :ferrishmm:
 
-Also new: Ferris, three gophers and nine blobfoxes, this time with a credits file.
-
-Colons are a lifestyle. :gigachad:
+The rebuild also brought in Ferris the Rust crab, three gophers and nine blobfoxes, this time with a file crediting the people who drew them. :gigachad:

@@ -1,6 +1,6 @@
 ---
-title: I stopped typing. I did not stop engineering.
-description: Six years by hand, then agents on the keyboard. The loop, where it breaks, and what stays mine.
+title: How I build now that agents do the typing
+description: Six years by hand, then agents on the keyboard. The loop I use, where it breaks, and what I still decide.
 date: '2026-12-24'
 categories:
   - craft
@@ -16,32 +16,34 @@ published: true
   import { eraSplit, pace, full } from '$lib/journey/data';
 </script>
 
-For six years I typed every line. {full(eraSplit.hand.total)} contributions, 2020 to 2025: bots, an OAuth server, identity platforms, fixes merged into Tauri and better-auth. Since late 2025 agents do most of the typing. 2026 alone: {full(eraSplit.agents.total)}. :thonkspin:
+For six years I typed every line myself. That's {full(eraSplit.hand.total)} GitHub contributions from 2020 to 2025: bots, a sign-in server, identity platforms and fixes merged into [Tauri](/blog/deep-links-without-a-host) and [Better Auth](/blog/the-password-that-never-changed). Since late 2025 coding agents do most of my typing, and 2026 alone has {full(eraSplit.agents.total)}. :thonkspin:
 
 <Pace />
 
-{pace.hand.perMonth} a month became {pace.agents.perMonth}. Cute, but not the point. Nobody has this era figured out, so I am working it out the only way I know: by shipping in it. The loop is public in [OpenLoop](/blog/openloop-mac-to-quest). Tap around:
+So {pace.hand.perMonth} a month became {pace.agents.perMonth}, but a big number only says that a lot got typed. Nobody has this era figured out yet, me included, so I'm working it out by shipping things in it.
+
+The clearest example is [OpenLoop](/blog/openloop-mac-to-quest), my project that streams VR from a Mac to a Quest 3 headset, because all of it is public. The circle below is how a change goes through it. Tap the numbers and each stop tells you who holds it, me or the agents, with a link to check it.
 
 <RtLoop />
 
 ## Where it breaks
 
-Agents are fast, and wrong in ways no compiler flags.
+Agents are fast, and they can be wrong in ways that no compiler will tell you about. Three from OpenLoop:
 
-- Chasing a blank headset left the code full of frame dumps and pixel probes. The cause was one thing, the Android Activity context. The cleanup deleted 227 lines.
-- An audio experiment once left my Mac's sound stuck for hours. Now it is a written rule: never touch the tap while a permission prompt may be pending.
-- The right eye once repeated 703 of its 1,680 columns, because the Quest's GPU does `mediump` maths in 16 bits. It showed up as a number: 24.7 dB against 28.0 in the left eye.
+- The headset stayed black, and the agents kept adding code to find out why. It came down to one thing, the Activity context, which is the object Android uses for the screen an app is showing. Clearing out the leftovers deleted 227 lines.
+- An experiment with capturing the Mac's sound left my Mac's audio stuck for hours. Now there's a written rule that nobody touches audio capture while macOS may still be asking for permission.
+- Part of the picture was repeating in the right eye, 703 of its 1,680 columns, because the Quest's graphics chip was doing that maths with too few digits. It showed up in a measurement, where the right eye scored 24.7 dB for picture quality and the left one 28.0.
 
-Every one of those ended as a rule, a test or a gate. :blobfoxfacepalm: Nothing is done when it looks right. It is done when the report passes.
+Each of those is now a rule, a test or a check that has to pass, because "it looks right" had already fooled us. :blobfoxfacepalm:
 
-## What never leaves my desk
+## What I still decide
 
-- What gets built, and what does not.
-- The architecture, and the rulebook every agent reads first.
-- The bar. Numbers, not feelings.
+- What gets built, and what doesn't.
+- The architecture, and the [rulebook](https://github.com/sosweetham/openloop/blob/main/AI.md) every agent reads first.
+- How good is good enough, written down as numbers.
 - Every merge. The commits carry my name, so the blame does too.
 - Putting the headset on my own face.
 
-2026 also had a brain aneurysm in it, with surgery on 18 August. The commits never stopped. That part is not tooling, that is love for this game. :zerotwolove:
+2026 also had a brain aneurysm in it, with surgery on 18 August, and [the commits never stopped](/blog/the-commits-never-stopped). Agents explain how much got typed. That I kept going at all is just love for this game. :zerotwolove:
 
-The keyboard is fine, by the way. These days it mostly types "no". :kekw:
+My keyboard is doing fine, by the way. These days it mostly types "no". :kekw:

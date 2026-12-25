@@ -1,6 +1,6 @@
 ---
-title: The Earth on my home page is a pre tag
-description: A spinning globe in ASCII. One tiny WebGL render, then a lot of punctuation.
+title: The Earth on my home page is made of text
+description: A spinning globe made of punctuation. How one tiny 3D render turns into characters twenty times a second.
 date: '2026-12-23'
 categories:
   - internals
@@ -14,35 +14,31 @@ published: true
   import LifeGlobe from '$lib/components/blog/LifeGlobe.svelte';
 </script>
 
-The planet on the home page isn't a canvas. It's a `<pre>` full of punctuation, retyped 20 times a second. :thonkspin:
+The planet on my [home page](/) isn't a picture. It's a block of text, thousands of punctuation marks that get retyped 20 times a second. :thonkspin:
 
-Drag the slider, swap the characters, point at a country:
+Here's a small one to play with. The cell slider changes how big each character is, the buttons swap which characters it's drawn with, and pointing at a country tells you its name.
 
 <LifeGlobe />
 
 ## How it gets drawn
 
-There is a real sphere in there, in three.js. It renders off screen into a buffer with **one pixel per character** (the live count is under the demo). Then each pixel's brightness picks a character off a ramp, emptiest first. Land is dense, sea is a faint stipple, the far side thins out.
+There is a real sphere behind it, made with [three.js](https://github.com/mrdoob/three.js), but you never see it. It gets rendered out of sight as a tiny image with **one pixel per character** (the line under the demo shows how many that is right now). Then the brightness of each pixel picks a character from a list that runs from emptiest to fullest. Land comes out dense, the sea is a faint stipple and the far side of the planet thins out.
 
-## The colours are lying
+That tiny image would look like nonsense if you saw it, because I don't use its colours as colours. Each pixel has a red, a green and a blue value, and each one carries a different message:
 
-That tiny render isn't a picture. Every channel carries something else:
-
-| channel | actually means |
+| channel | what it carries |
 | ------- | -------------- |
 | red     | how dense the character is |
 | green   | which of 5 shades the country gets |
-| blue    | pinned, or under your cursor |
+| blue    | whether it's a country I pinned, or the one under your cursor |
 
-One read-back, three answers. Bordering countries get shades far apart, map-colouring style, so borders show up without drawing a single line.
+So one small image answers three questions at once. Countries that touch each other get shades that are far apart, the way a paper map is coloured, and you can see the borders without a single line being drawn.
 
 ## Bits I like
 
-- The atlas has no shape for Singapore. 32 places that small get a disc at least one character wide, so you can still point at them.
-- The hover box is ASCII too. Its text resolves out of random glyphs, and the `+-----` leader from your cursor is stamped into the globe's own grid.
-- Point at a country and the planet stops turning. Nobody likes chasing Estonia.
-- Scroll away for 1.5 s and it hands its WebGL context back. A page only gets a few.
+- The map data has no shape for Singapore. It and the other places that small, 32 in all, get a disc at least one character wide, so you can still point at them.
+- The box that shows a country's name is text as well. The name settles out of random characters, and the line running to it from your cursor is typed into the globe itself.
+- Point at a country and the planet stops turning, because nobody likes chasing Estonia.
+- Scroll away for a second and a half and it lets go of the graphics card, since a page only gets a few 3D views at a time.
 
-The globe started in another project of mine. On the way over, one version rose from the bottom edge and showed only the planet's cap. [I sent it back](/blog/how-i-build-now). You get the whole Earth. :gigachad:
-
-It is, technically, still flat. So that's one for the flat Earthers. :kekw:
+The globe started in another project of mine. On the way over, one version rose from the bottom of the screen and showed only the top of the planet, and I [sent it back](/blog/this-site-rebuilt), so you get the whole Earth. It is technically still flat, so that's one for the flat Earthers. :kekw:

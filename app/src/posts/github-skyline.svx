@@ -1,6 +1,6 @@
 ---
-title: The GitHub skyline is scraped HTML
-description: How the 3D city on the home page gets built from my contribution graph.
+title: The 3D city on my home page is my GitHub graph
+description: How my GitHub contribution graph gets stood up as a small 3D city, without GitHub's API.
 date: '2023-11-12'
 written: '2026-12-23'
 categories:
@@ -13,23 +13,21 @@ published: true
   import SkylineDemo from '$lib/components/blog/SkylineDemo.svelte';
 </script>
 
-The spinning city on the home page is my GitHub contribution graph, stood up in 3D with Threlte. It landed in [this commit](https://github.com/sosweetham/kodski/commit/b27a2b40e86212796d4ff762ef62ef39b5896f4e) and has been flexing (or exposing) my commit habits since. :pepelaugh:
+The spinning city on my [home page](/) is my GitHub contribution graph, the grid of green squares on a [GitHub profile](https://github.com/sosweetham), stood up in 3D. I built it with [Threlte](https://threlte.xyz), which is three.js for Svelte. It landed in [November 2023](https://github.com/sosweetham/kodski/commit/b27a2b40e86212796d4ff762ef62ef39b5896f4e) and has been flexing (or exposing) my commit habits since. :pepelaugh:
 
-No API token, no GraphQL. A server route grabs the same HTML fragment your profile page loads, parses it with linkedom and the edge caches the result for a day.
+It doesn't use GitHub's API, so there's no key to look after. My server asks for the same bit of HTML your browser loads when you open a profile, reads the squares out of it with [linkedom](https://github.com/WebReflection/linkedom), and keeps the answer for a day.
 
-Here are the last 16 weeks, live. Tap a day to fake some productivity:
+Below are my last weeks of it, live, with the flat calendar next to the city it turns into. Tap a day to fake some productivity and watch its tower grow.
 
 <SkylineDemo />
 
 ## Fun bits
 
-- Rows are weekdays and columns are weeks, so the skyline is just the calendar lying on its back.
-- v1 read the tooltip text, like "5 contributions on …". GitHub moved the numbers out of the HTML, so in [Feb 2026](https://github.com/sosweetham/kodski/commit/a71d6278a7e416c6670ab8612123e8e45dba2d5a) it switched to the colour level. The counts are now fake buckets: 3, 10, 20, 35.
-- Which makes the "more than 40" branch of the height function dead code. Nobody tell it.
-- Empty days still get a 4 unit stub, so the floor reads as a grid instead of a void.
+- Every row is a weekday and every column is a week, so the city is just the calendar lying on its back.
+- The first version read the text GitHub shows when you hover a square, like "5 contributions on …". Then GitHub took those numbers out of the page, so since [February 2026](https://github.com/sosweetham/kodski/commit/a71d6278a7e416c6670ab8612123e8e45dba2d5a) I go by how green a square is. There are only four greens, so a day counts as 3, 10, 20 or 35 contributions and nothing in between. That's the "fake count" row at the bottom of the demo.
+- My code still has a special height for days with more than 40, which can't happen any more. Nobody tell it.
+- An empty day still gets a low block, so there are no holes in the ground.
 
-## 2026 update: it has to earn its canvas
+## It has to earn its place
 
-The home page now has twelve spinning logos too, and a phone only hands out a few WebGL contexts. So the city mounts only on wide screens, only when it scrolls near, and gives its context back when it leaves. It also got a big sibling on [/journey](/journey): one tower per month since 2020. :blobfoxcomputer:
-
-Green means touched grass, red means did not. :kekw:
+The home page now has twelve spinning logos as well, and a phone only allows a few 3D views at once. So the city only shows up on wide screens, starts when you scroll near it and lets go when you leave. It also got a big sibling on [my journey page](/journey), with one tower for every month since 2020. :blobfoxcomputer:
