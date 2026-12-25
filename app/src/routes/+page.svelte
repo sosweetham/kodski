@@ -7,6 +7,7 @@
 	import HeroGlobe from '$lib/components/AsciiGlobe/HeroGlobe.svelte';
 	import { nearViewport } from '$lib/components/ThreeD/near-viewport';
 	import { footer } from '$lib/stores/footer.svelte';
+	import { wheelPages } from '$lib/wheel-pages';
 	import { hero } from './data';
 	import { mode } from 'mode-watcher';
 	import { onMount, tick } from 'svelte';
@@ -326,6 +327,7 @@
 
 <div
 	bind:this={scrollContainer}
+	use:wheelPages
 	onscroll={handleScroll}
 	class="home-scroll snap-y snap-mandatory overflow-y-auto overflow-x-hidden hide-scrollbar motion-safe:scroll-smooth"
 	style="height: calc(100dvh - 6rem)"
