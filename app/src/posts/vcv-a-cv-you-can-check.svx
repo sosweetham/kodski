@@ -1,6 +1,6 @@
 ---
 title: A PDF that knows where to be checked
-description: VCV is a CV whose claims are signed. It won the DIF hackathon in 2024. This is how the proof gets into the PDF.
+description: A CV where every claim is signed. It won the DIF hackathon in 2024, and this is how its PDF leads back to the proof.
 date: '2024-11-4'
 written: '2026-12-24'
 categories:
@@ -16,17 +16,19 @@ published: true
   import IdVcvCheck from '$lib/components/blog/IdVcvCheck.svelte';
 </script>
 
-Anyone can type "Senior Engineer, 2019–2023" into a CV. :pepehmm: [VCV](https://github.com/auvoid/vcv) is Auvo's answer: a CV where every claim is signed. A colleague confirms your job from their company email, and certificates arrive as verifiable credentials.
+Anyone can type "Senior Engineer, 2019–2023" into a CV. :pepehmm: [VCV](https://github.com/auvoid/vcv) is Auvo's answer, a CV where every claim is signed. A colleague confirms your job from their company email, and certificates arrive as verifiable credentials. Auvo is the company where I worked on [AuvoID](/blog/auvoid-no-code-credentials), its no-code digital identity product.
 
-It took [first place](https://devpost.com/software/vcv-jev1yt) in the Future of Education and the Workforce track of the Decentralized Identity Foundation hackathon, 2024. :gigachad:
+VCV took [first place](https://devpost.com/software/vcv-jev1yt) in the Future of Education and the Workforce track of the [Decentralized Identity Foundation](https://identity.foundation) hackathon, 2024. :gigachad:
 
-This post is about the last metre: getting that proof out of the app and into the thing people actually send. A PDF.
+People send a CV as a PDF, though, and a PDF is easy to fake. This post is about how ours leads back to the signed claims.
+
+The demo below follows a CV three ways. Press Send the file, Rename it or Print it, and the panel on the right shows how the verify page still finds that CV's record.
 
 <IdVcvCheck />
 
-## The trick
+## The id inside the PDF
 
-A PDF has room for notes nobody sees. On export, the CV's id goes into them:
+A PDF has a metadata section, which is room for notes nobody sees when the file is open. On export, the CV's id goes into it. This is the export, which turns the CV page into a PDF, adds the id and saves the file:
 
 ```ts
 const doc = await html2PdfWorker.from(makePdf).set(opt).toPdf().get('pdf');
@@ -34,21 +36,23 @@ await doc.addMetadata(cv.id, PUBLIC_BASE_URI);
 doc.save('VCV.pdf');
 ```
 
-The verify page does the reverse. Drop a PDF on it and pdf.js reads the id back out, then opens that CV's record:
+The verify page does the reverse. Drop a PDF on it and [pdf.js](https://mozilla.github.io/pdf.js/), Mozilla's PDF reader for the browser, reads the id back out, then opens that CV's record:
 
 ```ts
 const metadata = (await pdfDoc.getMetadata()).metadata.getAll();
 if (metadata['jspdf:metadata']) goto(`/verify/${metadata['jspdf:metadata']}`);
 ```
 
-## Why like that
+`jspdf:metadata` is the name [jsPDF](https://github.com/parallax/jsPDF), the library that wrote the file, gives to that note. The PDF is read in your browser and never uploaded.
 
-- The PDF proves nothing by itself. It only says where to look. The signed claims stay on the server, where nobody can edit them in Preview. :kekw:
-- Rename the file, forward it ten times: the id travels inside.
-- Print it and the notes are gone, so the page also carries a QR code to the same address.
+## Why the PDF only points at the proof
 
-## Who typed it
+The PDF proves nothing by itself. It only says where to look, and the signed claims stay on the server, where nobody can edit them in Preview. :kekw:
 
-The commit log is a poor witness here. Most of VCV was written pair programming over VS Code Live Share, a few of us in one file, saved under whoever was hosting. The four commits that carry my name are the PDF export, the id in the metadata, the verify page and a login check on the dashboard. Plenty of my work sits in other people's commits, and some of theirs in mine.
+You can rename the file or forward it ten times and it still checks out, because the id travels inside it. Printing does lose the notes, so the page also carries a QR code to the same address.
 
-All of it by hand, in eight days from the first commit to the last. :$random$:
+## My part
+
+Most of VCV was pair programming over [VS Code Live Share](https://visualstudio.microsoft.com/services/live-share/), so the commits don't really show who did what. The four with my name on them are the PDF export, the id in the metadata, the verify page and a login check on the dashboard. Plenty of my work sits in other people's commits, and some of theirs in mine.
+
+We typed all of it by hand, in eight days from the first commit to the last. :$random$:

@@ -1,6 +1,6 @@
 ---
 title: My first repo was a bot, because nobody was talking
-description: August 2020, lockdown, a quiet Discord server. So I wrote a bot that paid people a point for every message.
+description: In August 2020, in lockdown, I wrote a Discord bot that paid people a point for every message, because the server had gone quiet.
 date: '2020-8-17'
 written: '2026-12-24'
 categories:
@@ -14,19 +14,21 @@ published: true
   import VellaPoints from '$lib/components/blog/VellaPoints.svelte';
 </script>
 
-August 2020. Lockdown, and a Discord server where nobody said anything. :pensiveanimated: The bot explains itself better than I can. This is its own help text:
+My first repository is a Discord bot called [vella](https://github.com/sohamjaiswal/vella). I wrote it in August 2020, in lockdown, for a server where nobody said anything. :pensiveanimated: The bot explains itself better than I can, in its own help text:
 
 > I was made cuz' he was feeling socially distanced and nobody was talking. But yours truly knew everybody loved bots, so he made me!
 
-So [vella](https://github.com/sohamjaiswal/vella) bribed people. Every message is a point. Points buy meme templates.
+So vella bribed people. Every message you sent earned you a point, and 50 points bought a meme template.
+
+Try it below. The Say something button sends a message, `^points` shows your balance and `^redeem template` spends 50 points. The second counter is the number of lines in the bot's save file.
 
 <VellaPoints />
 
 ## How it worked
 
-One file, 518 lines, one very long `if / elif`. Eighteen commands by the end: weather, Wikipedia, word definitions, maths, a link shortener.
+The whole bot was one Python file of 518 lines, most of it one very long `if / elif` chain. By the end it had eighteen commands, among them weather, Wikipedia, word definitions, maths and a link shortener.
 
-The database was a JSON file. Every message wrote the whole table again, as a new line at the bottom, and start-up read the last one:
+The database was a JSON file. Every time someone sent a message, the bot wrote the whole table of points out again as a new line at the bottom, and at start-up it read the last line back:
 
 ```python
 def saveup():
@@ -36,10 +38,8 @@ def saveup():
     saves.write(save)
 ```
 
-The repo still has 2,766 lines of it. I had built an append-only log by accident. :kekw:
+The `"a+"` opens the file for appending, so nothing was ever overwritten, and the copy in the repo is still 2,766 lines long. I had built an append-only log by accident. :kekw:
 
-Reading it again for this post I found a bug: the point is counted before the bot checks who is talking, so vella was earning points from its own replies. :pepelaugh:
+Reading the code again for this post, I found a bug. The point is counted before the bot checks who is talking, so vella was earning points from its own replies. :pepelaugh:
 
-## Who typed it
-
-Me, alone, by hand, with no idea what I was doing. Nine commits, named "0", "1", "2" and "3". It is where all of this started. :zerotwo_hype:
+I wrote all of it alone and by hand, with no idea what I was doing. The history is nine commits, named "0", "1", "2" and "3". It is where all of this started. :zerotwo_hype:

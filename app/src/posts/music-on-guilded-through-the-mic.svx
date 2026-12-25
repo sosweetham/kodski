@@ -1,6 +1,6 @@
 ---
 title: The first music bot on Guilded played songs into its own mic
-description: May 2021. A script that signs in as a user, finds your song and plays it down a virtual audio cable into a voice channel.
+description: In May 2021 I wrote a script that signs in to Guilded as a user, finds your song and plays it down a virtual audio cable into a voice channel.
 date: '2021-5-8'
 written: '2026-12-24'
 categories:
@@ -17,22 +17,28 @@ published: true
   import ShotFrame from '$lib/components/journey/ShotFrame.svelte';
 </script>
 
-May 2021. Guilded had voice channels and nothing to play music in them. :pepehmm: So I built the first music bot on Guilded, out of a 141-line Python script and a trick.
+In May 2021 [Guilded](https://en.wikipedia.org/wiki/Guilded), a chat app much like Discord, had voice channels and nothing to play music in them. :pepehmm: So I built [the first music bot on Guilded](https://github.com/sohamjaiswal/guilded-music-bot), out of a 141-line Python script and a trick.
 
-The trick: it is not really a bot. It signs in as an ordinary account, and it never touches Guilded's voice at all.
+The trick is that it is not really a bot. The script signs in as an ordinary account, and it never touches Guilded's voice system at all.
+
+The demo below walks a song along its route. Press Send, then press it again while the song is still playing.
 
 <GmbCable />
 
 ## The cable
 
-On the host machine there is a virtual audio cable: whatever is played into one end comes out of the other as a "microphone". The script plays the song into the cable. A normal Guilded client, sitting in the voice channel, is told the cable is its mic. :blobfoxthinksmart:
+The machine running the script has a virtual audio cable installed (my readme uses [VB-Cable](https://vb-audio.com/Cable/)). Whatever is played into one end comes out of the other as a "microphone".
+
+When someone asks for a song, the script takes the top YouTube result, saves the audio as a WAV file and plays it into the cable. A normal Guilded client sits in the voice channel on the same machine, and it has been told that the cable is its mic. :blobfoxthinksmart:
+
+The first line here reads the WAV file and the second plays it into the cable:
 
 ```python
 data, fs = sf.read(fn, dtype='float32')
 sd.play(data, fs, device = f"{mic}, {sound_api}")
 ```
 
-That is the whole audio engine. One song at a time, kept honest by a single global called `state`.
+That is the whole audio engine. It plays one song at a time, kept honest by a single global variable called `state`, which is 1 while a song is playing.
 
 Here is the chart I drew for the readme in 2021:
 
@@ -42,6 +48,6 @@ Here is the chart I drew for the readme in 2021:
 
 ## What happened to it
 
-It rode on a user API that Guilded's Python library stopped supporting, so I archived the repo in September 2022. The readme ends the way it should: "Enjoy the result of my suffering". :kekw:
+Signing in as a user went through [guilded.py](https://github.com/shayypy/guilded.py), the Python library for Guilded, and the library stopped supporting that, so I archived the repo in September 2022. The readme ends the way it should: "Enjoy the result of my suffering". :kekw:
 
-Typed by hand. It went up on 8 May 2021.
+I typed all of it by hand, and it went up on 8 May 2021.

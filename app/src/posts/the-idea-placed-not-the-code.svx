@@ -10,23 +10,19 @@ repo: https://github.com/sohamjaiswal/fair-food
 published: true
 ---
 
-November 2021, the Tangle Labs hackathon. The entry, FarmFair, came runner-up. :gigachad:
+In November 2021 [FarmFair](https://github.com/sohamjaiswal/fair-food) came runner-up at the Tangle Labs hackathon. :gigachad:
 
-The pitch: a farmer sells a harvest once and sees none of what it earns later. So give every batch its own identity, let the buyer scan a freshness certificate, and send the farmer a share of every sale down the line.
+The pitch was that a farmer sells a harvest once and sees none of what it earns later. So FarmFair would give every batch its own identity, let the buyer scan a freshness certificate, and send the farmer a share of every sale down the line.
 
-Here is the smart contract that was going to do it:
+The paying was the job of a smart contract, a small program that runs on a shared ledger, which here was [IOTA](https://www.iota.org). This is the function that was going to do it:
 
 ```ts
 export function funcTransact(ctx: wasmlib.ScFuncContext, f: sc.TransactContext): void {
 }
 ```
 
-That is all of it. :kekw: There is a schema saying a sale has a buyer, a farmer, a retailer and an amount. There is a shop page selling "Fresh Bread" and a certificate page with a QR code. The function in the middle is empty.
+That is all of it. :kekw: Around it there is a schema saying a sale has a buyer, a farmer, a retailer and an amount, a shop page selling "Fresh Bread" and a certificate page with a QR code. The function in the middle, the one that should carry out the sale, is empty.
 
 ## What I took from it
 
-Nothing about IOTA, honestly. :pepelaugh:
-
-What placed was the idea: who gets paid, and why that is fair. The code had almost nothing to do with it. I have been trying to make the code deserve the idea ever since. :blobfoxnerd:
-
-Two commits. Not my finest code.
+I can't say I learned much about IOTA. :pepelaugh: It was the business idea that placed, who gets paid and why that's fair, and I've been trying to write code that deserves its idea ever since. This one is two commits, and it's not my finest. :blobfoxnerd:

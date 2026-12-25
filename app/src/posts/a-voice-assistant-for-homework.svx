@@ -1,6 +1,6 @@
 ---
-title: Everyone handed in accounting software. We handed in a voice assistant.
-description: A Grade 11 group project from 2020. Python that listens for its name, then searches, defines, plays music and casts YouTube to the TV.
+title: Our Grade 11 group project was a voice assistant
+description: A Grade 11 group project from 2020, written in Python. It listens for its name, then searches, defines words, plays music and casts YouTube to the TV.
 date: '2020-11-27'
 written: '2026-12-24'
 categories:
@@ -14,17 +14,17 @@ published: true
   import OvaEars from '$lib/components/blog/OvaEars.svelte';
 </script>
 
-Grade 11, 2020. Group project time, and most groups built accounting software on basic SQL. :pepesip: We built something you talk to.
+For our Grade 11 group project in 2020, most groups built accounting software on basic SQL. :pepesip: We built something you talk to.
 
-[OpenVoiceAssistant](https://github.com/coodos/ProjectOVA) waits for a name you pick, then does what you asked: define a word, search the web, read the news, play a song, open an app, or cast a YouTube video to the TV. Fourteen commands by the end.
+[OpenVoiceAssistant](https://github.com/coodos/ProjectOVA) is a Python program that waits to hear a name you pick, then does what you asked. It can define a word, search the web, read the news, play a song, open an app or cast a YouTube video to the TV, and by the end it had fourteen commands.
 
-Here are its ears, redone in your browser:
+Here are its ears, redone in your browser. Press one of the four ready-made sentences or type your own, and the panel shows how the assistant took it apart.
 
 <OvaEars />
 
 ## How it listens
 
-The whole brain is one loop, comment included:
+The whole brain is one loop, and this is the middle of it, comment included:
 
 ```python
 # { mic ---> sphinx ---> text } ==> STONKS
@@ -34,18 +34,20 @@ if triggerWord in MyText:
     naturalLanguage(MyText, triggerWord)
 ```
 
-No machine learning of our own. A command is a list of phrases. If one is inside what you said, the rest of the sentence is what you meant. :blobfoxnerd:
+It records from the microphone and gets the sentence back as text from Google's speech recognition (Sphinx, in the comment, was the other option). If the name isn't in that sentence the assistant stays quiet, which is what the fourth sentence in the demo shows.
 
-Names needed more. Speech recognition mangles them, so the TV is never called what you called it. Whatever it heard is scored against every Chromecast on the network, and the closest one wins:
+There was no machine learning of our own in the matching. A command is a list of phrases, like "define" or "search youtube for". If one of them is inside what you said, the rest of the sentence is what you meant. :blobfoxnerd:
+
+Names needed more. Speech recognition mangles them, so the TV is never called what you called it. Whatever the assistant heard is scored against every Chromecast on the network with [difflib](https://docs.python.org/3/library/difflib.html), which comes with Python, and the closest one wins:
 
 ```python
 ratio = difflib.SequenceMatcher(None, word, string).ratio()
 ```
 
-Try the third button above. "livng room" still finds the living room.
+The ratio is 1 for identical names and falls towards 0 as they differ. Press the third sentence in the demo and "livng room" still finds the living room.
 
-## Who typed it
+## Who wrote what
 
-The commit log can't tell you. :kekw: 77 commits in eight days, 44 of them on one Saturday, and most of it written pair programming over VS Code Live Share: a few of us in one file, saved under whoever was hosting. The commits that carry my name are the YouTube lookup and the Chromecast link.
+The commit log can't tell you. :kekw: There are 77 commits in eight days, 44 of them on one Saturday, and most of the code was written pair programming over [VS Code Live Share](https://visualstudio.microsoft.com/services/live-share/), with a few of us in one file and the work saved under whoever was hosting. The commits that carry my name are the YouTube lookup and the Chromecast link.
 
 The dependencies are years out of date and it may not even start today. In 2020 it felt like magic. :zerotwo_hype:
