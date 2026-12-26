@@ -1,0 +1,49 @@
+---
+title: I took r/place apart and built one for Guilded
+description: gplace, from October 2023, was a shared pixel canvas for a chat app. Its ambassador group turned it into a mission, and people showed up to draw.
+date: '2023-10-6'
+written: '2026-12-26'
+categories:
+  - project
+  - svelte
+  - guilded
+cover: gplace
+repo: https://github.com/sohamjaiswal/sveltekit-place
+published: true
+---
+
+<script>
+  import GpBoard from '$lib/components/blog/GpBoard.svelte';
+</script>
+
+In 2023 I read [how Reddit built r/place](https://redditinc.com/news/how-we-built-rplace), the giant canvas where a million strangers drew together, one pixel at a time. I wanted one for [Guilded](https://en.wikipedia.org/wiki/Guilded), a chat app much like Discord, so that October I made [gplace](https://github.com/sohamjaiswal/sveltekit-place).
+
+The idea was Reddit's, and I wasn't trying to improve on it. I wanted to know how it worked, so I went from that article to the mechanics, one at a time: placing a pixel, watching other people's pixels appear without a refresh, clicking any pixel to see who put it there. If you zoomed in you could also see where everyone else was, each in a box coloured to match their avatar. You signed in with [Cardboard](https://github.com/cardboard-ink/cardboard), my sign-in server for Guilded.
+
+## The mission
+
+Guilded had an official ambassador group called the Gil Gang, and it ran "missions" to keep its community engaged. gplace became one of them: go to the board and draw something. :pikahi:
+
+A lot of people did, and it was really nice. I had built it to learn how the thing worked, and then I got to sit there and see what everyone was making on it. The two characters at the top of this page were drawn there.
+
+## The picture I never made
+
+Reddit's board was a million pixels, and [they fit it into about 500 KB](https://www.slideshare.net/Fastly/altitude-sf-2017-reddit-how-we-built-and-scaled-rplace). Mine was a list with every pixel spelled out, and everyone who opened the page had to download all of it:
+
+```json
+{ "x": 12, "y": 34, "color": "#ffffff" }
+```
+
+A million of those comes to about 36 MB. :paimonshock: My plan was to turn the whole board into one image, so it would show up much faster. I remembered planning that but not whether I ever did it, and the commits say I didn't.
+
+So here is a tiny board that weighs itself both ways. Draw whatever you like on it: the list stays the same size, and the picture stays a small fraction of it.
+
+<GpBoard />
+
+Now try painting the top row or the left column. The real board turned those down too, because my server checked for a missing position with `!x`, and to JavaScript a 0 counts as missing. :kekw:
+
+## What I couldn't fix
+
+I never got it to work in Safari on phones, and I never made it fast. Every time a pixel changed, your browser sorted the entire list again and built a new canvas from it. Meanwhile the server sent everyone the latest hundred or so changes 20 times a second, even when nobody was drawing.
+
+gplace is offline now, but it got people drawing together for a while, which was the part of r/place I liked in the first place.
