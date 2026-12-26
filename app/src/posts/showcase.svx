@@ -76,13 +76,13 @@ My most downloaded crate turns a light on. :$random$:
 
 </Project>
 
-<Project compact name="tauri-plugin-health" year="2026" icon="Tauri" themed crate="tauri-plugin-health" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-health-api" github="https://github.com/tauri-community/tauri-plugin-health" post="four-tauri-plugins">
+<Project compact name="tauri-plugin-health" year="2026" icon="Tauri" themed crate="tauri-plugin-health" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-health-api" github="https://github.com/tauri-community/tauri-plugin-health" post="four-tauri-plugins" docs="/docs/health">
 
 Activity, sleep and heart rate, from HealthKit and Health Connect. :$random$:
 
 </Project>
 
-<Project compact name="tauri-plugin-sharehub" year="2026" icon="Tauri" themed crate="tauri-plugin-sharehub" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-sharehub-api" github="https://github.com/sosweetham/tauri-plugin-sharehub" post="four-tauri-plugins">
+<Project compact name="tauri-plugin-sharehub" year="2026" icon="Tauri" themed crate="tauri-plugin-sharehub" npm="https://www.npmjs.com/package/@sosweetham/tauri-plugin-sharehub-api" github="https://github.com/sosweetham/tauri-plugin-sharehub" post="four-tauri-plugins" docs="/docs/sharehub">
 
 The native share sheet, in and out. :$random$:
 
@@ -130,7 +130,7 @@ Tauri's maintainers asked my plugins in first. :$random$:
 
 </Project>
 
-<Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed crate="tauri-plugin-crypto-hw" github="https://github.com/auvoid/tauri-plugin-crypto-hw" post="keys-that-never-leave-the-phone" stack="Rust, Swift, Kotlin">
+<Project name="tauri-plugin-crypto-hw" year="2025" icon="Tauri" themed crate="tauri-plugin-crypto-hw" github="https://github.com/auvoid/tauri-plugin-crypto-hw" post="keys-that-never-leave-the-phone" stack="Rust, Swift, Kotlin" docs="/docs/crypto-hw">
 
 Secure Enclave and StrongBox keys. A property of Auvo OÜ. :$random$:
 

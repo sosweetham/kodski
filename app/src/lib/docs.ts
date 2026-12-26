@@ -47,6 +47,63 @@ export const docsProjects: DocsProject[] = [
 				href: 'https://www.npmjs.com/package/@sosweetham/tauri-plugin-system-components-api'
 			}
 		]
+	},
+	{
+		slug: 'health',
+		name: 'Health',
+		line: 'A Tauri plugin that reads steps, sleep, heart rate and workouts from Apple Health and Health Connect.',
+		version: '0.1.0',
+		icon: 'Tauri',
+		image: {
+			src: '/images/docs/health/cover.webp',
+			alt: 'The same activity charts on an iPhone and an Android phone'
+		},
+		links: [
+			{ label: 'GitHub', href: 'https://github.com/tauri-community/tauri-plugin-health' },
+			{ label: 'crates.io', href: 'https://crates.io/crates/tauri-plugin-health' },
+			{
+				label: 'npm',
+				href: 'https://www.npmjs.com/package/@sosweetham/tauri-plugin-health-api'
+			}
+		]
+	},
+	{
+		slug: 'sharehub',
+		name: 'Sharehub',
+		line: 'A Tauri plugin that shares text and files with other apps, and receives what they share.',
+		version: '0.1.3',
+		icon: 'Tauri',
+		image: {
+			src: '/images/docs/sharehub/cover.webp',
+			alt: 'The example app on an iPhone and an Android phone'
+		},
+		links: [
+			{ label: 'GitHub', href: 'https://github.com/sosweetham/tauri-plugin-sharehub' },
+			{ label: 'crates.io', href: 'https://crates.io/crates/tauri-plugin-sharehub' },
+			{
+				label: 'npm',
+				href: 'https://www.npmjs.com/package/@sosweetham/tauri-plugin-sharehub-api'
+			}
+		]
+	},
+	{
+		slug: 'crypto-hw',
+		name: 'Crypto HW',
+		line: 'A Tauri plugin for signing keys and secrets kept by the security chip of the device.',
+		version: '0.2.0',
+		icon: 'Tauri',
+		image: {
+			src: '/images/docs/crypto-hw/cover.webp',
+			alt: 'The example app on an iPhone and an Android phone'
+		},
+		links: [
+			{ label: 'GitHub', href: 'https://github.com/sosweetham/tauri-plugin-crypto-hw' },
+			{ label: 'crates.io', href: 'https://crates.io/crates/tauri-plugin-crypto-hw' },
+			{
+				label: 'npm',
+				href: 'https://www.npmjs.com/package/@sosweetham/tauri-plugin-crypto-hw-api'
+			}
+		]
 	}
 ];
 

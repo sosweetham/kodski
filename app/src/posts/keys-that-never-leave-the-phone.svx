@@ -49,6 +49,8 @@ If the chip isn't there, the plugin stops with an error. That check landed 18 mi
 - There's no command to delete a key. Commitment.
 - On a desktop it only pretends. Ask it whether a key exists and it says yes to exactly one name, which is `exists`.
 
+All of that is the first version. I've kept working on [my own copy](https://github.com/sosweetham/tauri-plugin-crypto-hw), which can delete keys, keeps secrets too and has stopped pretending on desktops. It has [proper docs](/docs/crypto-hw).
+
 <div class="not-prose my-6">
   <CrateCard name="tauri-plugin-crypto-hw" />
 </div>
