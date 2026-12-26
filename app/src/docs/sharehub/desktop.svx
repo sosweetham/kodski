@@ -1,0 +1,47 @@
+---
+title: Desktop
+description: What the plugin does on macOS, Windows and Linux.
+section: Guides
+order: 7
+---
+
+Computers can send but not receive. `getPendingShares` answers with an empty list there, so you don't have to check the platform first.
+
+| | macOS | Windows | Linux |
+| --- | --- | --- | --- |
+| `shareText`, `shareFile` | the share menu | the share dialog | rejects |
+| `getPendingShares` | empty | empty | empty |
+| `clearPendingShares` | does nothing | does nothing | does nothing |
+| `readSharedItem` | rejects | rejects | rejects |
+
+## macOS
+
+The share menu is a popover, so tell it [where to appear](/docs/sharehub/share-out#where-the-sheet-appears). Without a position it opens in a corner of the window.
+
+## Linux
+
+Linux desktops have no common share dialog, so both calls reject with `This feature is not supported on this platform`. Hide the button, or copy the text instead:
+
+```ts
+try {
+	await shareText(note);
+} catch (error) {
+	if (String(error).includes('not supported')) {
+		await navigator.clipboard.writeText(note);
+	}
+}
+```
+
+## Files
+
+In 0.1.3 macOS and Windows want a plain path, while the phones want a `file://` address. If your app runs on both, pick one with Tauri's [OS plugin](https://v2.tauri.app/plugin/os-info/):
+
+```ts
+import { platform } from '@tauri-apps/plugin-os';
+
+const phone = ['ios', 'android'].includes(platform());
+
+await shareFile(phone ? encodeURI(`file://${path}`) : path, { mimeType: 'application/pdf' });
+```
+
+The next version takes both everywhere.

@@ -1,0 +1,74 @@
+---
+title: API reference
+description: Every function and type in the JavaScript package.
+section: Reference
+order: 8
+---
+
+Everything is exported from `@sosweetham/tauri-plugin-sharehub-api`, types included. Every function returns a promise.
+
+| Function | |
+| --- | --- |
+| `shareText(text, options?)` | Opens the share sheet with a text. Rejects with `Share cancelled` when it's closed. |
+| `shareFile(url, options?)` | The same with a file on the device. [Which address](/docs/sharehub/share-out#a-file) |
+| `getPendingShares()` | What is waiting, as `items`. Doesn't clear it. |
+| `readSharedItem(id)` | The bytes of an `image` or `file` item, as an `ArrayBuffer`. |
+| `clearPendingShares()` | Empties the queue and deletes the copied files. |
+| `onShare(callback)` | Calls back when something arrives while the app runs, and returns a function that stops it. [Doesn't fire in 0.1.3.](/docs/sharehub/queue#when-to-ask) |
+
+## ShareTextOptions
+
+| Option | Type | |
+| --- | --- | --- |
+| `mimeType` | string | Android only. |
+| `position` | `SharePosition` | iPad and macOS. |
+
+## ShareFileOptions
+
+| Option | Type | |
+| --- | --- | --- |
+| `mimeType` | string | Android offers apps by it, so always pass it. |
+| `title` | string | Shown on Android's sheet. |
+| `position` | `SharePosition` | iPad and macOS. |
+
+## SharePosition
+
+| Option | Type | |
+| --- | --- | --- |
+| `x`, `y` | number | A point on the page, in CSS pixels. |
+| `preferredEdge` | `top`, `bottom`, `left`, `right` | macOS only. The side the menu opens on. |
+
+## SharedItem
+
+| Field | Type | |
+| --- | --- | --- |
+| `id` | string | For `readSharedItem`. |
+| `kind` | `text`, `url`, `image`, `file` | |
+| `text` | string | For `text` and `url`. |
+| `url` | string | For `url`. |
+| `name` | string | For `image` and `file`. |
+| `mimeType` | string | For `image` and `file`. A guess, and sometimes `application/octet-stream`. |
+| `size` | number | For `image` and `file`, in bytes. |
+
+Only `id` and `kind` are always there. `SharePayload` is the object around them, with `items`. `SharedItemKind` is the type of `kind`.
+
+## Permissions
+
+`sharehub:default` contains all of them:
+
+| Permission | Allows |
+| --- | --- |
+| `sharehub:allow-share-text` | `shareText` |
+| `sharehub:allow-share-file` | `shareFile` |
+| `sharehub:allow-get-pending-shares` | `getPendingShares` |
+| `sharehub:allow-read-shared-item` | `readSharedItem` |
+| `sharehub:allow-clear-pending-shares` | `clearPendingShares` |
+
+## Not released yet
+
+These are in the repository and not in 0.1.3:
+
+- `clearPendingShares(ids)` removes only those items.
+- `onShare` works, with `sharehub:allow-register-listener` and `sharehub:allow-remove-listener`, which are part of the default set.
+
+The [changelog](https://github.com/sosweetham/tauri-plugin-sharehub/blob/main/CHANGELOG.md) says what is in which version.

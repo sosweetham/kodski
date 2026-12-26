@@ -1,0 +1,77 @@
+---
+title: Overview
+description: Share text and files out of your Tauri app, and receive what people share to it from other apps.
+section: Start
+order: 1
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+Someone looks at three photos, taps Share and picks your app. With this plugin a [Tauri](https://tauri.app) app can be on that list, and it can open the same list to send something of its own.
+
+Whatever arrives waits in a queue. Your page asks for the queue, reads what it needs and clears it. The code is the same on iOS and Android.
+
+<Phones of="sharehub" shot="pick" alt="three landscape pictures are selected in the Files app and the share sheet offers Sharehub" caption="The example app is called Sharehub. Here it is offered as a place to send three pictures." />
+
+<Phones of="sharehub" shot="received" alt="the example app lists three received pictures and a link" caption="The same pictures after they arrived, with a link that was shared from the browser." />
+
+## What works where
+
+| | iOS | Android | macOS | Windows | Linux |
+| --- | --- | --- | --- | --- | --- |
+| Share text | yes | yes | yes | yes | no |
+| Share a file | yes | yes | yes | yes | no |
+| Receive text and links | yes | yes | no | no | no |
+| Receive pictures and files | yes | yes | no | no | no |
+
+On a computer the queue is always empty, so the receiving code can stay in. Sharing from Linux rejects. [Desktop](/docs/sharehub/desktop) has the details.
+
+## A first look
+
+Sending takes one call:
+
+```ts
+import { shareText } from '@sosweetham/tauri-plugin-sharehub-api';
+
+await shareText('Sunday hike: meet at the north gate at 9');
+```
+
+Receiving takes three, plus some setup that tells the phone your app accepts things:
+
+```ts
+import {
+	clearPendingShares,
+	getPendingShares,
+	readSharedItem
+} from '@sosweetham/tauri-plugin-sharehub-api';
+
+const { items } = await getPendingShares();
+
+for (const item of items) {
+	if (item.kind === 'text' || item.kind === 'url') {
+		addNote(item.text ?? '');
+	} else {
+		const bytes = await readSharedItem(item.id);
+		await addFile(new File([bytes], item.name ?? 'shared', { type: item.mimeType ?? '' }));
+	}
+}
+
+await clearPendingShares();
+```
+
+`addNote` and `addFile` are yours.
+
+## Where to go next
+
+1. [Install](/docs/sharehub/install) the crate and the package.
+2. [Share out](/docs/sharehub/share-out), which needs no other setup.
+3. Set up receiving on [iOS](/docs/sharehub/receive-ios) and [Android](/docs/sharehub/receive-android). Android takes a few lines of XML. iOS needs a second small app inside yours, and the guide goes through it step by step.
+4. [Read the queue](/docs/sharehub/queue).
+
+These pages describe version 0.1.3. It has a few bugs that you can run into, and they are listed with a way around each in [Troubleshooting](/docs/sharehub/troubleshooting#known-problems-in-013).
+
+## Credits
+
+The part that shares out comes from [tauri-plugin-sharekit](https://github.com/Choochmeque/tauri-plugin-sharekit), which is also MIT licensed. If sending is all you need, have a look at that one too.

@@ -1,0 +1,85 @@
+---
+title: Sharing out
+description: Open the share sheet of the system with a text or a file.
+section: Guides
+order: 3
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+Both calls open the system's own share sheet. You don't choose the app that receives it and you aren't told which one it was.
+
+<Phones of="sharehub" shot="share-text" only="android" alt="the share sheet shows a note about a hike, with a row of apps below it" caption="Sharing a text on Android." />
+
+## Text
+
+A link is a text too:
+
+```ts
+import { shareText } from '@sosweetham/tauri-plugin-sharehub-api';
+
+await shareText('https://www.kodski.com');
+```
+
+## A file
+
+The file has to exist on the device, so save it first. This uses Tauri's [file system plugin](https://v2.tauri.app/plugin/file-system/), which needs a permission of its own, `fs:allow-appdata-write`:
+
+```ts
+import { shareFile } from '@sosweetham/tauri-plugin-sharehub-api';
+import { appDataDir, join } from '@tauri-apps/api/path';
+import { BaseDirectory, mkdir, writeTextFile } from '@tauri-apps/plugin-fs';
+
+await mkdir('', { baseDir: BaseDirectory.AppData, recursive: true });
+await writeTextFile('hike-notes.txt', 'Meet at the north gate at 9', {
+	baseDir: BaseDirectory.AppData
+});
+
+const path = await join(await appDataDir(), 'hike-notes.txt');
+
+await shareFile(encodeURI(`file://${path}`), {
+	mimeType: 'text/plain',
+	title: 'Hike notes'
+});
+```
+
+`encodeURI` matters on iOS, where the data folder has a space in its name. It leaves `#` and `?` as they are, so keep those out of file names.
+
+Always pass `mimeType`. Android uses it to decide which apps to offer. `title` is shown on Android's sheet and ignored on iOS.
+
+<Phones of="sharehub" shot="share-file" only="android" alt="the share sheet shows a preview of a landscape picture" caption="A picture gets a preview." />
+
+Two things to know in 0.1.3:
+
+- On Android, don't share a file that sits directly in the app's cache folder. The plugin puts its own copy there under the same name and empties yours.
+- On macOS and Windows, pass the plain path without `file://`. See [Desktop](/docs/sharehub/desktop#files).
+
+## After the sheet closes
+
+The promise settles when the sheet is gone. If the person closed it without sharing, it rejects with `Share cancelled`. That is a normal thing to do, so don't show it as an error:
+
+```ts
+try {
+	await shareText('Sunday hike at 9');
+} catch (error) {
+	if (!String(error).includes('Share cancelled')) throw error;
+}
+```
+
+On Android, 0.1.3 says `Share cancelled` even when something was shared. Don't build on the difference there yet.
+
+## Where the sheet appears
+
+iPads and Macs show a small popover that points at something. Say where, in CSS pixels of the page:
+
+```ts
+const box = button.getBoundingClientRect();
+
+await shareText('Sunday hike at 9', {
+	position: { x: box.x + box.width / 2, y: box.bottom, preferredEdge: 'bottom' }
+});
+```
+
+`preferredEdge` is for macOS only. Without a position an iPad points at the middle of the page. Android and Windows ignore it.

@@ -1,0 +1,58 @@
+---
+title: Troubleshooting
+description: Error messages, the known problems in 0.1.3 and a way around each.
+section: Reference
+order: 9
+---
+
+## The call rejects
+
+| Message | Why |
+| --- | --- |
+| `not allowed` or `not found` | The [permission](/docs/sharehub/install#2-the-permission) is missing, or the plugin isn't registered in Rust. |
+| `Share cancelled` | The sheet was closed. On Android 0.1.3 also says it after a successful share. |
+| `This feature is not supported on this platform` | Sharing out on [Linux](/docs/sharehub/desktop#linux). |
+| `Shared item not found` | The queue was cleared, or the item is a text and has no file. |
+| `Invalid file URL` | iOS couldn't read the address. Use [`encodeURI`](/docs/sharehub/share-out#a-file). |
+
+## Nothing arrives
+
+On iOS, go through [the table at the end of the guide](/docs/sharehub/receive-ios#if-nothing-arrives). It's nearly always the App Group.
+
+On Android, check that the filters are inside the `MainActivity` and that the type matches. Then build and install again, because a manifest isn't updated by a page reload.
+
+On both, look at the queue by hand with `getPendingShares()`. If the item is there, the share worked and your page [didn't ask at the right time](/docs/sharehub/queue#when-to-ask).
+
+## The iOS build does not link
+
+With Xcode 27, version 0.1.3 stops at `Undefined symbols: _init_plugin_sharehub`. The repair is in the repository. Until the next release, take the crate from there in `src-tauri/Cargo.toml`:
+
+```toml
+[dependencies]
+tauri-plugin-sharehub = { git = "https://github.com/sosweetham/tauri-plugin-sharehub" }
+```
+
+## The share sheet is narrow on iOS
+
+On iOS 26 and 27 the sheet can open as a thin strip at the lower right of the screen when a Tauri app opens it. Sharing still works. We saw it in the simulator with Tauri 2.13 and haven't found the cause yet. A plain Swift app shows the full sheet on the same simulator.
+
+## Known problems in 0.1.3
+
+All of these are repaired in the repository and will be in the next release.
+
+| Problem | Until then |
+| --- | --- |
+| `onShare` never fires | Ask again on [`visibilitychange`](/docs/sharehub/queue#when-to-ask). |
+| iOS: doesn't link with Xcode 27 | [Use the crate from Git](#the-ios-build-does-not-link). |
+| iOS: the app doesn't install with the extension | Use the [`Info.plist` from the guide](/docs/sharehub/receive-ios#2-make-the-extensions-folder). |
+| iOS: videos aren't accepted | Copy the current `ShareViewController.swift` and that `Info.plist`. |
+| iOS: sharing a changed file under the same name sends the old one | Give the file a new name. |
+| iOS: a second share while a sheet is open never settles | Disable the button until the first one is done. |
+| Android: a shared file in the cache folder becomes empty | Keep it in the data folder. |
+| Android: `Share cancelled` after a successful share | Don't treat it as an error. |
+| Android: a share arrives twice, or not at all, after the system ended the app | [More about it](/docs/sharehub/receive-android#known-gaps-in-013) |
+| macOS and Windows: `file://` addresses don't work | [Pass a plain path](/docs/sharehub/desktop#files). |
+
+## Still stuck?
+
+Open an [issue on GitHub](https://github.com/sosweetham/tauri-plugin-sharehub/issues) with the platform, its version and what you shared from which app. The [example app](https://github.com/sosweetham/tauri-plugin-sharehub/tree/main/examples/tauri-app) in the same repository shows all of this running.

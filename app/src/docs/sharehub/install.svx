@@ -1,0 +1,65 @@
+---
+title: Install
+description: Add the Rust crate, the JavaScript package and one permission.
+section: Start
+order: 2
+---
+
+You need a [Tauri 2](https://v2.tauri.app/start/create-project/) app. The plugin is a Rust crate and a JavaScript package, and you install both.
+
+## 1. The crate
+
+```bash
+cd src-tauri
+cargo add tauri-plugin-sharehub
+```
+
+Register it where the app is built, usually `src-tauri/src/lib.rs`:
+
+```rust
+tauri::Builder::default()
+    .plugin(tauri_plugin_sharehub::init())
+    .run(tauri::generate_context!())
+    .expect("error while running tauri application");
+```
+
+## 2. The permission
+
+Tauri blocks every plugin command until a capability allows it. Add the default set to `src-tauri/capabilities/default.json`:
+
+```json
+{
+	"identifier": "default",
+	"windows": ["main"],
+	"permissions": ["core:default", "sharehub:default"]
+}
+```
+
+`sharehub:default` allows every command. If your app only sends, `sharehub:allow-share-text` and `sharehub:allow-share-file` are enough.
+
+## 3. The JavaScript package
+
+```bash
+pnpm add @sosweetham/tauri-plugin-sharehub-api
+```
+
+## Check that it works
+
+Put this behind a button:
+
+```ts
+import { shareText } from '@sosweetham/tauri-plugin-sharehub-api';
+
+await shareText('Hello from my app');
+```
+
+Then run it on a phone or a simulator. The `init` line is only for the first time:
+
+```bash
+pnpm tauri ios init && pnpm tauri ios dev
+pnpm tauri android init && pnpm tauri android dev
+```
+
+The share sheet of the phone opens. If the iOS build stops with `Undefined symbols: _init_plugin_sharehub`, you have Xcode 27, and [there is a way around it](/docs/sharehub/troubleshooting#the-ios-build-does-not-link).
+
+Your app can send now. To receive, go on with [iOS](/docs/sharehub/receive-ios) or [Android](/docs/sharehub/receive-android).

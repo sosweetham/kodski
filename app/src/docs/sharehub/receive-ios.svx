@@ -1,0 +1,233 @@
+---
+title: Receiving on iOS
+description: Put your app on the iOS share sheet, step by step, in a project made by tauri ios init.
+section: Guides
+order: 4
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+On iOS an app can't receive a share by itself. Apple gives that job to a [Share Extension](https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/Share.html), a second, tiny program that ships inside your app. It runs for a moment when someone picks your icon.
+
+The two programs can't see each other's files. They share a folder called an [App Group](https://developer.apple.com/documentation/xcode/configuring-app-groups). The extension copies the shared things into it and opens your app through a link such as `hikes://share`. Then your app reads the folder.
+
+<Phones of="sharehub" shot="pick" only="ios" alt="three pictures are selected in Files and the share sheet offers Sharehub" caption="What you get at the end." />
+
+The example here is an app named `hikes` with the identifier `com.example.hikes`. Replace these four names with yours:
+
+| | In this guide |
+| --- | --- |
+| Identifier in `tauri.conf.json` | `com.example.hikes` |
+| App Group | `group.com.example.hikes` |
+| Identifier of the extension | `com.example.hikes.share` |
+| Link scheme | `hikes` |
+
+Before you start, [install the plugin](/docs/sharehub/install) and run `pnpm tauri ios init`. You also need [XcodeGen](https://github.com/yonaskolb/XcodeGen), which Tauri uses itself and has probably installed already.
+
+## 1. Give the app a link scheme
+
+Tauri's [deep link plugin](https://v2.tauri.app/plugin/deep-linking/) does this for you:
+
+```bash
+cd src-tauri
+cargo add tauri-plugin-deep-link
+```
+
+Register it next to sharehub in `src-tauri/src/lib.rs`:
+
+```rust
+tauri::Builder::default()
+    .plugin(tauri_plugin_deep_link::init())
+    .plugin(tauri_plugin_sharehub::init())
+    .run(tauri::generate_context!())
+    .expect("error while running tauri application");
+```
+
+Then name the scheme in `src-tauri/tauri.conf.json`:
+
+```json
+{
+	"plugins": {
+		"deep-link": {
+			"mobile": [{ "scheme": ["hikes"], "appLink": false }]
+		}
+	}
+}
+```
+
+The next iOS build writes it into the app's `Info.plist`.
+
+## 2. Make the extension's folder
+
+Create `src-tauri/gen/apple/ShareExt` and put three files in it.
+
+**ShareViewController.swift** comes from the plugin. Copy it from [extensions/ios](https://github.com/sosweetham/tauri-plugin-sharehub/tree/main/extensions/ios) and change one line near the top:
+
+```swift
+private let appScheme = "hikes"
+```
+
+**ShareExt.entitlements** names the App Group:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.example.hikes</string>
+	</array>
+</dict>
+</plist>
+```
+
+**Info.plist** says what the extension is and what it accepts. Use this one and change two values, the name and the group:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Hikes</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>SharehubAppGroup</key>
+	<string>group.com.example.hikes</string>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.share-services</string>
+		<key>NSExtensionPrincipalClass</key>
+		<string>$(PRODUCT_MODULE_NAME).ShareViewController</string>
+		<key>NSExtensionAttributes</key>
+		<dict>
+			<key>NSExtensionActivationRule</key>
+			<dict>
+				<key>NSExtensionActivationSupportsText</key>
+				<true/>
+				<key>NSExtensionActivationSupportsWebURLWithMaxCount</key>
+				<integer>5</integer>
+				<key>NSExtensionActivationSupportsImageWithMaxCount</key>
+				<integer>5</integer>
+				<key>NSExtensionActivationSupportsMovieWithMaxCount</key>
+				<integer>5</integer>
+				<key>NSExtensionActivationSupportsFileWithMaxCount</key>
+				<integer>5</integer>
+			</dict>
+		</dict>
+	</dict>
+</dict>
+</plist>
+```
+
+`CFBundleDisplayName` is the name under the icon on the share sheet. Everything under `NSExtensionActivationRule` is a kind of thing you accept and how many at once. Remove the ones your app has no use for, and it won't be offered for them.
+
+The template that came with 0.1.3 had no `CFBundleExecutable` and no `CFBundleName`. Without them the app builds and then refuses to install.
+
+## 3. Tell XcodeGen about it
+
+Open `src-tauri/gen/apple/project.yml`. There are three changes, and the names in it follow your app.
+
+Find the target that ends in `_iOS`. It has an `entitlements` part with only a `path`. Add the group to it:
+
+```yaml
+    entitlements:
+      path: hikes_iOS/hikes_iOS.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.example.hikes
+```
+
+In the same target, add the extension as the first line under `dependencies`:
+
+```yaml
+    dependencies:
+      - target: ShareExt
+      - framework: libapp.a
+        embed: false
+```
+
+At the end of the file, add the extension itself. It is an entry of `targets`, so indent it as far as `hikes_iOS`:
+
+```yaml
+  ShareExt:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.hikes.share
+        INFOPLIST_FILE: ShareExt/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ShareExt/ShareExt.entitlements
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 0.1.0
+```
+
+The extension's identifier has to begin with the app's. Give it the app's version numbers too, because the App Store compares them.
+
+Write the App Group into `project.yml` and not into the `.entitlements` file of the app. XcodeGen rewrites that file every time.
+
+## 4. Build
+
+```bash
+cd src-tauri/gen/apple
+xcodegen generate
+cd ../../..
+pnpm tauri ios dev
+```
+
+## 5. Try it
+
+Open a page in Safari on the simulator, tap Share and look for your app in the row of icons. If it isn't there, scroll to the end and tap More.
+
+Tap it. The extension shows a spinner for a moment and your app comes to the front. The link is in the queue now:
+
+```ts
+import { getPendingShares } from '@sosweetham/tauri-plugin-sharehub-api';
+
+console.log(await getPendingShares());
+```
+
+[The queue](/docs/sharehub/queue) shows when to ask for it, so that the page updates by itself.
+
+## On a real iPhone
+
+We followed this guide in the simulator. A real device also wants the App Group to be registered with Apple:
+
+1. Register the App Group in your [Apple Developer account](https://developer.apple.com/account/resources/identifiers/list/applicationGroup).
+2. Turn on App Groups for both identifiers, the app and the extension, and pick that group.
+3. In Xcode, select your team for the `ShareExt` target as well.
+
+With automatic signing, Xcode can do the first two when you open the project with `pnpm tauri ios dev --open` and look at Signing & Capabilities of each target.
+
+## Keep your changes
+
+`src-tauri/gen/apple` is ordinary project code after this, so commit it. Running `tauri ios init` again writes a new `project.yml` without the extension. If that happens, take the three changes back from Git and run `xcodegen generate`.
+
+## If nothing arrives
+
+| What you see | Look at |
+| --- | --- |
+| The app isn't on the share sheet | The kind of thing isn't in `NSExtensionActivationRule`, or more were selected than the number allows. |
+| The spinner shows, then nothing opens | `appScheme` differs from the scheme in `tauri.conf.json`. |
+| The app opens and the queue is empty | The App Group isn't spelled the same in all three places: `project.yml`, `ShareExt.entitlements` and `SharehubAppGroup`. |
+| The app doesn't install | `CFBundleExecutable` or `CFBundleName` is missing in the extension's `Info.plist`. |
+
+If your group isn't `group.` followed by the app's identifier, your app has to be told as well. Add `SharehubAppGroup` to the app's own `Info.plist`, for example through [`src-tauri/Info.ios.plist`](https://v2.tauri.app/develop/configuration-files/).
