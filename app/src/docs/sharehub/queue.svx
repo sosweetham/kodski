@@ -34,7 +34,7 @@ document.addEventListener('visibilitychange', () => {
 
 This works on both phones, because receiving a share always brings the app to the front.
 
-The package also has `onShare`, which should tell you the moment something arrives. In 0.1.3 it never fires, because its permission is missing. The next version repairs it. Keep the first `checkShares()` even then, since `onShare` doesn't report what came before your page had loaded.
+The package also has `onShare`, which should tell you the moment something arrives. In 0.1.3 it never fires, because its permission is missing. The next version repairs it, and you can then replace the `visibilitychange` listener with `await onShare(checkShares)`. Keep the first `checkShares()` even then, and put it after that line, since `onShare` doesn't report what came before your page had subscribed.
 
 ## Reading an item
 
@@ -75,24 +75,25 @@ await clearPendingShares();
 
 This also deletes the copied files, so read everything you need before.
 
-Don't call it twice at once. If the app comes to the front while you are still uploading, `checkShares` sees the same items again. A flag is enough:
+Don't let two runs overlap. If the app comes to the front while you are still uploading, `checkShares` sees the same items again. Let each run wait for the one before it:
 
 ```ts
-let busy = false;
+let lastRun = Promise.resolve();
 
-async function checkShares() {
-	if (busy) return;
-	busy = true;
-	try {
-		const { items } = await getPendingShares();
-		if (items.length > 0) {
-			await upload(items);
-			await clearPendingShares();
-		}
-	} finally {
-		busy = false;
+function checkShares() {
+	lastRun = lastRun.then(handleShares).catch(console.error);
+	return lastRun;
+}
+
+async function handleShares() {
+	const { items } = await getPendingShares();
+	if (items.length > 0) {
+		await upload(items);
+		await clearPendingShares();
 	}
 }
 ```
+
+If the upload fails, the items stay in the queue for the next run.
 
 In 0.1.3 `clearPendingShares` empties the whole queue, including something that arrived during the upload. The next version takes a list of ids, as in `clearPendingShares(items.map((item) => item.id))`, and leaves the others alone.

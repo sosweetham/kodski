@@ -14,6 +14,7 @@ order: 9
 | `This feature is not supported on this platform` | Sharing out on [Linux](/docs/sharehub/desktop#linux). |
 | `Shared item not found` | The queue was cleared, or the item is a text and has no file. |
 | `Invalid file URL` | iOS couldn't read the address. Use [`encodeURI`](/docs/sharehub/share-out#a-file). |
+| `The share queue is in use, try again` | Only on iOS, and only in versions newer than 0.1.3. `clearPendingShares` waited two seconds for the Share Extension and gave up. Nothing was cleared, so call it again. |
 
 ## Nothing arrives
 
@@ -48,6 +49,8 @@ All of these are repaired in the repository and will be in the next release.
 | iOS: videos aren't accepted | Copy the current `ShareViewController.swift` and that `Info.plist`. |
 | iOS: sharing a changed file under the same name sends the old one | Give the file a new name. |
 | iOS: a second share while a sheet is open never settles | Disable the button until the first one is done. |
+| iOS: the app hangs for a moment when it shares a large file | It copies the file before it opens the sheet. The next version does that in the background. |
+| A share that arrives while you clear the queue is lost | Clear right after your work is done. On iOS the repair also needs the current `ShareViewController.swift`. |
 | Android: a shared file in the cache folder becomes empty | Keep it in the data folder. |
 | Android: `Share cancelled` after a successful share | Don't treat it as an error. |
 | Android: a share arrives twice, or not at all, after the system ended the app | [More about it](/docs/sharehub/receive-android#known-gaps-in-013) |

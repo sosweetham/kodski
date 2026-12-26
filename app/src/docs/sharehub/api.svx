@@ -69,6 +69,6 @@ Only `id` and `kind` are always there. `SharePayload` is the object around them,
 These are in the repository and not in 0.1.3:
 
 - `clearPendingShares(ids)` removes only those items.
-- `onShare` works, with `sharehub:allow-register-listener` and `sharehub:allow-remove-listener`, which are part of the default set.
+- `onShare` works, with `sharehub:allow-register-listener` and `sharehub:allow-remove-listener`, which are part of the default set. It passes the whole queue to your callback. If the callback returns a promise, the next call waits for it.
 
 The [changelog](https://github.com/sosweetham/tauri-plugin-sharehub/blob/main/CHANGELOG.md) says what is in which version.

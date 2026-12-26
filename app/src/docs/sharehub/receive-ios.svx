@@ -69,6 +69,8 @@ Create `src-tauri/gen/apple/ShareExt` and put three files in it.
 private let appScheme = "hikes"
 ```
 
+The file is yours from then on, so updating the plugin doesn't change it. Compare it with the one in the repository after an update. It skips folders, because a folder has no bytes to read.
+
 **ShareExt.entitlements** names the App Group:
 
 ```xml
