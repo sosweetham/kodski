@@ -10,7 +10,7 @@
 	import Play from '@lucide/svelte/icons/play';
 	import Pause from '@lucide/svelte/icons/pause';
 	import { inview } from '$lib/journey/inview';
-	import { Circuit, REPAIRED, WRITTEN, convert } from './VgaCircuit';
+	import { Circuit, LINES as H, TICKS as W, convert } from './VgaCircuit';
 
 	const CLOCK = 40_000_000; // ticks a second on the real wire
 	const speeds = [
@@ -21,7 +21,6 @@
 		{ ticks: 1056 * 628, name: 'a picture every second' }
 	];
 
-	let repaired = $state(true);
 	let speed = $state(3);
 	let playing = $state(false);
 	let visible = $state(false);
@@ -33,9 +32,6 @@
 	/** the level of each pulse along a line and down a frame, read off the running circuit */
 	let trace = $state({ line: '', frame: '' });
 
-	const wiring = $derived(repaired ? REPAIRED : WRITTEN);
-	const W = $derived(wiring.lastTick + 1);
-	const H = $derived(wiring.lastLine + 1);
 	const slower = $derived(Math.round(CLOCK / speeds[speed].ticks).toLocaleString('en-US'));
 	const hex = $derived(`#${now.color.toString(16).padStart(6, '0')}`);
 	const doing = $derived(
@@ -82,8 +78,7 @@
 
 	function levels(pulses: boolean[], upright: boolean) {
 		const at = (i: number, pulse: boolean) => {
-			const high = pulse !== wiring.pulseLow;
-			return upright ? `${high ? 18 : 2} ${i}` : `${i} ${high ? 2 : 18}`;
+			return upright ? `${pulse ? 18 : 2} ${i}` : `${i} ${pulse ? 2 : 18}`;
 		};
 		let d = `M${at(0, pulses[0])}`;
 		pulses.forEach((p, i) => {
@@ -93,9 +88,8 @@
 	}
 
 	function plugIn() {
-		if (!canvas) return;
-		const picture = convert(wiring.byColumn);
-		const probe = new Circuit(wiring, picture);
+		const picture = convert();
+		const probe = new Circuit(picture);
 		const line: boolean[] = [];
 		const frame: boolean[] = [];
 		for (let i = 0; i < W * H; i++) {
@@ -105,9 +99,7 @@
 		}
 		trace = { line: levels(line, false), frame: levels(frame, true) };
 
-		circuit = new Circuit(wiring, picture);
-		canvas.width = W;
-		canvas.height = H;
+		circuit = new Circuit(picture);
 		image = new ImageData(W, H);
 		dots = new Uint32Array(image.data.buffer);
 		run(W * H + W * START.y + START.x + 1);
@@ -116,11 +108,6 @@
 		plugIn();
 		playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 	});
-	function wire(asRepaired: boolean) {
-		if (repaired === asRepaired) return;
-		repaired = asRepaired;
-		plugIn();
-	}
 
 	$effect(() => {
 		if (!playing || !visible) return;
@@ -175,16 +162,7 @@
 	class="not-prose bg-card text-card-foreground my-6 overflow-hidden rounded-lg border p-3 sm:p-4"
 	use:inview={{ onchange: (v) => (visible = v) }}
 >
-	<div class="flex flex-wrap gap-2" role="group" aria-label="which circuit">
-		<button type="button" class="pill" aria-pressed={repaired} onclick={() => wire(true)}>
-			repaired
-		</button>
-		<button type="button" class="pill" aria-pressed={!repaired} onclick={() => wire(false)}>
-			as I wrote it
-		</button>
-	</div>
-
-	<div class="scope mt-3">
+	<div class="scope">
 		<button
 			type="button"
 			class="screen"
@@ -193,7 +171,7 @@
 			onkeydown={keydown}
 			aria-label="The whole signal, blank parts included. Tap a spot, or use the arrow keys, to run the circuit until the beam gets there."
 		>
-			<canvas bind:this={canvas} width="1056" height="628"></canvas>
+			<canvas bind:this={canvas} width={W} height={H}></canvas>
 			<span class="blank right" aria-hidden="true">nothing drawn</span>
 			<span
 				class="sweep"
@@ -287,11 +265,6 @@
 	.pill:hover {
 		background: var(--accent);
 		color: var(--accent-foreground);
-	}
-	.pill[aria-pressed='true'] {
-		background: var(--primary);
-		color: var(--primary-foreground);
-		border-color: transparent;
 	}
 	.pill:focus-visible,
 	.screen:focus-visible {

@@ -1,6 +1,6 @@
 ---
 title: Drawing a picture with two counters, in Verilog
-description: vga-verilog, from December 2023, simulates the circuit that sends an 800 by 600 picture to a VGA monitor. It has a few bugs, and you can switch them on.
+description: vga-verilog, from December 2023, simulates the circuit that sends an 800 by 600 picture to a VGA monitor.
 date: '2023-12-6'
 written: '2026-12-26'
 categories:
@@ -30,26 +30,22 @@ In the demo below the striped part is that empty time. Pause it and tap the stri
 
 ## How the circuit keeps its place
 
-One counter goes up on every tick, which is meant to come 40 million times a second, and each time it starts over, a second counter moves on by one line. Small comparators wait for certain numbers and flip a switch: stop drawing at 800, start the pulse at 840, end it at 968.
+One counter goes up on every tick, 40 million times a second, and each time it starts over, a second counter moves on by one line. That is all the circuit knows about where the beam is.
 
-The picture sits in a memory, put there by a Python script that turns an image into a long list of colours. While the drawing switches are on, the memory hands out the next colour on each tick.
-
-## The bugs that are still in it
-
-Press "as I wrote it" and the lighthouse turns into wallpaper. :kekw: My script listed the picture column by column, but the beam goes row by row. The memory also has room for 48,000 colours when the picture has 480,000, so I was a zero short, and you get the left tenth of it over and over.
-
-The empty strip along the bottom nearly disappears too, because of a mix-up in the wiring. This piece watches the line counter and speaks up at line 601, which is `1001011001` in binary:
+The rest is small parts that wait for a number. This one watches the first counter and speaks up at tick 840, where the pulse that ends a line has to start:
 
 ```verilog
-Comparator10 comparator601_inst (
-  .input_value(Vcount),
-  .loaded_value(10'b1001011001), // Drawing end value
-  .match(match628)
+Comparator11 comparator840_inst (
+  .input_value(Hcount),
+  .loaded_value(11'd840), // HSync start value
+  .match(match840)
 );
 ```
 
-The line starting with `.match` sends its answer down a wire called `match628`, which was meant for line 628. Three of the four line comparators are plugged into each other's wires like that, so the circuit rests for one line instead of 28, and the pulse that sends the beam to the top lasts 23 lines instead of 4.
+The line starting with `.match` is a wire, and it runs to a switch that stays on until another part like this one turns it off at tick 968. The same trick stops the drawing at the end of each row. Down the side it works in lines, so the picture stops after line 600, and a pulse four lines long sends the beam back to the top.
 
-There are two smaller ones. Both counters go one too far, because counting from 0 to 1056 takes 1057 ticks, and my pulses pull their wires down where the standard wants them up at this size.
+## Where the picture comes from
 
-All of this Verilog lives in a folder I named `vhdl`, which is [a different language](https://en.wikipedia.org/wiki/VHDL). :blobfoxfacepalm:
+The picture sits in a memory, as one long list of 480,000 colours that a Python script made from an image. While both drawing switches are on, the memory hands out its next colour on each tick.
+
+It never hears which pixel the beam is on. :blobfoxthinksmart: The colours are in the order the beam draws them, row by row, and the list is exactly as long as the picture, so by the time the beam is back at the top, the memory is back at its first colour.

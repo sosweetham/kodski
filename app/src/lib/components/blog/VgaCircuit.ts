@@ -4,50 +4,15 @@
  * flip-flops are on. As in Verilog, everything reads the old values first and changes together.
  */
 type SetReset = readonly [set: number, reset: number];
-export interface Wiring {
-	/** the counters go back to 0 after reaching these */
-	lastTick: number;
-	lastLine: number;
-	drawX: SetReset;
-	syncX: SetReset;
-	drawY: SetReset;
-	syncY: SetReset;
-	/** a pulse pulls its wire down to 0 instead of up to 1 */
-	pulseLow: boolean;
-	/** pixels the memory has room for */
-	words: number;
-	/** the picture file goes down each column first, not along each row */
-	byColumn: boolean;
-	/** the vertical drawing flip-flop only listens on the last tick of a line */
-	atLineEnd: boolean;
-}
 
-/** what the Verilog in the repo does, checked against its comparator values and port connections */
-export const WRITTEN: Wiring = {
-	lastTick: 1056,
-	lastLine: 628,
-	drawX: [1056, 800],
-	syncX: [840, 968],
-	drawY: [601, 600],
-	syncY: [605, 628],
-	pulseLow: true,
-	words: 48_000,
-	byColumn: true,
-	atLineEnd: false
-};
-/** the same parts with the standard's numbers: 1056 x 628 ticks around an 800 x 600 picture */
-export const REPAIRED: Wiring = {
-	lastTick: 1055,
-	lastLine: 627,
-	drawX: [1055, 799],
-	syncX: [840, 968],
-	drawY: [627, 599],
-	syncY: [601, 605],
-	pulseLow: false,
-	words: 480_000,
-	byColumn: false,
-	atLineEnd: true
-};
+/** the whole signal: an 800 x 600 picture and the empty time around it */
+export const TICKS = 1056;
+export const LINES = 628;
+/** the numbers the comparators wait for */
+const DRAW_X: SetReset = [1055, 799];
+const SYNC_X: SetReset = [840, 968];
+const DRAW_Y: SetReset = [627, 599];
+const SYNC_Y: SetReset = [600, 604];
 
 const flip = (q: boolean, [set, reset]: SetReset, count: number) =>
 	count === reset ? false : count === set ? true : q;
@@ -66,30 +31,28 @@ export class Circuit {
 	private drawX = true;
 	private drawY = true;
 	private next = 0;
-	private wiring: Wiring;
 	private memory: Uint32Array;
 
-	constructor(wiring: Wiring, picture: Uint32Array) {
-		this.wiring = wiring;
-		this.memory = picture.subarray(0, wiring.words);
+	constructor(picture: Uint32Array) {
+		this.memory = picture;
 	}
 
 	tick() {
-		const w = this.wiring;
 		const { h, v } = this;
 		this.x = h;
 		this.y = v;
-		if (this.next >= w.words) this.next = 0;
+		if (this.next >= this.memory.length) this.next = 0;
 		this.on = this.drawX && this.drawY;
 		this.color = this.on ? this.memory[this.next++] : 0;
-		this.drawX = flip(this.drawX, w.drawX, h);
-		this.hsync = flip(this.hsync, w.syncX, h);
-		if (!w.atLineEnd || h === w.lastTick) this.drawY = flip(this.drawY, w.drawY, v);
-		this.vsync = flip(this.vsync, w.syncY, v);
-		if (h === w.lastTick) {
-			this.h = 0;
-			this.v = v === w.lastLine ? 0 : v + 1;
-		} else this.h = h + 1;
+		this.drawX = flip(this.drawX, DRAW_X, h);
+		this.hsync = flip(this.hsync, SYNC_X, h);
+		this.h = h + 1;
+		if (this.h < TICKS) return;
+		// the end of a line moves everything that counts lines
+		this.h = 0;
+		this.v = (v + 1) % LINES;
+		this.drawY = flip(this.drawY, DRAW_Y, v);
+		this.vsync = flip(this.vsync, SYNC_Y, v);
 	}
 }
 
@@ -202,13 +165,11 @@ function drawing(): Uint32Array {
 	return p;
 }
 
-/** the converter: a picture at 800 x 600, written out as one long list of colours */
-export function convert(byColumn: boolean): Uint32Array {
+/** the converter: a picture at 800 x 600, written out row by row as one long list of colours */
+export function convert(): Uint32Array {
 	const small = drawing();
 	const out = new Uint32Array(800 * 600);
-	const at = (x: number, y: number) => small[(y >> 3) * WIDE + (x >> 3)];
-	let i = 0;
-	if (byColumn) for (let x = 0; x < 800; x++) for (let y = 0; y < 600; y++) out[i++] = at(x, y);
-	else for (let y = 0; y < 600; y++) for (let x = 0; x < 800; x++) out[i++] = at(x, y);
+	for (let i = 0; i < out.length; i++)
+		out[i] = small[(Math.floor(i / 800) >> 3) * WIDE + ((i % 800) >> 3)];
 	return out;
 }
