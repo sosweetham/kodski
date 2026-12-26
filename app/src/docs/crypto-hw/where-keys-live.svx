@@ -1,0 +1,81 @@
+---
+title: What holds the key
+description: Where each platform keeps a key, what survives a reinstall or a new phone, and what to do when a key is gone.
+section: Guides
+order: 6
+---
+
+## On each platform
+
+| | Signing key | Sealing key |
+| --- | --- | --- |
+| iOS | Secure Enclave | Secure Enclave |
+| Android | StrongBox, or `generate` rejects | StrongBox, or the Android Keystore |
+| macOS | none | Secure Enclave, or the keychain, or a file |
+| Windows | none | TPM, or Windows' own [data protection](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) |
+| Linux | none | the keyring, or a file |
+
+The sealing key's column is a list from best to worst, and you get the first one that works. [`backing`](/docs/crypto-hw/sealing#what-backing-means) says which.
+
+A Mac app only reaches the Secure Enclave when it's [signed with the right entitlement](https://developer.apple.com/documentation/technotes/tn3137-on-mac-keychains). Without that, which includes most development builds, expect the keychain and `system`.
+
+## Simulators and emulators
+
+They're fine for building your app and they prove nothing about hardware.
+
+| | iOS simulator | Android emulator |
+| --- | --- | --- |
+| Signing | works | `generate` rejects, there's no StrongBox |
+| Sealing | works | works |
+| `backing` | `hardware` | `system` |
+
+The simulator says `hardware` because the plugin always says that on iOS. There's no iPhone chip in a simulator, so don't read anything into it.
+
+## What survives what
+
+I tried the first four rows with the example app, on an iOS 26.5 simulator and an Android 16 emulator. For Android that means sealing keys, since the emulator can't make signing keys.
+
+| | iOS | Android |
+| --- | --- | --- |
+| Closing and reopening the app | kept | kept |
+| Updating the app | kept | kept |
+| Uninstalling and installing again | **kept** | gone |
+| `remove` | gone | gone |
+| Restoring a backup on a new phone | gone | gone |
+
+The reinstall row surprises people. On iOS the keychain outlives the app, so after a reinstall `exists` can say `true` while your own storage is empty. If a fresh install should mean a fresh start, call `remove` for your names the first time the app runs.
+
+The last row comes from the platforms' own rules. On iOS the keys are made as ["this device only"](https://developer.apple.com/documentation/security/ksecattraccessiblewhenunlockedthisdeviceonly), and Apple says those aren't there after restoring another device's backup. Android Keystore keys [can't be exported](https://developer.android.com/privacy-and-security/keystore) from the phone they were made on.
+
+Your sealed strings do move, though. They're ordinary app data, and both phones back that up, Android [by default](https://developer.android.com/identity/data/autobackup). So on a new phone an app can find a string it has no key for, and `open` rejects.
+
+## When a key is gone
+
+Sooner or later somebody gets a new phone. Decide early what your app does then:
+
+- **A sealed secret** can't be read again. Only seal things you can get another way, like a token the server hands out after signing in. If it's the only copy of something precious, keep another copy somewhere else.
+- **A signing key** can't be made again. Let people sign in some other way and register the new phone's public key. Let the server hold more than one key per person, and give them a way to remove the lost phone's.
+
+## Nobody is asked for a fingerprint
+
+The keys work whenever your app runs, with no Face ID, fingerprint or passcode prompt. On an iPhone the phone has to be unlocked, and that's the only condition.
+
+You can ask first, with Tauri's [biometric plugin](https://v2.tauri.app/plugin/biometric/):
+
+```ts
+import { authenticate } from '@tauri-apps/plugin-biometric';
+import { signPayload } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+await authenticate('Confirm the ferry booking'); // rejects if they cancel
+const signature = await signPayload('login', message);
+```
+
+This stops a friend who picked up the unlocked phone. It doesn't tie the key to the finger, because the check is in your app's code and the chip doesn't know about it.
+
+## What it protects from
+
+Somebody who copies your app's files gets no signing keys, and can't open what was sealed as `hardware` or `system`. On a phone the same goes for a backup.
+
+On a computer `system` promises a bit less. The key belongs to the user's account and is locked with their password, so a full backup contains it, and it opens for someone who knows that password. Other programs the same user runs can also ask Windows or a Linux keyring for your key.
+
+None of it helps against code running inside your app. A script that gets into your page can't read a key but it can ask the plugin to sign or to open, just like you do. Keep other people's scripts out, and give the [permission](/docs/crypto-hw/install#2-the-permission) only to [windows that need it](https://v2.tauri.app/security/capabilities/).

@@ -1,0 +1,108 @@
+---
+title: Keys and signing
+description: Make a key pair on the phone, sign text with it, and know exactly what was signed.
+section: Guides
+order: 3
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+A key pair has two halves. The private one signs and stays in the phone's chip. The public one checks signatures, and you can give it to anybody, usually your server. If a signature checks out, that phone made it, for exactly that text.
+
+Signing is for iOS and Android. On a desktop all five functions reject.
+
+## Make a key
+
+```ts
+import { exists, generate, getPublicKey } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+if (!(await exists('login'))) {
+	await generate('login');
+	await registerDevice(await getPublicKey('login'));
+}
+```
+
+`registerDevice` is yours: it sends the public key to your server while the person is signed in, so the server knows whose phone it is.
+
+`login` is the name of the key, called an identifier. An app can have many. Calling `generate` for a name that's taken is harmless. It resolves with `Key already exists` and keeps the old key.
+
+Pick the names in your code and don't build them from what somebody typed. Don't end one in `.seal` either, because on iOS that's how the plugin names its own [sealing keys](/docs/crypto-hw/sealing), and `login.seal` would be the key that seals `login`.
+
+## Sign
+
+```ts
+import { signPayload } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+const message = 'Ham books the 9:40 ferry, 2 seats';
+const signature = await signPayload('login', message);
+```
+
+The text is turned into UTF-8 bytes, hashed with SHA-256 and signed with ECDSA on the P-256 curve. Nothing is added to it, so you can check the signature with any ordinary crypto library.
+
+Send your server the very string you signed. If you sign JSON and the server puts it together again, one space in another place breaks the signature. For bytes, sign their base64 or hex text.
+
+## Verify
+
+The phone can check a signature against its own key:
+
+```ts
+import { verifySignature } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+await verifySignature('login', message, signature); // true
+await verifySignature('login', 'Ham books the 9:40 ferry, 20 seats', signature); // false
+```
+
+<Phones of="crypto-hw" shot="sign" only="ios" alt="a public key, a message about a ferry booking, its signature, and a green note saying this key signed this message" />
+
+That's handy while you're building. In a real app the check belongs on the other side, which is the [next page](/docs/crypto-hw/server).
+
+If the text doesn't start with `z`, or has characters base58 doesn't use, it can't be a signature and the call rejects. Treat that as a no too.
+
+## What the strings look like
+
+| | iOS | Android |
+| --- | --- | --- |
+| Public key | `0x04…`, 65 bytes as hex: the bare point, uncompressed | `0x3059…`, 91 bytes as hex: the same point in the usual [SPKI](https://datatracker.ietf.org/doc/html/rfc5480#section-2) wrapping |
+| Signature | `z…`, a DER signature in base58 | the same |
+
+The `z` at the front is a [multibase](https://github.com/multiformats/multibase) prefix that says base58btc. The `0x` isn't one, it's just the common way to write hex.
+
+ECDSA uses a fresh random number each time, so signing the same text twice gives two different signatures. Both are valid.
+
+## Phones without StrongBox
+
+On Android the plugin makes signing keys in StrongBox or not at all. Without it `generate` rejects:
+
+<Phones of="crypto-hw" shot="nostrongbox" only="android" crop="top" alt="the app has no key yet, and a red note says StrongBox is not available on this device" />
+
+So have another way to sign in, and offer the key only when it works:
+
+```ts
+import { generate } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+async function canSign() {
+	try {
+		await generate('login');
+		return true;
+	} catch {
+		return false; // a password or an emailed code, then
+	}
+}
+```
+
+The Android emulator has no StrongBox, so you need a real phone that does to try signing there. The iOS simulator signs without any trouble.
+
+## Delete a key
+
+```ts
+import { exists, remove } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+await remove('login');
+await exists('login'); // false
+```
+
+`remove` clears everything kept under that name, the sealing key too, so anything sealed as `login` is lost with it. Use different names for signing and for sealing and this never bites.
+
+Don't read much into what it resolves to here. The answer is about the sealing key, so Android says `false` when there was only a signing key, even though that key is gone now. iOS says `true` in 0.2.0, and will say `false` like Android in the next version. Ask `exists` if you need to be sure.

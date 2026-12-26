@@ -1,0 +1,83 @@
+---
+title: API reference
+description: Every function, what it resolves to, when it rejects, and its permission.
+section: Reference
+order: 7
+---
+
+Everything is exported from `@sosweetham/tauri-plugin-crypto-hw-api`, types included. Every function returns a promise. When one rejects, the error is a plain string with a sentence in it, not an `Error` object.
+
+`identifier` is always the name of a key. Any text works, but [pick it yourself](/docs/crypto-hw/signing#make-a-key), and [start it with your app's identifier](/docs/crypto-hw/sealing) on Windows and Linux.
+
+## Signing
+
+iOS, and Android with StrongBox. On a desktop these all reject.
+
+| Function | Resolves to |
+| --- | --- |
+| `generate(identifier)` | `string`. `Key generated successfully`, or `Key already exists` when it kept the old one. |
+| `exists(identifier)` | `boolean`. Only looks at signing keys. |
+| `getPublicKey(identifier)` | `string`. `0x` and hex, in [one of two forms](/docs/crypto-hw/signing#what-the-strings-look-like). |
+| `signPayload(identifier, payload)` | `string`. The signature, in base58 with a `z` in front. |
+| `verifySignature(identifier, payload, signature)` | `boolean`. Checks against this device's own key. |
+
+`getPublicKey`, `signPayload` and `verifySignature` reject when there's no key under that name.
+
+## Sealing
+
+Every platform.
+
+| Function | Resolves to |
+| --- | --- |
+| `seal(identifier, plaintext)` | `sealed`, the string to store, and `backing`. Makes the key if there isn't one. |
+| `open(identifier, sealed)` | `plaintext` and `backing`. |
+| `remove(identifier)` | `boolean`, whether there was a sealing key. Also deletes the signing key with that name on a phone. |
+
+## Backing
+
+```ts
+type Backing = 'hardware' | 'system' | 'software';
+```
+
+[What each one means](/docs/crypto-hw/sealing#what-backing-means), and what to do about it.
+
+## Permissions
+
+`crypto-hw:default` allows all of them.
+
+| Function | Permission |
+| --- | --- |
+| `generate` | `crypto-hw:allow-generate` |
+| `exists` | `crypto-hw:allow-exists` |
+| `getPublicKey` | `crypto-hw:allow-get-public-key` |
+| `signPayload` | `crypto-hw:allow-sign-payload` |
+| `verifySignature` | `crypto-hw:allow-verify-signature` |
+| `seal` | `crypto-hw:allow-seal` |
+| `open` | `crypto-hw:allow-open` |
+| `remove` | `crypto-hw:allow-delete` |
+
+Each has a `deny-` twin, like `crypto-hw:deny-sign-payload`.
+
+## From Rust
+
+The same calls are there on the app handle, without going through the page. This one runs in a command of yours:
+
+```rust
+use tauri_plugin_crypto_hw::{CryptoExt, SealRequest};
+
+#[tauri::command]
+async fn keep(app: tauri::AppHandle, text: String) -> Result<String, String> {
+    let answer = app
+        .crypto()
+        .seal(SealRequest {
+            identifier: "diary".into(),
+            plaintext: text,
+        })
+        .map_err(|error| error.to_string())?;
+    Ok(answer.sealed)
+}
+```
+
+Keep the command `async`. The call waits for the phone to answer, and that wait doesn't belong on the main thread.
+
+Your own Rust code doesn't need the permission, that's only for the page.

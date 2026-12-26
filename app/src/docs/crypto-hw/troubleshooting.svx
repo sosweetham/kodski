@@ -1,0 +1,56 @@
+---
+title: Troubleshooting
+description: What each error means, and the build problems you're likely to meet.
+section: Reference
+order: 8
+---
+
+## The call rejects
+
+| Message | Why |
+| --- | --- |
+| `not allowed` or `not found` | The [permission](/docs/crypto-hw/install#2-the-permission) is missing, the plugin isn't registered in Rust, or you have [the old crate](#seal-isnt-found). |
+| `StrongBox is not available on this device.` | This Android device can't hold a signing key. [What to do](/docs/crypto-hw/signing#phones-without-strongbox) |
+| `StrongBox key generation failed`, and a reason | It has StrongBox, but the chip refused. |
+| `Key generation failed` | The same, on iOS. |
+| `Signing keys are kept on phones and tablets, not on this device.` | You're on a desktop, which only seals. |
+| `Couldn't retrieve public key`, `Couldn't create signature` | There's no key under that name. Call `generate` first. |
+| `Couldn't verify signature`, `Couldn't verify payload` | No key under that name, or the signature [isn't one](/docs/crypto-hw/signing#verify). |
+| `There is no secret kept under that name on this device.` | The name is wrong, the key was removed, or this is [a new phone](/docs/crypto-hw/where-keys-live#what-survives-what). |
+| `That secret could not be opened. Seal it again.` | The key is there but doesn't fit: the string was changed, or sealed before the key was replaced. |
+| `This was sealed on a different device or in a different way.` | The string came from another platform. On Windows it can also mean another computer or user, or the wrong name. |
+| `This is not a sealed secret from this app.` | It isn't a sealed string at all, or part of it is missing. |
+| `Your keyring is locked`, `Your keyring is not available` | Linux only. Keep the sealed string, it opens again once the keyring is back. |
+
+Errors arrive as strings, so `error.message` is `undefined`. Use the error itself.
+
+## seal isn't found
+
+You probably have 0.1.0 of the crate, which is what `cargo add` finds on crates.io. Look in `src-tauri/Cargo.lock`, and [install it from GitHub](/docs/crypto-hw/install#1-the-crate).
+
+## A signature is right on the phone and wrong on the server
+
+- The server checks a different text. Compare the bytes, and send the signed string itself, not the object it came from.
+- The key is from an iPhone and the library wants SPKI. [Add the header](/docs/crypto-hw/server).
+- The `z` is still there, or the library wants the 64 byte form of a signature and not DER.
+- The message is hashed twice. Most libraries hash it for you.
+
+## The iOS build fails
+
+`Undefined symbols` with `_init_plugin_crypto` or `_log_stdout` in the list comes from Xcode 27, which hides the names the Rust side looks for. Tauri's build puts them back when it finds the right tool:
+
+```bash
+rustup component add llvm-tools
+```
+
+Then run `cargo clean` in `src-tauri` and build again.
+
+Xcode 27 also refuses to build for anything older than iOS 15. If it complains about `IPHONEOS_DEPLOYMENT_TARGET`, set [`minimumSystemVersion`](https://v2.tauri.app/reference/config/#minimumsystemversion) to `15.0` under `bundle.iOS` in `tauri.conf.json`, and the same number in the Xcode project if you already have one.
+
+## It works on the simulator and not on an Android phone
+
+The iOS simulator makes signing keys happily, while an Android phone needs StrongBox. Try both early, and see [phones without StrongBox](/docs/crypto-hw/signing#phones-without-strongbox).
+
+## Still stuck?
+
+The [example app](https://github.com/sosweetham/tauri-plugin-crypto-hw/tree/main/examples/tauri-app) uses every call, so check whether it works on your device first. The code is short, and each platform has its own file: [Swift](https://github.com/sosweetham/tauri-plugin-crypto-hw/blob/main/ios/Sources/CryptoPlugin.swift), [Kotlin](https://github.com/sosweetham/tauri-plugin-crypto-hw/blob/main/android/src/main/java/CryptoPlugin.kt) and [the desktops](https://github.com/sosweetham/tauri-plugin-crypto-hw/tree/main/src/desktop).

@@ -1,0 +1,65 @@
+---
+title: Overview
+description: Sign with a key the phone won't give up, and keep secrets only one device can read.
+section: Start
+order: 1
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+Most phones have a place for keys that apps can use but can't read. On an iPhone it's a security chip called the [Secure Enclave](https://support.apple.com/guide/security/sec59b0b31ff/web), and on some Android phones it's one called [StrongBox](https://developer.android.com/privacy-and-security/keystore#StrongBoxKeyMint). A [Tauri](https://tauri.app) app is a web page in a native shell, and a web page can't keep a key in either of them by itself.
+
+This plugin gives the page eight functions that can. Five are about signing: the phone makes a key pair, keeps the private half and signs text with it, so a server can tell it's the same phone as last time. The other three seal a piece of text so that only the device that sealed it can open it again.
+
+<Phones of="crypto-hw" shot="seal" alt="an app with a secret called diary: the sealed string, a label saying what holds the key, and the opened text" caption="The same secret sealed on both. The iPhone says a security chip holds the key. This Android device has no such chip, so it says the system does." />
+
+## A first look
+
+Signing, on a phone:
+
+```ts
+import { generate, getPublicKey, signPayload } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+await generate('login'); // keeps the key that's there, if there is one
+const publicKey = await getPublicKey('login');
+const signature = await signPayload('login', 'Ham books the 9:40 ferry, 2 seats');
+```
+
+Sealing, on any device:
+
+```ts
+import { open, seal } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+const { sealed, backing } = await seal('diary', 'The spare key is under the blue pot');
+localStorage.setItem('diary', sealed);
+
+const { plaintext } = await open('diary', sealed);
+```
+
+`login` and `diary` are names you pick. [Keys and signing](/docs/crypto-hw/signing) and [Sealing secrets](/docs/crypto-hw/sealing) go through both.
+
+## What works where
+
+| | iOS | Android | macOS | Windows | Linux |
+| --- | --- | --- | --- | --- | --- |
+| Make a key, sign, verify | yes | with StrongBox | no | no | no |
+| Seal and open | yes | yes | yes | yes | yes |
+| Best place for a sealing key | Secure Enclave | StrongBox | Secure Enclave | TPM | keyring |
+| If that isn't there | nothing else | Android Keystore | keychain, then a file | Windows itself | a file |
+
+Many Android phones have no StrongBox, and neither does the emulator. On those `generate` rejects, so an app that signs needs [another way in](/docs/crypto-hw/signing#phones-without-strongbox). Sealing still works, and `backing` tells you [what you got](/docs/crypto-hw/sealing#what-backing-means).
+
+## What it doesn't do
+
+- There's no way to read, export or copy a private key.
+- It doesn't ask for a fingerprint or a face before it uses a key. [More on that](/docs/crypto-hw/where-keys-live#nobody-is-asked-for-a-fingerprint)
+- It can't prove to a server that a key lives in a chip. There's no attestation.
+- Keys don't move to a new phone, so plan for [the day they're gone](/docs/crypto-hw/where-keys-live#when-a-key-is-gone).
+
+## Where it comes from
+
+I first wrote the plugin at Auvo OÜ in May 2025, and [the original](https://github.com/auvoid/tauri-plugin-crypto-hw) is theirs. [Keys that never leave the phone](/blog/keys-that-never-leave-the-phone) tells that story. It describes the first version, which had the five signing functions and no way to delete a key.
+
+These pages are about 0.2.0, which I keep in [my own repository](https://github.com/sosweetham/tauri-plugin-crypto-hw). It adds sealing and `remove`, and a desktop now refuses to sign where the first version made up an answer.

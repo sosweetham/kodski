@@ -1,0 +1,89 @@
+---
+title: Install
+description: Add the Rust crate from GitHub, the JavaScript package from npm, and one permission.
+section: Start
+order: 2
+---
+
+You need a [Tauri 2](https://v2.tauri.app/start/create-project/) app and Rust 1.87 or newer. The plugin comes in two halves, a Rust crate and a JavaScript package, and you install both.
+
+## 1. The crate
+
+Take it from GitHub for now:
+
+```bash
+cd src-tauri
+cargo add tauri-plugin-crypto-hw --git https://github.com/sosweetham/tauri-plugin-crypto-hw --rev 59da4b8
+```
+
+A plain `cargo add tauri-plugin-crypto-hw` gets you 0.1.0 from May 2025, the only version on [crates.io](https://crates.io/crates/tauri-plugin-crypto-hw). It doesn't have `seal`, `open` or `remove`, and on a desktop it answers signing calls with text that only looks like a key or a signature. The JavaScript package on npm is 0.2.0, and `59da4b8` is the commit it was published from, so the two halves match.
+
+Register the plugin where the app is built, usually `src-tauri/src/lib.rs`:
+
+```rust
+tauri::Builder::default()
+    .plugin(tauri_plugin_crypto_hw::init())
+    .run(tauri::generate_context!())
+    .expect("error while running tauri application");
+```
+
+## 2. The permission
+
+Tauri blocks every plugin command until a capability allows it. Add the default set to `src-tauri/capabilities/default.json`:
+
+```json
+{
+	"identifier": "default",
+	"windows": ["main"],
+	"permissions": ["core:default", "crypto-hw:default"]
+}
+```
+
+`crypto-hw:default` allows all eight commands. An app that only keeps secrets needs less, and it's worth listing just those, because any script that runs in your page can use what you allow here:
+
+```json
+["core:default", "crypto-hw:allow-seal", "crypto-hw:allow-open", "crypto-hw:allow-delete"]
+```
+
+`allow-delete` is the one for the function called `remove`. The others are in the [API reference](/docs/crypto-hw/api#permissions).
+
+## 3. The JavaScript package
+
+```bash
+pnpm add @sosweetham/tauri-plugin-crypto-hw-api
+```
+
+It's typed, so your editor will know every function.
+
+## iOS
+
+There's nothing to add to `Info.plist`, because the plugin never asks the person for anything.
+
+With Xcode 27 the build can stop at `Undefined symbols` and `_init_plugin_crypto`. Install the tool Tauri's Swift build is looking for, then run `cargo clean` and build again:
+
+```bash
+rustup component add llvm-tools
+```
+
+## Android
+
+Sealing runs on every Android version Tauri does, which is 7 (API 24) and later. Signing needs Android 9 (API 28) and a phone with StrongBox. No permission goes in the manifest.
+
+## Check that it works
+
+```ts
+import { open, seal } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+const { sealed, backing } = await seal('hello', 'it works');
+const { plaintext } = await open('hello', sealed);
+console.log(plaintext, backing);
+```
+
+Run it on a phone, a simulator, an emulator or a desktop. The `init` line is only for the first time:
+
+```bash
+pnpm tauri ios init && pnpm tauri ios dev
+pnpm tauri android init && pnpm tauri android dev
+```
+
+You should see `it works hardware` on iOS and usually `it works system` on Android. If the call rejects, see [Troubleshooting](/docs/crypto-hw/troubleshooting).

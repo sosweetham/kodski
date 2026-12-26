@@ -1,0 +1,113 @@
+---
+title: Sealing secrets
+description: Turn a piece of text into a string only this device can read back, and store it anywhere.
+section: Guides
+order: 5
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+Use this for the things an app has to remember but shouldn't leave lying around, like a session token, a recovery code or the key to a local database. `seal` encrypts the text with a key the device keeps, and gives you back one string.
+
+```ts
+import { open, seal } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+const { sealed, backing } = await seal('session', token);
+localStorage.setItem('session', sealed);
+
+const { plaintext } = await open('session', localStorage.getItem('session')!);
+```
+
+The plugin keeps the key and you keep the string. It doesn't store the string for you, so put it wherever your app stores things, for example `localStorage` or Tauri's [store plugin](https://v2.tauri.app/plugin/store/). It isn't secret anymore. Whoever copies it has something only this device can open.
+
+<Phones of="crypto-hw" shot="seal" alt="a secret called diary, the string it was sealed into, what holds the key, and the opened text" />
+
+The first argument is the name of the key. It's made the first time you seal under that name, and used again after that, so one name can seal as many strings as you like. Opening needs the same name.
+
+On Windows and Linux these names aren't private to your app. If two apps of the same user both use this plugin and both say `session`, they share that key, and one can remove it for the other. Put your app's identifier in front, like `com.example.ferry.session`, if you ship there.
+
+It works for text of any ordinary size. I sealed and opened 200,000 characters on both the iOS simulator and the Android emulator. For bytes, seal their base64.
+
+## What backing means
+
+`seal` and `open` both say what holds the key:
+
+| `backing` | The key is |
+| --- | --- |
+| `hardware` | in a security chip that never hands it out: the Secure Enclave, StrongBox or a TPM. |
+| `system` | kept by the operating system for this app or this user: Android Keystore, the macOS keychain, Windows or a Linux keyring. |
+| `software` | in a file in your app's data folder, which only this user's account can read. |
+
+With `hardware` and `system`, someone who copies your app's files gets the string and not the key. With `software` the key is a file in the same place, so whoever copies the whole folder can open everything.
+
+For most apps `hardware` and `system` deserve the same treatment: carry on. With `software` it depends on what you're keeping. A theme or a draft is fine. For a token you can ask the person to sign in again each time and not store it at all:
+
+```ts
+const { sealed, backing } = await seal('session', token);
+if (backing === 'software') {
+	keepUntilTheAppCloses(token);
+} else {
+	localStorage.setItem('session', sealed);
+}
+```
+
+`keepUntilTheAppCloses` is yours, a variable will do.
+
+You only get `software` on a Mac or on Linux, when there's nothing better. On phones it never happens. If you require a chip, check for `hardware`, but know that many good Android phones will say `system`. There are two reasons for that: the phone has no StrongBox, or it runs something older than Android 12, which doesn't tell apps where a key lives. In both cases the key is usually still in the processor's protected area, the [Trusted Execution Environment](https://source.android.com/docs/security/features/trusty).
+
+## What the string looks like
+
+It's a name for the method, a colon, and base64url without padding. A few apps will want to look at the first part, for instance to spot a string that came from another device. Otherwise treat the whole thing as one opaque value.
+
+| Starts with | Sealed on |
+| --- | --- |
+| `ecies-p256:` | iOS, or macOS with the Secure Enclave |
+| `aes-gcm-keystore:` | Android |
+| `rsa-oaep-tpm:` | Windows with a TPM |
+| `dpapi:` | Windows without one, or for texts over 190 bytes |
+| `aes-gcm-secretservice:` | Linux with a keyring, or macOS with the keychain |
+| `aes-gcm-software:` | macOS or Linux, with the key in a file |
+
+Sealing the same text twice gives two different strings, and either one opens.
+
+## When it won't open
+
+`open` rejects if the key is gone, the name is wrong, or the string was changed or came from another device. It never returns half an answer.
+
+<Phones of="crypto-hw" shot="gone" alt="after deleting the key, opening the same string shows a red note: there is no secret kept under that name on this device" />
+
+This will happen to real people, most often after they move to a new phone. The secret can't be recovered, so catch the error and start over:
+
+```ts
+import { open } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+async function savedSession() {
+	const sealed = localStorage.getItem('session');
+	if (!sealed) return null;
+	try {
+		return (await open('session', sealed)).plaintext;
+	} catch {
+		localStorage.removeItem('session');
+		return null; // ask them to sign in
+	}
+}
+```
+
+One case deserves more care. On an iPhone keys only work while the phone is unlocked, and on Linux the keyring can be locked or not running. If your app opens secrets in the background, try again later before you throw the string away.
+
+## Forget a secret
+
+```ts
+import { remove } from '@sosweetham/tauri-plugin-crypto-hw-api';
+
+await remove('session');
+localStorage.removeItem('session');
+```
+
+`remove` deletes the key, so every string sealed under that name is unreadable from then on. It resolves to `true` if there was a key and `false` if there wasn't.
+
+Delete the string as well. On Windows that's the part that counts for `dpapi:` strings. They have no key of their own to delete, so they still open afterwards, whatever `remove` said.
+
+On a phone `remove` also deletes the [signing key](/docs/crypto-hw/signing#delete-a-key) with the same name.

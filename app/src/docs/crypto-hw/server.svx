@@ -1,0 +1,78 @@
+---
+title: Check a signature on a server
+description: A small Node function that takes keys and signatures from both phones.
+section: Guides
+order: 4
+---
+
+The server keeps each phone's public key from when it was [registered](/docs/crypto-hw/signing#make-a-key), and checks what the phone signs against it. This is the whole check in Node:
+
+```js
+// verify.js
+import { createPublicKey, verify } from 'node:crypto';
+import { base58btc } from 'multiformats/bases/base58';
+
+// What comes before the 65 bytes of a P-256 point in the usual "SPKI" form.
+const P256_HEADER = Buffer.from('3059301306072a8648ce3d020106082a8648ce3d030107034200', 'hex');
+
+function readPublicKey(text) {
+	const bytes = Buffer.from(text.slice(2), 'hex');
+	const key = bytes.length === 65 ? Buffer.concat([P256_HEADER, bytes]) : bytes;
+	return createPublicKey({ key, format: 'der', type: 'spki' });
+}
+
+export function isSignedBy(publicKey, message, signature) {
+	return verify(
+		'sha256',
+		Buffer.from(message, 'utf8'),
+		readPublicKey(publicKey),
+		base58btc.decode(signature)
+	);
+}
+```
+
+The base58 part comes from [multiformats](https://www.npmjs.com/package/multiformats) (`pnpm add multiformats`), and the rest is [Node's own crypto](https://nodejs.org/api/crypto.html#cryptoverifyalgorithm-data-key-signature-callback).
+
+`readPublicKey` is there because the phones write the same kind of key differently. iOS gives the bare point and Android gives it with a header in front, so iOS keys get the header added.
+
+## Try it
+
+This key and signature came out of the example app on an iPhone simulator:
+
+```js
+import { isSignedBy } from './verify.js';
+
+const publicKey =
+	'0x0490416ecdaa20248cc67fb2b948720a5599c3a383b8dae9158259b7794272865c1c84c81cdc6fde3e9d012473ec473dd5b6f61d0708b167a26c7e1cc6d2269357';
+const signature =
+	'zAN1rKqDS2DEFQHVetT72YZ391js6qSYk3DbL6naYPQYzkF2vH5LKrJysHGZGq7xAJy4uZDCmscSKsj3VoKY2A462DuLtaBbF6';
+
+isSignedBy(publicKey, 'Ham books the 9:40 ferry, 2 seats', signature); // true
+isSignedBy(publicKey, 'Ham books the 9:40 ferry, 20 seats', signature); // false
+```
+
+`isSignedBy` throws if the key or the signature isn't in the right shape at all. When they come from a request, catch that and answer no.
+
+## Sign something new every time
+
+A signature stays valid forever. If the phone always signs the same text, whoever sees one signature can send it again. For a login, let the server pick the text:
+
+1. The server makes a random string, remembers it for a minute, and sends it.
+2. The phone signs it with `signPayload`.
+3. The server checks the signature, then throws the random string away so it can't be used twice.
+
+```js
+import { randomBytes } from 'node:crypto';
+
+const challenge = `ferry.example login ${randomBytes(32).toString('base64url')}`;
+```
+
+Saying what the text is for, as `ferry.example login` does here, keeps a signature made for one thing from passing as another.
+
+## What the server can't see
+
+A valid signature proves that somebody could use that private key. It doesn't say the key is in a chip, or even on a phone, because the plugin has no attestation, the certificate from [Apple](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity) or [Android](https://developer.android.com/privacy-and-security/security-key-attestation) that would. So it matters when you accept a public key. Do it once, while the person is signed in some other way.
+
+## In another language
+
+Every common crypto library can do this. Ask for ECDSA with P-256 and SHA-256, and a DER (or ASN.1) signature. The browser's [WebCrypto](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/verify#signature) is the odd one out: it wants the two numbers in the signature side by side as 64 bytes, so there you have to unpack the DER first.
