@@ -427,7 +427,6 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Nov',
 				title: 'Tangle Labs hackathon',
-				links: [{ label: 'Write-up', href: '/blog/the-idea-placed-not-the-code' }],
 				href: 'https://github.com/sohamjaiswal/fair-food',
 				line: 'Runner-up. The idea placed, not the code.',
 				tile: 'FarmFair',
