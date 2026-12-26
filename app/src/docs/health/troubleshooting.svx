@@ -57,6 +57,10 @@ Ask [from the evening before](/docs/health/sleep#ask-from-the-evening-before), a
 
 It only shows what hasn't been answered yet. While you're testing, delete the app and install it again to start over on iOS. On Android you can clear the app's data, or change the switches in Health Connect.
 
+## `requestPermissions` never finishes
+
+On Android in 0.1.0 that happens when you call it [twice at the same time](/docs/health/permissions#asking-again).
+
 ## Days don't line up
 
 Start at local midnight. On Android a day begins [at whatever time you pass](/docs/health/numbers#start-at-midnight).

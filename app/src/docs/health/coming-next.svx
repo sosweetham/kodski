@@ -89,3 +89,6 @@ The example app uses it to fill an empty phone with a month of made-up data. Eve
 - The [privacy page](/docs/health/health-connect#the-privacy-page) keeps clear of the status bar.
 - On Android `queryWorkouts` returns [every workout](/docs/health/workouts#at-most-100-on-android) in the range, with calories and distance for the last 100. It also gives you the calories when the user allowed calories but not distance.
 - On Android `queryHeartRateSamples` keeps to the range you ask for.
+- On Android every `requestPermissions` gets its answer, also when [two run at once](/docs/health/permissions#asking-again).
+- On Android the app no longer freezes for a moment while a long list of heart rates comes in.
+- On iOS a night with an `inBed` stage around it stays [one session](/docs/health/sleep#what-a-session-is).

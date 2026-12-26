@@ -73,7 +73,9 @@ Both platforms only show what hasn't been answered yet, so it's fine to call `re
 
 iOS asks about each metric once, ever. After that the call returns right away without a sheet. Android gives you two tries. After the second no, it also returns right away.
 
-From then on the only way is through the system's own screens:
+On Android in 0.1.0, wait for one `requestPermissions` to finish before you call it again. If two run at once, the first never answers and the second comes back early with nothing granted. React does this to you in development, because [Strict Mode](https://react.dev/reference/react/StrictMode) runs every effect twice. The [next version](/docs/health/coming-next#fixes) lets them wait for each other.
+
+Once the system stops asking, the only way is through its own screens:
 
 ```ts
 import { openSettings } from '@sosweetham/tauri-plugin-health-api';
