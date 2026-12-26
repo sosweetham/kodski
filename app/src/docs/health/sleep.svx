@@ -62,4 +62,6 @@ Android stores sleep as sessions, and you get them as they are.
 
 HealthKit only stores the stages, so on iOS the plugin puts the night together: it takes everything from one app or device and starts a new session after a gap of more than an hour. That can differ a little from what the Health app shows. A nap comes back as a session of its own on both.
 
+One case goes wrong on iOS in 0.1.0. When an `inBed` stage covers the whole night and the other stages have more than an hour between them, that night comes back as two sessions that overlap, and adding them up counts some of the time twice. The [next version](/docs/health/coming-next) keeps it as one.
+
 When a watch and a phone both follow your sleep, you get two sessions for the same night. Look at `source` and pick one. Adding them up gives people sixteen hours in bed.
