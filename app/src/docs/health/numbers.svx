@@ -1,0 +1,90 @@
+---
+title: Numbers over time
+description: Steps, distance and calories per hour or per day, and where the two platforms cut a day.
+section: Guides
+order: 5
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+A phone stores steps in hundreds of small pieces, often from more than one app. `queryAggregated` adds them up for you, counts a walk that two apps recorded only once, and gives you one bucket per day or hour.
+
+```ts
+import { queryAggregated } from '@sosweetham/tauri-plugin-health-api';
+
+const start = new Date();
+start.setHours(0, 0, 0, 0);
+start.setDate(start.getDate() - 6); // today and the six days before
+
+const { buckets } = await queryAggregated({
+	metric: 'steps',
+	start: start.getTime(),
+	end: Date.now(),
+	bucket: 'day'
+});
+```
+
+A bucket looks like this:
+
+```json
+{ "start": 1798137000000, "end": 1798223400000, "value": 12315, "unit": "count" }
+```
+
+<Phones of="health" shot="activity" alt="bar charts of steps, distance, active calories and total calories for the last seven days" caption="Four queries, one per chart." />
+
+| Metric | `value` | `unit` | In an empty bucket |
+| --- | --- | --- | --- |
+| `steps` | sum | `count` | 0 |
+| `distance` | sum | `m` | 0 |
+| `activeCalories`, `totalCalories` | sum | `kcal` | 0 |
+| `heartRate`, `restingHeartRate` | average, with `min` and `max` | `bpm` | the bucket is missing |
+| `heartRateVariability` | average, with `min` and `max` | `ms` | the bucket is missing |
+
+`sleep` and `workouts` can't be added up like this. The call rejects and tells you to use [`querySleep`](/docs/health/sleep) or [`queryWorkouts`](/docs/health/workouts).
+
+## Start at midnight
+
+**Pass local midnight as `start`** and a `day` bucket is a calendar day on both platforms. With any other time they drift apart. This is what you get for a range that starts on the 23rd at 15:30:
+
+| | First bucket |
+| --- | --- |
+| iOS | The whole 23rd, but only counting steps from 15:30 on. |
+| Android | From 15:30 on the 23rd to 15:30 on the 24th. |
+
+Hours do the same, so start those on a full hour.
+
+To go back a number of days, use `setDate` as above and don't subtract 24 hours at a time. Twice a year a day has 23 or 25 of them.
+
+## An extra bucket on iOS
+
+If `end` is exactly midnight, iOS adds one more bucket for the day that begins there, with 0 in it. The same happens at a full hour with `hour`. Filter it out:
+
+```ts
+const days = buckets.filter((bucket) => bucket.start < end);
+```
+
+With `end: Date.now()` you won't see it.
+
+The last bucket also ends differently. On iOS it runs to the end of today, and on Android it stops at your `end`.
+
+## Fill the gaps
+
+Heart metrics skip a day without data, so don't assume that seven days give you seven buckets. Look each day up by its start:
+
+```ts
+const byDay = new Map(buckets.map((bucket) => [bucket.start, bucket]));
+
+const week = Array.from({ length: 7 }, (_, i) => {
+	const day = new Date(start);
+	day.setDate(day.getDate() + i);
+	return { day, bucket: byDay.get(day.getTime()) };
+});
+```
+
+## The numbers can differ
+
+- **Distance** on iOS is walking and running only. Android counts every distance that was recorded, bike rides included.
+- **Total calories** on iOS are the active ones plus what the body burns at rest. An iPhone without an Apple Watch hardly records the second part, so the total can be the same as the active calories.
+- **Heart rate** averages are whole numbers on Android and have decimals on iOS, so round them before you show them.

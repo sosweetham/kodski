@@ -1,0 +1,87 @@
+---
+title: Heart rate and HRV
+description: Averages, single measurements, and why heart rate variability can't be compared between phones.
+section: Guides
+order: 6
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+There are three heart metrics. `heartRate` is every measurement through the day, `restingHeartRate` is usually one number a day, and `heartRateVariability` says how much the time between two beats changes.
+
+All three work with [`queryAggregated`](/docs/health/numbers), and their buckets have a `min` and a `max` next to the average.
+
+```ts
+import { queryAggregated } from '@sosweetham/tauri-plugin-health-api';
+
+const { buckets } = await queryAggregated({
+	metric: 'heartRate',
+	start: midnight,
+	end: Date.now(),
+	bucket: 'hour'
+});
+
+for (const { value, min, max } of buckets) {
+	console.log(`${Math.round(value)} bpm, between ${min} and ${max}`);
+}
+```
+
+<Phones of="health" shot="heart" alt="the Heart tab: bars from the lowest to the highest heart rate of each day with a line at the average, and a dash per day for resting heart rate and variability" caption="The tall bars are workout days." />
+
+An hour without a measurement has no bucket.
+
+## Single measurements
+
+`queryHeartRateSamples` gives you the measurements themselves, oldest first, for something like a graph of one run.
+
+```ts
+import { queryHeartRateSamples } from '@sosweetham/tauri-plugin-health-api';
+
+const { samples } = await queryHeartRateSamples({
+	start: workout.start,
+	end: workout.end,
+	limit: 5000
+});
+// [{ timestamp: 1798173000000, bpm: 81, source: 'Health Demo' }, ...]
+```
+
+**You get at most 1000 unless you pass a `limit`**, and nothing tells you that some were left out. The newest ones are kept. A watch can measure every few seconds during a workout, so set it higher or ask for a shorter time.
+
+On Android a watch may store a whole stretch of measurements as one record. The query picks records and gives you everything in them, so a few samples can lie outside your range. If that matters, filter them by `timestamp`.
+
+`source` is the name of the app or device on iOS, and a package name like `com.example.band` on Android.
+
+## Heart rate variability
+
+There's more than one way to work this out, and the two platforms picked different ones:
+
+| | Method | What it is |
+| --- | --- | --- |
+| iOS | [SDNN](https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartratevariabilitysdnn) | How far the times between beats spread around their average. |
+| Android | [RMSSD](https://developer.android.com/reference/androidx/health/connect/client/records/HeartRateVariabilityRmssdRecord) | How much each time differs from the one before it. |
+
+Both come in milliseconds, and that's where the likeness ends. 55 ms on an iPhone and 55 ms on an Android phone are two different results, and there's no formula to turn one into the other.
+
+It also varies a lot from person to person, so a "good" value doesn't mean much either. Compare someone with themselves, on the same phone:
+
+```ts
+const { buckets } = await queryAggregated({
+	metric: 'heartRateVariability',
+	start: thirtyDaysAgo,
+	end: Date.now(),
+	bucket: 'day'
+});
+
+const latest = buckets.at(-1);
+const usual = buckets.reduce((sum, day) => sum + day.value, 0) / buckets.length;
+
+if (latest && latest.value < usual * 0.8) {
+	message = 'Lower than usual for you.';
+}
+```
+
+If you save values on a server, save the platform with them. `isAvailable` returns it as `platform`. Somebody who switches phones needs a new baseline, and their old graph shouldn't run into the new one.
+
+In 0.1.0 the bucket doesn't say which method it used. The [next version](/docs/health/coming-next#more-in-every-answer) adds that.

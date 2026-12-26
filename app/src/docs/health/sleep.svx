@@ -1,0 +1,65 @@
+---
+title: Sleep
+description: Nights with their stages, and why you should ask from the evening before.
+section: Guides
+order: 7
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+`querySleep` returns sessions, usually one per night, and each has a list of stages with a start and an end.
+
+```ts
+import { querySleep } from '@sosweetham/tauri-plugin-health-api';
+
+const evening = new Date();
+evening.setHours(0, 0, 0, 0);
+evening.setHours(-6); // yesterday at 18:00
+
+const { sessions } = await querySleep({ start: evening.getTime(), end: Date.now() });
+
+for (const night of sessions) {
+	const deep = night.stages
+		.filter(({ stage }) => stage === 'deep')
+		.reduce((sum, { start, end }) => sum + (end - start), 0);
+	console.log(`${Math.round(deep / 60_000)} minutes of deep sleep`);
+}
+```
+
+<Phones of="health" shot="sleep" alt="the Sleep tab: last night drawn as blocks in rows for awake, REM, light and deep, the time in each, and earlier nights as striped bars" caption="Each block is one entry in stages." />
+
+## Ask from the evening before
+
+A night starts the day before it ends, and the platforms handle the edge of your range differently. For someone who fell asleep at 23:34, this is what asking from midnight gives you:
+
+| | From 00:00 | From 18:00 the day before |
+| --- | --- | --- |
+| iOS | The night, with its first stages cut off. | The whole night. |
+| Android | Nothing. | The whole night. |
+
+Android goes by when the session started. iOS looks at each stage by itself and drops the ones outside. Starting at 18:00 works for both, and the end of the range needs the same care on iOS.
+
+## Stages
+
+| Stage | iOS | Android |
+| --- | --- | --- |
+| `light` | "Core" in the Health app | light |
+| `deep` | deep | deep |
+| `rem` | REM | REM |
+| `awake` | awake | awake |
+| `asleep` | asleep, stage not known | the same |
+| `inBed` | in bed | awake in bed |
+| `outOfBed` | never | out of bed |
+| `unknown` | something newer than the plugin | the same |
+
+Plenty of apps don't measure stages. Then you get a few `asleep` blocks, or no stages at all on Android, so have a plain view ready for those. Stages can also overlap on iOS, because an iPhone may note `inBed` for the whole night while a watch adds the rest.
+
+## What a session is
+
+Android stores sleep as sessions, and you get them as they are.
+
+HealthKit only stores the stages, so on iOS the plugin puts the night together: it takes everything from one app or device and starts a new session after a gap of more than an hour. That can differ a little from what the Health app shows. A nap comes back as a session of its own on both.
+
+When a watch and a phone both follow your sleep, you get two sessions for the same night. Look at `source` and pick one. Adding them up gives people sixteen hours in bed.

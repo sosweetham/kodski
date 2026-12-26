@@ -1,0 +1,78 @@
+---
+title: Overview
+description: Read steps, sleep, heart rate and workouts from Apple Health and Health Connect in a Tauri app.
+section: Start
+order: 1
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+Phones collect a lot about a day: steps, last night's sleep, a run that a watch recorded. On an iPhone it all ends up in Apple's [HealthKit](https://developer.apple.com/documentation/healthkit), and on Android in [Health Connect](https://developer.android.com/health-and-fitness/health-connect). A [Tauri](https://tauri.app) app is a web page in a native shell, and a web page can't get to either.
+
+This plugin lets it. You ask the person for permission, then ask for the data, and the answer has the same shape on both platforms. It only reads, so it can't change or add anything.
+
+<Phones of="health" shot="activity" alt="the example app's Activity tab with bar charts of steps, distance and calories for seven days" caption="The example app with made-up data. The charts are plain HTML, the numbers come from the phone." />
+
+## A first look
+
+```ts
+import {
+	isAvailable,
+	queryAggregated,
+	requestPermissions
+} from '@sosweetham/tauri-plugin-health-api';
+
+async function printWeek() {
+	const { available } = await isAvailable();
+	if (!available) return;
+
+	await requestPermissions({ read: ['steps'] });
+
+	const start = new Date();
+	start.setHours(0, 0, 0, 0);
+	start.setDate(start.getDate() - 6);
+
+	const { buckets } = await queryAggregated({
+		metric: 'steps',
+		start: start.getTime(),
+		end: Date.now(),
+		bucket: 'day'
+	});
+
+	buckets.forEach((day) => console.log(new Date(day.start).toDateString(), day.value));
+}
+```
+
+That prints a week of steps, one line a day. Every time in the plugin is a number of milliseconds, the kind `Date.now()` gives you.
+
+## What you can read
+
+| Metric | Comes back as | Read it with |
+| --- | --- | --- |
+| `steps` | a count | [`queryAggregated`](/docs/health/numbers) |
+| `distance` | metres | [`queryAggregated`](/docs/health/numbers) |
+| `activeCalories`, `totalCalories` | kcal | [`queryAggregated`](/docs/health/numbers) |
+| `heartRate` | beats a minute | [`queryAggregated` or `queryHeartRateSamples`](/docs/health/heart) |
+| `restingHeartRate` | beats a minute | [`queryAggregated`](/docs/health/heart) |
+| `heartRateVariability` | milliseconds | [`queryAggregated`](/docs/health/heart#heart-rate-variability) |
+| `sleep` | nights with their stages | [`querySleep`](/docs/health/sleep) |
+| `workouts` | a list | [`queryWorkouts`](/docs/health/workouts) |
+
+## What works where
+
+| | iOS | Android | Desktop |
+| --- | --- | --- | --- |
+| `isAvailable` | yes | yes | yes, it says no |
+| Read all nine metrics | yes | yes | no |
+| Know what was allowed | no | yes | no |
+| `openSettings` | yes | up to Android 13 | no |
+
+On desktop every other call rejects, so check `isAvailable` first and hide the feature.
+
+The two platforms agree less than the table suggests. iOS [never tells you](/docs/health/permissions#ios-keeps-the-answer-to-itself) that someone said no, and heart rate variability is [a different number](/docs/health/heart#heart-rate-variability) on each. Those are the two worth reading about before you design a screen.
+
+## Which version
+
+These pages describe 0.1.0, the version you get from crates.io and npm. A lot more is written and waiting for a release, and [Coming next](/docs/health/coming-next) shows it.

@@ -1,0 +1,104 @@
+---
+title: Install
+description: Add the crate and the package, then tell iOS and Android that your app reads health data.
+section: Start
+order: 2
+---
+
+You need a [Tauri 2](https://v2.tauri.app/start/create-project/) app. The plugin has two halves, a Rust crate and a JavaScript package, and then each phone wants a little setup.
+
+## 1. The crate
+
+```bash
+cd src-tauri
+cargo add tauri-plugin-health
+```
+
+Register it where the app is built, usually `src-tauri/src/lib.rs`:
+
+```rust
+tauri::Builder::default()
+    .plugin(tauri_plugin_health::init())
+    .run(tauri::generate_context!())
+    .expect("error while running tauri application");
+```
+
+## 2. The permission
+
+Tauri blocks every plugin command until a capability allows it. Add the default set to `src-tauri/capabilities/default.json`:
+
+```json
+{
+	"identifier": "default",
+	"windows": ["main"],
+	"permissions": ["core:default", "health:default"]
+}
+```
+
+`health:default` allows all eight commands. This only opens the door between your page and the plugin. The person still has to [allow each kind of data](/docs/health/permissions).
+
+## 3. The JavaScript package
+
+```bash
+pnpm add @sosweetham/tauri-plugin-health-api
+```
+
+## iOS
+
+Create the Xcode project with `pnpm tauri ios init` if you haven't yet. Two files in it need a line each.
+
+The first is the entitlement, in `src-tauri/gen/apple/<app>_iOS/<app>_iOS.entitlements`. Without it every call rejects.
+
+```xml
+<key>com.apple.developer.healthkit</key>
+<true/>
+```
+
+The second is the sentence iOS shows when it asks for permission, in the `Info.plist` next to it. **The app crashes when it asks without this one**, so don't skip it.
+
+```xml
+<key>NSHealthShareUsageDescription</key>
+<string>Draws charts of your steps, heart rate, sleep and workouts.</string>
+```
+
+On a real iPhone the App ID needs HealthKit too. Xcode adds it for you when you add the HealthKit capability under Signing & Capabilities.
+
+## Android
+
+Google's Health Connect library only builds into apps for Android 8 (API 26) and up, and Tauri starts projects at 24. Raise it in `src-tauri/tauri.conf.json`:
+
+```json
+{
+	"bundle": {
+		"android": { "minSdkVersion": 26 }
+	}
+}
+```
+
+Tauri only reads that when it creates the Android project. If you ran `pnpm tauri android init` before, also change `minSdk` in `src-tauri/gen/android/app/build.gradle.kts`:
+
+```kotlin
+minSdk = 26
+```
+
+The library behind the plugin wants `compileSdk` 36 and version 8.9.1 of the Android Gradle plugin, or newer. A project made with a current Tauri has both.
+
+The app will build and run now. Before you publish it there's a bit more to do, and [Health Connect](/docs/health/health-connect) goes through it.
+
+## Check that it works
+
+```ts
+import { isAvailable } from '@sosweetham/tauri-plugin-health-api';
+
+console.log(await isAvailable());
+// { available: true, platform: 'ios' }
+```
+
+Run it on a phone, a simulator or an emulator:
+
+```bash
+pnpm tauri ios dev
+pnpm tauri android dev
+```
+
+Pick an emulator with Android 14 or newer, because Health Connect is built in there. Simulators and emulators start with no data at all. In the iOS simulator you can add some by hand in the Health app. The example app of the [next version](/docs/health/coming-next#writing) will be able to fill in a made-up month on both.

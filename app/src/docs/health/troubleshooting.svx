@@ -1,0 +1,70 @@
+---
+title: Troubleshooting
+description: What the errors mean, and what to check when the data isn't there.
+section: Reference
+order: 11
+---
+
+## The call rejects
+
+Errors arrive as plain strings, so `error.message` is `undefined`. Use the error itself.
+
+| Message | Why |
+| --- | --- |
+| `not allowed` or `not found` | The [permission](/docs/health/install#2-the-permission) in your capability is missing, or the plugin isn't registered in Rust. |
+| `Missing com.apple.developer.healthkit entitlement.` | The [entitlement](/docs/health/install#ios) isn't in the build. |
+| `Authorization not determined` | iOS, and you haven't asked for this metric yet. |
+| `permission not granted`, and a long reason | The same on Android, or the answer was no. |
+| `Health Connect is not available on this device` | See [Phones without it](/docs/health/health-connect#phones-without-it). |
+| `No Activity found to handle Intent` | [`openSettings`](/docs/health/permissions#asking-again) on Android 14 or newer. |
+| `is not an aggregatable metric` | `sleep` and `workouts` have their own queries. |
+| `unknown variant` | That metric doesn't exist in 0.1.0. |
+| `health data is only available on iOS and Android` | You're on desktop. |
+
+## The app crashes when it asks on iOS
+
+`NSHealthShareUsageDescription` is missing from the [Info.plist](/docs/health/install#ios). iOS stops the app instead of returning an error.
+
+## The Android build fails
+
+`uses-sdk:minSdkVersion 24 cannot be smaller than version 26` means the project still has Tauri's default. Changing `tauri.conf.json` isn't enough once the project exists, so [change it in Gradle too](/docs/health/install#android).
+
+## The iOS build fails
+
+`Undefined symbols` with `_init_plugin_health` in the list comes from Xcode 27, which hides the names the Rust side looks for. Tauri's build puts them back when it finds the right tool:
+
+```bash
+rustup component add llvm-tools
+```
+
+Then run `cargo clean` in `src-tauri` and build again.
+
+Xcode 27 also refuses to build for anything older than iOS 15. If it complains about `IPHONEOS_DEPLOYMENT_TARGET`, set [`minimumSystemVersion`](https://v2.tauri.app/reference/config/#minimumsystemversion) to `15.0` under `bundle.iOS` in `tauri.conf.json`, and the same number in the Xcode project if you already have one.
+
+## There's no data
+
+- A simulator or emulator starts empty.
+- On iOS, the person may have said no. [You can't tell](/docs/health/permissions#ios-keeps-the-answer-to-itself).
+- On Android, it may be older than [30 days before the first permission](/docs/health/health-connect#only-the-last-30-days).
+- On Android, totals of 0 can mean the app that wrote them [isn't on the priority list](/docs/health/health-connect#steps-that-stay-at-zero).
+- You may have passed seconds. `start` and `end` are milliseconds.
+
+## Last night is missing or too short
+
+Ask [from the evening before](/docs/health/sleep#ask-from-the-evening-before), and not from midnight.
+
+## The permission sheet doesn't show up
+
+It only shows what hasn't been answered yet. While you're testing, delete the app and install it again to start over on iOS. On Android you can clear the app's data, or change the switches in Health Connect.
+
+## Days don't line up
+
+Start at local midnight. On Android a day begins [at whatever time you pass](/docs/health/numbers#start-at-midnight).
+
+## Newer workouts are missing on Android
+
+There were [more than 100](/docs/health/workouts#at-most-100-on-android) in the range.
+
+## Still stuck?
+
+Open an [issue on GitHub](https://github.com/tauri-community/tauri-plugin-health/issues) with the platform, its version, and the call you made. The [example app](https://github.com/tauri-community/tauri-plugin-health/tree/main/examples/tauri-app) in the same repository uses most of the calls, so check whether it works on your device first.

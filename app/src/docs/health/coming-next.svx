@@ -1,0 +1,91 @@
+---
+title: Coming next
+description: Written and tested, but not released yet. What the version after 0.1.0 adds.
+section: Reference
+order: 10
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+**Nothing on this page is in 0.1.0.** You can't install it yet, and names can still change before it comes out. It's here so you can see where the plugin is going, and each part links the issue where you can have a say.
+
+## Fewer permissions, without editing XML
+
+Every metric becomes a [Cargo feature](https://doc.rust-lang.org/cargo/reference/features.html), and the Android manifest only gets the ones you turn on. That replaces [removing them by hand](/docs/health/health-connect#remove-what-you-dont-use). This one is already [merged](https://github.com/tauri-community/tauri-plugin-health/pull/15).
+
+```toml
+tauri-plugin-health = { version = "...", default-features = false, features = ["steps", "sleep"] }
+```
+
+The nine metrics of 0.1.0 stay on if you change nothing.
+
+## More metrics
+
+Flights climbed, exercise time, mindfulness, blood oxygen, breathing rate, and Apple's activity rings on iOS. They're off until you name them, so an update never makes your app ask for more. [Issue 7](https://github.com/tauri-community/tauri-plugin-health/issues/7)
+
+## Weeks, months and sources
+
+`queryAggregated` also takes `week`, `month`, or a number of minutes. You can list the apps that wrote a metric, pick one of them, or get a bucket for each. [Issue 8](https://github.com/tauri-community/tauri-plugin-health/issues/8)
+
+```ts
+const { sources } = await listSources({ metric: 'steps' });
+
+await queryAggregated({
+	metric: 'steps',
+	start,
+	end,
+	bucket: { minutes: 15 },
+	sources: [sources[0].id]
+});
+```
+
+## More in every answer
+
+Heart rate variability says in `measure` whether it's [SDNN or RMSSD](/docs/health/heart#heart-rate-variability). Sleep, workouts and heart rate samples get an `id`, the device, and whether someone typed them in by hand. [Issue 2](https://github.com/tauri-community/tauri-plugin-health/issues/2) and [issue 3](https://github.com/tauri-community/tauri-plugin-health/issues/3)
+
+## Inside a workout
+
+`queryWorkoutDetail` returns the laps, segments and pauses of a workout, its heart rate and steps, and the route. [Issue 6](https://github.com/tauri-community/tauri-plugin-health/issues/6)
+
+<Phones of="health" shot="detail" only="ios" alt="a run opened in the example app: a map-like line of the route, the average and highest heart rate, steps, laps, segments and pauses" />
+
+A route can show where someone lives, so Android asks about it separately, for each workout or for all of them.
+
+<Phones of="health" shot="route" only="android" alt="a system dialog asking to allow access to the route of a morning run, with the buttons Allow this route, Allow all routes and Don't allow" />
+
+## Only what changed
+
+If you keep a copy of the data, you won't have to read everything again. A token remembers where you were, and `getChanges` returns what was added or deleted since. [Issue 1](https://github.com/tauri-community/tauri-plugin-health/issues/1)
+
+```ts
+let { token } = await getSyncToken({ metrics: ['steps', 'sleep'] });
+
+// later, even after a restart
+const { changes, deletedIds, nextToken } = await getChanges(token);
+```
+
+<Phones of="health" shot="sync" alt="the example app's What changed card, with a count of new records and the first five of them, all heart rates" caption="Another app has just written a month or two of data." />
+
+`onHealthDataChanged` tells you when to look. iOS reports changes by itself, and on Android the plugin checks every 15 seconds while your app is on the screen.
+
+## Older data and the background
+
+On Android you'll be able to ask for data from before the 30 day limit, and for reading while the app isn't on the screen. On iOS the system can wake your app when something changes. That last part has only run in a simulator so far, which never wakes an app, so it still has to prove itself on a real iPhone. [Issue 4](https://github.com/tauri-community/tauri-plugin-health/issues/4)
+
+<Phones of="health" shot="history" only="android" alt="a second Health Connect screen with switches for access to past data and access in the background" caption="Health Connect asks for these two on a screen of their own." />
+
+## Writing
+
+Apps will be able to save workouts, sleep and single values, and delete what they saved themselves. Like the new metrics it's off until you turn it on, so an app that only reads keeps its short list of permissions. [Issue 5](https://github.com/tauri-community/tauri-plugin-health/issues/5)
+
+The example app uses it to fill an empty phone with a month of made-up data. Every picture in these docs with numbers in it was made that way.
+
+## Fixes
+
+- `openSettings` works on Android 14 and newer.
+- iOS no longer returns [an extra bucket](/docs/health/numbers#an-extra-bucket-on-ios) at `end`.
+- The [privacy page](/docs/health/health-connect#the-privacy-page) keeps clear of the status bar.
+- On Android `queryWorkouts` returns [every workout](/docs/health/workouts#at-most-100-on-android) in the range, with calories and distance for the last 100. It also gives you the calories when the user allowed calories but not distance.
+- On Android `queryHeartRateSamples` keeps to the range you ask for.

@@ -1,0 +1,90 @@
+---
+title: Asking for permission
+description: What people see when your app asks, what you find out, and what to do after a no.
+section: Guides
+order: 3
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+Health data is private, so the phone asks about every kind of data by itself. You name the metrics, and the system draws the rest.
+
+```ts
+import { requestPermissions } from '@sosweetham/tauri-plugin-health-api';
+
+const { granted, state } = await requestPermissions({
+	read: ['steps', 'heartRate', 'sleep', 'workouts']
+});
+```
+
+<Phones of="health" shot="allow" alt="the system's own permission screen, with a switch for each kind of data the app asked for, all still off" caption="The same call on both. Everything starts switched off, and someone can allow steps and keep sleep to themselves." />
+
+On iOS, the small text under the switches is your `NSHealthShareUsageDescription`. The line above, about "access and update", is Apple's. It says that even though this plugin only reads.
+
+Ask when someone opens the screen that needs the data, and only for what that screen shows. A short sentence of your own before the system's sheet helps, because you may not get to ask again.
+
+## iOS keeps the answer to itself
+
+Android tells you exactly what was allowed. iOS doesn't tell anyone, because an app that knows you hid something has [already learned something about you](https://developer.apple.com/documentation/healthkit/protecting-user-privacy). `state` says which kind of answer you have:
+
+| `state` | Platform | `granted` is |
+| --- | --- | --- |
+| `exact` | Android | What the person really allowed. |
+| `unknown` | iOS | The list you asked for, whatever the person tapped. |
+
+So after a no on iOS your app still gets `granted: ['steps']`, and then the queries come back looking like a very lazy week:
+
+| | After a no on iOS | After a no on Android |
+| --- | --- | --- |
+| Steps, distance, calories | buckets with 0 in them | rejects, `permission not granted` |
+| Heart metrics, sleep, workouts | an empty list | rejects, `permission not granted` |
+
+Never write "you took 0 steps" or "access denied" on an iPhone, because you can't tell which it is. Say that there's nothing to show, and where to look:
+
+```ts
+const nothing = buckets.every((bucket) => bucket.value === 0);
+
+if (nothing && state === 'unknown') {
+	message = 'No steps here. If that seems wrong, check in the Health app what this app may read.';
+}
+```
+
+## Before you've asked
+
+Call `requestPermissions` before the first query. On iOS a metric you never asked about rejects with `Authorization not determined`, and on Android with `permission not granted`.
+
+`checkPermissions` looks without showing anything, which is good for deciding at startup whether to show your intro. That only works on Android. On iOS it always lists all nine metrics, so remember yourself that you've asked:
+
+```ts
+import { checkPermissions, Metric } from '@sosweetham/tauri-plugin-health-api';
+
+const { granted, state } = await checkPermissions();
+const asked =
+	state === 'exact'
+		? granted.includes(Metric.Steps)
+		: localStorage.getItem('asked') === 'yes'; // you set this after requestPermissions
+```
+
+## Asking again
+
+Both platforms only show what hasn't been answered yet, so it's fine to call `requestPermissions` with the full list every time.
+
+iOS asks about each metric once, ever. After that the call returns right away without a sheet. Android gives you two tries. After the second no, it also returns right away.
+
+From then on the only way is through the system's own screens:
+
+```ts
+import { openSettings } from '@sosweetham/tauri-plugin-health-api';
+
+try {
+	await openSettings();
+} catch {
+	message = "Search for Health Connect in your phone's settings, and pick this app there.";
+}
+```
+
+On iOS that opens the Health app. Your app is under the profile picture, then Apps. **On Android 14 and newer `openSettings` rejects in 0.1.0**, because Health Connect moved into the system and is opened by another name there. The `catch` above covers it, and it's [fixed in the next version](/docs/health/coming-next#fixes).
+
+<Phones of="health" shot="access" only="android" alt="the App access page in Health Connect: exercise and sleep are on, heart rate and the calories are off" caption="Where someone changes their mind on Android. It lists everything in your manifest, also what you never asked for." />

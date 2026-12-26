@@ -1,0 +1,103 @@
+---
+title: Health Connect
+description: What Android needs before you publish, and what happens on phones without Health Connect.
+section: Guides
+order: 4
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+Health Connect is part of Android from version 14 on. On Android 9 to 13 it's an [app from the Play Store](https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata) that many people don't have.
+
+## Phones without it
+
+`isAvailable` tells you what's going on:
+
+```ts
+import { isAvailable } from '@sosweetham/tauri-plugin-health-api';
+
+const { available, reason } = await isAvailable();
+```
+
+| `reason` | Means | What to do |
+| --- | --- | --- |
+| `providerUpdateRequired` | Health Connect isn't installed, or it's too old. | Send people to its store page. |
+| `providerUnavailable` | Android 8, which never got Health Connect, or an app in a work profile. | Hide the feature. |
+
+The first name is a bit misleading. Someone who never heard of Health Connect gets `providerUpdateRequired` too, so write "install or update".
+
+`openSettings` can't help here, since there's nothing to open. Use a link to the store page instead, for example with Tauri's [opener plugin](https://v2.tauri.app/plugin/opener/):
+
+```ts
+import { openUrl } from '@tauri-apps/plugin-opener';
+
+if (reason === 'providerUpdateRequired') {
+	await openUrl('https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata');
+}
+```
+
+## Remove what you don't use
+
+The plugin puts the read permission for all nine metrics into your app's manifest. Google wants apps to declare only what they use, and people see the whole list in Health Connect. Take out the rest in `src-tauri/gen/android/app/src/main/AndroidManifest.xml`:
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="android.permission.health.READ_HEART_RATE"
+        tools:node="remove" />
+```
+
+Don't forget the second `xmlns` line, because `tools:` means nothing without it. If you still ask for a metric you removed, Health Connect leaves it out of the screen and it's missing from `granted`.
+
+| Metric | Permission, after `android.permission.health.` |
+| --- | --- |
+| `steps` | `READ_STEPS` |
+| `distance` | `READ_DISTANCE` |
+| `activeCalories` | `READ_ACTIVE_CALORIES_BURNED` |
+| `totalCalories` | `READ_TOTAL_CALORIES_BURNED` |
+| `heartRate` | `READ_HEART_RATE` |
+| `restingHeartRate` | `READ_RESTING_HEART_RATE` |
+| `heartRateVariability` | `READ_HEART_RATE_VARIABILITY` |
+| `workouts` | `READ_EXERCISE` |
+| `sleep` | `READ_SLEEP` |
+
+## The privacy page
+
+Health Connect's permission screen has a "privacy policy" link, and tapping it opens a page inside your app. The plugin brings that page and registers it, so the link already works. What it says is up to you.
+
+Put your own words in `src-tauri/gen/android/app/src/main/res/values/strings.xml`:
+
+```xml
+<string name="tauri_health_rationale_title">How we use your health data</string>
+<string name="tauri_health_rationale_text">Health Demo draws charts of your steps, heart rate, sleep and workouts. The data stays on this phone.</string>
+```
+
+And if you have a real policy online, add this inside `<application>` in the manifest to get a button for it:
+
+```xml
+<meta-data
+    android:name="app.tauri.health.PRIVACY_POLICY_URL"
+    android:value="https://example.com/privacy" />
+```
+
+<Phones of="health" shot="rationale" only="android" crop="top" alt="a plain page titled How we use your health data, with a paragraph and a button that says Open privacy policy" caption="Plain, but it does the job. On new Android versions it sits a little too close to the status bar, which the next version fixes." />
+
+All of this lives in `src-tauri/gen/android`, so keep that folder in git.
+
+## Only the last 30 days
+
+Health Connect gives an app the data from 30 days before it was first allowed to read, and everything after that. Older days aren't an error. They come back as zeros or not at all, so don't draw a year of empty bars.
+
+It also only answers while your app is on the screen. The [next version](/docs/health/coming-next#older-data-and-the-background) can ask for more on both counts.
+
+## Steps that stay at zero
+
+When several apps count the same walk, Health Connect adds them up once, and it only counts apps on its own priority list. An app gets on the list when someone allows it to write that kind of data. If your totals are 0 while an app clearly has steps, look in Health Connect under Data sources and priority.
+
+## Publishing
+
+Google Play asks every app that reads health data to fill in a [health apps declaration](https://support.google.com/googleplay/android-developer/answer/14738291). It asks what you read and why, so it goes quicker once the list of permissions is short.

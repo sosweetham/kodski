@@ -1,0 +1,75 @@
+---
+title: Workouts
+description: Runs, rides and yoga sessions, with their duration, distance and calories.
+section: Guides
+order: 8
+---
+
+<script>
+	import Phones from '$lib/components/docs/Phones.svelte';
+</script>
+
+`queryWorkouts` lists the workouts in a range, oldest first. They come from whatever app or watch recorded them.
+
+```ts
+import { queryWorkouts } from '@sosweetham/tauri-plugin-health-api';
+
+const { workouts } = await queryWorkouts({ start: weekAgo, end: Date.now() });
+```
+
+Here's one of them:
+
+```json
+{
+	"start": 1798202400000,
+	"end": 1798204440000,
+	"activityType": "running",
+	"rawActivityType": 37,
+	"durationSec": 2040,
+	"calories": 340,
+	"distanceMeters": 5600,
+	"source": "Health Demo"
+}
+```
+
+<Phones of="health" shot="workouts" alt="the Workouts tab: a run, a bike ride, strength training and yoga, with minutes, kilometres and calories" caption="Strength training and yoga have no distance." />
+
+`calories` and `distanceMeters` are missing when nobody recorded them, so check before you print. On Android they also need permission for `activeCalories` and `distance`. Ask for those together with `workouts`:
+
+```ts
+await requestPermissions({ read: ['workouts', 'activeCalories', 'distance'] });
+```
+
+## Which sport
+
+`activityType` is one of these names on both platforms:
+
+`running`, `walking`, `cycling`, `swimming`, `strength`, `hiit`, `yoga`, `hiking`, `elliptical`, `rowing`, `tennis`, `basketball`, `soccer`, `dance`, `pilates`, `stairs`, `golf`, `core`, `crossTraining` and `other`.
+
+`crossTraining` only comes from iOS. Everything that isn't on the list is `other`, and `rawActivityType` has the platform's own number for it: an [HKWorkoutActivityType](https://developer.apple.com/documentation/healthkit/hkworkoutactivitytype) on iOS, an [EXERCISE_TYPE](https://developer.android.com/reference/androidx/health/connect/client/records/ExerciseSessionRecord) on Android. Those numbers have nothing to do with each other. Running is 37 on one and 56 on the other.
+
+## At most 100 on Android
+
+Android stops after the first 100 workouts in the range, and those are the oldest ones. For a longer history, ask month by month:
+
+```ts
+import { queryWorkouts, type Workout } from '@sosweetham/tauri-plugin-health-api';
+
+const all: Workout[] = [];
+for (let i = 0; i < months.length - 1; i += 1) {
+	const { workouts } = await queryWorkouts({ start: months[i], end: months[i + 1] });
+	all.push(...workouts);
+}
+```
+
+`months` is a list of timestamps you make yourself, one for the start of each month and one for the end.
+
+A workout that crosses the edge of a range shows up in both halves on iOS, because it returns everything that overlaps. Android goes by the start. Drop the ones you already have by comparing `start` and `source`.
+
+## Calories on Android
+
+In 0.1.0 you only get them when the user allowed both `activeCalories` and `distance`. With one of the two missing, both fields stay empty.
+
+Health Connect keeps calories and distance apart from the workout. The plugin adds up what was recorded between the start and the end, so the numbers can include something another app noted at the same time.
+
+Routes, laps and heart rate per workout aren't in 0.1.0. They're in the [next version](/docs/health/coming-next#inside-a-workout). Until then you can get the heart rate of a workout with [`queryHeartRateSamples`](/docs/health/heart#single-measurements).

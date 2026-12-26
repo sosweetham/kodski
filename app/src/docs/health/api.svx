@@ -1,0 +1,102 @@
+---
+title: API reference
+description: Every function and type in version 0.1.0.
+section: Reference
+order: 9
+---
+
+Everything is exported from `@sosweetham/tauri-plugin-health-api`, types included. Every function returns a promise. Times are milliseconds since 1970.
+
+| Function | Gives you | |
+| --- | --- | --- |
+| `isAvailable()` | `Availability` | Works on desktop too, where it says no. |
+| `requestPermissions(options)` | `PermissionsResponse` | Shows the system's sheet. Takes `read`, a list of [metrics](#metric). |
+| `checkPermissions()` | `PermissionsResponse` | What is allowed now, without a sheet. On iOS always all nine metrics. |
+| `queryAggregated(options)` | `buckets` | Takes `metric`, `start`, `end` and `bucket`, which is `day` or `hour`. |
+| `querySleep(options)` | `sessions` | Takes `start` and `end`. |
+| `queryWorkouts(options)` | `workouts` | Takes `start` and `end`. |
+| `queryHeartRateSamples(options)` | `samples` | Takes `start`, `end` and `limit`, which is 1000 if left out. |
+| `openSettings()` | nothing | The Health app or Health Connect. [Rejects on Android 14 and newer](/docs/health/permissions#asking-again). |
+
+`start` counts and `end` doesn't.
+
+## Metric
+
+`steps`, `distance`, `activeCalories`, `totalCalories`, `heartRate`, `restingHeartRate`, `heartRateVariability`, `workouts`, `sleep`.
+
+There's also an enum, so `'steps'` and `Metric.Steps` are the same thing. The other fixed values have one too: `Bucket`, `HealthUnit`, `HealthPlatform`, `AvailabilityReason`, `PermissionAccuracy`, `SleepStage` and `ActivityType`. TypeScript wants the enum when you search a list, as in `granted.includes(Metric.Steps)`. Everywhere else the plain string will do.
+
+## Availability
+
+| Field | Type | |
+| --- | --- | --- |
+| `available` | boolean | |
+| `platform` | `ios`, `android`, `unsupported` | |
+| `reason` | string, optional | Only when `available` is `false`. |
+
+| `reason` | |
+| --- | --- |
+| `providerUpdateRequired` | Android, [install or update Health Connect](/docs/health/health-connect#phones-without-it). |
+| `providerUnavailable` | Android, too old for Health Connect. |
+| `healthDataUnavailable` | iOS, a device without HealthKit, like an older iPad. |
+| `unsupportedPlatform` | Desktop. |
+
+## PermissionsResponse
+
+| Field | Type | |
+| --- | --- | --- |
+| `granted` | `Metric[]` | |
+| `state` | `exact`, `unknown` | Whether you can [trust `granted`](/docs/health/permissions#ios-keeps-the-answer-to-itself). |
+
+## AggregatedBucket
+
+| Field | Type | |
+| --- | --- | --- |
+| `start`, `end` | number | |
+| `value` | number | A sum, or an average for the heart metrics. |
+| `unit` | `count`, `m`, `kcal`, `bpm`, `ms` | |
+| `min`, `max` | number, optional | Heart metrics only. |
+
+## SleepSession
+
+| Field | Type | |
+| --- | --- | --- |
+| `start`, `end` | number | |
+| `source` | string, optional | The app's or device's name on iOS, a package name on Android. |
+| `stages` | `SleepStageSample[]` | Each has `stage`, `start` and `end`. The [stages](/docs/health/sleep#stages). |
+
+## Workout
+
+| Field | Type | |
+| --- | --- | --- |
+| `start`, `end` | number | |
+| `activityType` | `ActivityType` | The [names](/docs/health/workouts#which-sport). |
+| `rawActivityType` | number | The platform's own number. |
+| `durationSec` | number | On iOS without the pauses, on Android from start to end. |
+| `calories` | number, optional | kcal |
+| `distanceMeters` | number, optional | |
+| `source` | string, optional | |
+
+## HeartRateSample
+
+| Field | Type | |
+| --- | --- | --- |
+| `timestamp` | number | |
+| `bpm` | number | |
+| `source` | string, optional | |
+
+## From Rust
+
+The same eight calls are there on the Rust side, for work that doesn't involve the page.
+
+```rust
+use tauri_plugin_health::{HealthExt, QueryRangeOptions};
+
+let response = app
+    .health()
+    .query_sleep(QueryRangeOptions { start, end })?;
+
+println!("{} nights", response.sessions.len());
+```
+
+They wait for the phone's answer, so call them from an async command or a thread and never from the main one.
