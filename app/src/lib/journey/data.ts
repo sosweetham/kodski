@@ -572,7 +572,8 @@ export const spine: Stop[] = [
 				kind: 'card',
 				title: 'Cardboard',
 				href: 'https://github.com/cardboard-ink/cardboard',
-				line: 'Signed Guilded users in.',
+				line: 'Proved a Guilded account was yours by having you post a code on it.',
+				links: [{ label: writeUp.label, href: '/blog/proving-a-guilded-account-is-yours' }],
 				shots: ['cardboard'],
 				chips: ['OAuth 2.0', 'Prisma', 'PostgreSQL'],
 				step: 'An OAuth server',
@@ -614,6 +615,15 @@ export const spine: Stop[] = [
 				line: 'My first Tauri app.',
 				icon: 'Tauri',
 				themed: true
+			},
+			{
+				kind: 'card',
+				when: 'Dec',
+				title: 'VGA in Verilog',
+				links: [{ label: writeUp.label, href: '/blog/vga-signal-in-verilog' }],
+				href: 'https://github.com/sohamjaiswal/vga-verilog',
+				line: 'The signal behind an 800 by 600 picture, from two counters. Simulated, not soldered.',
+				shots: ['vga-verilog']
 			}
 		]
 	},
