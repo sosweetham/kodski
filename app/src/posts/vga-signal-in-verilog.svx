@@ -1,0 +1,55 @@
+---
+title: Drawing a picture with two counters, in Verilog
+description: vga-verilog, from December 2023, simulates the circuit that sends an 800 by 600 picture to a VGA monitor. It has a few bugs, and you can switch them on.
+date: '2023-12-6'
+written: '2026-12-26'
+categories:
+  - project
+  - verilog
+  - python
+repo: https://github.com/sohamjaiswal/vga-verilog
+cover: vga-verilog
+published: true
+---
+
+<script>
+  import VgaBeam from '$lib/components/blog/VgaBeam.svelte';
+</script>
+
+[vga-verilog](https://github.com/sohamjaiswal/vga-verilog) is a circuit I wrote over about a day in December 2023. It makes the signal that puts an 800 by 600 picture on a [VGA](https://en.wikipedia.org/wiki/Video_Graphics_Array) monitor, the old kind with the blue plug. I wrote it in [Verilog](https://en.wikipedia.org/wiki/Verilog), a language that describes hardware instead of a program, and it runs in [a simulator](https://steveicarus.github.io/iverilog/), so there is no actual chip anywhere.
+
+## What goes down the cable
+
+If you make websites, you are used to saying where things go. A VGA signal can't say that. It has one wire each for red, green and blue, and whatever is on them right now gets painted wherever the monitor's beam happens to be. The beam goes line by line until the picture is full, and does that 60 times a second.
+
+Two more wires keep the beam in step. A pulse on one means "go back to the left", and a pulse on the other means "go back to the top". Old tube monitors needed a moment to swing the beam back, so every line ends with some time where nothing is drawn, and so does every picture. That is called blanking, and it is why [the standard](https://projectf.io/posts/video-timings-vga-720p-1080p/) spends 1056 ticks by 628 lines on an 800 by 600 picture.
+
+In the demo below the striped part is that empty time. Pause it and tap the stripes to send the beam there, or press +1 tick to go one pixel at a time:
+
+<VgaBeam />
+
+## How the circuit keeps its place
+
+One counter goes up on every tick, which is meant to come 40 million times a second, and each time it starts over, a second counter moves on by one line. Small comparators wait for certain numbers and flip a switch: stop drawing at 800, start the pulse at 840, end it at 968.
+
+The picture sits in a memory, put there by a Python script that turns an image into a long list of colours. While the drawing switches are on, the memory hands out the next colour on each tick.
+
+## The bugs that are still in it
+
+Press "as I wrote it" and the lighthouse turns into wallpaper. :kekw: My script listed the picture column by column, but the beam goes row by row. The memory also has room for 48,000 colours when the picture has 480,000, so I was a zero short, and you get the left tenth of it over and over.
+
+The empty strip along the bottom nearly disappears too, because of a mix-up in the wiring. This piece watches the line counter and speaks up at line 601, which is `1001011001` in binary:
+
+```verilog
+Comparator10 comparator601_inst (
+  .input_value(Vcount),
+  .loaded_value(10'b1001011001), // Drawing end value
+  .match(match628)
+);
+```
+
+The line starting with `.match` sends its answer down a wire called `match628`, which was meant for line 628. Three of the four line comparators are plugged into each other's wires like that, so the circuit rests for one line instead of 28, and the pulse that sends the beam to the top lasts 23 lines instead of 4.
+
+There are two smaller ones. Both counters go one too far, because counting from 0 to 1056 takes 1057 ticks, and my pulses pull their wires down where the standard wants them up at this size.
+
+All of this Verilog lives in a folder I named `vhdl`, which is [a different language](https://en.wikipedia.org/wiki/VHDL). :blobfoxfacepalm:

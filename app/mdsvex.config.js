@@ -124,7 +124,7 @@ const docsHeadingIds = () => (tree, file) => {
 // Code blocks: shiki with light + dark themes (switched in app.css via .dark). ```ts twoslash blocks also get
 // TypeScript hover types (rendered at build time, shown with CSS on hover).
 const shikiThemes = { light: 'material-theme-lighter', dark: 'monokai' };
-const shikiLangs = ['ts', 'js', 'tsx', 'jsx', 'svelte', 'html', 'css', 'json', 'bash', 'shell', 'rust', 'go', 'python', 'toml', 'yaml', 'md', 'diff'];
+const shikiLangs = ['ts', 'js', 'tsx', 'jsx', 'svelte', 'html', 'css', 'json', 'bash', 'shell', 'rust', 'go', 'python', 'toml', 'yaml', 'md', 'diff', 'verilog'];
 const shiki = await createHighlighter({ themes: Object.values(shikiThemes), langs: shikiLangs });
 const twoslash = transformerTwoslash({ explicitTrigger: true, throws: false });
 

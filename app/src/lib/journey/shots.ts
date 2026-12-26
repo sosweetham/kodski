@@ -151,6 +151,15 @@ export const shots: Shot[] = [
 		source: 'local'
 	},
 	{
+		slug: 'vga-verilog',
+		src: '/images/journey/vga-verilog.webp',
+		w: 1396,
+		alt: 'Pixel drawing of a lighthouse at dusk, half painted by a glowing beam, with the striped blank area around it and the two sync pulses drawn as lines',
+		year: 2023,
+		project: 'vga-verilog',
+		source: 'local'
+	},
+	{
 		slug: 'pendi',
 		src: '/images/journey/pendi.webp',
 		w: 1000,
