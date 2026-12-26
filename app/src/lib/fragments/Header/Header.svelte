@@ -14,18 +14,21 @@
 	import ModeSwitch from './ModeSwitch.svelte';
 	import ThemeList from './ThemeList.svelte';
 
-	const links = [
+	/** left: home, then what I have done, from the whole story down to the record */
+	const work = [
 		{ href: '/', label: 'Home', emoji: '🏡' },
+		{ href: '/journey', label: 'Journey', emoji: '📈' },
 		{ href: '/showcase', label: 'Showcase', emoji: '✨' },
-		{ href: '/docs', label: 'Docs', emoji: '📚' },
 		{ href: '/achievements', label: 'Achievements', emoji: '🏆' },
 		{ href: '/publications', label: 'Publications', emoji: '📄' }
 	];
-	/** the four that sit on the right, beside the theme menu: the whole story, who I am, what I write and how to reach me */
-	const journey = { href: '/journey', label: 'Journey', emoji: '📈' };
-	const about = { href: '/about', label: 'About', emoji: '🎨' };
-	const blog = { href: '/blog', label: 'Blog', emoji: '📜' };
-	const contact = { href: '/contact', label: 'Contact', emoji: '💌' };
+	/** right: what there is to read, who I am and how to reach me; the theme menu closes the bar */
+	const more = [
+		{ href: '/docs', label: 'Docs', emoji: '📚' },
+		{ href: '/blog', label: 'Blog', emoji: '📜' },
+		{ href: '/about', label: 'About', emoji: '🎨' },
+		{ href: '/contact', label: 'Contact', emoji: '💌' }
+	];
 
 	let sheetOpen = $state(false);
 	let themeOpen = $state(false);
@@ -85,7 +88,7 @@
 				</Sheet.Title>
 			</Sheet.Header>
 			<div class="mt-8 mb-4 flex flex-col items-stretch gap-2">
-				{#each [...links, journey, about, blog, contact] as link (link.href)}
+				{#each [...work, ...more] as link (link.href)}
 					<a
 						href={link.href}
 						class={cn(pill(link.href), 'h-11 justify-center text-base')}
@@ -106,8 +109,11 @@
 	</Sheet.Root>
 
 	<!-- the same links with no script at all: plain HTML that CSS shows while the address ends in #menu -->
-	<div id="menu" class="plain-menu bg-popover text-popover-foreground rounded-xl border p-3 shadow-lg">
-		{#each [...links, journey, about, blog, contact] as link (link.href)}
+	<div
+		id="menu"
+		class="plain-menu bg-popover text-popover-foreground rounded-xl border p-3 shadow-lg"
+	>
+		{#each [...work, ...more] as link (link.href)}
 			<a href={link.href} class={cn(pill(link.href), 'h-11 px-4 text-base')}>
 				<span>{link.emoji}</span>{link.label}
 			</a>
@@ -118,11 +124,16 @@
 	<!-- tablet / desktop -->
 	<div class="hidden w-full items-center justify-between gap-2 md:flex xl:gap-4">
 		<div class="flex flex-wrap gap-1.5 xl:gap-4">
-			{#each links as link (link.href)}
+			{#each work as link (link.href)}
 				<a href={link.href} class={cn(pill(link.href), tight)}>{link.label}</a>
 			{/each}
 		</div>
 		<div class="flex items-center gap-1.5 xl:gap-4">
+			{#each more as link (link.href)}
+				<a href={link.href} class={cn(pill(link.href), tight)}>
+					<span class="hidden xl:inline">{link.emoji}</span>{link.label}
+				</a>
+			{/each}
 			<DropdownMenu.Root bind:open={themeOpen}>
 				<DropdownMenu.Trigger
 					class="hover:bg-primary/15 data-open:bg-primary/15 focus-visible:ring-ring relative inline-flex h-9 items-center gap-2 rounded-full px-3 text-base transition-colors outline-none after:absolute after:-inset-y-1 after:inset-x-0 focus-visible:ring-2"
@@ -159,11 +170,6 @@
 					</DropdownMenu.RadioGroup>
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
-			{#each [journey, about, blog, contact] as link (link.href)}
-				<a href={link.href} class={cn(pill(link.href), tight)}>
-					<span class="hidden xl:inline">{link.emoji}</span>{link.label}
-				</a>
-			{/each}
 		</div>
 	</div>
 </nav>
