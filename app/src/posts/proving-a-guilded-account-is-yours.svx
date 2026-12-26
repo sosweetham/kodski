@@ -1,0 +1,45 @@
+---
+title: How Cardboard knew a Guilded account was yours
+description: Guilded had no way to sign in to other sites. Cardboard, from May 2023, got around that by asking you to post a code on your own profile.
+date: '2023-5-23'
+written: '2026-12-26'
+categories:
+  - project
+  - sveltekit
+  - identity
+  - guilded
+repo: https://github.com/cardboard-ink/cardboard
+published: true
+---
+
+<script>
+  import CardboardSignIn from '$lib/components/blog/CardboardSignIn.svelte';
+</script>
+
+Plenty of sites let you sign in with Discord. [Guilded](https://en.wikipedia.org/wiki/Guilded), a chat app much like it that shut down in December 2025, had nothing of the sort for other sites to use. In May 2023 I started [Cardboard](https://github.com/cardboard-ink/cardboard), a sign-in server that filled the gap, and a few people helped along the way. The web client of my picture bot [ghorde](/blog/free-ai-art-on-guilded) and my pixel canvas [gplace](/blog/a-canvas-for-guilded) both signed people in with it.
+
+## A code on your profile
+
+Cardboard couldn't ask Guilded who you were, but like anybody else it could read your public profile. So you told it which account was yours, and it gave you a random code that lasted five minutes. You published a post on your profile with that code as the title and pressed Check. If your newest post carried the code, you were in, and Cardboard never had to ask for your password.
+
+In the demo below you are signed in to Guilded as boxcat. Go through it once as yourself, which ends with letting in a made-up app called Doodle Club. Then start over, pick famousfox and post the code on that profile instead.
+
+<CardboardSignIn />
+
+It took me a few tries to get that check right. For the first few days it read the posts of one fixed account, no matter who was signing in. :kekw: After that it read the right profile, but until the end of September it never looked at who had written the post, so anybody able to post on your profile could have signed in as you. That's when I added the red message you get for trying famousfox, and I'm sorry to say it was a bluff, because nothing in Cardboard ever reported anything to anyone.
+
+## Letting an app in
+
+From there it worked like the [OAuth](https://oauth.net/2/) sign-in you know from other sites. You pressed Authorize and went back to the app with a new code that was good for one minute. The app's server sent that code to Cardboard together with the app's secret, which is a password of its own, and got two tokens for it. One read your profile for the next 30 days, and the other got a fresh pair before they ran out.
+
+You could take all of that back in Cardboard's settings, for one session or for the whole app. The app would still have its token after that, but Cardboard had deleted its own copy, so the next request was turned down. What the app had read before was only what anyone could see on your profile.
+
+There are packages that make those requests for you, in [JavaScript](https://github.com/cardboard-ink/cardboard.js), in [Python](https://github.com/cardboard-ink/cardboard.py) and for the sign-in library [NextAuth](https://github.com/cardboard-ink/next-auth-cardboard).
+
+## PhotoBox, the picture cache
+
+A year later came [PhotoBox](https://github.com/cardboard-ink/PhotoBox), where you asked for a Guilded user, bot or server by its ID and got the avatar or banner back. If its copy was more than five minutes old, it sent you that one anyway and fetched a new one in the background.
+
+At first it opened the profile page in a hidden browser and picked the picture off the page. Three days later I switched it to asking Guilded's API and threw the browser out.
+
+In May 2025 I moved the pictures to different storage. The new code saved each one under its ID with the file ending `.webp`, then looked for it without the ending. So it never found anything, and from that day on my cache politely went back to Guilded for every single picture. :blobfoxfacepalm:
