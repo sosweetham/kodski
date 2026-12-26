@@ -461,6 +461,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Mar',
 				title: 'PP',
+				links: [{ label: 'See it', href: '/old-portfolio' }],
 				href: 'https://github.com/sohamjaiswal/pp',
 				line: 'My first portfolio: React pieces and a template, built in Storybook.',
 				icon: 'React',

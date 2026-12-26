@@ -61,6 +61,7 @@
 			{#each card.links as link (link.href)}
 				<a
 					href={link.href}
+					data-sveltekit-reload={link.href === '/old-portfolio' ? '' : undefined}
 					target={link.href.startsWith('/') ? undefined : '_blank'}
 					rel={link.href.startsWith('/') ? undefined : 'noopener noreferrer'}
 					class="bg-foreground/8 hover:bg-primary/20 inline-flex min-h-10 items-center gap-1 rounded-full px-3.5 text-sm font-medium transition-colors pointer-fine:sm:min-h-9"
