@@ -8,7 +8,7 @@ import type { Pin } from './types';
  * Keep lines short (26 characters at most, they are drawn in capitals) and few (two reads best).
  */
 export const FOOTPRINT: Pin[] = [
-	{ country: 'India', lines: ['Home base', 'Chandigarh'] },
+	{ country: 'India', lines: ['Home base: Chandigarh', 'Also work in Bangalore'] },
 	{ country: 'Estonia', lines: ['Auvo OÜ', 'Intern 2023, lead 2024-25'] },
 	{ country: 'Singapore', lines: ['Ensombl', 'Founder 2025-26'] },
 	{ country: 'United States', lines: ['WhiffTech LLC', 'Founder, present', 'whifftech.com'] }
