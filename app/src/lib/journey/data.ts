@@ -601,8 +601,9 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Oct',
 				title: 'GPlace',
+				links: [{ label: writeUp.label, href: '/blog/a-canvas-for-guilded' }],
 				href: 'https://github.com/sohamjaiswal/sveltekit-place',
-				line: 'An r/place clone, signed in with Cardboard.',
+				line: 'An r/place clone, signed in with Cardboard. Guilded\'s ambassadors made it a mission.',
 				shots: ['gplace']
 			},
 			{
