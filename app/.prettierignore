@@ -11,3 +11,6 @@ node_modules
 pnpm-lock.yaml
 package-lock.json
 yarn.lock
+
+# built elsewhere, see src/routes/old-portfolio
+/static/old-portfolio

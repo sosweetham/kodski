@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- an exhibit, lorem ipsum and all: not something to land on from a search -->
+		<meta name="robots" content="noindex" />
+		<title>My portfolio in 2022 | Kodski</title>
+		<link rel="icon" href="https://fav.farm/👀" />
+		<style>
+			/* the old page's own colour, before its script has painted it */
+			html {
+				background: #262626;
+			}
+			.now {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0 1ch;
+				padding: 0.25rem 1rem;
+				background: #000;
+				color: #d4d4d8;
+				font:
+					14px/1.5 'Space Mono',
+					monospace;
+				text-align: center;
+			}
+			.now > * {
+				padding: 0.6rem 0;
+			}
+			.now a {
+				color: #fff;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="now" aria-label="Back to the current site">
+			<span>This was my portfolio in 2022.</span>
+			<a href="/">Back to today's</a>
+		</nav>
+		<div id="root"></div>
+		<script src="/old-portfolio/bundle.js"></script>
+	</body>
+</html>
