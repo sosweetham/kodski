@@ -26,7 +26,7 @@ The plugin keeps the key and you keep the string. It doesn't store the string fo
 
 The first argument is the name of the key. It's made the first time you seal under that name, and used again after that, so one name can seal as many strings as you like. Opening needs the same name.
 
-On Windows and Linux these names aren't private to your app. If two apps of the same user both use this plugin and both say `session`, they share that key, and one can remove it for the other. Put your app's identifier in front, like `com.example.ferry.session`, if you ship there.
+On Windows, and on a Linux with a keyring, these names aren't private to your app. If two apps of the same user both use this plugin and both say `session`, they share that key, and one can remove it for the other. Put your app's identifier in front, like `com.example.ferry.session`, if you ship there.
 
 It works for text of any ordinary size. I sealed and opened 200,000 characters on both the iOS simulator and the Android emulator. For bytes, seal their base64.
 
