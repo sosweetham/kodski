@@ -32,7 +32,7 @@ Everything is exported from `@sosweetham/tauri-plugin-system-components-api`, ty
 | `padding` | `top`, `bottom`, `horizontal` | |
 | `itemPositioning` | `automatic`, `fill`, `centered` | |
 | `height`, `itemWidth`, `itemSpacing` | number | |
-| `accessory` | `TabBarAccessory` | `id`, `sfSymbol` or `image`, `size`, `gap`. |
+| `accessory` | `TabBarAccessory` | `id`, `title`, `sfSymbol` or `image`, `size`, `gap`. |
 
 ### TabItem
 

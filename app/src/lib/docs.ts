@@ -33,7 +33,7 @@ export const docsProjects: DocsProject[] = [
 		slug: 'system-components',
 		name: 'System Components',
 		line: 'A Tauri plugin for real native tab bars, sheets and controls over your web page.',
-		version: '0.2.0',
+		version: '0.2.1',
 		icon: 'Tauri',
 		image: {
 			src: '/images/docs/system-components/cover.webp',

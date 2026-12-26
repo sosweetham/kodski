@@ -87,19 +87,14 @@ Android can rest at two heights only, so it takes the smallest and the largest i
 
 ## Dates
 
-The two platforms read the starting `value` of a `datetime` row differently in 0.2.0. iOS wants whole seconds and Android wants milliseconds, and each ignores the other's format. Pick by platform:
+A `datetime` row starts at the ISO date you give it, so pass `date.toISOString()`. If you make the string yourself, end it with a `Z` or an offset like `+05:30`, or it's ignored.
 
-```ts
-const iso = date.toISOString(); // 2026-12-27T07:30:00.000Z
-const isAndroid = /Android/.test(navigator.userAgent);
-const value = isAndroid ? iso : iso.replace(/\.\d+Z$/, 'Z');
-```
+What comes back has milliseconds on Android and none on iOS. `new Date(value)` reads both.
 
-What comes back has the same difference. `new Date(value)` reads both.
+Before 0.2.1 each platform accepted only its own format, and the button of a `select` row was missing on iOS, so update if you use either.
 
-## Other differences in 0.2.0
+## Differences between the platforms
 
-- On iOS the button of a `select` row doesn't show up. Until that's fixed, use `action` rows or an HTML select there.
 - On Android an `action` row doesn't show `detail` or `image`.
 - Android has icons for just a few symbols in a sheet. [Icons](/docs/system-components/icons#in-sheets) lists them.
 - The header's picture is round on iOS and square on Android.

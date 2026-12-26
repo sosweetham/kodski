@@ -62,13 +62,13 @@ iOS before 26 has no floating bar. There, the default style is the classic trans
 ```ts
 await configureTabBar({
 	items: tabs.slice(0, 3),
-	accessory: { id: 'me', image: avatar }
+	accessory: { id: 'me', title: 'Me', image: avatar }
 });
 ```
 
 <Phones of="system-components" shot="accessory" crop="bottom" alt="a tab bar with three tabs and a separate round avatar button to its right" />
 
-In a docked bar, and in any bar on iOS before 26, it becomes the last item. On iOS that item is always called "Account" and shows `sfSymbol`, not `image`, so for anything else add a normal tab.
+In a docked bar, and in any bar on iOS before 26, it becomes the last item and `title` is its label. Beside a floating bar nobody sees the title, but screen readers say it. Without one it's called "Account".
 
 ## Change it later
 
@@ -82,8 +82,6 @@ In a docked bar, and in any bar on iOS before 26, it becomes the last item. On i
 | `removeTabBar()` | Takes it away for good. |
 
 All of them except `removeTabBar` reject when there's no bar yet. `selectTab` and `setBadge` also reject an id they don't know.
-
-On iOS 26 a floating bar's accessory stays on screen when you hide the bar. If it has to go too, configure the bar without it first.
 
 ## Size and spacing
 
