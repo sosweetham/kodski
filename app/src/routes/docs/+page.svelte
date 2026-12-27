@@ -16,7 +16,7 @@
 />
 
 <PageHeader title="Docs">
-	How to use the things I publish. The other projects get theirs as I write them.
+	How to use the things I publish.
 </PageHeader>
 
 <div class="grid gap-6">
