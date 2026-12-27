@@ -4,6 +4,7 @@
 		{ slug: 'arcane', name: 'Arcane' },
 		{ slug: 'frieren', name: 'Frieren' },
 		{ slug: 'fma', name: 'Fullmetal Alchemist' },
+		{ slug: 'aot', name: 'Attack on Titan' },
 		{ slug: 'apothecary', name: 'The Apothecary Diaries' },
 		{ slug: 'star-wars', name: 'Star Wars' },
 		{ slug: 'into-the-spider-verse', name: 'Into the Spider-Verse' },
