@@ -770,7 +770,7 @@ export const spine: Stop[] = [
 				kind: 'card',
 				when: 'Oct',
 				title: 'Launched Ensombl',
-				line: 'A company of my own, in Singapore. Auvo went defunct, and MetaState moved over with me.',
+				line: 'A company of my own, in Singapore. Auvo went defunct, and MetaState moved over with us.',
 				emoji: 'blobfoxdealwithit.png',
 				cols: [2, 1]
 			}
