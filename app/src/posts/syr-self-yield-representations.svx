@@ -15,6 +15,7 @@ published: true
 
 <script>
   import BldSyrMove from '$lib/components/blog/BldSyrMove.svelte';
+  import IdShot from '$lib/components/blog/IdShot.svelte';
 </script>
 
 When you sign up somewhere, you get a row in someone else's database. They call it *your* account, and then the app dies and the row goes with it. :pensiveanimated:
@@ -45,6 +46,18 @@ It puts two fixed bytes in front of the key and spells the result in letters and
 What you post is part of who you are, so it has to fit in the moving truck as well. Every post is filed under its author's key plus an id of its own. When you arrive on a new server, nothing clashes with what's already there and nothing has to be renumbered.
 
 Following somebody works the same way. You follow their key, so they can move and you still follow them.
+
+This is a profile on a running server, as somebody without an account sees it. The green badge means the profile's signature matches its key.
+
+<IdShot slug="syr-profile" class="my-6" caption="My profile, with three file names covered" />
+
+The files on it come from the uploads page, where each one can be public or not.
+
+<IdShot slug="syr-uploads" class="my-6" caption="The public folder of my uploads" />
+
+Posts have comments too, with replies and reactions. When a comment is deleted, its place in the thread stays, with the key of whoever wrote it.
+
+<IdShot slug="syr-comments" class="my-6" caption="A thread of me talking to myself" />
 
 ## Three things that don't change
 

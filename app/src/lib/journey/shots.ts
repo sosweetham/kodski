@@ -243,6 +243,96 @@ export const shots: Shot[] = [
 		ratio: '10 / 16',
 		focus: 'center 68%'
 	},
+	{
+		slug: 'slyng',
+		src: '/images/journey/slyng.webp',
+		w: 1280,
+		alt: 'Slyng, then called Syren, as a Mac app: a server called Ham\'s Hub with a text channel, two people in voice and the member list',
+		year: 2026,
+		project: 'Slyng',
+		source: 'local',
+		ratio: '1280 / 797'
+	},
+	{
+		slug: 'slyng-dms',
+		src: '/images/journey/slyng-dms.webp',
+		w: 1280,
+		alt: 'Direct messages in Slyng, with a mushroom sticker from a friend',
+		year: 2026,
+		project: 'Slyng',
+		source: 'local',
+		ratio: '1280 / 816'
+	},
+	{
+		slug: 'slyng-invites',
+		src: '/images/journey/slyng-invites.webp',
+		w: 1280,
+		alt: 'Invite settings in Slyng: an invite can be for anyone, one instance or a single user, by handle or DID',
+		year: 2026,
+		project: 'Slyng',
+		source: 'local',
+		ratio: '1280 / 816'
+	},
+	{
+		slug: 'slyng-embeds',
+		src: '/images/journey/slyng-embeds.webp',
+		w: 1280,
+		alt: 'A Slyng channel with custom emoji, a sticker and a YouTube video playing inside a message',
+		year: 2026,
+		project: 'Slyng',
+		source: 'local',
+		ratio: '1280 / 815'
+	},
+	{
+		slug: 'slyng-permissions',
+		src: '/images/journey/slyng-permissions.webp',
+		w: 1280,
+		alt: 'Moderation view of a member in Slyng: their DID, home instance and roles, and what they may do in each channel',
+		year: 2026,
+		project: 'Slyng',
+		source: 'local',
+		ratio: '1280 / 1158'
+	},
+	{
+		slug: 'slyng-moderation',
+		src: '/images/journey/slyng-moderation.webp',
+		w: 1280,
+		alt: 'The moderation log of a member in Slyng, listing every role added or removed and who did it',
+		year: 2026,
+		project: 'Slyng',
+		source: 'local',
+		ratio: '1280 / 1169'
+	},
+	{
+		slug: 'syr-uploads',
+		src: '/images/journey/syr-uploads.webp',
+		w: 1280,
+		alt: 'The uploads page in Syr: files in a public folder, a storage meter and an upload at 59%',
+		year: 2026,
+		project: 'Syr',
+		source: 'local',
+		ratio: '1280 / 1155'
+	},
+	{
+		slug: 'syr-profile',
+		src: '/images/journey/syr-profile.webp',
+		w: 1280,
+		alt: 'A Syr profile seen by a visitor who is not signed in: a valid signature badge and a page of public files',
+		year: 2026,
+		project: 'Syr',
+		source: 'local',
+		ratio: '1280 / 814'
+	},
+	{
+		slug: 'syr-comments',
+		src: '/images/journey/syr-comments.webp',
+		w: 1280,
+		alt: 'Comments under a Syr post: nested replies, emoji reactions, and deleted comments that still show the key of who wrote them',
+		year: 2026,
+		project: 'Syr',
+		source: 'local',
+		ratio: '1280 / 824'
+	},
 	// 2026: my own photos
 	{
 		slug: 'aneurysm-angiogram',

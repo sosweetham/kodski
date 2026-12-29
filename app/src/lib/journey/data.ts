@@ -841,9 +841,7 @@ export const spine: Stop[] = [
 				links: [{ label: 'Write-up', href: '/blog/slyng-federated-chat' }],
 				href: 'https://github.com/syr-is/slyng',
 				line: 'Federated real-time chat on top of Syr.',
-				tile: 'ws://',
-				icon: 'Fediverse',
-				themed: true,
+				shots: ['slyng'],
 				step: '',
 				cols: [2, 1]
 			},

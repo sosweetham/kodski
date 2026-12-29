@@ -9,7 +9,7 @@
 
 <Seo
 	title="Showcase"
-	description="What I'm building, what I keep alive, what I'm proud of and what it taught me: Syr, OpenLoop, Sloppy, Kenbu, Pendi, HazyQuill, Purrse and the Tauri plugins."
+	description="What I'm building, what I keep alive, what I'm proud of and what it taught me: Syr, Slyng, OpenLoop, Sloppy, Kenbu, Pendi, HazyQuill, Purrse and the Tauri plugins."
 	image="/images/journey/openloop.webp"
 	data={{ '@type': 'CollectionPage', name: 'Showcase' }}
 />

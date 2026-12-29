@@ -8,12 +8,14 @@ categories:
   - websockets
   - nestjs
   - svelte
+cover: slyng
 repo: https://github.com/syr-is/slyng
 published: true
 ---
 
 <script>
   import BldSlyngHop from '$lib/components/blog/BldSlyngHop.svelte';
+  import IdShot from '$lib/components/blog/IdShot.svelte';
 </script>
 
 [Slyng](https://github.com/syr-is/slyng), called syren until 14 July 2026, looks a lot like Discord, with servers, channels, roles and voice. :blobfoxcomputer: But if you opened its database and looked for your display name, you wouldn't find it, and you wouldn't find your avatar either.
@@ -31,6 +33,24 @@ const profile = $derived(resolveProfile(message.sender_id, message.sender_instan
 ```
 
 It takes the sender's key and the address of their home, and gives back the name and picture their home has right now.
+
+## What's in it
+
+It does most of what you'd expect from a chat app, with stickers, custom emoji, and links that open into players. An invite can be for anyone, for everybody on one server, or for a single person by their handle or key.
+
+<div class="not-prose my-6 grid gap-4 sm:grid-cols-2">
+  <IdShot slug="slyng-embeds" caption="A sticker, custom emoji and a video in a channel" />
+  <IdShot slug="slyng-dms" caption="Direct messages" />
+</div>
+
+<IdShot slug="slyng-invites" class="my-6" caption="Invites, with the codes covered" />
+
+Moderators get a page for each member, with their roles, what they can do in every channel, and a log of who changed what.
+
+<div class="not-prose my-6 grid gap-4 sm:grid-cols-2">
+  <IdShot slug="slyng-permissions" caption="What one member can do in a channel" />
+  <IdShot slug="slyng-moderation" caption="The moderation log" />
+</div>
 
 ## Why bother
 

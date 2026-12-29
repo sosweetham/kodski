@@ -26,6 +26,12 @@ Self-hosted identity where your name is a key, so you can change servers and kee
 
 </Project>
 
+<Project name="Slyng" year="2026" shot="slyng" github="https://github.com/syr-is/slyng" post="slyng-federated-chat" stack="NestJS, SvelteKit, SurrealDB, LiveKit">
+
+Federated chat on Syr. It never stores your name or picture; it asks your own server. :$random$:
+
+</Project>
+
 <Project wide name="OpenLoop" year="2026" shot="openloop" github="https://github.com/sosweetham/openloop" post="openloop-mac-to-quest" stack="Rust, iroh, 15 in-house crates">
 
 An OpenXR runtime: VR from a Mac to a Quest 3. :$random$:

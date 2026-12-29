@@ -15,9 +15,17 @@ published: true
 <script>
   import UpGlob from '$lib/components/blog/UpGlob.svelte';
   import UpMerged from '$lib/components/blog/UpMerged.svelte';
+  import IdShot from '$lib/components/blog/IdShot.svelte';
 </script>
 
 [Syr](/blog/syr-self-yield-representations), my self-hosted identity project, keeps its uploads in [SeaweedFS](https://github.com/seaweedfs/seaweedfs), an open-source file store that speaks Amazon's S3 API. When Syr's posts got pictures, strangers had to be able to read exactly one kind of file: whatever sits in somebody's `public` folder. That took one access rule with two stars in it, `Read:syr/uploads/user:*/public/*`, and with it every picture came back 403. :confuseddog:
+
+Here is that `public` folder in Syr, and the profile where strangers see what's in it:
+
+<div class="not-prose my-6 grid gap-4 sm:grid-cols-2">
+  <IdShot slug="syr-uploads" caption="The public folder, from the inside" />
+  <IdShot slug="syr-profile" caption="The same kind of files, seen without an account" />
+</div>
 
 The demo below runs a rule against a few files, with the old check's verdict next to the new one. Switch between "the rule I wanted" and "the rule that worked", or type your own path in the last row. A 200 means a stranger gets the file.
 
