@@ -1,0 +1,429 @@
+In July 2012 Jeff Atwood, who co-founded Stack Overflow, published [New Programming Jargon](https://blog.codinghorror.com/new-programming-jargon/) on his blog, Coding Horror. Stack Overflow users had been asked which programming terms they had coined, and 386 of them answered. The question was later deleted for being more fun than useful, so he collected the 30 most popular answers to give them a home.
+
+This page keeps those 30 entries readable if his blog ever goes away. **Read the [original](https://blog.codinghorror.com/new-programming-jargon/) while it's up**: it has his introduction, which isn't copied here. The Wayback Machine has [the whole article](https://web.archive.org/web/20261217023006/https://blog.codinghorror.com/new-programming-jargon/) too.
+
+## 1. Yoda Conditions
+
+<small>
+
+by [zneak](https://stackoverflow.com/users/251153/zneak)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/01.webp" alt="Yoda beside the code: if (5 == count)" width="361" height="132" loading="lazy" decoding="async" />
+
+Using `if(constant == variable)` instead of `if(variable == constant)`, like `if(4 == foo)`. Because it’s like saying “if blue is the sky” or “if tall is the man.”
+
+## 2. Pokémon Exception Handling
+
+<small>
+
+by [woot4moo](https://stackoverflow.com/users/205426/woot4moo)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/02.webp" alt="Ash, Brock and Dawn with a crowd of Pokémon" width="511" height="371" loading="lazy" decoding="async" />
+
+For when you just Gotta Catch ’Em All.
+
+```text
+try {
+}
+catch (Exception ex) {
+// Gotcha!
+}
+```
+
+## 3. Egyptian Brackets
+
+<small>
+
+by [computronium](https://stackoverflow.com/users/215403/computronium)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/03.webp" alt="An ancient Egyptian figure with one arm bent up in front and one bent down behind" width="229" height="300" loading="lazy" decoding="async" />
+
+You know the style of brackets where the opening brace goes on the end of the current line, e.g. this?
+
+```text
+if (a == b) {
+printf("hello");
+}
+```
+
+We used to refer to this style of brackets as “Egyptian brackets.” Why? Compare the position of the brackets with the hands in the picture. (This style of brackets is used in Kernighan and Ritchie’s book, [The C Programming Language](https://www.amazon.com/dp/0131103628/), so it’s known by many as K&R style.)
+
+## 4. Smug Report
+
+<small>
+
+by [aaronaught](https://stackoverflow.com/users/38360/aaronaught)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/04.webp" alt="A medical report covered in yellow highlighter" width="247" height="293" loading="lazy" decoding="async" />
+
+A bug submitted by a user who thinks he knows a lot more about the system’s design than he really does. Filled with irrelevant technical details and one or more suggestions (always wrong) about what he thinks is causing the problem and how we should fix it.
+
+Also related to Drug Report (a report so utterly incomprehensible that whoever submitted it must have been smoking crack.), Chug Report (where the submitter is thought to have had one too many), and Shrug Report (a bug report with no error message or repro steps and only a vague description of the problem. Usually contains the phrase “doesn’t work.”)
+
+## 5. A Duck
+
+<small>
+
+by [kyoryu](https://stackoverflow.com/users/129175/kyoryu)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/05.webp" alt="A blocky 3D model of a duck" width="586" height="592" loading="lazy" decoding="async" />
+
+A feature added for no other reason than to draw management attention and be removed, thus avoiding unnecessary changes in other aspects of the product.
+
+I don’t know if I actually invented this term or not, but I am certainly not the originator of the story that spawned it.
+
+This started as a piece of Interplay corporate lore. It was well known that producers (a game industry position, roughly equivalent to PMs) had to make a change to everything that was done. The assumption was that subconsciously they felt that if they didn’t, they weren’t adding value.
+
+The artist working on the queen animations for Battle Chess was aware of this tendency, and came up with an innovative solution. He did the animations for the queen the way that he felt would be best, with one addition: he gave the queen a pet duck. He animated this duck through all of the queen’s animations, had it flapping around the corners. He also took great care to make sure that it never overlapped the “actual” animation.
+
+Eventually, it came time for the producer to review the animation set for the queen. The producer sat down and watched all of the animations. When they were done, he turned to the artist and said, _“that looks great. Just one thing - get rid of the duck.”_
+
+## 6. Refuctoring
+
+<small>
+
+by [Jason Gorman](http://www.codemanship.co.uk/)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/06.webp" alt="A beer bottle bursting into pieces" width="215" height="184" loading="lazy" decoding="async" />
+
+The process of taking a well-designed piece of code and, through a series of small, reversible changes, making it completely unmaintainable by anyone except yourself.
+
+## 7. Stringly Typed
+
+<small>
+
+by [Mark Simpson](https://stackoverflow.com/users/83891/mark-simpson)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/07.webp" alt="A kitten with a ball of string, captioned: I can has string to store date valyooz?" width="200" height="252" loading="lazy" decoding="async" />
+
+A riff on strongly typed. Used to describe an implementation that needlessly relies on strings when programmer & refactor friendly options are available.
+
+For example:
+
+- Method parameters that take strings when other more appropriate types should be used.
+- On the occasion that a string is required in a method call (e.g. network service), the string is then passed and used throughout the rest of the call graph without first converting it to a more suitable internal representation (e.g. parse it and create an enum, then you have strong typing throughout the rest of your codebase).
+- Message passing without using typed messages etc.
+
+Excessively stringly typed code is usually a pain to understand and detonates at runtime with errors that the compiler would normally find.
+
+## 8. Heisenbug
+
+<small>
+
+by an unknown author
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/08.webp" alt="The uncertainty principle: delta x times delta p is at least h-bar over 2" width="98" height="41" loading="lazy" decoding="async" />
+
+A computer bug that disappears or alters its characteristics when an attempt is made to study it. ([Wikipedia](https://en.wikipedia.org/wiki/Unusual_software_bug#Heisenbug))
+
+## 9. Doctype Decoration
+
+<small>
+
+by [Zurahn](https://stackoverflow.com/users/23666/zurahn)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/09.webp" alt="A bare little Christmas tree bending under one red bauble" width="300" height="398" loading="lazy" decoding="async" />
+
+When web designers add a doctype declaration but don’t bother to write valid markup.
+
+```html
+<!DOCTYPE html>
+<BLINK>Now on sale!</BLINK>
+```
+
+## 10. Jimmy
+
+<small>
+
+by [Gord](https://stackoverflow.com/users/12560/gord)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/10.webp" alt="A balding cartoon man with a blank stare" width="117" height="206" loading="lazy" decoding="async" />
+
+A generalized name for the clueless/new developer.
+
+Found as we were developing a framework component that required minimal knowledge of how it worked for the other developers. We would always phrase our questions as: _“What if Jimmy forgets to update the attribute?”_
+
+This led to the term: “Jimmy-proof” when referring to well designed framework code.
+
+## 11. Higgs-Bugson
+
+<small>
+
+by [gingerbreadboy](https://stackoverflow.com/users/231999/gingerbreadboy)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/11.webp" alt="A purple cartoon ball with arms, legs and a big H on it" width="200" height="195" loading="lazy" decoding="async" />
+
+A hypothetical bug predicted to exist based on a small number of possibly related event log entries and vague anecdotal reports from users, but it is difficult (if not impossible) to reproduce on a dev machine because you don’t really know if it’s there, and if it is there what is causing it. (see [Higgs-Boson](https://en.wikipedia.org/wiki/Higgs_boson))
+
+## 12. Nopping
+
+<small>
+
+by [Stanislav](https://stackoverflow.com/users/220587/stanislav)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/12.webp" alt="A giant wooden robot lying on its side on a lawn" width="300" height="201" loading="lazy" decoding="async" />
+
+I’m writing a sci-fi novel from the POV of an AI, and their internal language has a lot of programming jargon in it. One of the more generalizable terms is “nopping,” which comes from assembler NOP for no-operation. It’s similar to ‘nap,’ but doesn’t imply sleep, just zoning out. _“Stanislav sat watching the screensaver and nopped for a while.”_
+
+## 13. Unicorny
+
+<small>
+
+by [Yehuda Katz](https://stackoverflow.com/users/122162/yehuda-katz)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/13.webp" alt="A child-like drawing of a yellow unicorn by a rainbow" width="128" height="128" loading="lazy" decoding="async" />
+
+An adjective to describe a feature that’s so early in the planning stages that it might as well be imaginary. We cribbed this one from Yehuda Katz, who used it in his closing keynote at last year’s Windy City Rails to describe some of Rails’ upcoming features.
+
+## 14. Baklava Code
+
+<small>
+
+by [John D. Cook](https://stackoverflow.com/users/25188/john-d-cook)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/14.webp" alt="Three pieces of baklava on a plate" width="288" height="191" loading="lazy" decoding="async" />
+
+Code with [too many layers](https://www.johndcook.com/blog/2009/07/27/baklav-code/).
+
+Baklava is a delicious pastry made with many paper-thin layers of phyllo dough. While thin layers are fine for a pastry, thin software layers don’t add much value, especially when you have many such layers piled on each other. Each layer has to be pushed onto your mental stack as you dive into the code. Furthermore, the layers of phyllo dough are permeable, allowing the honey to soak through. But software abstractions are best when they don’t leak. When you pile layer on top of layer in software, the layers are bound to leak.
+
+## 15. Hindenbug
+
+<small>
+
+by [Mike Robinson](https://stackoverflow.com/users/43687/mike-robinson)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/15.webp" alt="A manatee in place of the burning Hindenburg airship, captioned: Oh, the huge manatee!" width="450" height="355" loading="lazy" decoding="async" />
+
+A catastrophic data destroying bug. _“Oh the humanity!”_
+
+Also related to Counterbug (a bug you present when presented with a bug caused by the person presenting the bug) and Bloombug (a bug that accidentally generates money).
+
+## 16. Fear Driven Development
+
+<small>
+
+by [Arnis L.](https://stackoverflow.com/users/82062/arnis-l)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/16.webp" alt="Donald Trump pointing at the camera and shouting" width="180" height="250" loading="lazy" decoding="async" />
+
+When project management adds more pressure (fires someone, moves deadlines forward, subtracts resources from the project, etc).
+
+## 17. Hydra Code
+
+<small>
+
+by [Nick Dandoulakis](https://stackoverflow.com/users/108130/nick-dandoulakis)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/17.webp" alt="An old engraving of Hercules and Iolaus fighting the Hydra" width="400" height="276" loading="lazy" decoding="async" />
+
+Code that cannot be fixed. Like the [Hydra of legend](https://en.wikipedia.org/wiki/Lernaean_Hydra), every new fix introduces two new bugs. It should be rewritten.
+
+## 18. Common Law Feature
+
+<small>
+
+by an anonymous author
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/18.webp" alt="A judge's gavel beside two wedding rings" width="300" height="199" loading="lazy" decoding="async" />
+
+A bug in the application that has existed so long that it is now part of the expected functionality, and user support is required to actually fix it.
+
+## 19. Loch Ness Monster Bug
+
+<small>
+
+by [russau](https://stackoverflow.com/users/109102/russau)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/19.webp" alt="A grainy black and white shape of the Loch Ness Monster" width="250" height="201" loading="lazy" decoding="async" />
+
+I’ve started Loch Ness Monster bug for anything not reproducible / only sighted by one person. I’m hearing a lot of people in the office say it now. (Possible alternates: Bugfoot, Nessiebug.)
+
+## 20. Ninja Comments
+
+<small>
+
+by [schar](https://stackoverflow.com/users/48928/schar)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/20.webp" alt="A code editor with a comment hidden in its toolbar: a quite cleverly camouflaged comment" width="279" height="206" loading="lazy" decoding="async" />
+
+Also known as _invisible comments_, _secret comments_, or _no comments_.
+
+## 21. Smurf Naming Convention
+
+<small>
+
+by [sal](https://stackoverflow.com/users/13753/sal)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/21.webp" alt="Brainy Smurf wagging a finger" width="180" height="250" loading="lazy" decoding="async" />
+
+When almost every class has the same prefix. IE, when a user clicks on the button, a `SmurfAccountView` passes a `SmurfAccountDTO` to the `SmurfAccountController`. The `SmurfID` is used to fetch a `SmurfOrderHistory` which is passed to the `SmurfHistoryMatch` before forwarding to either `SmurfHistoryReviewView` or `SmurfHistoryReportingView`. If a `SmurfErrorEvent` occurs it is logged by `SmurfErrorLogger` to `${app}/smurf/log/smurf/smurflog.log`
+
+## 22. Protoduction
+
+<small>
+
+by [Chris Pebble](https://stackoverflow.com/users/7264/chris-pebble)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/22.webp" alt="A person riding a one-wheeled motorbike with their arms out" width="520" height="503" loading="lazy" decoding="async" />
+
+A prototype that ends up in production. Heard this from a tech at the Fermi lab. He said he didn’t coin the term but had heard it used a number of times at Fermi.
+
+## 23. Rubber Ducking
+
+<small>
+
+by [wesgarrison](https://stackoverflow.com/users/62140/wesgarrison)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/23.webp" alt="Ernie and Bert with a rubber duck" width="375" height="240" loading="lazy" decoding="async" />
+
+Sometimes, you just have to talk a problem out. I used to go to my boss and talk about something and he’d listen and then I’d just answer my own question and walk out without him saying a thing. I read about someone that put a rubber duck on their monitor so they could talk to it, so rubberducking is talking your way through a problem.
+
+## 24. Banana Banana Banana
+
+<small>
+
+by [juliet](https://stackoverflow.com/users/40516/juliet)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/24.webp" alt="The dancing pixel banana" width="150" height="208" loading="lazy" decoding="async" />
+
+Placeholder text indicating that documentation is in progress or yet to be completed. Mostly used because FxCop complains when a public function lacks documentation.
+
+```text
+/// <summary>
+/// banana banana banana
+/// </summary>
+public CustomerValidationResponse Validate()
+```
+
+Other food-related jargon: Programmer Fuel (Mountain Dew, coffee, Mate, anything which gets you well-caffeinated), Hot Potato (Http and Https respectively. Same number of syllables, but more fun to say), Cake (Marty’s noob cake broke the build), Chunky Salsa (based on the [chunky salsa rule](https://tvtropes.org/pmwiki/pmwiki.php/Main/ChunkySalsaRule), a single critical error or bug that renders an entire system unusable, especially in a production environment).
+
+## 25. Bicrement
+
+<small>
+
+by [evilteach](https://stackoverflow.com/users/7734/evilteach)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/25.webp" alt="Plus two" width="105" height="84" loading="lazy" decoding="async" />
+
+Adding 2 to a variable.
+
+## 26. Reality 101 Failure
+
+<small>
+
+by [Loren Pechtel](https://stackoverflow.com/users/10659/loren-pechtel)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/26.webp" alt="A security camera pointed straight at the back of a sign" width="300" height="200" loading="lazy" decoding="async" />
+
+The program (or more likely feature of a program) does exactly what was asked for but when it’s deployed it turns out that the problem was misunderstood and it’s basically useless.
+
+## 27. Mad Girlfriend Bug
+
+<small>
+
+by [Jeduan Cornejo](https://stackoverflow.com/users/33560/jeduan-cornejo)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/27.webp" alt="A cartoon woman with crossed arms glaring at a grinning man" width="300" height="255" loading="lazy" decoding="async" />
+
+When you see something strange happening, but the software is telling you everything is fine.
+
+## 28. Megamoth
+
+<small>
+
+by [zolomon](https://stackoverflow.com/users/182153/zolomon)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/28.webp" alt="Mothra hanging over a film set, with a man pointing at it" width="380" height="329" loading="lazy" decoding="async" />
+
+Stands for MEGA MOnolithic meTHod. Often contained inside a [God Object](https://en.wikipedia.org/wiki/God_object), and usually stretches over two screens in height. Megamoths of greater size than 2k LOC have been sighted. Beware of the MEGAMOTH!
+
+## 29. Hooker Code
+
+<small>
+
+by [NullPointerException](https://stackoverflow.com/users/60794/nullpointerexception)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/29.webp" alt="Statler and Waldorf from the Muppets in big feathered hats" width="300" height="249" loading="lazy" decoding="async" />
+
+Code that is problematic and causes application instability (application “goes down” often). _“Did the site go down again? Yeah, Jim must still have some hooker code in there.”_
+
+## 30. Jenga Code
+
+<small>
+
+by [sumit](https://stackoverflow.com/users/16123/sumit)
+
+</small>
+
+<img src="/images/kept/new-programming-jargon/30.webp" alt="A Jenga tower toppling over beside its box" width="300" height="244" loading="lazy" decoding="async" />
+
+When the whole thing collapses after you alter a block of code.
+
+## Credits and licence
+
+The selection and order are [Jeff Atwood](https://blog.codinghorror.com/)'s, from [New Programming Jargon](https://blog.codinghorror.com/new-programming-jargon/), 20 July 2012. Each entry belongs to the person named under it. They were answers to [New programming jargon you coined?](https://stackoverflow.com/questions/2349378) on Stack Overflow, which is now deleted there.
+
+Stack Overflow answers are shared under [Creative Commons BY-SA](https://stackoverflow.com/help/licensing): [version 2.5](https://creativecommons.org/licenses/by-sa/2.5/) for what was written before 8 April 2011, and [3.0](https://creativecommons.org/licenses/by-sa/3.0/) for later edits. The entries on this page stay under the same licences.
+
+The pictures are the ones from Jeff's article, which doesn't say where they came from. They belong to whoever made them and aren't covered by the licences above. If one is yours and you want it credited or taken down, [tell me](/contact).
+
+What changed: Jeff's introduction and closing words are left out, and old links now use https.

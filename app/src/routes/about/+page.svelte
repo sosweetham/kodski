@@ -8,7 +8,7 @@
 
 <Seo
 	title="About"
-	description="Off the clock: the languages I speak, what I draw, play, read and watch."
+	description="Off the clock: the languages I speak, what I draw, play, read and watch, and my favourite things on the internet."
 	data={{ '@type': 'ProfilePage', name: 'About', mainEntity: { '@id': `${config.url}/#me` } }}
 />
 

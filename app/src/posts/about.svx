@@ -4,6 +4,7 @@
   import Games from '$lib/components/about/Games.svelte';
   import Shelf from '$lib/components/about/Shelf.svelte';
   import Shows from '$lib/components/about/Shows.svelte';
+  import Finds from '$lib/components/about/Finds.svelte';
 </script>
 
 The part of me that isn't a commit graph. An aspiring polymath has to show interest. :kekw:
@@ -29,5 +30,9 @@ A polyglot in progress: three languages from home, two I'm still chasing. :blobf
 ## I watch
 
 <Shows />
+
+## My favourite internet content
+
+<Finds />
 
 <small>Covers and posters belong to their publishers and studios. The drawings are mine.</small>

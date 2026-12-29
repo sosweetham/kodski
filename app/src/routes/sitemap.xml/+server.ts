@@ -13,6 +13,7 @@ const pages = [
 	'/docs',
 	'/blog',
 	'/about',
+	'/about/new-programming-jargon',
 	'/achievements',
 	'/publications',
 	'/contact'
